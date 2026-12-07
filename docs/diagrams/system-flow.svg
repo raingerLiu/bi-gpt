@@ -1,0 +1,399 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1150" viewBox="0 0 2000 1150">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#666"/></marker></defs>
+<rect width="2000" height="1150" fill="#fbfbf9"/>
+<text x="40" y="52" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="26" fill="#1d1d1d" text-anchor="start" font-weight="bold">bi-gpt 全系统数据流</text>
+<text x="40" y="78" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#666" text-anchor="start" font-weight="normal">字节进 → 8 张表投票 → 门控混合 → 两级校准 → 256 路分布 → 采样 → 下一个字节（并回写计数）</text>
+<rect x="40" y="110" width="300" height="130" rx="8" fill="#ffffff" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="56" y="140" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">First Citizen:</text>
+<text x="56" y="166" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">Before we </text>
+<text x="56" y="192" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">All:</text>
+<text x="56" y="218" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">Speak, speak.</text>
+<text x="40" y="104" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#888" text-anchor="start" font-weight="normal">输入文本（字节流）</text>
+<line x1="340" y1="148" x2="396" y2="148" stroke="#666" stroke-width="3" marker-end="url(#a)"/>
+<rect x="400" y="118" width="150" height="58" rx="8" fill="#eef3f8" stroke="#35618f" stroke-width="0" opacity="1"/>
+<text x="475" y="143" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#1d1d1d" text-anchor="middle" font-weight="normal">字节 0–255</text>
+<text x="475" y="162" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#35618f" text-anchor="middle" font-weight="normal">每字节做 8 次（MSB 先）</text>
+<text x="40" y="256" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶1</text>
+<text x="96" y="256" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="start" font-weight="normal">前 1 字节</text>
+<path d="M 475 170 C 475 210, 520 250, 560 250" fill="none" stroke="#9ecbff" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+<rect x="560" y="232" width="120" height="7" rx="8" fill="#9ecbff" stroke="none" stroke-width="0" opacity="0.25"/>
+<rect x="560" y="241" width="120" height="7" rx="8" fill="#9ecbff" stroke="none" stroke-width="0" opacity="0.4"/>
+<rect x="560" y="250" width="120" height="7" rx="8" fill="#9ecbff" stroke="none" stroke-width="0" opacity="0.55"/>
+<rect x="560" y="259" width="120" height="7" rx="8" fill="#9ecbff" stroke="none" stroke-width="0" opacity="0.7"/>
+<text x="560" y="224" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">2²⁷ 桶</text>
+<text x="700" y="255" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#666" text-anchor="start" font-weight="normal">(n0,n1) 16 bit</text>
+<path d="M 820 250 C 1000 250, 1080 520, 1180 520" fill="none" stroke="#9ecbff" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+<text x="40" y="334" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶2</text>
+<text x="96" y="334" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="start" font-weight="normal">前 2 字节</text>
+<path d="M 475 170 C 475 288, 520 328, 560 328" fill="none" stroke="#7cc4ff" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+<rect x="560" y="310" width="120" height="7" rx="8" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="0.25"/>
+<rect x="560" y="319" width="120" height="7" rx="8" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="0.4"/>
+<rect x="560" y="328" width="120" height="7" rx="8" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="0.55"/>
+<rect x="560" y="337" width="120" height="7" rx="8" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="0.7"/>
+<text x="560" y="302" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">2²⁷ 桶</text>
+<text x="700" y="333" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#666" text-anchor="start" font-weight="normal">(n0,n1) 16 bit</text>
+<path d="M 820 328 C 1000 328, 1080 520, 1180 520" fill="none" stroke="#7cc4ff" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+<text x="40" y="412" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶3</text>
+<text x="96" y="412" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="start" font-weight="normal">前 3 字节</text>
+<path d="M 475 170 C 475 366, 520 406, 560 406" fill="none" stroke="#63a8e8" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+<rect x="560" y="388" width="120" height="7" rx="8" fill="#63a8e8" stroke="none" stroke-width="0" opacity="0.25"/>
+<rect x="560" y="397" width="120" height="7" rx="8" fill="#63a8e8" stroke="none" stroke-width="0" opacity="0.4"/>
+<rect x="560" y="406" width="120" height="7" rx="8" fill="#63a8e8" stroke="none" stroke-width="0" opacity="0.55"/>
+<rect x="560" y="415" width="120" height="7" rx="8" fill="#63a8e8" stroke="none" stroke-width="0" opacity="0.7"/>
+<text x="560" y="380" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">2²⁷ 桶</text>
+<text x="700" y="411" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#666" text-anchor="start" font-weight="normal">(n0,n1) 16 bit</text>
+<path d="M 820 406 C 1000 406, 1080 520, 1180 520" fill="none" stroke="#63a8e8" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+<text x="40" y="490" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶4</text>
+<text x="96" y="490" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="start" font-weight="normal">前 4 字节</text>
+<path d="M 475 170 C 475 444, 520 484, 560 484" fill="none" stroke="#4f8fd0" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+<rect x="560" y="466" width="120" height="7" rx="8" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="0.25"/>
+<rect x="560" y="475" width="120" height="7" rx="8" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="0.4"/>
+<rect x="560" y="484" width="120" height="7" rx="8" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="0.55"/>
+<rect x="560" y="493" width="120" height="7" rx="8" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="0.7"/>
+<text x="560" y="458" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">2²⁷ 桶</text>
+<text x="700" y="489" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#666" text-anchor="start" font-weight="normal">(n0,n1) 16 bit</text>
+<path d="M 820 484 C 1000 484, 1080 520, 1180 520" fill="none" stroke="#4f8fd0" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+<text x="40" y="568" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶5</text>
+<text x="96" y="568" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="start" font-weight="normal">前 5 字节</text>
+<path d="M 475 170 C 475 522, 520 562, 560 562" fill="none" stroke="#3f76b8" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+<rect x="560" y="544" width="120" height="7" rx="8" fill="#3f76b8" stroke="none" stroke-width="0" opacity="0.25"/>
+<rect x="560" y="553" width="120" height="7" rx="8" fill="#3f76b8" stroke="none" stroke-width="0" opacity="0.4"/>
+<rect x="560" y="562" width="120" height="7" rx="8" fill="#3f76b8" stroke="none" stroke-width="0" opacity="0.55"/>
+<rect x="560" y="571" width="120" height="7" rx="8" fill="#3f76b8" stroke="none" stroke-width="0" opacity="0.7"/>
+<text x="560" y="536" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">2²⁷ 桶</text>
+<text x="700" y="567" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#666" text-anchor="start" font-weight="normal">(n0,n1) 16 bit</text>
+<path d="M 820 562 C 1000 562, 1080 520, 1180 520" fill="none" stroke="#3f76b8" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+<text x="40" y="646" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶6</text>
+<text x="96" y="646" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="start" font-weight="normal">前 6 字节</text>
+<path d="M 475 170 C 475 600, 520 640, 560 640" fill="none" stroke="#2c5277" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+<rect x="560" y="622" width="120" height="7" rx="8" fill="#2c5277" stroke="none" stroke-width="0" opacity="0.25"/>
+<rect x="560" y="631" width="120" height="7" rx="8" fill="#2c5277" stroke="none" stroke-width="0" opacity="0.4"/>
+<rect x="560" y="640" width="120" height="7" rx="8" fill="#2c5277" stroke="none" stroke-width="0" opacity="0.55"/>
+<rect x="560" y="649" width="120" height="7" rx="8" fill="#2c5277" stroke="none" stroke-width="0" opacity="0.7"/>
+<text x="560" y="614" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">2²⁷ 桶</text>
+<text x="700" y="645" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#666" text-anchor="start" font-weight="normal">(n0,n1) 16 bit</text>
+<path d="M 820 640 C 1000 640, 1080 520, 1180 520" fill="none" stroke="#2c5277" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+<text x="40" y="724" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1d1d1d" text-anchor="start" font-weight="bold">词族</text>
+<text x="96" y="724" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="start" font-weight="normal">当前词前缀</text>
+<path d="M 475 170 C 475 678, 520 718, 560 718" fill="none" stroke="#c792ea" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+<rect x="560" y="700" width="120" height="7" rx="8" fill="#c792ea" stroke="none" stroke-width="0" opacity="0.25"/>
+<rect x="560" y="709" width="120" height="7" rx="8" fill="#c792ea" stroke="none" stroke-width="0" opacity="0.4"/>
+<rect x="560" y="718" width="120" height="7" rx="8" fill="#c792ea" stroke="none" stroke-width="0" opacity="0.55"/>
+<rect x="560" y="727" width="120" height="7" rx="8" fill="#c792ea" stroke="none" stroke-width="0" opacity="0.7"/>
+<text x="560" y="692" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">2²⁷ 桶</text>
+<text x="700" y="723" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#666" text-anchor="start" font-weight="normal">(n0,n1) 16 bit</text>
+<path d="M 820 718 C 1000 718, 1080 520, 1180 520" fill="none" stroke="#c792ea" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+<text x="40" y="802" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1d1d1d" text-anchor="start" font-weight="bold">匹配族</text>
+<text x="96" y="802" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="start" font-weight="normal">4B → 上次位置</text>
+<path d="M 475 170 C 475 756, 520 796, 560 796" fill="none" stroke="#7ee787" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+<rect x="560" y="778" width="120" height="7" rx="8" fill="#7ee787" stroke="none" stroke-width="0" opacity="0.25"/>
+<rect x="560" y="787" width="120" height="7" rx="8" fill="#7ee787" stroke="none" stroke-width="0" opacity="0.4"/>
+<rect x="560" y="796" width="120" height="7" rx="8" fill="#7ee787" stroke="none" stroke-width="0" opacity="0.55"/>
+<rect x="560" y="805" width="120" height="7" rx="8" fill="#7ee787" stroke="none" stroke-width="0" opacity="0.7"/>
+<text x="560" y="770" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">2²⁷ 桶</text>
+<text x="700" y="801" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#666" text-anchor="start" font-weight="normal">(n0,n1) 16 bit</text>
+<path d="M 820 796 C 1000 796, 1080 520, 1180 520" fill="none" stroke="#7ee787" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+<rect x="40" y="830" width="1120" height="58" rx="8" fill="#f4f1ea" stroke="#e2dccd" stroke-width="0" opacity="1"/>
+<text x="56" y="852" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#5a4a2a" text-anchor="start" font-weight="normal">查表：h = hash(上下文, c0) &amp; (2²⁷−1)　→　读 (n0, n1)　→　p = (n1 + 0.5) / (n0 + n1 + 1)</text>
+<text x="56" y="874" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#8a7440" text-anchor="start" font-weight="normal">全部是整数运算：哈希是乘加，概率查 65536 项表，计数满 255 双双减半</text>
+<rect x="1180" y="470" width="150" height="96" rx="8" fill="#ffffff" stroke="#cfd6e0" stroke-width="0" opacity="1"/>
+<text x="1192" y="496" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#1d1d1d" text-anchor="start" font-weight="bold">门控混合</text>
+<text x="1192" y="516" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#666" text-anchor="start" font-weight="normal">8 路 · 按次数 4 档</text>
+<text x="1192" y="536" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="normal">z = Σ w·logit(p) → σ</text>
+<rect x="1360" y="470" width="130" height="96" rx="8" fill="#ffffff" stroke="#cfd6e0" stroke-width="0" opacity="1"/>
+<text x="1372" y="496" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#1d1d1d" text-anchor="start" font-weight="bold">APM 1</text>
+<text x="1372" y="516" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#666" text-anchor="start" font-weight="normal">c0 × 上一字节</text>
+<text x="1372" y="536" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="normal">p ← interp₃₃(p)</text>
+<rect x="1520" y="470" width="130" height="96" rx="8" fill="#ffffff" stroke="#cfd6e0" stroke-width="0" opacity="1"/>
+<text x="1532" y="496" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#1d1d1d" text-anchor="start" font-weight="bold">APM 2</text>
+<text x="1532" y="516" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#666" text-anchor="start" font-weight="normal">× 匹配状态</text>
+<text x="1532" y="536" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="normal">p ← interp₃₃(p)</text>
+<line x1="1330" y1="518" x2="1358" y2="518" stroke="#666" stroke-width="3" marker-end="url(#a)"/>
+<line x1="1490" y1="518" x2="1518" y2="518" stroke="#666" stroke-width="3" marker-end="url(#a)"/>
+<text x="1180" y="458" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">logit 空间加权</text>
+<polygon points="1650,520 1810,200.0 1810,202.4" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,202.6 1810,205.0" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,205.2 1810,207.6" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,207.7 1810,210.1" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,210.3 1810,212.7" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,212.9 1810,215.3" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,215.5 1810,217.9" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,218.0 1810,220.4" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,220.6 1810,223.0" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,223.2 1810,225.6" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,225.8 1810,228.2" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,228.4 1810,230.8" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,230.9 1810,233.3" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,233.5 1810,235.9" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,236.1 1810,238.5" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,238.7 1810,241.1" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,241.2 1810,243.7" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,243.8 1810,246.2" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,246.4 1810,248.8" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,249.0 1810,251.4" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,251.6 1810,254.0" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,254.1 1810,256.5" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,256.7 1810,259.1" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,259.3 1810,261.7" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,261.9 1810,264.3" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,264.5 1810,266.9" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,267.0 1810,269.4" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,269.6 1810,272.0" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,272.2 1810,274.6" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,274.8 1810,277.2" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,277.3 1810,279.7" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,279.9 1810,282.3" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,282.5 1810,284.9" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,285.1 1810,287.5" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,287.7 1810,290.1" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,290.2 1810,292.6" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,292.8 1810,295.2" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,295.4 1810,297.8" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,298.0 1810,300.4" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,300.5 1810,302.9" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,303.1 1810,305.5" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,305.7 1810,308.1" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,308.3 1810,310.7" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,310.9 1810,313.3" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,313.4 1810,315.8" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,316.0 1810,318.4" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,318.6 1810,321.0" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,321.2 1810,323.6" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,323.8 1810,326.1" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,326.3 1810,328.7" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,328.9 1810,331.3" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,331.5 1810,333.9" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,334.1 1810,336.5" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,336.6 1810,339.0" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,339.2 1810,341.6" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,341.8 1810,344.2" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,344.4 1810,346.8" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,347.0 1810,349.4" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,349.5 1810,351.9" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,352.1 1810,354.5" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,354.7 1810,357.1" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,357.3 1810,359.7" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,359.8 1810,362.2" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,362.4 1810,364.8" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,365.0 1810,367.4" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,367.6 1810,370.0" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,370.2 1810,372.6" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,372.7 1810,375.1" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,375.3 1810,377.7" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,377.9 1810,380.3" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,380.5 1810,382.9" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,383.0 1810,385.4" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,385.6 1810,388.0" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,388.2 1810,390.6" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,390.8 1810,393.2" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,393.4 1810,395.8" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,395.9 1810,398.3" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,398.5 1810,400.9" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,401.1 1810,403.5" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,403.7 1810,406.1" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,406.2 1810,408.6" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,408.8 1810,411.2" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,411.4 1810,413.8" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,414.0 1810,416.4" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,416.6 1810,419.0" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,419.1 1810,421.5" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,421.7 1810,424.1" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,424.3 1810,426.7" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,426.9 1810,429.3" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,429.5 1810,431.9" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,432.0 1810,434.4" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,434.6 1810,437.0" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,437.2 1810,439.6" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,439.8 1810,442.2" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,442.3 1810,444.7" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,444.9 1810,447.3" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,447.5 1810,449.9" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,450.1 1810,452.5" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,452.7 1810,455.1" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,455.2 1810,457.6" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,457.8 1810,460.2" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,460.4 1810,462.8" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,463.0 1810,465.4" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,465.5 1810,467.9" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,468.1 1810,470.5" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,470.7 1810,473.1" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,473.3 1810,475.7" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,475.9 1810,478.3" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,478.4 1810,480.8" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,481.0 1810,483.4" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,483.6 1810,486.0" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,486.2 1810,488.6" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,488.8 1810,491.1" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,491.3 1810,493.7" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,493.9 1810,496.3" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,496.5 1810,498.9" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,499.1 1810,501.5" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,501.6 1810,504.0" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,504.2 1810,506.6" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,506.8 1810,509.2" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,509.4 1810,511.8" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,512.0 1810,514.4" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,514.5 1810,516.9" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,517.1 1810,519.5" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,519.7 1810,522.1" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,522.3 1810,524.7" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,524.8 1810,527.2" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,527.4 1810,529.8" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,530.0 1810,532.4" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,532.6 1810,535.0" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,535.2 1810,537.6" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,537.7 1810,540.1" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,540.3 1810,542.7" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,542.9 1810,545.3" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,545.5 1810,547.9" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,548.0 1810,550.4" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,550.6 1810,553.0" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,553.2 1810,555.6" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,555.8 1810,558.2" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,558.4 1810,560.8" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,560.9 1810,563.3" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,563.5 1810,565.9" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,566.1 1810,568.5" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,568.7 1810,571.1" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,571.2 1810,573.6" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,573.8 1810,576.2" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,576.4 1810,578.8" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,579.0 1810,581.4" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,581.6 1810,584.0" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,584.1 1810,586.5" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,586.7 1810,589.1" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,589.3 1810,591.7" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,591.9 1810,594.3" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,594.5 1810,596.9" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,597.0 1810,599.4" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,599.6 1810,602.0" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,602.2 1810,604.6" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,604.8 1810,607.2" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,607.3 1810,609.7" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,609.9 1810,612.3" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,612.5 1810,614.9" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,615.1 1810,617.5" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,617.7 1810,620.1" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,620.2 1810,622.6" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,622.8 1810,625.2" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,625.4 1810,627.8" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,628.0 1810,630.4" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,630.5 1810,632.9" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,633.1 1810,635.5" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,635.7 1810,638.1" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,638.3 1810,640.7" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,640.9 1810,643.3" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,643.4 1810,645.8" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,646.0 1810,648.4" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,648.6 1810,651.0" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,651.2 1810,653.6" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,653.8 1810,656.1" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,656.3 1810,658.7" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,658.9 1810,661.3" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,661.5 1810,663.9" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,664.1 1810,666.5" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,666.6 1810,669.0" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,669.2 1810,671.6" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,671.8 1810,674.2" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,674.4 1810,676.8" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,677.0 1810,679.4" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,679.5 1810,681.9" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,682.1 1810,684.5" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,684.7 1810,687.1" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,687.3 1810,689.7" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,689.8 1810,692.2" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,692.4 1810,694.8" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,695.0 1810,697.4" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,697.6 1810,700.0" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,700.2 1810,702.6" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,702.7 1810,705.1" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,705.3 1810,707.7" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,707.9 1810,710.3" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,710.5 1810,712.9" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,713.0 1810,715.4" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,715.6 1810,718.0" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,718.2 1810,720.6" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,720.8 1810,723.2" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,723.4 1810,725.8" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,725.9 1810,728.3" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,728.5 1810,730.9" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,731.1 1810,733.5" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,733.7 1810,736.1" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,736.2 1810,738.6" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,738.8 1810,741.2" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,741.4 1810,743.8" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,744.0 1810,746.4" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,746.6 1810,749.0" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,749.1 1810,751.5" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,751.7 1810,754.1" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,754.3 1810,756.7" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,756.9 1810,759.3" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,759.5 1810,761.9" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,762.0 1810,764.4" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,764.6 1810,767.0" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,767.2 1810,769.6" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,769.8 1810,772.2" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,772.3 1810,774.7" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,774.9 1810,777.3" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,777.5 1810,779.9" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,780.1 1810,782.5" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,782.7 1810,785.1" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,785.2 1810,787.6" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,787.8 1810,790.2" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,790.4 1810,792.8" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,793.0 1810,795.4" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,795.5 1810,797.9" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,798.1 1810,800.5" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,800.7 1810,803.1" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,803.3 1810,805.7" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,805.9 1810,808.3" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,808.4 1810,810.8" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,811.0 1810,813.4" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,813.6 1810,816.0" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,816.2 1810,818.6" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,818.8 1810,821.1" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,821.3 1810,823.7" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,823.9 1810,826.3" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,826.5 1810,828.9" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,829.1 1810,831.5" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,831.6 1810,834.0" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,834.2 1810,836.6" fill="#7cc4ff" opacity="0.10"/>
+<polygon points="1650,520 1810,836.8 1810,839.2" fill="#7cc4ff" opacity="0.16"/>
+<polygon points="1650,520 1810,839.4 1810,841.8" fill="#7cc4ff" opacity="0.23"/>
+<polygon points="1650,520 1810,842.0 1810,844.4" fill="#7cc4ff" opacity="0.29"/>
+<polygon points="1650,520 1810,844.5 1810,846.9" fill="#7cc4ff" opacity="0.35"/>
+<polygon points="1650,520 1810,847.1 1810,849.5" fill="#7cc4ff" opacity="0.41"/>
+<polygon points="1650,520 1810,849.7 1810,852.1" fill="#7cc4ff" opacity="0.47"/>
+<polygon points="1650,520 1810,852.3 1810,854.7" fill="#7cc4ff" opacity="0.54"/>
+<polygon points="1650,520 1810,854.8 1810,857.2" fill="#7cc4ff" opacity="0.60"/>
+<polygon points="1650,520 1810,857.4 1810,859.8" fill="#7cc4ff" opacity="0.60"/>
+<text x="1640" y="190" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#888" text-anchor="start" font-weight="normal">256 路字节分布（位树走满）</text>
+<text x="1818" y="300" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#444" text-anchor="start" font-weight="normal">空格 0.373</text>
+<text x="1818" y="340" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#444" text-anchor="start" font-weight="normal">',' 0.188</text>
+<text x="1818" y="380" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#444" text-anchor="start" font-weight="normal">'.' 0.112</text>
+<text x="1818" y="420" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#444" text-anchor="start" font-weight="normal">换行 0.097</text>
+<rect x="1860" y="470" width="100" height="100" rx="8" fill="#f3e9e9" stroke="#8f4a4a" stroke-width="0" opacity="1"/>
+<text x="1910" y="505" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#1d1d1d" text-anchor="middle" font-weight="bold">采样</text>
+<text x="1910" y="528" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">T / top-k</text>
+<text x="1910" y="548" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="middle" font-weight="normal">top-1 / top-M</text>
+<line x1="1810" y1="520" x2="1856" y2="520" stroke="#666" stroke-width="3" marker-end="url(#a)"/>
+<path d="M 1910 470 C 1910 110, 1700 96, 400 96 C 220 96, 180 110, 180 118" fill="none" stroke="#999" stroke-width="2" opacity="0.8" stroke-linecap="round" stroke-dasharray="6,5"/>
+<text x="900" y="88" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#888" text-anchor="middle" font-weight="normal">把抽到的字节追加回输入（自回归；生成时循环，压缩时只走一条路径）</text>
+<path d="M 1910 570 C 1910 980, 1500 1010, 900 1010 C 740 1010, 620 1010, 620 900" fill="none" stroke="#c58f3a" stroke-width="2" opacity="0.85" stroke-linecap="round" stroke-dasharray="6,5"/>
+<rect x="760" y="980" width="380" height="62" rx="8" fill="#fdf6e7" stroke="#d9b36a" stroke-width="0" opacity="1"/>
+<text x="950" y="1004" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#1d1d1d" text-anchor="middle" font-weight="normal">训练 = 计数：看见的字节 → 对应桶 n0/n1 加一</text>
+<text x="950" y="1026" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#8a6a2a" text-anchor="middle" font-weight="normal">没有梯度、没有学习率；计数满 255 双双减半</text>
+<rect x="40" y="900" width="760" height="150" rx="8" fill="#ffffff" stroke="#ddd" stroke-width="0" opacity="1"/>
+<text x="60" y="928" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#1d1d1d" text-anchor="start" font-weight="bold">位循环：一个字节做 8 次（这是本架构最内层的一步）</text>
+<text x="60" y="952" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">c0 ← 1</text>
+<text x="60" y="974" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">for k = 0..7：  p_k = 门控混合(APM(查表(上下文, c0)))</text>
+<text x="60" y="996" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">                b_k ~ Bernoulli(p_k)　（编码时直接用真实位）</text>
+<text x="60" y="1018" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">                c0 ← 2·c0 + b_k　（前缀追加一位，下一位的上下文变了）</text>
+<text x="60" y="1040" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#8f4a4a" text-anchor="start" font-weight="normal">p(byte) = Π p(b_k | c0_k)　—— 8 个条件概率相乘，正好是位树的一条路径</text>
+<rect x="1420" y="900" width="540" height="150" rx="8" fill="#ffffff" stroke="#ddd" stroke-width="0" opacity="1"/>
+<text x="1440" y="928" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#1d1d1d" text-anchor="start" font-weight="bold">规模（正式模型）</text>
+<text x="1440" y="952" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">8 张表 × 2²⁷ 桶 × 16 bit ≈ 2.15 GB</text>
+<text x="1440" y="974" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">每字节 8 次查表、8 次投票、2 次校准；每 token ≈ 4 字节</text>
+<text x="1440" y="996" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">enwik9 1 GB：bpb 1.6103，0.66 MB/s，单核</text>
+<text x="1440" y="1018" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#8f4a4a" text-anchor="start" font-weight="normal">北极星：enwik9 &lt; 0.886（fx2-cmix）</text>
+</svg>

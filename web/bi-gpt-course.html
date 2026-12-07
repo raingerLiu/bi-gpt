@@ -1,0 +1,881 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>bi-gpt 课程</title>
+<style>
+:root{--bg:#0d0f13;--pan:#151920;--line:#232a35;--fg:#e7e9ee;--dim:#8b94a3;--a:#7cc4ff;--g:#7ee787;--r:#ff7b72;--w:#ffb86b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,"Noto Sans CJK SC",sans-serif}
+#wrap{display:grid;grid-template-columns:210px 1fr;max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;padding:22px 14px;border-right:1px solid var(--line);font-size:13px}
+nav a{display:block;color:var(--dim);text-decoration:none;padding:5px 0}nav a.on{color:var(--a)}
+main{padding:26px 30px 80px}
+section{margin:0 0 54px;padding-top:8px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:0 0 10px}
+p{max-width:660px;color:#d6dae3}
+.tag{font:11px ui-monospace,monospace;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--dim);margin-left:6px;white-space:nowrap}
+.tag.live{color:var(--g);border-color:#2f4a33}.tag.meas{color:var(--a);border-color:#2b4a63}.tag.cite{color:var(--w);border-color:#5a452b}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500}
+td.n{font-family:ui-monospace,monospace;text-align:right}
+.bar{height:7px;background:#202836;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}
+button{background:#1b2330;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--a)}button.on{background:#17364d;border-color:#2b5f8a}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bitrow{display:grid;grid-template-columns:70px 60px 1fr 120px;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.bitrow.sel{background:#1a2130}
+#bars{display:flex;align-items:flex-end;gap:2px;height:120px;margin:8px 0}
+#bars div{flex:1;background:#2a3444;border-radius:1px 1px 0 0}#bars div.hit{background:var(--g)}
+.big{font:26px ui-monospace,monospace;color:var(--a)}
+.mono{font-family:ui-monospace,monospace}
+.hint{color:var(--dim);font-size:13px}
+.nine{background:#fbfbf9;border-radius:7px}
+.nine svg{display:block;width:100%;height:auto}
+</style></head><body><div id="wrap">
+<nav>
+<b style="color:#fff">bi-gpt 课程</b>
+<div style="height:10px"></div>
+<a href="#s0">0 九层剖面 · 总览</a>
+<a href="#s1">1 它只猜下一个字节</a>
+<a href="#s2">2 同题异算</a>
+<a href="#s3">3 一个字节 = 8 次二选一</a>
+<a href="#s4">4 地址与计数</a>
+<a href="#s5">5 按见过几次分档</a>
+<a href="#s6">6 APM 校准</a>
+<a href="#s7">7 256 路与采样</a>
+<a href="#s8">8 记分板</a>
+<a href="#s9">9 边界与五问</a>
+</nav>
+<main>
+<h1>一个字节的旅程</h1>
+<p class="hint">所有数字来自 C 版 <span class="mono">bench/q3.c</span> 在 enwik8 第 <b id="posLab"></b> 字节处的冻结快照；不是浏览器里重写的模型。</p>
+
+<section id="s0"><h2>0 · 九层剖面：一个字节的完整流水线</h2>
+<p>一张图就是一整条计算链：<b>字节 → 上下文 → 地址 → 计数 → 门控 → 混合 → 校准 → 位树 → 写回</b>。九格是同一时刻（第 <b id="posLab2"></b> 字节）的 C 快照，不是示意值。</p>
+<div class="card" style="padding:8px;overflow:hidden">
+<div class="nine"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 2060">
+<rect width="1560" height="2060" fill="#fbfbf9"/>
+<text x="40.0" y="44.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="24" fill="#1d1d1d" text-anchor="start" font-weight="bold">九层剖面：一个字节从进来到出去，每一层在算什么</text>
+<text x="40.0" y="70.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#666" text-anchor="start" font-weight="normal">enwik8 位置 60000，预测第 60000 个字节；下面每一层都取同一时刻的真实数值（C 版快照）</text>
+<rect x="30.0" y="92.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="118.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">01</text>
+<text x="84.0" y="118.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">输入层：字节与位</text>
+<text x="84.0" y="138.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">它只看见字节；一个字节被拆成 8 次二选一</text>
+<rect x="90.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="110.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">h</text>
+<rect x="136.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="156.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">a</text>
+<rect x="182.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="202.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">i</text>
+<rect x="228.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="248.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">l</text>
+<rect x="274.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="294.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal"> </text>
+<rect x="320.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="340.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">B</text>
+<rect x="366.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="386.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">a</text>
+<rect x="412.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="432.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">k</text>
+<rect x="458.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="478.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">u</text>
+<rect x="504.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="524.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">n</text>
+<rect x="550.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="570.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">i</text>
+<rect x="596.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="616.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">n</text>
+<rect x="642.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="662.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">]</text>
+<rect x="688.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#ffffff" stroke="#35618f" stroke-width="0" opacity="1"/>
+<text x="708.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#35618f" text-anchor="middle" font-weight="normal">]</text>
+<text x="742.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#8f4a4a" text-anchor="start" font-weight="normal">→ 预测 ','（0x2c）</text>
+<rect x="90.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="110.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b7=0</text>
+<rect x="136.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="156.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b6=0</text>
+<rect x="182.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="202.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b5=1</text>
+<rect x="228.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="248.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b4=0</text>
+<rect x="274.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="294.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b3=1</text>
+<rect x="320.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="340.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b2=1</text>
+<rect x="366.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="386.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b1=0</text>
+<rect x="412.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="432.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b0=0</text>
+<text x="468.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">MSB 先，每确定一位就把 c0 追加一位</text>
+<rect x="30.0" y="308.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="334.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">02</text>
+<text x="84.0" y="334.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">上下文层：8 种“看法”</text>
+<text x="84.0" y="354.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">同一段文字，8 张表各取一部分；它们看到的东西不一样</text>
+<rect x="90.0" y="372.0" width="10.0" height="10.0" rx="6" fill="#9ecbff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="382.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶1</text>
+<text x="160.0" y="382.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">']'</text>
+<text x="330.0" y="382.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 58b3</text>
+<rect x="90.0" y="388.5" width="10.0" height="10.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="398.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶2</text>
+<text x="160.0" y="398.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">']]'</text>
+<text x="330.0" y="398.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 4674</text>
+<rect x="90.0" y="405.0" width="10.0" height="10.0" rx="6" fill="#63a8e8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="415.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶3</text>
+<text x="160.0" y="415.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">'n]]'</text>
+<text x="330.0" y="415.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 0166</text>
+<rect x="90.0" y="421.5" width="10.0" height="10.0" rx="6" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="431.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶4</text>
+<text x="160.0" y="431.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">'in]]'</text>
+<text x="330.0" y="431.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 d5b4</text>
+<rect x="90.0" y="438.0" width="10.0" height="10.0" rx="6" fill="#3f76b8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="448.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶5</text>
+<text x="160.0" y="448.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">'nin]]'</text>
+<text x="330.0" y="448.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 7a4f</text>
+<rect x="90.0" y="454.5" width="10.0" height="10.0" rx="6" fill="#2c5277" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="464.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶6</text>
+<text x="160.0" y="464.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">'unin]]'</text>
+<text x="330.0" y="464.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 ba01</text>
+<rect x="90.0" y="471.0" width="10.0" height="10.0" rx="6" fill="#c792ea" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="481.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">词族</text>
+<text x="160.0" y="481.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">(无词)</text>
+<text x="330.0" y="481.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 588e</text>
+<rect x="90.0" y="487.5" width="10.0" height="10.0" rx="6" fill="#7ee787" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="497.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">匹配族</text>
+<text x="160.0" y="497.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">4B @pos-4506 → 预测 0x5d</text>
+<text x="330.0" y="497.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 ef0e</text>
+<text x="620.0" y="394.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">词族在这一位是空的：上一字节 ']' 不是字母</text>
+<text x="620.0" y="412.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">→ 词哈希退化成常数，这张表在这一位瞎了（真实弱点）</text>
+<text x="620.0" y="438.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2f6b3d" text-anchor="start" font-weight="normal">匹配族：4 字节回溯到 pos-4506，它猜 0x5d ']'</text>
+<text x="620.0" y="456.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#777" text-anchor="start" font-weight="normal">实际字节是 0x2c ','，这一位它猜错了</text>
+<rect x="30.0" y="524.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="550.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">03</text>
+<text x="84.0" y="550.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">地址层：哈希到桶号</text>
+<text x="84.0" y="570.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">上下文不是索引，先哈希成地址；改一个字节地址就飞走</text>
+<rect x="90.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#9ecbff" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#63a8e8" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#3f76b8" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#2c5277" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#c792ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#7ee787" stroke="none" stroke-width="0" opacity="1"/>
+<text x="1060.0" y="616.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">2²⁷ = 1.34 亿个桶</text>
+<text x="1060.0" y="636.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#888" text-anchor="start" font-weight="normal">演示快照：每表 2¹⁶ 桶，撞桶很常见</text>
+<text x="1060.0" y="656.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#888" text-anchor="start" font-weight="normal">真模型 8 表 × 2²⁷ × 16 bit = 2.15 GB</text>
+<text x="1060.0" y="682.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#8a7440" text-anchor="start" font-weight="normal">地址 = (上下文哈希 × 已出位 c0) ›› 16</text>
+<rect x="30.0" y="740.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="766.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">04</text>
+<text x="84.0" y="766.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">计数层：桶里只有两个数</text>
+<text x="84.0" y="786.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">看到 1 就 n1+1，看到 0 就 n0+1；概率是这两个数的比例</text>
+<text x="90.0" y="806.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">表</text>
+<text x="170.0" y="806.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">n0 / n1</text>
+<text x="300.0" y="806.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">p = (n1+0.5)/(n0+n1+1)</text>
+<text x="620.0" y="806.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">对比 0.5</text>
+<line x1="500.0" y1="816.0" x2="500.0" y2="930.0" stroke="#d8b4b4" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="90.0" y="829.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶1</text>
+<text x="170.0" y="829.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">130 / 130</text>
+<text x="300.0" y="829.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.500</text>
+<rect x="400.0" y="822.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="822.0" width="100.0" height="8.0" rx="6" fill="#9ecbff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="842.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶2</text>
+<text x="170.0" y="842.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">196 / 9</text>
+<text x="300.0" y="842.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.046</text>
+<rect x="400.0" y="835.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="835.0" width="9.2" height="8.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="855.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶3</text>
+<text x="170.0" y="855.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">106 / 10</text>
+<text x="300.0" y="855.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.090</text>
+<rect x="400.0" y="848.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="848.0" width="18.0" height="8.0" rx="6" fill="#63a8e8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="868.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶4</text>
+<text x="170.0" y="868.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">18 / 11</text>
+<text x="300.0" y="868.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.383</text>
+<rect x="400.0" y="861.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="861.0" width="76.7" height="8.0" rx="6" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="881.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶5</text>
+<text x="170.0" y="881.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">6 / 5</text>
+<text x="300.0" y="881.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.458</text>
+<rect x="400.0" y="874.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="874.0" width="91.7" height="8.0" rx="6" fill="#3f76b8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="894.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶6</text>
+<text x="170.0" y="894.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">7 / 3</text>
+<text x="300.0" y="894.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.318</text>
+<rect x="400.0" y="887.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="887.0" width="63.6" height="8.0" rx="6" fill="#2c5277" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="907.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">词族</text>
+<text x="170.0" y="907.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">90 / 197</text>
+<text x="300.0" y="907.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.686</text>
+<rect x="400.0" y="900.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="900.0" width="137.2" height="8.0" rx="6" fill="#c792ea" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="920.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">匹配族</text>
+<text x="170.0" y="920.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">68 / 130</text>
+<text x="300.0" y="920.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.656</text>
+<rect x="400.0" y="913.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="913.0" width="131.2" height="8.0" rx="6" fill="#7ee787" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="30.0" y="956.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="982.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">05</text>
+<text x="84.0" y="982.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">门控层：见过才敢信</text>
+<text x="84.0" y="1002.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">每张表 × 每个档位各有一个权重；这一位八张表都落在档3</text>
+<text x="90.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">表</text>
+<text x="300.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">档0（0 次）</text>
+<text x="384.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">档1（1–2）</text>
+<text x="468.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">档2（3–8）</text>
+<text x="552.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#8a7440" text-anchor="start" font-weight="normal">档3（9+）</text>
+<text x="90.0" y="1045.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶1</text>
+<rect x="300.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1037.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1037.0" width="2.3" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1037.0" width="3.9" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1058.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶2</text>
+<rect x="300.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1050.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1050.0" width="7.6" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1050.0" width="15.4" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1071.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶3</text>
+<rect x="300.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1063.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1063.0" width="10.1" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1063.0" width="24.4" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1084.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶4</text>
+<rect x="300.0" y="1076.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1076.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1076.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1076.0" width="8.5" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1076.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1076.0" width="20.7" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1076.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1076.0" width="39.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1097.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶5</text>
+<rect x="300.0" y="1089.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1089.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1089.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1089.0" width="8.2" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1089.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1089.0" width="17.2" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1089.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1089.0" width="27.2" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1110.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶6</text>
+<rect x="300.0" y="1102.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1102.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1102.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1102.0" width="6.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1102.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1102.0" width="13.7" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1102.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1102.0" width="16.3" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1123.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">词族</text>
+<rect x="300.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1115.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1115.0" width="10.2" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1115.0" width="22.9" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1136.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">匹配族</text>
+<rect x="300.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1128.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1128.0" width="2.1" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1128.0" width="3.1" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="547.0" y="1032.0" width="66.0" height="110.0" rx="4" fill="none" stroke="#b08d4a" stroke-width="1.2" opacity="1"/>
+<text x="640.0" y="1048.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">档位 = 这张表在这个桶里存了多少次（n0+n1）</text>
+<text x="640.0" y="1066.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">权重是学出来的：档3 目前是 1.00，档0 只有 0.03</text>
+<text x="640.0" y="1084.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2f6b3d" text-anchor="start" font-weight="normal">→ 没见过的东西自动闭嘴，不会用 0.5 的瞎猜去污染混合</text>
+<text x="640.0" y="1102.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#777" text-anchor="start" font-weight="normal">八张表之间，档3 的权重也不同（1.00 / 0.70 / 0.49 / 0.29）</text>
+<text x="640.0" y="1120.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8a7440" text-anchor="start" font-weight="normal">档3 权重 = 混合层实际用的 w（下一层）</text>
+<rect x="30.0" y="1172.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="1198.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">06</text>
+<text x="84.0" y="1198.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">混合层：8 个概率 → 1 个</text>
+<text x="84.0" y="1218.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">每张表的 p 先拉成 logit，按权重取平均，再过 sigmoid</text>
+<text x="90.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">表</text>
+<text x="150.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">p</text>
+<text x="215.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">logit = st/256</text>
+<text x="330.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">权重 w</text>
+<text x="470.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">贡献 w·st</text>
+<line x1="470.0" y1="1248.0" x2="470.0" y2="1358.0" stroke="#ccc" stroke-width="1.0"/>
+<text x="90.0" y="1260.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶1</text>
+<text x="150.0" y="1260.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.500</text>
+<text x="215.0" y="1260.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">+0.00</text>
+<text x="330.0" y="1260.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="470.0" y="1253.0" width="1.0" height="8.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1272.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶2</text>
+<text x="150.0" y="1272.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.046</text>
+<text x="215.0" y="1272.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-3.03</text>
+<text x="330.0" y="1272.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="400.0" y="1265.5" width="70.0" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1285.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶3</text>
+<text x="150.0" y="1285.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.090</text>
+<text x="215.0" y="1285.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-2.31</text>
+<text x="330.0" y="1285.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="416.5" y="1278.0" width="53.5" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1297.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶4</text>
+<text x="150.0" y="1297.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.383</text>
+<text x="215.0" y="1297.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-0.47</text>
+<text x="330.0" y="1297.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.70</text>
+<rect x="462.4" y="1290.5" width="7.6" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1310.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶5</text>
+<text x="150.0" y="1310.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.458</text>
+<text x="215.0" y="1310.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-0.16</text>
+<text x="330.0" y="1310.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.49</text>
+<rect x="468.2" y="1303.0" width="1.8" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1322.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶6</text>
+<text x="150.0" y="1322.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.318</text>
+<text x="215.0" y="1322.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-0.76</text>
+<text x="330.0" y="1322.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.29</text>
+<rect x="464.9" y="1315.5" width="5.1" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1335.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">词族</text>
+<text x="150.0" y="1335.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.686</text>
+<text x="215.0" y="1335.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">+0.78</text>
+<text x="330.0" y="1335.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="470.0" y="1328.0" width="18.0" height="8.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1347.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">匹配族</text>
+<text x="150.0" y="1347.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.656</text>
+<text x="215.0" y="1347.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">+0.64</text>
+<text x="330.0" y="1347.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="470.0" y="1340.5" width="14.8" height="8.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="600.0" y="1252.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#8a7440" text-anchor="start" font-weight="bold">真实整数（C 里就是这么算的）</text>
+<text x="600.0" y="1272.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">Σ w·st = -305,491,211</text>
+<text x="600.0" y="1290.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">Σ |w|  = 1,696,669</text>
+<text x="600.0" y="1308.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">d = Σw·st / Σ|w| = -180　（整数除法，截断）</text>
+<text x="600.0" y="1326.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#35618f" text-anchor="start" font-weight="bold">p_mix = σ(d / 256) = 0.331</text>
+<text x="600.0" y="1348.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#999" text-anchor="start" font-weight="normal">除以 Σ|w| 是平均，不是求和：否则表越多 logit 越大，概率会饱和</text>
+<rect x="30.0" y="1388.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="1414.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">07</text>
+<text x="84.0" y="1414.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">APM 层：把刻度拧回来</text>
+<text x="84.0" y="1434.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">同一批数据学出的 33 点校准表；按 (c0, 上一字节) 查</text>
+<line x1="90.0" y1="1558.0" x2="610.0" y2="1558.0" stroke="#e6e2d8" stroke-width="1.0"/>
+<line x1="90.0" y1="1558.0" x2="90.0" y2="1448.0" stroke="#e6e2d8" stroke-width="1.0"/>
+<polyline points="90.0,1558.0 106.2,1554.9 122.5,1551.8 138.8,1548.6 155.0,1545.7 171.2,1544.1 187.5,1545.6 203.8,1548.6 220.0,1551.6 236.2,1553.5 252.5,1553.6 268.8,1549.0 285.0,1539.3 301.2,1533.6 317.5,1532.3 333.8,1528.6 350.0,1532.9 366.2,1529.7 382.5,1509.2 398.8,1488.9 415.0,1480.1 431.2,1475.2 447.5,1471.1 463.8,1468.5 480.0,1464.2 496.2,1465.6 512.5,1467.6 528.8,1468.6 545.0,1469.6 561.2,1467.4 577.5,1464.2 593.8,1461.1 610.0,1458.0" fill="none" stroke="#8a7440" stroke-width="2.0"/>
+<line x1="262.1" y1="1452.0" x2="262.1" y2="1558.0" stroke="#8f4a4a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="270.1" y="1458.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">p_mix=0.331</text>
+<text x="90.0" y="1580.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#777" text-anchor="start" font-weight="normal">33 个点：横轴 = 输入 p，纵轴 = 该段上校准后的 p（斜线 = 不校准）</text>
+<text x="760.0" y="1480.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#35618f" text-anchor="start" font-weight="bold">APM1 之后 0.136</text>
+<text x="760.0" y="1504.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#2e7d32" text-anchor="start" font-weight="bold">APM2 之后 0.087</text>
+<text x="760.0" y="1528.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">这一位：0.331 → 0.136 → 0.087</text>
+<text x="760.0" y="1552.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#777" text-anchor="start" font-weight="normal">越接近 0 或 1 = 越敢下判断；坐标错位就会被拧回来</text>
+<rect x="30.0" y="1604.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="1630.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">08</text>
+<text x="84.0" y="1630.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">输出层：位树与 256 路</text>
+<text x="84.0" y="1650.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">8 个条件概率相乘，正好是位树上的一条路径</text>
+<text x="90.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit7</text>
+<text x="90.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.000</text>
+<text x="90.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<line x1="144.0" y1="1708.0" x2="184.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="190.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit6</text>
+<text x="190.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.087</text>
+<text x="190.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<line x1="244.0" y1="1708.0" x2="284.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="290.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit5</text>
+<text x="290.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.869</text>
+<text x="290.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2e7d32" text-anchor="start" font-weight="normal">取 1</text>
+<line x1="344.0" y1="1708.0" x2="384.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="390.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit4</text>
+<text x="390.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.010</text>
+<text x="390.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<line x1="444.0" y1="1708.0" x2="484.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="490.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit3</text>
+<text x="490.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.428</text>
+<text x="490.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2e7d32" text-anchor="start" font-weight="normal">取 1</text>
+<line x1="544.0" y1="1708.0" x2="584.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="590.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit2</text>
+<text x="590.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.937</text>
+<text x="590.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2e7d32" text-anchor="start" font-weight="normal">取 1</text>
+<line x1="644.0" y1="1708.0" x2="684.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="690.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit1</text>
+<text x="690.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.388</text>
+<text x="690.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<line x1="744.0" y1="1708.0" x2="784.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="790.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit0</text>
+<text x="790.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.025</text>
+<text x="790.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<text x="90.0" y="1750.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">p(byte) = 1.000 × 0.913 × 0.869 × 0.990 × 0.428 × 0.937 × 0.612 × 0.975</text>
+<text x="90.0" y="1772.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#2e7d32" text-anchor="start" font-weight="bold">= 0.1881　（快照里 dist[44] = 0.1881）</text>
+<text x="900.0" y="1692.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">这一字节的代价</text>
+<text x="900.0" y="1718.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#8f4a4a" text-anchor="start" font-weight="bold">−log₂ p = 2.41 bit</text>
+<text x="900.0" y="1746.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">同位置消融：G（压平门控）= 2.32</text>
+<text x="900.0" y="1764.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">A（关 APM）= 2.92　GA = 2.90</text>
+<text x="900.0" y="1786.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#999" text-anchor="start" font-weight="normal">单点噪声很大，不能当结论；语料级见 docs/</text>
+<text x="90.0" y="1794.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#999" text-anchor="start" font-weight="normal">这 8 个 p1 都读自「字节开始」那一刻的同一个分布；真实运行时每定一位都会先更新表，数字会变</text>
+<rect x="30.0" y="1820.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="1846.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">09</text>
+<text x="84.0" y="1846.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">训练层：把答案写回去</text>
+<text x="84.0" y="1866.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">没有梯度；只把看到的那一位写进对应的桶</text>
+<text x="90.0" y="1896.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">实际字节 ',' 的第 2 位（b6）= 0，于是把这一位对应的计数加一：</text>
+<text x="90.0" y="1922.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#8a6a2a" text-anchor="start" font-weight="normal">桶 4674：n0/n1 = 196 / 9　→　197 / 9</text>
+<text x="90.0" y="1950.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">规则：命中哪一位就加哪一个；任一个到 255，就双双减半（让旧证据淡出）</text>
+<text x="90.0" y="1976.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">八张表各自更新自己的桶；下一字节、下一位，重复同一件事</text>
+</svg></div>
+<p class="hint" style="margin:8px 2px 0">原图：<span class="mono">docs/diagrams/sections-nine.svg</span>（1560×2060）；生成脚本 <span class="mono">tools/draw_sections.py</span> ← <span class="mono">web/snapshot.json</span> ← <span class="mono">tools/make_snapshot.py</span> ← <span class="mono">bench/q3.c</span>。</p>
+</div>
+</section>
+
+<section id="s1"><h2>1 · 它只猜下一个字节</h2>
+<p>给定前面所有字节，给 256 个可能的下一字节打分。没有词、没有句子、没有指令。<b>它不是助手，是压缩器</b>——猜得越准，那个字节的码越短。</p>
+<div class="card">下一个字节是 <b id="theByte"></b>；模型给它的概率 <span class="big" id="pByte"></span>，代价 <b id="costByte"></b> bit。<span class="tag live">LIVE</span></div>
+</section>
+
+<section id="s2"><h2>2 · 同题异算：GPT-2 与 bi-gpt</h2>
+<p>GPT-2 学一个函数（分词 → 768 维表示 → 12 层 → 50k softmax，1.24 亿浮点参数）；bi-gpt 记一本账（字节 → 哈希桶 → 计数 → 校准）。<b>学函数 vs 记账。</b></p>
+<div class="card">诚实地说：enwik8 上 GPT-2 small 约 <b>1.16</b> bpb <span class="tag cite">CITED</span>，比我们好。我们赢的是成本：每字节只做几十次整数操作。</div>
+</section>
+
+<section id="s3"><h2>3 · 一个字节 = 8 次二选一</h2>
+<p>不做 256 路 softmax：从最高位起问 8 次“这一位是 1 吗”，每次的上下文是已确定的前缀。<b>字节概率 = 8 个条件概率相乘。</b>点某一位，看那 8 张表怎么投票。</p>
+<div class="card"><div class="row"><span class="hint">当前位：</span><b id="bitLab"></b><span class="hint">（点下面任一行切换）</span></div>
+<div id="bits"></div></div>
+<div class="card"><table><thead><tr><th>表</th><th>桶号</th><th>n0 / n1</th><th>p(bit=1)</th><th>权重</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="s4"><h2>4 · 地址与计数：哈希、碰撞、Laplace</h2>
+<p>每张表 2<sup>27</sup> 个桶（演示快照是 2<sup>16</sup>）。上下文先哈希成桶号，再进表——<b>地址不是含义</b>，改一个字节地址就飞走。桶里只有两个数。概率就是 <span class="mono">(n1+0.5)/(n0+n1+1)</span>。</p>
+<div class="card">这一位的 8 个桶号就是上表的第二列。注意有些桶 n0/n1 很小甚至为 0——<b>没见过的表只会说 0.5</b>。</div>
+</section>
+
+<section id="s5"><h2>5 · 按“见过几次”分档</h2>
+<p>见过 0 次的桶和见过 1000 次的桶，不该同权。权重按“见过次数”分四档。不这么做，表一多分数反而崩。</p>
+<div class="card"><div class="row"><button id="gateBtn">门控：开</button><span class="hint">点它切到 C 用压平门控重训的同位置快照</span></div>
+<div style="margin-top:10px">这个字节的代价：<b id="gateCost"></b> bit；p(byte)：<b id="gateP"></b></div>
+<div class="hint" id="gateNote"></div>
+<div class="hint" id="gateCurve"></div></div>
+</section>
+
+<section id="s6"><h2>6 · APM：把刻度拧回来</h2>
+<p>混合器给的是相对分数，不是频率。APM 按上下文把它拉回实测频率。关掉它，这个位置立刻变差。</p>
+<div class="card"><div class="row"><button id="apmBtn">APM：开</button></div>
+<div style="margin-top:10px">这个字节的代价：<b id="apmCost"></b> bit；p(byte)：<b id="apmP"></b></div>
+<div class="hint">语料级（100 MB enwik8）：一级 APM −0.163 bpb、二级 −0.014。<span class="tag meas">MEASURED</span></div></div>
+</section>
+
+<section id="s7"><h2>7 · 256 路分布</h2>
+<p>把位树走满，256 个叶子就是 256 个字节概率。每个叶子 = 路径上 8 个条件概率的乘积，和恰好为 1。</p>
+<div class="card"><div id="bars"></div><div class="hint">绿柱 = 实际字节。这张分布来自 C 的 255 次只读预测，不是示意。</div></div>
+</section>
+
+<section id="s8"><h2>8 · 记分板</h2>
+<p>北极星：enwik9 <b>&lt;0.886</b>（fx2-cmix）。我们第一次全量：<b>1.6103</b>。</p>
+<div class="card"><table>
+<tr><td>bpb @ enwik9 1 GB</td><td class="n"><b>1.6103</b></td><td><span class="tag meas">MEASURED</span></td></tr>
+<tr><td>记录（同语料）</td><td class="n">0.886</td><td><span class="tag cite">CITED</span></td></tr>
+<tr><td>差</td><td class="n">0.724</td><td>压缩比 4.97× → 9.03×</td></tr>
+<tr><td>速度 / 内存</td><td class="n">0.66 MB/s / 2.15 GB</td><td>线：0.5 / 4 GB ✓</td></tr>
+</table></div>
+</section>
+
+<section id="s9"><h2>9 · 边界与五问</h2>
+<p>没有语义、不能指令跟随、不是神经网络、不比 GPT-2 强。它是一个把“上次这样之后是什么”数到极致的压缩器。</p>
+<div class="card">
+<b>五问</b><br>
+① 最根本区别？学函数 vs 记账。<br>
+② 概率怎么算？8 表 → 门控加权 → APM → 8 个条件概率相乘。<br>
+③ 为什么分档？没见过的表只会喊 0.5，不分档就是让噪声和专家同权。<br>
+④ 为什么还要 APM？混合器是相对分数，不是频率。<br>
+⑤ 差多少？1.6103 vs 0.886，压缩比要再翻 1.82 倍。
+</div>
+</section>
+</main></div>
+<script>
+const S = {"pos": 60000, "byte": 44, "variants": {"base": {"pos": 60000, "byte": 44, "bits": [{"bit": 0, "target": 0, "c0": 1, "pmix": 18, "r1": 4, "r2": 2, "rows": [{"i": 0, "idx": 22963, "n0": 239, "n1": 0, "p": 9, "wt": 226926, "ctx": "]"}, {"i": 1, "idx": 17780, "n0": 229, "n1": 0, "p": 9, "wt": 131589, "ctx": "]]"}, {"i": 2, "idx": 65126, "n0": 97, "n1": 13, "p": 498, "wt": 60817, "ctx": "n]]"}, {"i": 3, "idx": 54452, "n0": 19, "n1": 0, "p": 102, "wt": 30464, "ctx": "in]]"}, {"i": 4, "idx": 31567, "n0": 9, "n1": 3, "p": 1103, "wt": 18272, "ctx": "nin]]"}, {"i": 5, "idx": 47361, "n0": 11, "n1": 4, "p": 1152, "wt": 13341, "ctx": "unin]]"}, {"i": 6, "idx": 23438, "n0": 163, "n1": 0, "p": 12, "wt": 98935, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 60430, "n0": 221, "n1": 0, "p": 9, "wt": 190471, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 10331, 15820, 226926], [8192, 14001, 20169, 131589], [8192, 14837, 22691, 60817], [8192, 13644, 18666, 30464], [8192, 11365, 13114, 18272], [8192, 9430, 9443, 13341], [8192, 13552, 19847, 98935], [8192, 9385, 12781, 190471]], "st": [-1566, -1566, -506, -938, -255, -240, -1492, -1566], "dot": -1074532930, "wabs": 770815, "d": -1394, "apm1": [0, 0, 196, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 0, 0, 37, 71, 110, 247, 512, 752, 903, 1189, 1406, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2816, 2962, 3088, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096]}, {"bit": 1, "target": 0, "c0": 2, "pmix": 1356, "r1": 558, "r2": 356, "rows": [{"i": 0, "idx": 22707, "n0": 130, "n1": 130, "p": 2048, "wt": 262143, "ctx": "]"}, {"i": 1, "idx": 18036, "n0": 196, "n1": 9, "p": 189, "wt": 262144, "ctx": "]]"}, {"i": 2, "idx": 358, "n0": 106, "n1": 10, "p": 368, "wt": 262130, "ctx": "n]]"}, {"i": 3, "idx": 54708, "n0": 18, "n1": 11, "p": 1570, "wt": 182372, "ctx": "in]]"}, {"i": 4, "idx": 31311, "n0": 6, "n1": 5, "p": 1877, "wt": 127193, "ctx": "nin]]"}, {"i": 5, "idx": 47617, "n0": 7, "n1": 3, "p": 1303, "wt": 76399, "ctx": "unin]]"}, {"i": 6, "idx": 22670, "n0": 90, "n1": 197, "p": 2809, "wt": 262144, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 61198, "n0": 68, "n1": 130, "p": 2686, "wt": 262144, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 10904, 18470, 262143], [8192, 35634, 72093, 262144], [8192, 47491, 114129, 262130], [8192, 39986, 96940, 182372], [8192, 38559, 80467, 127193], [8192, 31767, 63959, 76399], [8192, 47622, 107249, 262144], [8192, 9796, 14694, 262144]], "st": [0, -775, -592, -121, -42, -195, 199, 164], "dot": -305491211, "wabs": 1696669, "d": -180, "apm1": [0, 128, 256, 384, 504, 570, 507, 386, 263, 183, 180, 369, 767, 1000, 1054, 1204, 1029, 1158, 1997, 2831, 3190, 3392, 3561, 3667, 3841, 3784, 3703, 3660, 3620, 3712, 3840, 3968, 4096], "apm2": [0, 0, 66, 106, 104, 248, 510, 389, 434, 736, 862, 758, 782, 1136, 1545, 1674, 1732, 1858, 2185, 2401, 2517, 2587, 2649, 2683, 3005, 3224, 3347, 3634, 3807, 3821, 3988, 4010, 3990]}, {"bit": 2, "target": 1, "c0": 4, "pmix": 3829, "r1": 3610, "r2": 3558, "rows": [{"i": 0, "idx": 24243, "n0": 19, "n1": 205, "p": 3741, "wt": 93558, "ctx": "]"}, {"i": 1, "idx": 18548, "n0": 16, "n1": 164, "p": 3723, "wt": 46965, "ctx": "]]"}, {"i": 2, "idx": 870, "n0": 5, "n1": 93, "p": 3868, "wt": 23284, "ctx": "n]]"}, {"i": 3, "idx": 53172, "n0": 3, "n1": 32, "p": 3698, "wt": 14793, "ctx": "in]]"}, {"i": 4, "idx": 30799, "n0": 12, "n1": 11, "p": 1963, "wt": 12173, "ctx": "nin]]"}, {"i": 5, "idx": 48129, "n0": 2, "n1": 8, "p": 3165, "wt": 11204, "ctx": "unin]]"}, {"i": 6, "idx": 24206, "n0": 24, "n1": 135, "p": 3469, "wt": 22516, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 61710, "n0": 3, "n1": 216, "p": 4031, "wt": 83011, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 10675, 16283, 93558], [8192, 14217, 21691, 46965], [8192, 12843, 17715, 23284], [8192, 11658, 14476, 14793], [8192, 10935, 12318, 12173], [8192, 10051, 10934, 11204], [8192, 11130, 12816, 22516], [8192, 9538, 12649, 83011]], "st": [602, 588, 724, 570, -21, 313, 437, 1056], "dot": 209977289, "wabs": 307504, "d": 682, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2520, 2646, 2802, 2966, 3190, 3239, 3277, 3519, 3624, 3677, 3526, 3681, 4033], "apm2": [0, 118, 150, 223, 313, 380, 534, 679, 804, 1044, 1149, 1187, 1307, 1393, 1551, 1747, 1797, 2004, 2333, 2453, 2732, 2909, 2911, 3116, 3432, 3535, 3702, 3800, 3483, 3605, 3782, 4033, 4033]}, {"bit": 3, "target": 0, "c0": 9, "pmix": 100, "r1": 25, "r2": 40, "rows": [{"i": 0, "idx": 25012, "n0": 200, "n1": 1, "p": 30, "wt": 104242, "ctx": "]"}, {"i": 1, "idx": 15732, "n0": 160, "n1": 1, "p": 38, "wt": 91194, "ctx": "]]"}, {"i": 2, "idx": 1638, "n0": 83, "n1": 0, "p": 24, "wt": 52368, "ctx": "n]]"}, {"i": 3, "idx": 52404, "n0": 14, "n1": 1, "p": 384, "wt": 32290, "ctx": "in]]"}, {"i": 4, "idx": 33615, "n0": 17, "n1": 7, "p": 1229, "wt": 24360, "ctx": "nin]]"}, {"i": 5, "idx": 45313, "n0": 5, "n1": 2, "p": 1280, "wt": 20119, "ctx": "unin]]"}, {"i": 6, "idx": 21390, "n0": 145, "n1": 22, "p": 549, "wt": 51525, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 62478, "n0": 210, "n1": 6, "p": 123, "wt": 117880, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 9946, 12652, 104242], [8192, 19118, 32710, 91194], [8192, 20137, 33306, 52368], [8192, 15340, 24338, 32290], [8192, 16206, 20572, 24360], [8192, 12257, 20119, 23800], [8192, 16091, 21108, 51525], [8192, 9705, 14719, 117880]], "st": [-1256, -1195, -1314, -580, -216, -201, -477, -889], "dot": -466122958, "wabs": 493978, "d": -943, "apm1": [0, 0, 0, 59, 203, 380, 601, 694, 790, 918, 1107, 1321, 1373, 1488, 1708, 1832, 2045, 2235, 2332, 2394, 2520, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [56, 51, 158, 85, 90, 180, 314, 505, 746, 736, 492, 865, 1433, 1691, 1834, 2304, 2328, 2080, 2341, 2398, 2670, 3032, 3233, 3556, 3627, 3678, 3708, 3850, 4031, 4033, 4033, 4033, 4096]}, {"bit": 4, "target": 1, "c0": 18, "pmix": 1665, "r1": 1592, "r2": 1754, "rows": [{"i": 0, "idx": 26804, "n0": 145, "n1": 101, "p": 1683, "wt": 67021, "ctx": "]"}, {"i": 1, "idx": 13939, "n0": 239, "n1": 177, "p": 1744, "wt": 61790, "ctx": "]]"}, {"i": 2, "idx": 61798, "n0": 53, "n1": 39, "p": 1740, "wt": 47998, "ctx": "n]]"}, {"i": 3, "idx": 50612, "n0": 7, "n1": 8, "p": 2176, "wt": 29331, "ctx": "in]]"}, {"i": 4, "idx": 35407, "n0": 4, "n1": 4, "p": 2048, "wt": 15227, "ctx": "nin]]"}, {"i": 5, "idx": 51713, "n0": 3, "n1": 30, "p": 3674, "wt": 14315, "ctx": "unin]]"}, {"i": 6, "idx": 18574, "n0": 172, "n1": 76, "p": 1258, "wt": 44322, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 65294, "n0": 161, "n1": 49, "p": 961, "wt": 59940, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 9287, 10054, 67021], [8192, 13302, 19814, 61790], [8192, 13018, 22937, 47998], [8192, 11762, 19177, 29331], [8192, 8314, 15227, 17077], [8192, 11012, 15306, 14315], [8192, 10415, 18655, 44322], [8192, 8511, 9970, 59940]], "st": [-92, -76, -77, 32, 0, 553, -208, -302], "dot": -33023887, "wabs": 339944, "d": -97, "apm1": [0, 128, 316, 442, 512, 630, 782, 881, 1178, 1485, 1645, 1915, 1815, 1567, 1739, 1770, 1962, 2131, 2286, 2382, 2520, 2646, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 0, 90, 185, 245, 380, 534, 869, 1116, 1178, 1641, 1613, 1846, 2009, 1916, 2100, 2090, 2500, 2838, 2742, 2874, 2862, 3068, 3319, 3425, 3530, 3672, 3763, 3889, 3992, 3981, 3985, 4096]}, {"bit": 5, "target": 1, "c0": 37, "pmix": 3916, "r1": 3820, "r2": 3837, "rows": [{"i": 0, "idx": 32180, "n0": 9, "n1": 174, "p": 3885, "wt": 32463, "ctx": "]"}, {"i": 1, "idx": 26996, "n0": 9, "n1": 171, "p": 3881, "wt": 15663, "ctx": "]]"}, {"i": 2, "idx": 8806, "n0": 3, "n1": 35, "p": 3728, "wt": 12013, "ctx": "n]]"}, {"i": 3, "idx": 45236, "n0": 0, "n1": 8, "p": 3868, "wt": 9458, "ctx": "in]]"}, {"i": 4, "idx": 38735, "n0": 2, "n1": 18, "p": 3608, "wt": 8719, "ctx": "nin]]"}, {"i": 5, "idx": 40193, "n0": 0, "n1": 8, "p": 3868, "wt": 7827, "ctx": "unin]]"}, {"i": 6, "idx": 32654, "n0": 77, "n1": 251, "p": 3131, "wt": 9954, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 53262, "n0": 0, "n1": 49, "p": 4055, "wt": 33158, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 10034, 12568, 32463], [8192, 10496, 13315, 15663], [8192, 9345, 11972, 12013], [8192, 8441, 9458, 8315], [8192, 9066, 8247, 8719], [8192, 8824, 7827, 7644], [8192, 8639, 9863, 9954], [8192, 8807, 10713, 33158]], "st": [745, 740, 592, 724, 512, 724, 301, 1176], "dot": 101855681, "wabs": 129255, "d": 788, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2836, 2996, 3118, 3302, 3487, 3692, 3872, 3835, 3737, 3825, 4096], "apm2": [0, 126, 240, 354, 480, 580, 696, 854, 973, 1036, 1143, 1318, 1424, 1558, 1748, 1955, 2097, 2214, 2399, 2453, 2572, 2892, 3208, 3439, 3513, 3626, 3664, 3813, 3908, 3835, 3858, 3941, 4033]}, {"bit": 6, "target": 0, "c0": 75, "pmix": 1657, "r1": 1562, "r2": 1588, "rows": [{"i": 0, "idx": 40884, "n0": 110, "n1": 64, "p": 1510, "wt": 13762, "ctx": "]"}, {"i": 1, "idx": 65395, "n0": 107, "n1": 69, "p": 1608, "wt": 11057, "ctx": "]]"}, {"i": 2, "idx": 18535, "n0": 26, "n1": 10, "p": 1162, "wt": 10266, "ctx": "n]]"}, {"i": 3, "idx": 3764, "n0": 15, "n1": 1, "p": 361, "wt": 11406, "ctx": "in]]"}, {"i": 4, "idx": 49487, "n0": 3, "n1": 12, "p": 3200, "wt": 9490, "ctx": "nin]]"}, {"i": 5, "idx": 62209, "n0": 4, "n1": 3, "p": 1792, "wt": 7513, "ctx": "unin]]"}, {"i": 6, "idx": 4493, "n0": 126, "n1": 197, "p": 2497, "wt": 10005, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 13838, "n0": 24, "n1": 25, "p": 2089, "wt": 12057, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 8936, 8885, 13762], [8192, 9210, 9392, 11057], [8192, 8226, 9023, 10266], [8192, 7096, 8417, 11406], [8192, 7241, 7193, 9490], [8192, 8899, 7513, 8088], [8192, 7818, 10184, 10005], [8192, 8133, 9108, 12057]], "st": [-137, -111, -237, -598, 325, -64, 114, 10], "dot": -8501993, "wabs": 85556, "d": -99, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1243, 1428, 1355, 1321, 1544, 1604, 1775, 1861, 1686, 1814, 2206, 2464, 2528, 2703, 2934, 3008, 3150, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 80, 120, 229, 330, 434, 539, 785, 911, 1117, 1311, 1263, 1575, 1768, 1683, 1824, 1834, 2247, 2474, 2323, 2562, 2393, 2487, 3041, 3023, 3039, 3502, 3707, 3839, 3909, 4007, 4033, 4096]}, {"bit": 7, "target": 0, "c0": 150, "pmix": 244, "r1": 140, "r2": 101, "rows": [{"i": 0, "idx": 60595, "n0": 110, "n1": 0, "p": 18, "wt": 16959, "ctx": "]"}, {"i": 1, "idx": 47732, "n0": 106, "n1": 0, "p": 19, "wt": 11985, "ctx": "]]"}, {"i": 2, "idx": 30055, "n0": 64, "n1": 7, "p": 427, "wt": 9007, "ctx": "n]]"}, {"i": 3, "idx": 16821, "n0": 9, "n1": 1, "p": 559, "wt": 8575, "ctx": "in]]"}, {"i": 4, "idx": 1614, "n0": 5, "n1": 2, "p": 1280, "wt": 8054, "ctx": "nin]]"}, {"i": 5, "idx": 19970, "n0": 2, "n1": 6, "p": 2958, "wt": 9008, "ctx": "unin]]"}, {"i": 6, "idx": 52366, "n0": 148, "n1": 39, "p": 861, "wt": 9441, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 33549, "n0": 23, "n1": 1, "p": 246, "wt": 14229, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 8906, 10445, 16959], [8192, 9464, 10969, 11985], [8192, 9505, 9142, 9007], [8192, 8787, 8805, 8575], [8192, 8531, 8054, 8796], [8192, 7672, 9008, 8889], [8192, 8913, 8822, 9441], [8192, 8821, 9507, 14229]], "st": [-1388, -1374, -550, -472, -201, 244, -338, -704], "dot": -61636908, "wabs": 87258, "d": -706, "apm1": [0, 92, 108, 162, 293, 429, 630, 840, 871, 980, 1181, 1364, 1512, 1638, 1792, 1920, 2048, 2142, 2268, 2394, 2520, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 60, 96, 252, 492, 452, 372, 448, 610, 757, 829, 1175, 1381, 1350, 1567, 1843, 2023, 2023, 2140, 2397, 2605, 2865, 2998, 3049, 3239, 3393, 3501, 3673, 3725, 3814, 3929, 4003, 4096]}], "dist": [2116, 896, 823, 859, 856, 752, 655, 606, 1740, 1426, 101347, 1788, 3342, 1818, 1612, 2299, 203, 230, 109, 280, 168, 357, 364, 294, 108, 151, 70, 70, 156, 69, 52, 82, 390804, 286, 145, 142, 723, 1116, 37400, 40047, 6479, 10945, 3922, 943, 197201, 4986, 117299, 10720, 323, 288, 265, 399, 255, 180, 138, 84, 693, 782, 472, 513, 1450, 934, 870, 472, 47, 165, 88, 67, 45, 111, 45, 80, 26, 70, 32, 38, 69, 70, 54, 18, 132, 172, 145, 253, 98, 109, 146, 120, 67, 71, 439, 840, 803, 79379, 136, 40, 8, 209, 43, 51, 15, 31, 131, 96, 68, 243, 16, 6, 84, 139, 45, 184, 189, 97, 337, 2422, 192, 140, 61, 60, 60, 74, 158, 211, 344, 1171, 103, 131, 6, 4, 5, 6, 5, 5, 7, 5, 2, 3, 5, 7, 7, 5, 4, 3, 1, 1, 3, 2, 2, 3, 1, 3, 4, 3, 5, 4, 2, 2, 1, 2, 4, 6, 6, 3, 8, 6, 7, 4, 9, 14, 8, 5, 9, 6, 3, 5, 3, 4, 8, 5, 2, 1, 2, 2, 5, 2, 4, 2, 4, 4, 2, 4, 5, 4, 5, 7, 10, 8, 3, 5, 7, 4, 3, 5, 3, 3, 5, 5, 5, 5, 4, 3, 4, 3, 4, 3, 3, 2, 2, 1, 3, 3, 2, 4, 3, 3, 2, 2, 2, 3, 2, 2, 7, 7, 8, 10, 6, 7, 5, 4, 2, 2, 3, 2, 1, 1, 3, 3, 4, 2, 1, 1, 2, 2, 2, 2]}, "G": {"pos": 60000, "byte": 44, "bits": [{"bit": 0, "target": 0, "c0": 1, "pmix": 20, "r1": 5, "r2": 2, "rows": [{"i": 0, "idx": 22963, "n0": 239, "n1": 0, "p": 9, "wt": 262144, "ctx": "]"}, {"i": 1, "idx": 17780, "n0": 229, "n1": 0, "p": 9, "wt": 213207, "ctx": "]]"}, {"i": 2, "idx": 65126, "n0": 97, "n1": 13, "p": 498, "wt": 108016, "ctx": "n]]"}, {"i": 3, "idx": 54452, "n0": 19, "n1": 0, "p": 102, "wt": 58955, "ctx": "in]]"}, {"i": 4, "idx": 31567, "n0": 9, "n1": 3, "p": 1103, "wt": 33697, "ctx": "nin]]"}, {"i": 5, "idx": 47361, "n0": 11, "n1": 4, "p": 1152, "wt": 21189, "ctx": "unin]]"}, {"i": 6, "idx": 23438, "n0": 163, "n1": 0, "p": 12, "wt": 157662, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 60430, "n0": 221, "n1": 0, "p": 9, "wt": 262144, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[262144, 8192, 8192, 8192], [213207, 8192, 8192, 8192], [108016, 8192, 8192, 8192], [58955, 8192, 8192, 8192], [33697, 8192, 8192, 8192], [21189, 8192, 8192, 8192], [157662, 8192, 8192, 8192], [262144, 8192, 8192, 8192]], "st": [-1566, -1566, -506, -938, -255, -240, -1492, -1566], "dot": -1513782855, "wabs": 1117014, "d": -1355, "apm1": [0, 0, 80, 354, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 0, 0, 29, 40, 154, 300, 530, 752, 933, 1089, 1300, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2458, 2584, 2710, 2836, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096]}, {"bit": 1, "target": 0, "c0": 2, "pmix": 1388, "r1": 581, "r2": 365, "rows": [{"i": 0, "idx": 22707, "n0": 130, "n1": 130, "p": 2048, "wt": 262143, "ctx": "]"}, {"i": 1, "idx": 18036, "n0": 196, "n1": 9, "p": 189, "wt": 262144, "ctx": "]]"}, {"i": 2, "idx": 358, "n0": 106, "n1": 10, "p": 368, "wt": 262144, "ctx": "n]]"}, {"i": 3, "idx": 54708, "n0": 18, "n1": 11, "p": 1570, "wt": 262144, "ctx": "in]]"}, {"i": 4, "idx": 31311, "n0": 6, "n1": 5, "p": 1877, "wt": 215879, "ctx": "nin]]"}, {"i": 5, "idx": 47617, "n0": 7, "n1": 3, "p": 1303, "wt": 140998, "ctx": "unin]]"}, {"i": 6, "idx": 22670, "n0": 90, "n1": 197, "p": 2809, "wt": 262144, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 61198, "n0": 68, "n1": 130, "p": 2686, "wt": 262144, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[262143, 8192, 8192, 8192], [262144, 8192, 8192, 8192], [262144, 8192, 8192, 8192], [262144, 8192, 8192, 8192], [215879, 8192, 8192, 8192], [140998, 8192, 8192, 8192], [262144, 8192, 8192, 8192], [262144, 8192, 8192, 8192]], "st": [0, -775, -592, -121, -42, -195, 199, 164], "dot": -331473528, "wabs": 1929740, "d": -171, "apm1": [0, 128, 256, 384, 504, 475, 415, 380, 310, 250, 209, 332, 695, 963, 1031, 954, 1385, 1901, 2542, 2825, 3129, 3506, 3687, 3659, 3725, 3765, 3748, 3668, 3599, 3712, 3840, 3968, 4096], "apm2": [0, 0, 43, 155, 98, 193, 566, 505, 512, 614, 647, 812, 898, 1314, 1521, 1563, 1651, 2006, 2166, 2166, 2426, 2639, 2862, 2781, 2892, 3293, 3491, 3711, 3777, 3847, 3973, 4011, 4031]}, {"bit": 2, "target": 1, "c0": 4, "pmix": 3816, "r1": 3630, "r2": 3622, "rows": [{"i": 0, "idx": 24243, "n0": 19, "n1": 205, "p": 3741, "wt": 132577, "ctx": "]"}, {"i": 1, "idx": 18548, "n0": 16, "n1": 164, "p": 3723, "wt": 77619, "ctx": "]]"}, {"i": 2, "idx": 870, "n0": 5, "n1": 93, "p": 3868, "wt": 41324, "ctx": "n]]"}, {"i": 3, "idx": 53172, "n0": 3, "n1": 32, "p": 3698, "wt": 26615, "ctx": "in]]"}, {"i": 4, "idx": 30799, "n0": 12, "n1": 11, "p": 1963, "wt": 19992, "ctx": "nin]]"}, {"i": 5, "idx": 48129, "n0": 2, "n1": 8, "p": 3165, "wt": 16394, "ctx": "unin]]"}, {"i": 6, "idx": 24206, "n0": 24, "n1": 135, "p": 3469, "wt": 38902, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 61710, "n0": 3, "n1": 216, "p": 4031, "wt": 114562, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[132577, 8192, 8192, 8192], [77619, 8192, 8192, 8192], [41324, 8192, 8192, 8192], [26615, 8192, 8192, 8192], [19992, 8192, 8192, 8192], [16394, 8192, 8192, 8192], [38902, 8192, 8192, 8192], [114562, 8192, 8192, 8192]], "st": [602, 588, 724, 570, -21, 313, 437, 1056], "dot": 313229588, "wabs": 467985, "d": 669, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2520, 2583, 2820, 3077, 3148, 3307, 3387, 3342, 3689, 3756, 3525, 3653, 4096], "apm2": [0, 116, 144, 223, 332, 401, 507, 646, 821, 969, 1105, 1219, 1308, 1415, 1666, 1737, 1739, 2028, 2203, 2501, 2848, 2869, 2898, 3267, 3475, 3635, 3781, 3732, 3637, 3575, 3730, 4033, 4033]}, {"bit": 3, "target": 0, "c0": 9, "pmix": 109, "r1": 27, "r2": 43, "rows": [{"i": 0, "idx": 25012, "n0": 200, "n1": 1, "p": 30, "wt": 142069, "ctx": "]"}, {"i": 1, "idx": 15732, "n0": 160, "n1": 1, "p": 38, "wt": 145693, "ctx": "]]"}, {"i": 2, "idx": 1638, "n0": 83, "n1": 0, "p": 24, "wt": 97794, "ctx": "n]]"}, {"i": 3, "idx": 52404, "n0": 14, "n1": 1, "p": 384, "wt": 59897, "ctx": "in]]"}, {"i": 4, "idx": 33615, "n0": 17, "n1": 7, "p": 1229, "wt": 46657, "ctx": "nin]]"}, {"i": 5, "idx": 45313, "n0": 5, "n1": 2, "p": 1280, "wt": 40358, "ctx": "unin]]"}, {"i": 6, "idx": 21390, "n0": 145, "n1": 22, "p": 549, "wt": 84752, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 62478, "n0": 210, "n1": 6, "p": 123, "wt": 158706, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[142069, 8192, 8192, 8192], [145693, 8192, 8192, 8192], [97794, 8192, 8192, 8192], [59897, 8192, 8192, 8192], [46657, 8192, 8192, 8192], [40358, 8192, 8192, 8192], [84752, 8192, 8192, 8192], [158706, 8192, 8192, 8192]], "st": [-1256, -1195, -1314, -580, -216, -201, -477, -889], "dot": -715489583, "wabs": 775926, "d": -922, "apm1": [0, 0, 0, 54, 175, 285, 475, 692, 786, 888, 1020, 1124, 1373, 1488, 1628, 1801, 1981, 2228, 2332, 2394, 2520, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [57, 75, 135, 60, 80, 109, 173, 258, 503, 579, 510, 723, 1183, 1510, 1759, 2068, 2240, 2219, 2333, 2507, 2715, 3063, 3212, 3448, 3651, 3783, 3845, 3874, 3981, 4033, 4033, 4033, 4096]}, {"bit": 4, "target": 1, "c0": 18, "pmix": 1719, "r1": 1626, "r2": 1811, "rows": [{"i": 0, "idx": 26804, "n0": 145, "n1": 101, "p": 1683, "wt": 86019, "ctx": "]"}, {"i": 1, "idx": 13939, "n0": 239, "n1": 177, "p": 1744, "wt": 86549, "ctx": "]]"}, {"i": 2, "idx": 61798, "n0": 53, "n1": 39, "p": 1740, "wt": 69365, "ctx": "n]]"}, {"i": 3, "idx": 50612, "n0": 7, "n1": 8, "p": 2176, "wt": 44290, "ctx": "in]]"}, {"i": 4, "idx": 35407, "n0": 4, "n1": 4, "p": 2048, "wt": 25103, "ctx": "nin]]"}, {"i": 5, "idx": 51713, "n0": 3, "n1": 30, "p": 3674, "wt": 24985, "ctx": "unin]]"}, {"i": 6, "idx": 18574, "n0": 172, "n1": 76, "p": 1258, "wt": 59936, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 65294, "n0": 161, "n1": 49, "p": 961, "wt": 74041, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[86019, 8192, 8192, 8192], [86549, 8192, 8192, 8192], [69365, 8192, 8192, 8192], [44290, 8192, 8192, 8192], [25103, 8192, 8192, 8192], [24985, 8192, 8192, 8192], [59936, 8192, 8192, 8192], [74041, 8192, 8192, 8192]], "st": [-92, -76, -77, 32, 0, 553, -208, -302], "dot": -39425662, "wabs": 470288, "d": -83, "apm1": [0, 128, 256, 442, 568, 630, 794, 894, 1194, 1442, 1591, 1904, 1861, 1572, 1630, 1848, 1897, 2062, 2285, 2382, 2480, 2646, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 0, 90, 141, 223, 346, 575, 685, 839, 1073, 1305, 1491, 1855, 2058, 1782, 1945, 2145, 2437, 2563, 2886, 3161, 2907, 2980, 3332, 3426, 3530, 3661, 3747, 3898, 3998, 3984, 3986, 4096]}, {"bit": 5, "target": 1, "c0": 37, "pmix": 3907, "r1": 3814, "r2": 3838, "rows": [{"i": 0, "idx": 32180, "n0": 9, "n1": 174, "p": 3885, "wt": 38668, "ctx": "]"}, {"i": 1, "idx": 26996, "n0": 9, "n1": 171, "p": 3881, "wt": 22780, "ctx": "]]"}, {"i": 2, "idx": 8806, "n0": 3, "n1": 35, "p": 3728, "wt": 16859, "ctx": "n]]"}, {"i": 3, "idx": 45236, "n0": 0, "n1": 8, "p": 3868, "wt": 10000, "ctx": "in]]"}, {"i": 4, "idx": 38735, "n0": 2, "n1": 18, "p": 3608, "wt": 9898, "ctx": "nin]]"}, {"i": 5, "idx": 40193, "n0": 0, "n1": 8, "p": 3868, "wt": 8221, "ctx": "unin]]"}, {"i": 6, "idx": 32654, "n0": 77, "n1": 251, "p": 3131, "wt": 12248, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 53262, "n0": 0, "n1": 49, "p": 4055, "wt": 36552, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[38668, 8192, 8192, 8192], [22780, 8192, 8192, 8192], [16859, 8192, 8192, 8192], [10000, 8192, 8192, 8192], [9898, 8192, 8192, 8192], [8221, 8192, 8192, 8192], [12248, 8192, 8192, 8192], [36552, 8192, 8192, 8192]], "st": [745, 740, 592, 724, 512, 724, 301, 1176], "dot": 120576968, "wabs": 155226, "d": 776, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2836, 2979, 3118, 3278, 3501, 3656, 3851, 3847, 3737, 3828, 4096], "apm2": [0, 126, 236, 354, 488, 590, 708, 800, 942, 1053, 1125, 1279, 1479, 1598, 1610, 1861, 2155, 2221, 2344, 2440, 2599, 2982, 3224, 3398, 3542, 3642, 3687, 3777, 3969, 3896, 3854, 3940, 4033]}, {"bit": 6, "target": 0, "c0": 75, "pmix": 1657, "r1": 1545, "r2": 1551, "rows": [{"i": 0, "idx": 40884, "n0": 110, "n1": 64, "p": 1510, "wt": 14961, "ctx": "]"}, {"i": 1, "idx": 65395, "n0": 107, "n1": 69, "p": 1608, "wt": 13058, "ctx": "]]"}, {"i": 2, "idx": 18535, "n0": 26, "n1": 10, "p": 1162, "wt": 10988, "ctx": "n]]"}, {"i": 3, "idx": 3764, "n0": 15, "n1": 1, "p": 361, "wt": 10565, "ctx": "in]]"}, {"i": 4, "idx": 49487, "n0": 3, "n1": 12, "p": 3200, "wt": 7901, "ctx": "nin]]"}, {"i": 5, "idx": 62209, "n0": 4, "n1": 3, "p": 1792, "wt": 8290, "ctx": "unin]]"}, {"i": 6, "idx": 4493, "n0": 126, "n1": 197, "p": 2497, "wt": 11503, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 13838, "n0": 24, "n1": 25, "p": 2089, "wt": 12805, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[14961, 8192, 8192, 8192], [13058, 8192, 8192, 8192], [10988, 8192, 8192, 8192], [10565, 8192, 8192, 8192], [7901, 8192, 8192, 8192], [8290, 8192, 8192, 8192], [11503, 8192, 8192, 8192], [12805, 8192, 8192, 8192]], "st": [-137, -111, -237, -598, 325, -64, 114, 10], "dot": -8944464, "wabs": 90071, "d": -99, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1180, 1410, 1410, 1362, 1517, 1654, 1797, 1744, 1688, 1852, 2195, 2423, 2546, 2768, 2888, 3008, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 78, 120, 225, 324, 470, 540, 735, 917, 1027, 1341, 1473, 1541, 1787, 1637, 1661, 2038, 2304, 2362, 2303, 2439, 2392, 2487, 2991, 3083, 3077, 3472, 3749, 3836, 3911, 4008, 4033, 4096]}, {"bit": 7, "target": 0, "c0": 150, "pmix": 224, "r1": 128, "r2": 90, "rows": [{"i": 0, "idx": 60595, "n0": 110, "n1": 0, "p": 18, "wt": 19510, "ctx": "]"}, {"i": 1, "idx": 47732, "n0": 106, "n1": 0, "p": 19, "wt": 15642, "ctx": "]]"}, {"i": 2, "idx": 30055, "n0": 64, "n1": 7, "p": 427, "wt": 11160, "ctx": "n]]"}, {"i": 3, "idx": 16821, "n0": 9, "n1": 1, "p": 559, "wt": 9750, "ctx": "in]]"}, {"i": 4, "idx": 1614, "n0": 5, "n1": 2, "p": 1280, "wt": 9062, "ctx": "nin]]"}, {"i": 5, "idx": 19970, "n0": 2, "n1": 6, "p": 2958, "wt": 9247, "ctx": "unin]]"}, {"i": 6, "idx": 52366, "n0": 148, "n1": 39, "p": 861, "wt": 10700, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 33549, "n0": 23, "n1": 1, "p": 246, "wt": 15939, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[19510, 8192, 8192, 8192], [15642, 8192, 8192, 8192], [11160, 8192, 8192, 8192], [9750, 8192, 8192, 8192], [9062, 8192, 8192, 8192], [9247, 8192, 8192, 8192], [10700, 8192, 8192, 8192], [15939, 8192, 8192, 8192]], "st": [-1388, -1374, -550, -472, -201, 244, -338, -704], "dot": -73714838, "wabs": 101010, "d": -729, "apm1": [0, 84, 100, 165, 293, 451, 674, 826, 871, 996, 1181, 1364, 1512, 1638, 1792, 1920, 2048, 2142, 2268, 2394, 2520, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 53, 102, 269, 471, 459, 382, 441, 592, 807, 944, 1135, 1289, 1351, 1534, 1813, 2107, 1993, 2146, 2485, 2618, 2863, 2958, 3065, 3281, 3382, 3501, 3661, 3725, 3818, 3929, 4005, 4096]}], "dist": [1772, 750, 689, 719, 716, 630, 549, 508, 1593, 1306, 88939, 1659, 2870, 1561, 1384, 1974, 210, 238, 113, 290, 174, 369, 377, 304, 112, 157, 72, 72, 161, 72, 53, 85, 396700, 291, 147, 144, 620, 957, 32668, 34471, 6809, 11491, 4002, 962, 210301, 4725, 120645, 10398, 263, 238, 240, 359, 241, 171, 132, 81, 781, 874, 628, 667, 1646, 1048, 929, 562, 76, 235, 129, 100, 65, 156, 67, 115, 34, 92, 46, 54, 101, 103, 78, 27, 154, 205, 167, 287, 113, 127, 164, 133, 113, 120, 534, 786, 840, 81086, 139, 42, 9, 178, 41, 49, 18, 40, 76, 58, 63, 261, 17, 8, 73, 106, 26, 79, 228, 126, 404, 2430, 196, 185, 141, 144, 52, 66, 146, 206, 293, 999, 85, 107, 6, 4, 5, 6, 5, 5, 7, 5, 2, 3, 5, 7, 7, 5, 4, 3, 1, 1, 3, 2, 2, 3, 1, 3, 4, 3, 5, 4, 2, 2, 1, 2, 4, 6, 6, 3, 8, 6, 7, 4, 9, 14, 8, 5, 9, 6, 3, 5, 3, 4, 8, 6, 2, 1, 2, 2, 5, 2, 4, 2, 4, 4, 2, 4, 5, 4, 5, 7, 10, 8, 3, 4, 7, 4, 3, 5, 3, 3, 5, 5, 5, 5, 4, 3, 4, 3, 4, 3, 3, 2, 2, 1, 3, 3, 2, 4, 3, 3, 2, 2, 2, 3, 2, 2, 7, 7, 8, 10, 6, 7, 5, 4, 2, 2, 3, 2, 1, 1, 3, 3, 4, 2, 1, 1, 2, 2, 2, 2]}, "A": {"pos": 60000, "byte": 44, "bits": [{"bit": 0, "target": 0, "c0": 1, "pmix": 18, "r1": 18, "r2": 18, "rows": [{"i": 0, "idx": 22963, "n0": 239, "n1": 0, "p": 9, "wt": 226926, "ctx": "]"}, {"i": 1, "idx": 17780, "n0": 229, "n1": 0, "p": 9, "wt": 131589, "ctx": "]]"}, {"i": 2, "idx": 65126, "n0": 97, "n1": 13, "p": 498, "wt": 60817, "ctx": "n]]"}, {"i": 3, "idx": 54452, "n0": 19, "n1": 0, "p": 102, "wt": 30464, "ctx": "in]]"}, {"i": 4, "idx": 31567, "n0": 9, "n1": 3, "p": 1103, "wt": 18272, "ctx": "nin]]"}, {"i": 5, "idx": 47361, "n0": 11, "n1": 4, "p": 1152, "wt": 13341, "ctx": "unin]]"}, {"i": 6, "idx": 23438, "n0": 163, "n1": 0, "p": 12, "wt": 98935, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 60430, "n0": 221, "n1": 0, "p": 9, "wt": 190471, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 10331, 15820, 226926], [8192, 14001, 20169, 131589], [8192, 14837, 22691, 60817], [8192, 13644, 18666, 30464], [8192, 11365, 13114, 18272], [8192, 9430, 9443, 13341], [8192, 13552, 19847, 98935], [8192, 9385, 12781, 190471]], "st": [-1566, -1566, -506, -938, -255, -240, -1492, -1566], "dot": -1074532930, "wabs": 770815, "d": -1394, "apm1": [0, 0, 196, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 0, 0, 0, 48, 92, 211, 464, 740, 903, 1189, 1406, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2816, 2962, 3088, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096]}, {"bit": 1, "target": 0, "c0": 2, "pmix": 1356, "r1": 1356, "r2": 1356, "rows": [{"i": 0, "idx": 22707, "n0": 130, "n1": 130, "p": 2048, "wt": 262143, "ctx": "]"}, {"i": 1, "idx": 18036, "n0": 196, "n1": 9, "p": 189, "wt": 262144, "ctx": "]]"}, {"i": 2, "idx": 358, "n0": 106, "n1": 10, "p": 368, "wt": 262130, "ctx": "n]]"}, {"i": 3, "idx": 54708, "n0": 18, "n1": 11, "p": 1570, "wt": 182372, "ctx": "in]]"}, {"i": 4, "idx": 31311, "n0": 6, "n1": 5, "p": 1877, "wt": 127193, "ctx": "nin]]"}, {"i": 5, "idx": 47617, "n0": 7, "n1": 3, "p": 1303, "wt": 76399, "ctx": "unin]]"}, {"i": 6, "idx": 22670, "n0": 90, "n1": 197, "p": 2809, "wt": 262144, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 61198, "n0": 68, "n1": 130, "p": 2686, "wt": 262144, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 10904, 18470, 262143], [8192, 35634, 72093, 262144], [8192, 47491, 114129, 262130], [8192, 39986, 96940, 182372], [8192, 38559, 80467, 127193], [8192, 31767, 63959, 76399], [8192, 47622, 107249, 262144], [8192, 9796, 14694, 262144]], "st": [0, -775, -592, -121, -42, -195, 199, 164], "dot": -305491211, "wabs": 1696669, "d": -180, "apm1": [0, 128, 256, 384, 504, 570, 507, 386, 263, 183, 180, 369, 767, 1000, 1054, 1204, 1029, 1158, 1997, 2831, 3190, 3392, 3561, 3667, 3841, 3784, 3703, 3660, 3620, 3712, 3840, 3968, 4096], "apm2": [0, 0, 13, 56, 42, 69, 175, 199, 178, 183, 269, 411, 727, 1117, 1462, 1540, 1240, 1455, 1986, 2078, 2266, 2410, 2356, 2898, 3490, 3665, 3805, 3764, 3857, 3975, 3978, 4033, 4033]}, {"bit": 2, "target": 1, "c0": 4, "pmix": 3829, "r1": 3829, "r2": 3829, "rows": [{"i": 0, "idx": 24243, "n0": 19, "n1": 205, "p": 3741, "wt": 93558, "ctx": "]"}, {"i": 1, "idx": 18548, "n0": 16, "n1": 164, "p": 3723, "wt": 46965, "ctx": "]]"}, {"i": 2, "idx": 870, "n0": 5, "n1": 93, "p": 3868, "wt": 23284, "ctx": "n]]"}, {"i": 3, "idx": 53172, "n0": 3, "n1": 32, "p": 3698, "wt": 14793, "ctx": "in]]"}, {"i": 4, "idx": 30799, "n0": 12, "n1": 11, "p": 1963, "wt": 12173, "ctx": "nin]]"}, {"i": 5, "idx": 48129, "n0": 2, "n1": 8, "p": 3165, "wt": 11204, "ctx": "unin]]"}, {"i": 6, "idx": 24206, "n0": 24, "n1": 135, "p": 3469, "wt": 22516, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 61710, "n0": 3, "n1": 216, "p": 4031, "wt": 83011, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 10675, 16283, 93558], [8192, 14217, 21691, 46965], [8192, 12843, 17715, 23284], [8192, 11658, 14476, 14793], [8192, 10935, 12318, 12173], [8192, 10051, 10934, 11204], [8192, 11130, 12816, 22516], [8192, 9538, 12649, 83011]], "st": [602, 588, 724, 570, -21, 313, 437, 1056], "dot": 209977289, "wabs": 307504, "d": 682, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2520, 2646, 2802, 2966, 3190, 3239, 3277, 3519, 3624, 3677, 3526, 3681, 4033], "apm2": [0, 120, 216, 225, 297, 414, 443, 548, 778, 1063, 1154, 1134, 1284, 1415, 1495, 1735, 1797, 1922, 2297, 2462, 2650, 2864, 2957, 3194, 3409, 3435, 3706, 3876, 3693, 3730, 3691, 4005, 4033]}, {"bit": 3, "target": 0, "c0": 9, "pmix": 100, "r1": 100, "r2": 100, "rows": [{"i": 0, "idx": 25012, "n0": 200, "n1": 1, "p": 30, "wt": 104242, "ctx": "]"}, {"i": 1, "idx": 15732, "n0": 160, "n1": 1, "p": 38, "wt": 91194, "ctx": "]]"}, {"i": 2, "idx": 1638, "n0": 83, "n1": 0, "p": 24, "wt": 52368, "ctx": "n]]"}, {"i": 3, "idx": 52404, "n0": 14, "n1": 1, "p": 384, "wt": 32290, "ctx": "in]]"}, {"i": 4, "idx": 33615, "n0": 17, "n1": 7, "p": 1229, "wt": 24360, "ctx": "nin]]"}, {"i": 5, "idx": 45313, "n0": 5, "n1": 2, "p": 1280, "wt": 20119, "ctx": "unin]]"}, {"i": 6, "idx": 21390, "n0": 145, "n1": 22, "p": 549, "wt": 51525, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 62478, "n0": 210, "n1": 6, "p": 123, "wt": 117880, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 9946, 12652, 104242], [8192, 19118, 32710, 91194], [8192, 20137, 33306, 52368], [8192, 15340, 24338, 32290], [8192, 16206, 20572, 24360], [8192, 12257, 20119, 23800], [8192, 16091, 21108, 51525], [8192, 9705, 14719, 117880]], "st": [-1256, -1195, -1314, -580, -216, -201, -477, -889], "dot": -466122958, "wabs": 493978, "d": -943, "apm1": [0, 0, 0, 59, 203, 380, 601, 694, 790, 918, 1107, 1321, 1373, 1488, 1708, 1832, 2045, 2235, 2332, 2394, 2520, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [42, 59, 47, 100, 248, 150, 67, 429, 673, 737, 901, 1245, 1635, 1603, 1448, 1830, 2077, 2250, 2299, 2380, 2723, 3007, 3333, 3577, 3617, 3622, 3711, 3937, 4033, 4033, 4033, 4033, 4096]}, {"bit": 4, "target": 1, "c0": 18, "pmix": 1665, "r1": 1665, "r2": 1665, "rows": [{"i": 0, "idx": 26804, "n0": 145, "n1": 101, "p": 1683, "wt": 67021, "ctx": "]"}, {"i": 1, "idx": 13939, "n0": 239, "n1": 177, "p": 1744, "wt": 61790, "ctx": "]]"}, {"i": 2, "idx": 61798, "n0": 53, "n1": 39, "p": 1740, "wt": 47998, "ctx": "n]]"}, {"i": 3, "idx": 50612, "n0": 7, "n1": 8, "p": 2176, "wt": 29331, "ctx": "in]]"}, {"i": 4, "idx": 35407, "n0": 4, "n1": 4, "p": 2048, "wt": 15227, "ctx": "nin]]"}, {"i": 5, "idx": 51713, "n0": 3, "n1": 30, "p": 3674, "wt": 14315, "ctx": "unin]]"}, {"i": 6, "idx": 18574, "n0": 172, "n1": 76, "p": 1258, "wt": 44322, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 65294, "n0": 161, "n1": 49, "p": 961, "wt": 59940, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 9287, 10054, 67021], [8192, 13302, 19814, 61790], [8192, 13018, 22937, 47998], [8192, 11762, 19177, 29331], [8192, 8314, 15227, 17077], [8192, 11012, 15306, 14315], [8192, 10415, 18655, 44322], [8192, 8511, 9970, 59940]], "st": [-92, -76, -77, 32, 0, 553, -208, -302], "dot": -33023887, "wabs": 339944, "d": -97, "apm1": [0, 128, 316, 442, 512, 630, 782, 881, 1178, 1485, 1645, 1915, 1815, 1567, 1739, 1770, 1962, 2131, 2286, 2382, 2520, 2646, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 0, 11, 90, 136, 265, 417, 693, 1015, 1146, 1400, 1806, 1896, 1727, 1950, 2228, 2472, 2763, 2733, 2390, 2706, 2890, 3068, 3329, 3443, 3579, 3698, 3827, 3919, 3971, 3949, 3979, 4096]}, {"bit": 5, "target": 1, "c0": 37, "pmix": 3916, "r1": 3916, "r2": 3916, "rows": [{"i": 0, "idx": 32180, "n0": 9, "n1": 174, "p": 3885, "wt": 32463, "ctx": "]"}, {"i": 1, "idx": 26996, "n0": 9, "n1": 171, "p": 3881, "wt": 15663, "ctx": "]]"}, {"i": 2, "idx": 8806, "n0": 3, "n1": 35, "p": 3728, "wt": 12013, "ctx": "n]]"}, {"i": 3, "idx": 45236, "n0": 0, "n1": 8, "p": 3868, "wt": 9458, "ctx": "in]]"}, {"i": 4, "idx": 38735, "n0": 2, "n1": 18, "p": 3608, "wt": 8719, "ctx": "nin]]"}, {"i": 5, "idx": 40193, "n0": 0, "n1": 8, "p": 3868, "wt": 7827, "ctx": "unin]]"}, {"i": 6, "idx": 32654, "n0": 77, "n1": 251, "p": 3131, "wt": 9954, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 53262, "n0": 0, "n1": 49, "p": 4055, "wt": 33158, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 10034, 12568, 32463], [8192, 10496, 13315, 15663], [8192, 9345, 11972, 12013], [8192, 8441, 9458, 8315], [8192, 9066, 8247, 8719], [8192, 8824, 7827, 7644], [8192, 8639, 9863, 9954], [8192, 8807, 10713, 33158]], "st": [745, 740, 592, 724, 512, 724, 301, 1176], "dot": 101855681, "wabs": 129255, "d": 788, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2836, 2996, 3118, 3302, 3487, 3692, 3872, 3835, 3737, 3825, 4096], "apm2": [0, 126, 244, 354, 480, 580, 685, 854, 989, 1036, 1125, 1297, 1470, 1583, 1693, 1955, 2099, 2248, 2492, 2534, 2607, 2779, 3054, 3467, 3536, 3642, 3754, 3849, 3906, 3900, 3836, 3883, 4033]}, {"bit": 6, "target": 0, "c0": 75, "pmix": 1657, "r1": 1657, "r2": 1657, "rows": [{"i": 0, "idx": 40884, "n0": 110, "n1": 64, "p": 1510, "wt": 13762, "ctx": "]"}, {"i": 1, "idx": 65395, "n0": 107, "n1": 69, "p": 1608, "wt": 11057, "ctx": "]]"}, {"i": 2, "idx": 18535, "n0": 26, "n1": 10, "p": 1162, "wt": 10266, "ctx": "n]]"}, {"i": 3, "idx": 3764, "n0": 15, "n1": 1, "p": 361, "wt": 11406, "ctx": "in]]"}, {"i": 4, "idx": 49487, "n0": 3, "n1": 12, "p": 3200, "wt": 9490, "ctx": "nin]]"}, {"i": 5, "idx": 62209, "n0": 4, "n1": 3, "p": 1792, "wt": 7513, "ctx": "unin]]"}, {"i": 6, "idx": 4493, "n0": 126, "n1": 197, "p": 2497, "wt": 10005, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 13838, "n0": 24, "n1": 25, "p": 2089, "wt": 12057, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 8936, 8885, 13762], [8192, 9210, 9392, 11057], [8192, 8226, 9023, 10266], [8192, 7096, 8417, 11406], [8192, 7241, 7193, 9490], [8192, 8899, 7513, 8088], [8192, 7818, 10184, 10005], [8192, 8133, 9108, 12057]], "st": [-137, -111, -237, -598, 325, -64, 114, 10], "dot": -8501993, "wabs": 85556, "d": -99, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1243, 1428, 1355, 1321, 1544, 1604, 1775, 1861, 1686, 1814, 2206, 2464, 2528, 2703, 2934, 3008, 3150, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 88, 122, 221, 324, 441, 554, 717, 928, 1160, 1303, 1383, 1461, 1681, 1718, 1832, 2006, 2159, 2396, 2233, 2422, 2505, 2511, 2951, 3030, 3104, 3474, 3734, 3877, 3913, 4033, 4033, 4096]}, {"bit": 7, "target": 0, "c0": 150, "pmix": 244, "r1": 244, "r2": 244, "rows": [{"i": 0, "idx": 60595, "n0": 110, "n1": 0, "p": 18, "wt": 16959, "ctx": "]"}, {"i": 1, "idx": 47732, "n0": 106, "n1": 0, "p": 19, "wt": 11985, "ctx": "]]"}, {"i": 2, "idx": 30055, "n0": 64, "n1": 7, "p": 427, "wt": 9007, "ctx": "n]]"}, {"i": 3, "idx": 16821, "n0": 9, "n1": 1, "p": 559, "wt": 8575, "ctx": "in]]"}, {"i": 4, "idx": 1614, "n0": 5, "n1": 2, "p": 1280, "wt": 8054, "ctx": "nin]]"}, {"i": 5, "idx": 19970, "n0": 2, "n1": 6, "p": 2958, "wt": 9008, "ctx": "unin]]"}, {"i": 6, "idx": 52366, "n0": 148, "n1": 39, "p": 861, "wt": 9441, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 33549, "n0": 23, "n1": 1, "p": 246, "wt": 14229, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[8192, 8906, 10445, 16959], [8192, 9464, 10969, 11985], [8192, 9505, 9142, 9007], [8192, 8787, 8805, 8575], [8192, 8531, 8054, 8796], [8192, 7672, 9008, 8889], [8192, 8913, 8822, 9441], [8192, 8821, 9507, 14229]], "st": [-1388, -1374, -550, -472, -201, 244, -338, -704], "dot": -61636908, "wabs": 87258, "d": -706, "apm1": [0, 92, 108, 162, 293, 429, 630, 840, 871, 980, 1181, 1364, 1512, 1638, 1792, 1920, 2048, 2142, 2268, 2394, 2520, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 90, 104, 198, 457, 413, 366, 537, 562, 704, 905, 1175, 1300, 1288, 1538, 1862, 2004, 1958, 2137, 2401, 2667, 2883, 2954, 3081, 3239, 3371, 3528, 3673, 3715, 3818, 3937, 4002, 4096]}], "dist": [1208, 511, 470, 491, 489, 429, 374, 346, 954, 782, 30834, 1442, 1656, 900, 798, 1139, 198, 225, 107, 274, 164, 349, 356, 287, 105, 148, 68, 68, 153, 68, 50, 80, 304473, 2096, 1027, 1007, 1006, 1552, 32180, 34660, 3291, 5256, 2263, 567, 138607, 8780, 86783, 13348, 718, 629, 615, 948, 587, 425, 290, 173, 1278, 1361, 852, 893, 2758, 1672, 1782, 958, 354, 1118, 583, 413, 318, 757, 282, 506, 161, 449, 219, 267, 480, 435, 390, 135, 933, 1216, 886, 1456, 632, 731, 1006, 828, 740, 785, 3410, 6525, 4937, 227512, 3440, 1013, 176, 2953, 629, 721, 320, 575, 1721, 1367, 1257, 3510, 343, 144, 1263, 1978, 677, 2391, 2973, 1754, 6037, 23508, 3709, 2163, 1079, 1122, 670, 781, 1587, 2046, 3043, 9483, 1190, 1517, 52, 37, 43, 50, 47, 43, 60, 48, 22, 30, 41, 64, 62, 47, 34, 31, 13, 11, 23, 14, 19, 24, 8, 30, 33, 24, 43, 32, 18, 15, 13, 19, 38, 54, 54, 28, 72, 50, 66, 35, 83, 124, 69, 43, 81, 57, 30, 44, 24, 34, 69, 49, 20, 13, 17, 18, 46, 22, 32, 22, 34, 39, 22, 34, 44, 34, 41, 56, 86, 68, 27, 40, 62, 37, 27, 45, 28, 31, 44, 44, 41, 43, 35, 28, 34, 29, 36, 29, 28, 18, 14, 13, 28, 26, 20, 37, 24, 26, 15, 18, 20, 25, 17, 14, 65, 67, 73, 87, 52, 64, 48, 40, 17, 18, 29, 20, 13, 13, 25, 31, 33, 18, 13, 11, 15, 18, 21, 16]}, "GA": {"pos": 60000, "byte": 44, "bits": [{"bit": 0, "target": 0, "c0": 1, "pmix": 20, "r1": 20, "r2": 20, "rows": [{"i": 0, "idx": 22963, "n0": 239, "n1": 0, "p": 9, "wt": 262144, "ctx": "]"}, {"i": 1, "idx": 17780, "n0": 229, "n1": 0, "p": 9, "wt": 213207, "ctx": "]]"}, {"i": 2, "idx": 65126, "n0": 97, "n1": 13, "p": 498, "wt": 108016, "ctx": "n]]"}, {"i": 3, "idx": 54452, "n0": 19, "n1": 0, "p": 102, "wt": 58955, "ctx": "in]]"}, {"i": 4, "idx": 31567, "n0": 9, "n1": 3, "p": 1103, "wt": 33697, "ctx": "nin]]"}, {"i": 5, "idx": 47361, "n0": 11, "n1": 4, "p": 1152, "wt": 21189, "ctx": "unin]]"}, {"i": 6, "idx": 23438, "n0": 163, "n1": 0, "p": 12, "wt": 157662, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 60430, "n0": 221, "n1": 0, "p": 9, "wt": 262144, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[262144, 8192, 8192, 8192], [213207, 8192, 8192, 8192], [108016, 8192, 8192, 8192], [58955, 8192, 8192, 8192], [33697, 8192, 8192, 8192], [21189, 8192, 8192, 8192], [157662, 8192, 8192, 8192], [262144, 8192, 8192, 8192]], "st": [-1566, -1566, -506, -938, -255, -240, -1492, -1566], "dot": -1513782855, "wabs": 1117014, "d": -1355, "apm1": [0, 0, 80, 354, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 0, 0, 0, 35, 108, 328, 512, 777, 918, 1071, 1300, 1512, 1664, 1792, 1920, 2048, 2176, 2304, 2458, 2584, 2710, 2836, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096]}, {"bit": 1, "target": 0, "c0": 2, "pmix": 1388, "r1": 1388, "r2": 1388, "rows": [{"i": 0, "idx": 22707, "n0": 130, "n1": 130, "p": 2048, "wt": 262143, "ctx": "]"}, {"i": 1, "idx": 18036, "n0": 196, "n1": 9, "p": 189, "wt": 262144, "ctx": "]]"}, {"i": 2, "idx": 358, "n0": 106, "n1": 10, "p": 368, "wt": 262144, "ctx": "n]]"}, {"i": 3, "idx": 54708, "n0": 18, "n1": 11, "p": 1570, "wt": 262144, "ctx": "in]]"}, {"i": 4, "idx": 31311, "n0": 6, "n1": 5, "p": 1877, "wt": 215879, "ctx": "nin]]"}, {"i": 5, "idx": 47617, "n0": 7, "n1": 3, "p": 1303, "wt": 140998, "ctx": "unin]]"}, {"i": 6, "idx": 22670, "n0": 90, "n1": 197, "p": 2809, "wt": 262144, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 61198, "n0": 68, "n1": 130, "p": 2686, "wt": 262144, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[262143, 8192, 8192, 8192], [262144, 8192, 8192, 8192], [262144, 8192, 8192, 8192], [262144, 8192, 8192, 8192], [215879, 8192, 8192, 8192], [140998, 8192, 8192, 8192], [262144, 8192, 8192, 8192], [262144, 8192, 8192, 8192]], "st": [0, -775, -592, -121, -42, -195, 199, 164], "dot": -331473528, "wabs": 1929740, "d": -171, "apm1": [0, 128, 256, 384, 504, 475, 415, 380, 310, 250, 209, 332, 695, 963, 1031, 954, 1385, 1901, 2542, 2825, 3129, 3506, 3687, 3659, 3725, 3765, 3748, 3668, 3599, 3712, 3840, 3968, 4096], "apm2": [0, 0, 22, 53, 78, 45, 119, 237, 175, 200, 441, 554, 693, 1119, 1305, 1332, 1569, 1685, 1924, 2268, 2265, 2448, 3031, 3426, 3631, 3867, 3765, 3821, 4031, 3986, 3971, 4021, 4033]}, {"bit": 2, "target": 1, "c0": 4, "pmix": 3816, "r1": 3816, "r2": 3816, "rows": [{"i": 0, "idx": 24243, "n0": 19, "n1": 205, "p": 3741, "wt": 132577, "ctx": "]"}, {"i": 1, "idx": 18548, "n0": 16, "n1": 164, "p": 3723, "wt": 77619, "ctx": "]]"}, {"i": 2, "idx": 870, "n0": 5, "n1": 93, "p": 3868, "wt": 41324, "ctx": "n]]"}, {"i": 3, "idx": 53172, "n0": 3, "n1": 32, "p": 3698, "wt": 26615, "ctx": "in]]"}, {"i": 4, "idx": 30799, "n0": 12, "n1": 11, "p": 1963, "wt": 19992, "ctx": "nin]]"}, {"i": 5, "idx": 48129, "n0": 2, "n1": 8, "p": 3165, "wt": 16394, "ctx": "unin]]"}, {"i": 6, "idx": 24206, "n0": 24, "n1": 135, "p": 3469, "wt": 38902, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 61710, "n0": 3, "n1": 216, "p": 4031, "wt": 114562, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[132577, 8192, 8192, 8192], [77619, 8192, 8192, 8192], [41324, 8192, 8192, 8192], [26615, 8192, 8192, 8192], [19992, 8192, 8192, 8192], [16394, 8192, 8192, 8192], [38902, 8192, 8192, 8192], [114562, 8192, 8192, 8192]], "st": [602, 588, 724, 570, -21, 313, 437, 1056], "dot": 313229588, "wabs": 467985, "d": 669, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2520, 2583, 2820, 3077, 3148, 3307, 3387, 3342, 3689, 3756, 3525, 3653, 4096], "apm2": [0, 118, 212, 213, 297, 432, 467, 557, 716, 902, 1169, 1245, 1276, 1332, 1532, 1871, 1819, 1861, 2043, 2559, 2829, 2816, 2970, 3309, 3466, 3598, 3766, 3757, 3756, 3769, 3735, 4003, 4033]}, {"bit": 3, "target": 0, "c0": 9, "pmix": 109, "r1": 109, "r2": 109, "rows": [{"i": 0, "idx": 25012, "n0": 200, "n1": 1, "p": 30, "wt": 142069, "ctx": "]"}, {"i": 1, "idx": 15732, "n0": 160, "n1": 1, "p": 38, "wt": 145693, "ctx": "]]"}, {"i": 2, "idx": 1638, "n0": 83, "n1": 0, "p": 24, "wt": 97794, "ctx": "n]]"}, {"i": 3, "idx": 52404, "n0": 14, "n1": 1, "p": 384, "wt": 59897, "ctx": "in]]"}, {"i": 4, "idx": 33615, "n0": 17, "n1": 7, "p": 1229, "wt": 46657, "ctx": "nin]]"}, {"i": 5, "idx": 45313, "n0": 5, "n1": 2, "p": 1280, "wt": 40358, "ctx": "unin]]"}, {"i": 6, "idx": 21390, "n0": 145, "n1": 22, "p": 549, "wt": 84752, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 62478, "n0": 210, "n1": 6, "p": 123, "wt": 158706, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[142069, 8192, 8192, 8192], [145693, 8192, 8192, 8192], [97794, 8192, 8192, 8192], [59897, 8192, 8192, 8192], [46657, 8192, 8192, 8192], [40358, 8192, 8192, 8192], [84752, 8192, 8192, 8192], [158706, 8192, 8192, 8192]], "st": [-1256, -1195, -1314, -580, -216, -201, -477, -889], "dot": -715489583, "wabs": 775926, "d": -922, "apm1": [0, 0, 0, 54, 175, 285, 475, 692, 786, 888, 1020, 1124, 1373, 1488, 1628, 1801, 1981, 2228, 2332, 2394, 2520, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 23, 81, 110, 55, 180, 214, 197, 216, 413, 868, 1078, 1193, 1367, 1537, 1732, 2042, 2271, 2217, 2469, 2810, 3086, 3300, 3490, 3668, 3730, 3800, 3923, 4033, 4033, 4033, 4033, 4096]}, {"bit": 4, "target": 1, "c0": 18, "pmix": 1719, "r1": 1719, "r2": 1719, "rows": [{"i": 0, "idx": 26804, "n0": 145, "n1": 101, "p": 1683, "wt": 86019, "ctx": "]"}, {"i": 1, "idx": 13939, "n0": 239, "n1": 177, "p": 1744, "wt": 86549, "ctx": "]]"}, {"i": 2, "idx": 61798, "n0": 53, "n1": 39, "p": 1740, "wt": 69365, "ctx": "n]]"}, {"i": 3, "idx": 50612, "n0": 7, "n1": 8, "p": 2176, "wt": 44290, "ctx": "in]]"}, {"i": 4, "idx": 35407, "n0": 4, "n1": 4, "p": 2048, "wt": 25103, "ctx": "nin]]"}, {"i": 5, "idx": 51713, "n0": 3, "n1": 30, "p": 3674, "wt": 24985, "ctx": "unin]]"}, {"i": 6, "idx": 18574, "n0": 172, "n1": 76, "p": 1258, "wt": 59936, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 65294, "n0": 161, "n1": 49, "p": 961, "wt": 74041, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[86019, 8192, 8192, 8192], [86549, 8192, 8192, 8192], [69365, 8192, 8192, 8192], [44290, 8192, 8192, 8192], [25103, 8192, 8192, 8192], [24985, 8192, 8192, 8192], [59936, 8192, 8192, 8192], [74041, 8192, 8192, 8192]], "st": [-92, -76, -77, 32, 0, 553, -208, -302], "dot": -39425662, "wabs": 470288, "d": -83, "apm1": [0, 128, 256, 442, 568, 630, 794, 894, 1194, 1442, 1591, 1904, 1861, 1572, 1630, 1848, 1897, 2062, 2285, 2382, 2480, 2646, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 0, 15, 106, 122, 174, 368, 543, 670, 1025, 1367, 1593, 1792, 1791, 1845, 1954, 2218, 2710, 2829, 2678, 2914, 2928, 2968, 3310, 3457, 3578, 3615, 3828, 3963, 3974, 3971, 3980, 4096]}, {"bit": 5, "target": 1, "c0": 37, "pmix": 3907, "r1": 3907, "r2": 3907, "rows": [{"i": 0, "idx": 32180, "n0": 9, "n1": 174, "p": 3885, "wt": 38668, "ctx": "]"}, {"i": 1, "idx": 26996, "n0": 9, "n1": 171, "p": 3881, "wt": 22780, "ctx": "]]"}, {"i": 2, "idx": 8806, "n0": 3, "n1": 35, "p": 3728, "wt": 16859, "ctx": "n]]"}, {"i": 3, "idx": 45236, "n0": 0, "n1": 8, "p": 3868, "wt": 10000, "ctx": "in]]"}, {"i": 4, "idx": 38735, "n0": 2, "n1": 18, "p": 3608, "wt": 9898, "ctx": "nin]]"}, {"i": 5, "idx": 40193, "n0": 0, "n1": 8, "p": 3868, "wt": 8221, "ctx": "unin]]"}, {"i": 6, "idx": 32654, "n0": 77, "n1": 251, "p": 3131, "wt": 12248, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 53262, "n0": 0, "n1": 49, "p": 4055, "wt": 36552, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[38668, 8192, 8192, 8192], [22780, 8192, 8192, 8192], [16859, 8192, 8192, 8192], [10000, 8192, 8192, 8192], [9898, 8192, 8192, 8192], [8221, 8192, 8192, 8192], [12248, 8192, 8192, 8192], [36552, 8192, 8192, 8192]], "st": [745, 740, 592, 724, 512, 724, 301, 1176], "dot": 120576968, "wabs": 155226, "d": 776, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2836, 2979, 3118, 3278, 3501, 3656, 3851, 3847, 3737, 3828, 4096], "apm2": [0, 126, 236, 354, 488, 600, 720, 787, 942, 1087, 1107, 1259, 1441, 1573, 1669, 1891, 2066, 2255, 2523, 2504, 2524, 2903, 3147, 3475, 3535, 3640, 3751, 3776, 3969, 3937, 3834, 3889, 4033]}, {"bit": 6, "target": 0, "c0": 75, "pmix": 1657, "r1": 1657, "r2": 1657, "rows": [{"i": 0, "idx": 40884, "n0": 110, "n1": 64, "p": 1510, "wt": 14961, "ctx": "]"}, {"i": 1, "idx": 65395, "n0": 107, "n1": 69, "p": 1608, "wt": 13058, "ctx": "]]"}, {"i": 2, "idx": 18535, "n0": 26, "n1": 10, "p": 1162, "wt": 10988, "ctx": "n]]"}, {"i": 3, "idx": 3764, "n0": 15, "n1": 1, "p": 361, "wt": 10565, "ctx": "in]]"}, {"i": 4, "idx": 49487, "n0": 3, "n1": 12, "p": 3200, "wt": 7901, "ctx": "nin]]"}, {"i": 5, "idx": 62209, "n0": 4, "n1": 3, "p": 1792, "wt": 8290, "ctx": "unin]]"}, {"i": 6, "idx": 4493, "n0": 126, "n1": 197, "p": 2497, "wt": 11503, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 13838, "n0": 24, "n1": 25, "p": 2089, "wt": 12805, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[14961, 8192, 8192, 8192], [13058, 8192, 8192, 8192], [10988, 8192, 8192, 8192], [10565, 8192, 8192, 8192], [7901, 8192, 8192, 8192], [8290, 8192, 8192, 8192], [11503, 8192, 8192, 8192], [12805, 8192, 8192, 8192]], "st": [-137, -111, -237, -598, 325, -64, 114, 10], "dot": -8944464, "wabs": 90071, "d": -99, "apm1": [0, 128, 256, 384, 512, 640, 768, 896, 1024, 1180, 1410, 1410, 1362, 1517, 1654, 1797, 1744, 1688, 1852, 2195, 2423, 2546, 2768, 2888, 3008, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 86, 122, 221, 318, 478, 540, 685, 918, 1071, 1371, 1487, 1539, 1725, 1783, 1754, 1791, 2169, 2457, 2322, 2358, 2457, 2517, 2912, 3041, 3088, 3517, 3785, 3865, 3913, 4033, 4033, 4096]}, {"bit": 7, "target": 0, "c0": 150, "pmix": 224, "r1": 224, "r2": 224, "rows": [{"i": 0, "idx": 60595, "n0": 110, "n1": 0, "p": 18, "wt": 19510, "ctx": "]"}, {"i": 1, "idx": 47732, "n0": 106, "n1": 0, "p": 19, "wt": 15642, "ctx": "]]"}, {"i": 2, "idx": 30055, "n0": 64, "n1": 7, "p": 427, "wt": 11160, "ctx": "n]]"}, {"i": 3, "idx": 16821, "n0": 9, "n1": 1, "p": 559, "wt": 9750, "ctx": "in]]"}, {"i": 4, "idx": 1614, "n0": 5, "n1": 2, "p": 1280, "wt": 9062, "ctx": "nin]]"}, {"i": 5, "idx": 19970, "n0": 2, "n1": 6, "p": 2958, "wt": 9247, "ctx": "unin]]"}, {"i": 6, "idx": 52366, "n0": 148, "n1": 39, "p": 861, "wt": 10700, "ctx": "(no word: prev byte not a letter)"}, {"i": 7, "idx": 33549, "n0": 23, "n1": 1, "p": 246, "wt": 15939, "ctx": "4B@pos-4506 -> 0x5d"}], "wg": [[19510, 8192, 8192, 8192], [15642, 8192, 8192, 8192], [11160, 8192, 8192, 8192], [9750, 8192, 8192, 8192], [9062, 8192, 8192, 8192], [9247, 8192, 8192, 8192], [10700, 8192, 8192, 8192], [15939, 8192, 8192, 8192]], "st": [-1388, -1374, -550, -472, -201, 244, -338, -704], "dot": -73714838, "wabs": 101010, "d": -729, "apm1": [0, 84, 100, 165, 293, 451, 674, 826, 871, 996, 1181, 1364, 1512, 1638, 1792, 1920, 2048, 2142, 2268, 2394, 2520, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], "apm2": [0, 82, 96, 207, 461, 453, 366, 480, 600, 831, 900, 1085, 1273, 1257, 1510, 1825, 2051, 1988, 2175, 2477, 2640, 2864, 2958, 3049, 3281, 3393, 3519, 3661, 3715, 3826, 3941, 4002, 4096]}], "dist": [1218, 515, 474, 495, 493, 433, 377, 349, 1040, 852, 31617, 1563, 1695, 922, 817, 1166, 230, 261, 124, 318, 190, 404, 413, 333, 122, 172, 79, 79, 177, 79, 58, 93, 291746, 2008, 1019, 1003, 1001, 1544, 32048, 32680, 3507, 5648, 2369, 592, 140969, 8155, 88376, 12936, 628, 570, 584, 895, 564, 413, 281, 168, 1370, 1464, 1126, 1152, 3091, 1853, 1839, 1102, 651, 1832, 996, 698, 549, 1283, 499, 873, 257, 722, 372, 452, 799, 739, 664, 234, 1171, 1557, 1112, 1791, 796, 928, 1255, 1029, 1103, 1169, 4134, 6086, 4800, 218597, 3332, 1005, 285, 3154, 763, 882, 482, 947, 1451, 1125, 1406, 3976, 447, 219, 1327, 1878, 640, 1597, 3690, 2265, 7211, 24481, 3433, 2792, 2152, 2194, 773, 919, 1922, 2658, 3387, 10684, 1312, 1659, 58, 41, 48, 56, 52, 47, 67, 53, 24, 33, 46, 71, 69, 52, 38, 34, 14, 12, 25, 16, 22, 27, 9, 33, 36, 27, 48, 35, 20, 16, 14, 21, 42, 60, 60, 31, 80, 56, 73, 39, 91, 136, 76, 47, 89, 63, 33, 49, 26, 38, 77, 55, 22, 15, 19, 20, 51, 24, 36, 25, 38, 44, 25, 38, 48, 37, 45, 62, 93, 74, 29, 44, 70, 41, 30, 50, 31, 35, 49, 49, 45, 48, 39, 31, 37, 32, 39, 33, 31, 20, 15, 15, 31, 29, 22, 42, 26, 29, 17, 21, 22, 28, 18, 15, 73, 74, 81, 97, 58, 71, 53, 44, 19, 20, 32, 22, 14, 15, 28, 35, 37, 20, 14, 12, 16, 20, 23, 18]}}, "bits_cost": {"base": 2.411, "G": 2.318, "A": 2.919, "GA": 2.895}, "provenance": {"corpus": "data/enwik8", "command": "gcc -O2 bench/q3.c -lm && ./q3 -f data/enwik8 -n 60001 -k 8 -t 19 -w -m -D 60000 [-G] [-A] -O <file>", "families": "K=8 = 6 \u4e2a n-gram \u9636 + \u8bcd\u65cf(2,6) + \u5339\u914d\u65cf(2,7)\uff1bB=16\uff0c\u6bcf\u8868 2^16 \u6876", "bits_cost": "-log2(dist[byte] / 2^20)", "built": "2026-12-07 16:52"}};
+const V = S.variants, B = S.variants.base;
+const $ = id => document.getElementById(id);
+const pct = x => (x*100).toFixed(1)+'%';
+let curBit = 1, gateOn = true, apmOn = true;
+
+$('posLab').textContent = S.pos; $('posLab2').textContent = S.pos;
+$('theByte').textContent = JSON.stringify(String.fromCharCode(S.byte)).slice(1,-1) === ' ' ? '空格' : String.fromCharCode(S.byte);
+$('pByte').textContent = pct(B.dist[B.byte]/1048576);
+$('costByte').textContent = S.bits_cost.base.toFixed(2);
+
+function curVariant(){
+  if (gateOn && apmOn) return V.base;
+  if (!gateOn && apmOn) return V.gate_off;
+  if (gateOn && !apmOn) return V.apm_off;
+  return V.both_off;
+}
+function renderBits(){
+  const v = curVariant();
+  let h = '';
+  v.bits.forEach((b, i) => {
+    const p1 = b.r2/4096, t = b.target;
+    const cost = -Math.log2(t ? p1 : 1-p1);
+    h += `<div class="bitrow${i===curBit?' sel':''}" data-i="${i}">
+      <span>bit ${7-i}</span><span>真实 ${t}</span>
+      <span class="bar"><i style="width:${(p1*100).toFixed(1)}%"></i></span>
+      <span class="mono">p1=${p1.toFixed(3)} · ${cost.toFixed(2)}b</span></div>`;
+  });
+  $('bits').innerHTML = h;
+  document.querySelectorAll('.bitrow').forEach(el => el.onclick = () => { curBit = +el.dataset.i; renderBits(); });
+  const b = v.bits[curBit];
+  $('bitLab').textContent = 'bit ' + (7-curBit);
+  let t = '';
+  b.rows.forEach((r, i) => {
+    t += `<tr><td>${['阶1','阶2','阶3','阶4','阶5','阶6','词族','匹配族'][i]}</td>
+      <td class="n">${r.idx.toString(16)}</td><td class="n">${r.n0} / ${r.n1}</td>
+      <td class="n">${(r.p/4096).toFixed(3)}</td><td class="n">${r.wt}</td></tr>`;
+  });
+  $('rows').innerHTML = t;
+}
+function renderToggles(){
+  const v = curVariant();
+  const cost = v.bits.reduce((s,b)=>s - Math.log2(b.target ? b.r2/4096 : 1-b.r2/4096), 0);
+  $('gateCost').textContent = cost.toFixed(2);
+  $('gateP').textContent = pct(v.dist[v.byte]/1048576);
+  $('apmCost').textContent = cost.toFixed(2);
+  $('apmP').textContent = pct(v.dist[v.byte]/1048576);
+  $('gateBtn').textContent = '门控：' + (gateOn ? '开' : '关');
+  $('apmBtn').textContent = 'APM：' + (apmOn ? '开' : '关');
+  $('gateBtn').className = gateOn ? 'on' : '';
+  $('apmBtn').className = apmOn ? 'on' : '';
+  const g = V.gate_off.bits.reduce((s,b)=>s - Math.log2(b.target ? b.r2/4096 : 1-b.r2/4096), 0);
+  const a = V.apm_off.bits.reduce((s,b)=>s - Math.log2(b.target ? b.r2/4096 : 1-b.r2/4096), 0);
+  $('gateNote').textContent = `同一个位置：门控开 ${S.bits_cost.base.toFixed(2)} bit，关 ${g.toFixed(2)} bit（单点噪声很大，不能当结论）；语料级 100 MB：门控省 0.112 bpb。`;
+{
+  const wg = S.variants.base.bits[1].wg[0].map(v => (v/262144).toFixed(2));
+  $('gateCurve').innerHTML = `学出来的四档权重（阶1，这一位）：档0 <b>${wg[0]}</b> → 档1 <b>${wg[1]}</b> → 档2 <b>${wg[2]}</b> → 档3 <b>${wg[3]}</b>。单调递增不是巧合——训练把“证据越多越可信”学成了四组数。<span class="tag live">LIVE</span>`;
+}
+}
+function renderBars(){
+  const d = B.dist;
+  let h = '';
+  for (let c=0;c<256;c++){
+    const v = d[c]/1048576;
+    h += `<div class="${c===B.byte?'hit':''}" style="height:${Math.max(1,Math.round(Math.sqrt(v)*100))}%" title="${c}: ${pct(v)}"></div>`;
+  }
+  $('bars').innerHTML = h;
+}
+$('gateBtn').onclick = () => { gateOn = !gateOn; renderToggles(); renderBits(); };
+$('apmBtn').onclick = () => { apmOn = !apmOn; renderToggles(); renderBits(); };
+renderBits(); renderToggles(); renderBars();
+</script></body></html>

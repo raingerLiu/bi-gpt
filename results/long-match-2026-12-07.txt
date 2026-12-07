@@ -1,0 +1,12 @@
+# Long-match, 2 fixed slices, W25 + decay | 2026-12-07T18:03:01+08:00 | quality only
+0a7700c3539dcef27c7f5a155aa63c6c75882880ccab8d7db1f5ad63b858457c  bench/q3.c
+61a6ad8a9ca762e8ce5469d9c62fb3ce9d1d0232d9a19fbe086839bdb2664f25  bench/long_match.h
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-next
+$ tmp/q3-next -f data/enwik9 -n 10000000 -k 8 -t 30 -w -m --state-counts --credit-apm -l 13
+K=8    B=27 总表项=2^30  10000000 字节  bpb=1.8449  23.9 s  0.42 MB/s  state=decay  mix=single  credit=apm  long_match=0
+$ tmp/q3-next -f data/enwik9 -n 10000000 -k 8 -t 30 -w -m --state-counts --credit-apm -l 13 --long-match
+K=8    B=27 总表项=2^30  10000000 字节  bpb=1.8974  23.2 s  0.43 MB/s  state=decay  mix=single  credit=apm  long_match=1
+$ tmp/q3-next -f /home/dsh/bi-gpt/tmp/long-match.0UDWMK/interior -n 10000000 -k 8 -t 30 -w -m --state-counts --credit-apm -l 13
+K=8    B=27 总表项=2^30  10000000 字节  bpb=0.7615  18.8 s  0.53 MB/s  state=decay  mix=single  credit=apm  long_match=0
+$ tmp/q3-next -f /home/dsh/bi-gpt/tmp/long-match.0UDWMK/interior -n 10000000 -k 8 -t 30 -w -m --state-counts --credit-apm -l 13 --long-match
+K=8    B=27 总表项=2^30  10000000 字节  bpb=0.7350  20.0 s  0.50 MB/s  state=decay  mix=single  credit=apm  long_match=1

@@ -1,0 +1,64 @@
+# W25 L1 direction only | 2026-12-07T17:55:04+08:00 | 1 MB quality screen, no timing claim
+bdfd2fc7c0ccb0f54cdc3059a486da29ffc277e296d88064d24e4a5d9e7672f8  bench/q3.c
+48ad4d2627dbe1ad3702ddab34f8b382ce9e513e34b832a3a26f6da3a08f40dc  bench/credit.h
+89d37ca55e020bd8432722f5c8c57de0de0b66a0b54a2e42d4f814153502f4f8  tmp/q3-w25
+
+$ tmp/q3-w25 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0631  1.8 s  0.57 MB/s  state=count16  mix=single  credit=legacy
+
+$ tmp/q3-w25 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --credit-l1
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0464  2.0 s  0.49 MB/s  state=count16  mix=single  credit=l1
+
+$ tmp/q3-w25 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m -A
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.2521  1.7 s  0.57 MB/s  state=count16  mix=single  credit=legacy
+
+$ tmp/q3-w25 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m -A --credit-l1
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.1527  1.9 s  0.54 MB/s  state=count16  mix=single  credit=l1
+
+$ tmp/q3-w25 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --state-counts
+K=8    B=24 总表项=2^27   1000000 字节  bpb=1.9820  1.8 s  0.56 MB/s  state=decay  mix=single  credit=legacy
+
+$ tmp/q3-w25 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --state-counts --credit-l1
+K=8    B=24 总表项=2^27   1000000 字节  bpb=1.9855  1.9 s  0.54 MB/s  state=decay  mix=single  credit=l1
+
+$ tmp/q3-w25 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --state-counts -A
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0806  1.7 s  0.59 MB/s  state=decay  mix=single  credit=legacy
+
+$ tmp/q3-w25 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --state-counts -A --credit-l1
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0359  1.7 s  0.58 MB/s  state=decay  mix=single  credit=l1
+
+# W25 APM-chain | 2026-12-07T17:57:18+08:00 | 1 MB screen, no timing claim
+5ed9f67f350f900de8f73797c59a1e51550ff805e5e12438224e6fa51a2032ac  bench/q3.c
+01e3a11ad0488ea72c0fe880c14c716a45e820cb48c7ef41e99525a83a47b7ee  bench/credit.h
+ff69a064000aba12cf3cce96da2f995f3cb209c944aa3a44bb14c45f2deb75f9  tmp/q3-w25-apm
+
+$ tmp/q3-w25-apm -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --credit-apm -l 13
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0154  1.9 s  0.52 MB/s  state=count16  mix=single  credit=apm
+
+$ tmp/q3-w25-apm -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --credit-apm -l 14
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0200  1.9 s  0.54 MB/s  state=count16  mix=single  credit=apm
+
+$ tmp/q3-w25-apm -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --credit-apm -l 15
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0253  1.9 s  0.53 MB/s  state=count16  mix=single  credit=apm
+
+$ tmp/q3-w25-apm -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --credit-apm -l 13 --state-counts
+K=8    B=24 总表项=2^27   1000000 字节  bpb=1.9546  1.7 s  0.58 MB/s  state=decay  mix=single  credit=apm
+
+$ tmp/q3-w25-apm -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --credit-apm -l 14 --state-counts
+K=8    B=24 总表项=2^27   1000000 字节  bpb=1.9574  1.9 s  0.53 MB/s  state=decay  mix=single  credit=apm
+
+$ tmp/q3-w25-apm -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --credit-apm -l 15 --state-counts
+K=8    B=24 总表项=2^27   1000000 字节  bpb=1.9619  1.7 s  0.59 MB/s  state=decay  mix=single  credit=apm
+
+# W25 APM-chain | 2026-12-07T17:57:47+08:00 | 10 MB fixed B27, quality only
+
+$ tmp/q3-w25-apm -f data/enwik8 -n 10000000 -k 8 -t 30 -w -m --credit-apm -l 13
+K=8    B=27 总表项=2^30  10000000 字节  bpb=1.8880  24.3 s  0.41 MB/s  state=count16  mix=single  credit=apm
+
+$ tmp/q3-w25-apm -f data/enwik8 -n 10000000 -k 8 -t 30 -w -m --credit-apm -l 13 --state-counts
+K=8    B=27 总表项=2^30  10000000 字节  bpb=1.8449  21.7 s  0.46 MB/s  state=decay  mix=single  credit=apm
+
+# W25 APM-chain | 2026-12-07T17:58:56+08:00 | 100 MB B27, quality only
+$ tmp/q3-w25-apm -f data/enwik8 -n 100000000 -k 8 -t 30 -w -m --state-counts --credit-apm -l 13
+K=8    B=27 总表项=2^30  100000000 字节  bpb=1.7660  202.9 s  0.49 MB/s  state=decay  mix=single  credit=apm
+wall_s=202.99 maxrss_kib=1047948

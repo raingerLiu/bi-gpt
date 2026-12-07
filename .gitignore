@@ -1,0 +1,15 @@
+# Local corpora, benchmark outputs and build products
+/data/
+/tmp/
+/build/
+*.bgq
+*.o
+*.out
+*.exe
+
+# Python caches and local environment files
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*

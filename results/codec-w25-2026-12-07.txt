@@ -1,0 +1,18 @@
+# W25 final-loss, enwik8, CPU 2, complete BGQ1
+source for tmp/q3-next (pre-prefetch)
+0a7700c3539dcef27c7f5a155aa63c6c75882880ccab8d7db1f5ad63b858457c  tmp/q3-before-prefetch.c
+01e3a11ad0488ea72c0fe880c14c716a45e820cb48c7ef41e99525a83a47b7ee  bench/credit.h
+253dbcbd63381f9df84448cea639cc08f226d60a29be9f62bc069aaa49325734  bench/codec_frame.h
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-next
+time=2026-12-07T18:09:06+08:00 cpu=2
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-next
+2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8  data/enwik8
+$ tmp/q3-next -f data/enwik8 -k 8 -t 30 -w -m --state-counts --credit-apm -l 13 --encode /home/dsh/bi-gpt/tmp/w25-real.VQLbGl/run/archive.bgq
+encode input_bytes=100000000 archive_bytes=22075798 actual_bpb=1.766064 wall_s=207.2365 MB/s=0.4825
+wall_s=207.27 maxrss_kib=1047720
+$ tmp/q3-next -f /home/dsh/bi-gpt/tmp/w25-real.VQLbGl/run/archive.bgq --decode /home/dsh/bi-gpt/tmp/w25-real.VQLbGl/run/decoded
+decode input_bytes=100000000 archive_bytes=22075798 actual_bpb=1.766064 wall_s=222.6346 MB/s=0.4492
+wall_s=222.67 maxrss_kib=1047712
+source_bytes=100000000 archive_bytes=22075798 cmp=PASS
+archive_bpb=1.766063840
+60d9a737dda8bf7c5a785a14ecc98801fc9a7099ff00668f7b94a1b1be7f6464  /home/dsh/bi-gpt/tmp/w25-real.VQLbGl/run/archive.bgq

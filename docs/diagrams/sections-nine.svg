@@ -1,0 +1,688 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="2060" viewBox="0 0 1560 2060">
+<rect width="1560" height="2060" fill="#fbfbf9"/>
+<text x="40.0" y="44.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="24" fill="#1d1d1d" text-anchor="start" font-weight="bold">九层剖面：一个字节从进来到出去，每一层在算什么</text>
+<text x="40.0" y="70.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#666" text-anchor="start" font-weight="normal">enwik8 位置 60000，预测第 60000 个字节；下面每一层都取同一时刻的真实数值（C 版快照）</text>
+<rect x="30.0" y="92.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="118.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">01</text>
+<text x="84.0" y="118.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">输入层：字节与位</text>
+<text x="84.0" y="138.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">它只看见字节；一个字节被拆成 8 次二选一</text>
+<rect x="90.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="110.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">h</text>
+<rect x="136.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="156.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">a</text>
+<rect x="182.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="202.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">i</text>
+<rect x="228.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="248.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">l</text>
+<rect x="274.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="294.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal"> </text>
+<rect x="320.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="340.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">B</text>
+<rect x="366.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="386.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">a</text>
+<rect x="412.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="432.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">k</text>
+<rect x="458.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="478.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">u</text>
+<rect x="504.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="524.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">n</text>
+<rect x="550.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="570.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">i</text>
+<rect x="596.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="616.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">n</text>
+<rect x="642.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#eef3f8" stroke="#c8d4e0" stroke-width="0" opacity="1"/>
+<text x="662.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#555" text-anchor="middle" font-weight="normal">]</text>
+<rect x="688.0" y="158.0" width="40.0" height="40.0" rx="6" fill="#ffffff" stroke="#35618f" stroke-width="0" opacity="1"/>
+<text x="708.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#35618f" text-anchor="middle" font-weight="normal">]</text>
+<text x="742.0" y="184.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#8f4a4a" text-anchor="start" font-weight="normal">→ 预测 ','（0x2c）</text>
+<rect x="90.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="110.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b7=0</text>
+<rect x="136.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="156.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b6=0</text>
+<rect x="182.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="202.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b5=1</text>
+<rect x="228.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="248.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b4=0</text>
+<rect x="274.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="294.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b3=1</text>
+<rect x="320.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="340.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b2=1</text>
+<rect x="366.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="386.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b1=0</text>
+<rect x="412.0" y="220.0" width="40.0" height="34.0" rx="6" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="0" opacity="1"/>
+<text x="432.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="normal">b0=0</text>
+<text x="468.0" y="242.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">MSB 先，每确定一位就把 c0 追加一位</text>
+<rect x="30.0" y="308.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="334.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">02</text>
+<text x="84.0" y="334.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">上下文层：8 种“看法”</text>
+<text x="84.0" y="354.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">同一段文字，8 张表各取一部分；它们看到的东西不一样</text>
+<rect x="90.0" y="372.0" width="10.0" height="10.0" rx="6" fill="#9ecbff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="382.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶1</text>
+<text x="160.0" y="382.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">']'</text>
+<text x="330.0" y="382.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 58b3</text>
+<rect x="90.0" y="388.5" width="10.0" height="10.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="398.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶2</text>
+<text x="160.0" y="398.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">']]'</text>
+<text x="330.0" y="398.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 4674</text>
+<rect x="90.0" y="405.0" width="10.0" height="10.0" rx="6" fill="#63a8e8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="415.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶3</text>
+<text x="160.0" y="415.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">'n]]'</text>
+<text x="330.0" y="415.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 0166</text>
+<rect x="90.0" y="421.5" width="10.0" height="10.0" rx="6" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="431.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶4</text>
+<text x="160.0" y="431.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">'in]]'</text>
+<text x="330.0" y="431.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 d5b4</text>
+<rect x="90.0" y="438.0" width="10.0" height="10.0" rx="6" fill="#3f76b8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="448.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶5</text>
+<text x="160.0" y="448.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">'nin]]'</text>
+<text x="330.0" y="448.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 7a4f</text>
+<rect x="90.0" y="454.5" width="10.0" height="10.0" rx="6" fill="#2c5277" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="464.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">阶6</text>
+<text x="160.0" y="464.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">'unin]]'</text>
+<text x="330.0" y="464.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 ba01</text>
+<rect x="90.0" y="471.0" width="10.0" height="10.0" rx="6" fill="#c792ea" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="481.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">词族</text>
+<text x="160.0" y="481.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">(无词)</text>
+<text x="330.0" y="481.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 588e</text>
+<rect x="90.0" y="487.5" width="10.0" height="10.0" rx="6" fill="#7ee787" stroke="none" stroke-width="0" opacity="1"/>
+<text x="108.0" y="497.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#1d1d1d" text-anchor="start" font-weight="bold">匹配族</text>
+<text x="160.0" y="497.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#555" text-anchor="start" font-weight="normal">4B @pos-4506 → 预测 0x5d</text>
+<text x="330.0" y="497.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#999" text-anchor="start" font-weight="normal">桶 ef0e</text>
+<text x="620.0" y="394.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">词族在这一位是空的：上一字节 ']' 不是字母</text>
+<text x="620.0" y="412.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">→ 词哈希退化成常数，这张表在这一位瞎了（真实弱点）</text>
+<text x="620.0" y="438.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2f6b3d" text-anchor="start" font-weight="normal">匹配族：4 字节回溯到 pos-4506，它猜 0x5d ']'</text>
+<text x="620.0" y="456.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#777" text-anchor="start" font-weight="normal">实际字节是 0x2c ','，这一位它猜错了</text>
+<rect x="30.0" y="524.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="550.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">03</text>
+<text x="84.0" y="550.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">地址层：哈希到桶号</text>
+<text x="84.0" y="570.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">上下文不是索引，先哈希成地址；改一个字节地址就飞走</text>
+<rect x="90.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="586.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="630.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="641.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="652.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="663.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="90.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="150.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="180.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="210.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="240.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="330.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="360.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="390.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="420.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="450.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="480.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="570.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="600.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="630.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="720.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="750.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="780.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="810.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="840.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="870.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="900.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="930.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="960.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="990.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1020.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="660.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#9ecbff" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="619.0" width="27.0" height="9.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="270.0" y="597.0" width="27.0" height="9.0" rx="6" fill="#63a8e8" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="690.0" y="685.0" width="27.0" height="9.0" rx="6" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="540.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#3f76b8" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="120.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#2c5277" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="674.0" width="27.0" height="9.0" rx="6" fill="#c792ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="510.0" y="608.0" width="27.0" height="9.0" rx="6" fill="#7ee787" stroke="none" stroke-width="0" opacity="1"/>
+<text x="1060.0" y="616.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">2²⁷ = 1.34 亿个桶</text>
+<text x="1060.0" y="636.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#888" text-anchor="start" font-weight="normal">演示快照：每表 2¹⁶ 桶，撞桶很常见</text>
+<text x="1060.0" y="656.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#888" text-anchor="start" font-weight="normal">真模型 8 表 × 2²⁷ × 16 bit = 2.15 GB</text>
+<text x="1060.0" y="682.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#8a7440" text-anchor="start" font-weight="normal">地址 = (上下文哈希 × 已出位 c0) ›› 16</text>
+<rect x="30.0" y="740.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="766.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">04</text>
+<text x="84.0" y="766.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">计数层：桶里只有两个数</text>
+<text x="84.0" y="786.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">看到 1 就 n1+1，看到 0 就 n0+1；概率是这两个数的比例</text>
+<text x="90.0" y="806.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">表</text>
+<text x="170.0" y="806.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">n0 / n1</text>
+<text x="300.0" y="806.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">p = (n1+0.5)/(n0+n1+1)</text>
+<text x="620.0" y="806.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">对比 0.5</text>
+<line x1="500.0" y1="816.0" x2="500.0" y2="930.0" stroke="#d8b4b4" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="90.0" y="829.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶1</text>
+<text x="170.0" y="829.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">130 / 130</text>
+<text x="300.0" y="829.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.500</text>
+<rect x="400.0" y="822.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="822.0" width="100.0" height="8.0" rx="6" fill="#9ecbff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="842.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶2</text>
+<text x="170.0" y="842.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">196 / 9</text>
+<text x="300.0" y="842.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.046</text>
+<rect x="400.0" y="835.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="835.0" width="9.2" height="8.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="855.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶3</text>
+<text x="170.0" y="855.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">106 / 10</text>
+<text x="300.0" y="855.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.090</text>
+<rect x="400.0" y="848.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="848.0" width="18.0" height="8.0" rx="6" fill="#63a8e8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="868.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶4</text>
+<text x="170.0" y="868.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">18 / 11</text>
+<text x="300.0" y="868.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.383</text>
+<rect x="400.0" y="861.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="861.0" width="76.7" height="8.0" rx="6" fill="#4f8fd0" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="881.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶5</text>
+<text x="170.0" y="881.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">6 / 5</text>
+<text x="300.0" y="881.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.458</text>
+<rect x="400.0" y="874.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="874.0" width="91.7" height="8.0" rx="6" fill="#3f76b8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="894.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶6</text>
+<text x="170.0" y="894.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">7 / 3</text>
+<text x="300.0" y="894.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.318</text>
+<rect x="400.0" y="887.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="887.0" width="63.6" height="8.0" rx="6" fill="#2c5277" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="907.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">词族</text>
+<text x="170.0" y="907.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">90 / 197</text>
+<text x="300.0" y="907.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.686</text>
+<rect x="400.0" y="900.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="900.0" width="137.2" height="8.0" rx="6" fill="#c792ea" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="920.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">匹配族</text>
+<text x="170.0" y="920.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">68 / 130</text>
+<text x="300.0" y="920.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#35618f" text-anchor="start" font-weight="bold">0.656</text>
+<rect x="400.0" y="913.0" width="200.0" height="8.0" rx="6" fill="#f0f3f7" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="400.0" y="913.0" width="131.2" height="8.0" rx="6" fill="#7ee787" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="30.0" y="956.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="982.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">05</text>
+<text x="84.0" y="982.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">门控层：见过才敢信</text>
+<text x="84.0" y="1002.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">每张表 × 每个档位各有一个权重；这一位八张表都落在档3</text>
+<text x="90.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">表</text>
+<text x="300.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">档0（0 次）</text>
+<text x="384.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">档1（1–2）</text>
+<text x="468.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#888" text-anchor="start" font-weight="normal">档2（3–8）</text>
+<text x="552.0" y="1022.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#8a7440" text-anchor="start" font-weight="normal">档3（9+）</text>
+<text x="90.0" y="1045.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶1</text>
+<rect x="300.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1037.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1037.0" width="2.3" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1037.0" width="3.9" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1037.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1058.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶2</text>
+<rect x="300.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1050.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1050.0" width="7.6" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1050.0" width="15.4" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1050.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1071.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶3</text>
+<rect x="300.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1063.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1063.0" width="10.1" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1063.0" width="24.4" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1063.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1084.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶4</text>
+<rect x="300.0" y="1076.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1076.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1076.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1076.0" width="8.5" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1076.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1076.0" width="20.7" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1076.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1076.0" width="39.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1097.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶5</text>
+<rect x="300.0" y="1089.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1089.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1089.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1089.0" width="8.2" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1089.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1089.0" width="17.2" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1089.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1089.0" width="27.2" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1110.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶6</text>
+<rect x="300.0" y="1102.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1102.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1102.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1102.0" width="6.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1102.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1102.0" width="13.7" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1102.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1102.0" width="16.3" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1123.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">词族</text>
+<rect x="300.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1115.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1115.0" width="10.2" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1115.0" width="22.9" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1115.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1136.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#1d1d1d" text-anchor="start" font-weight="normal">匹配族</text>
+<rect x="300.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="300.0" y="1128.0" width="1.8" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="384.0" y="1128.0" width="2.1" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="468.0" y="1128.0" width="3.1" height="9.0" rx="6" fill="#a9c7e6" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#f4f1ea" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="552.0" y="1128.0" width="56.0" height="9.0" rx="6" fill="#35618f" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="547.0" y="1032.0" width="66.0" height="110.0" rx="4" fill="none" stroke="#b08d4a" stroke-width="1.2" opacity="1"/>
+<text x="640.0" y="1048.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">档位 = 这张表在这个桶里存了多少次（n0+n1）</text>
+<text x="640.0" y="1066.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">权重是学出来的：档3 目前是 1.00，档0 只有 0.03</text>
+<text x="640.0" y="1084.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2f6b3d" text-anchor="start" font-weight="normal">→ 没见过的东西自动闭嘴，不会用 0.5 的瞎猜去污染混合</text>
+<text x="640.0" y="1102.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#777" text-anchor="start" font-weight="normal">八张表之间，档3 的权重也不同（1.00 / 0.70 / 0.49 / 0.29）</text>
+<text x="640.0" y="1120.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8a7440" text-anchor="start" font-weight="normal">档3 权重 = 混合层实际用的 w（下一层）</text>
+<rect x="30.0" y="1172.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="1198.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">06</text>
+<text x="84.0" y="1198.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">混合层：8 个概率 → 1 个</text>
+<text x="84.0" y="1218.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">每张表的 p 先拉成 logit，按权重取平均，再过 sigmoid</text>
+<text x="90.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">表</text>
+<text x="150.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">p</text>
+<text x="215.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">logit = st/256</text>
+<text x="330.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">权重 w</text>
+<text x="470.0" y="1238.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">贡献 w·st</text>
+<line x1="470.0" y1="1248.0" x2="470.0" y2="1358.0" stroke="#ccc" stroke-width="1.0"/>
+<text x="90.0" y="1260.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶1</text>
+<text x="150.0" y="1260.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.500</text>
+<text x="215.0" y="1260.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">+0.00</text>
+<text x="330.0" y="1260.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="470.0" y="1253.0" width="1.0" height="8.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1272.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶2</text>
+<text x="150.0" y="1272.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.046</text>
+<text x="215.0" y="1272.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-3.03</text>
+<text x="330.0" y="1272.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="400.0" y="1265.5" width="70.0" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1285.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶3</text>
+<text x="150.0" y="1285.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.090</text>
+<text x="215.0" y="1285.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-2.31</text>
+<text x="330.0" y="1285.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="416.5" y="1278.0" width="53.5" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1297.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶4</text>
+<text x="150.0" y="1297.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.383</text>
+<text x="215.0" y="1297.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-0.47</text>
+<text x="330.0" y="1297.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.70</text>
+<rect x="462.4" y="1290.5" width="7.6" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1310.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶5</text>
+<text x="150.0" y="1310.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.458</text>
+<text x="215.0" y="1310.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-0.16</text>
+<text x="330.0" y="1310.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.49</text>
+<rect x="468.2" y="1303.0" width="1.8" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1322.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">阶6</text>
+<text x="150.0" y="1322.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.318</text>
+<text x="215.0" y="1322.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">-0.76</text>
+<text x="330.0" y="1322.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.29</text>
+<rect x="464.9" y="1315.5" width="5.1" height="8.0" rx="6" fill="#ff9b8a" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1335.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">词族</text>
+<text x="150.0" y="1335.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.686</text>
+<text x="215.0" y="1335.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">+0.78</text>
+<text x="330.0" y="1335.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="470.0" y="1328.0" width="18.0" height="8.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="1347.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#1d1d1d" text-anchor="start" font-weight="normal">匹配族</text>
+<text x="150.0" y="1347.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">0.656</text>
+<text x="215.0" y="1347.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">+0.64</text>
+<text x="330.0" y="1347.5" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#555" text-anchor="start" font-weight="normal">1.00</text>
+<rect x="470.0" y="1340.5" width="14.8" height="8.0" rx="6" fill="#7cc4ff" stroke="none" stroke-width="0" opacity="1"/>
+<text x="600.0" y="1252.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#8a7440" text-anchor="start" font-weight="bold">真实整数（C 里就是这么算的）</text>
+<text x="600.0" y="1272.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">Σ w·st = -305,491,211</text>
+<text x="600.0" y="1290.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">Σ |w|  = 1,696,669</text>
+<text x="600.0" y="1308.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">d = Σw·st / Σ|w| = -180　（整数除法，截断）</text>
+<text x="600.0" y="1326.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#35618f" text-anchor="start" font-weight="bold">p_mix = σ(d / 256) = 0.331</text>
+<text x="600.0" y="1348.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#999" text-anchor="start" font-weight="normal">除以 Σ|w| 是平均，不是求和：否则表越多 logit 越大，概率会饱和</text>
+<rect x="30.0" y="1388.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="1414.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">07</text>
+<text x="84.0" y="1414.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">APM 层：把刻度拧回来</text>
+<text x="84.0" y="1434.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">同一批数据学出的 33 点校准表；按 (c0, 上一字节) 查</text>
+<line x1="90.0" y1="1558.0" x2="610.0" y2="1558.0" stroke="#e6e2d8" stroke-width="1.0"/>
+<line x1="90.0" y1="1558.0" x2="90.0" y2="1448.0" stroke="#e6e2d8" stroke-width="1.0"/>
+<polyline points="90.0,1558.0 106.2,1554.9 122.5,1551.8 138.8,1548.6 155.0,1545.7 171.2,1544.1 187.5,1545.6 203.8,1548.6 220.0,1551.6 236.2,1553.5 252.5,1553.6 268.8,1549.0 285.0,1539.3 301.2,1533.6 317.5,1532.3 333.8,1528.6 350.0,1532.9 366.2,1529.7 382.5,1509.2 398.8,1488.9 415.0,1480.1 431.2,1475.2 447.5,1471.1 463.8,1468.5 480.0,1464.2 496.2,1465.6 512.5,1467.6 528.8,1468.6 545.0,1469.6 561.2,1467.4 577.5,1464.2 593.8,1461.1 610.0,1458.0" fill="none" stroke="#8a7440" stroke-width="2.0"/>
+<line x1="262.1" y1="1452.0" x2="262.1" y2="1558.0" stroke="#8f4a4a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="270.1" y="1458.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">p_mix=0.331</text>
+<text x="90.0" y="1580.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#777" text-anchor="start" font-weight="normal">33 个点：横轴 = 输入 p，纵轴 = 该段上校准后的 p（斜线 = 不校准）</text>
+<text x="760.0" y="1480.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#35618f" text-anchor="start" font-weight="bold">APM1 之后 0.136</text>
+<text x="760.0" y="1504.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#2e7d32" text-anchor="start" font-weight="bold">APM2 之后 0.087</text>
+<text x="760.0" y="1528.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">这一位：0.331 → 0.136 → 0.087</text>
+<text x="760.0" y="1552.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#777" text-anchor="start" font-weight="normal">越接近 0 或 1 = 越敢下判断；坐标错位就会被拧回来</text>
+<rect x="30.0" y="1604.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="1630.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">08</text>
+<text x="84.0" y="1630.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">输出层：位树与 256 路</text>
+<text x="84.0" y="1650.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">8 个条件概率相乘，正好是位树上的一条路径</text>
+<text x="90.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit7</text>
+<text x="90.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.000</text>
+<text x="90.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<line x1="144.0" y1="1708.0" x2="184.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="190.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit6</text>
+<text x="190.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.087</text>
+<text x="190.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<line x1="244.0" y1="1708.0" x2="284.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="290.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit5</text>
+<text x="290.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.869</text>
+<text x="290.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2e7d32" text-anchor="start" font-weight="normal">取 1</text>
+<line x1="344.0" y1="1708.0" x2="384.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="390.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit4</text>
+<text x="390.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.010</text>
+<text x="390.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<line x1="444.0" y1="1708.0" x2="484.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="490.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit3</text>
+<text x="490.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.428</text>
+<text x="490.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2e7d32" text-anchor="start" font-weight="normal">取 1</text>
+<line x1="544.0" y1="1708.0" x2="584.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="590.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit2</text>
+<text x="590.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.937</text>
+<text x="590.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#2e7d32" text-anchor="start" font-weight="normal">取 1</text>
+<line x1="644.0" y1="1708.0" x2="684.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="690.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit1</text>
+<text x="690.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.388</text>
+<text x="690.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<line x1="744.0" y1="1708.0" x2="784.0" y2="1708.0" stroke="#d8d2c4" stroke-width="1.0"/>
+<text x="790.0" y="1684.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#888" text-anchor="start" font-weight="normal">bit0</text>
+<text x="790.0" y="1702.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#555" text-anchor="start" font-weight="normal">p1=0.025</text>
+<text x="790.0" y="1720.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#8f4a4a" text-anchor="start" font-weight="normal">取 0</text>
+<text x="90.0" y="1750.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">p(byte) = 1.000 × 0.913 × 0.869 × 0.990 × 0.428 × 0.937 × 0.612 × 0.975</text>
+<text x="90.0" y="1772.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#2e7d32" text-anchor="start" font-weight="bold">= 0.1881　（快照里 dist[44] = 0.1881）</text>
+<text x="900.0" y="1692.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">这一字节的代价</text>
+<text x="900.0" y="1718.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#8f4a4a" text-anchor="start" font-weight="bold">−log₂ p = 2.41 bit</text>
+<text x="900.0" y="1746.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">同位置消融：G（压平门控）= 2.32</text>
+<text x="900.0" y="1764.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#777" text-anchor="start" font-weight="normal">A（关 APM）= 2.92　GA = 2.90</text>
+<text x="900.0" y="1786.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#999" text-anchor="start" font-weight="normal">单点噪声很大，不能当结论；语料级见 docs/</text>
+<text x="90.0" y="1794.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="9.5" fill="#999" text-anchor="start" font-weight="normal">这 8 个 p1 都读自「字节开始」那一刻的同一个分布；真实运行时每定一位都会先更新表，数字会变</text>
+<rect x="30.0" y="1820.0" width="1500.0" height="200.0" rx="6" fill="#ffffff" stroke="#e6e2d8" stroke-width="0" opacity="1"/>
+<text x="46.0" y="1846.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#c9b48a" text-anchor="start" font-weight="bold">09</text>
+<text x="84.0" y="1846.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="15" fill="#1d1d1d" text-anchor="start" font-weight="bold">训练层：把答案写回去</text>
+<text x="84.0" y="1866.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">没有梯度；只把看到的那一位写进对应的桶</text>
+<text x="90.0" y="1896.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#555" text-anchor="start" font-weight="normal">实际字节 ',' 的第 2 位（b6）= 0，于是把这一位对应的计数加一：</text>
+<text x="90.0" y="1922.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="12" fill="#8a6a2a" text-anchor="start" font-weight="normal">桶 4674：n0/n1 = 196 / 9　→　197 / 9</text>
+<text x="90.0" y="1950.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">规则：命中哪一位就加哪一个；任一个到 255，就双双减半（让旧证据淡出）</text>
+<text x="90.0" y="1976.0" font-family="Noto Serif CJK SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#777" text-anchor="start" font-weight="normal">八张表各自更新自己的桶；下一字节、下一位，重复同一件事</text>
+</svg>

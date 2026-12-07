@@ -1,0 +1,40 @@
+# W25 decay B27, CPU 2, 10 MB file, serial A/B/A
+ad007eefd7fa6fa1837a8a811fe0242b57bfaed02f0fe20c5dc9153b72213a58  bench/q3.c
+01e3a11ad0488ea72c0fe880c14c716a45e820cb48c7ef41e99525a83a47b7ee  bench/credit.h
+time=2026-12-07T18:05:55+08:00 cpu=2
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-next
+5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97  /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/input
+$ tmp/q3-next -f /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/input -k 8 -t 30 -w -m --state-counts --credit-apm -l 13 --encode /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/plain/archive.bgq
+encode input_bytes=10000000 archive_bytes=2306152 actual_bpb=1.844922 wall_s=21.2187 MB/s=0.4713
+wall_s=21.25 maxrss_kib=937904
+$ tmp/q3-next -f /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/plain/archive.bgq --decode /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/plain/decoded
+decode input_bytes=10000000 archive_bytes=2306152 actual_bpb=1.844922 wall_s=21.1638 MB/s=0.4725
+wall_s=21.20 maxrss_kib=937924
+source_bytes=10000000 archive_bytes=2306152 cmp=PASS
+archive_bpb=1.844921600
+34c22c1f0098fbcef6802812ee5878faf87639e1bf6dd4ea348ff0b2af25c808  /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/plain/archive.bgq
+time=2026-12-07T18:06:38+08:00 cpu=2
+8f917c5c0f90201e3e068f8644860cf2488f2739f5d5a958a4afaf76e89c0d4f  tmp/q3-prefetch
+5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97  /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/input
+$ tmp/q3-prefetch -f /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/input -k 8 -t 30 -w -m --state-counts --credit-apm -l 13 --encode /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/prefetch/archive.bgq
+encode input_bytes=10000000 archive_bytes=2306152 actual_bpb=1.844922 wall_s=21.2251 MB/s=0.4711
+wall_s=21.26 maxrss_kib=937888
+$ tmp/q3-prefetch -f /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/prefetch/archive.bgq --decode /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/prefetch/decoded
+decode input_bytes=10000000 archive_bytes=2306152 actual_bpb=1.844922 wall_s=21.4487 MB/s=0.4662
+wall_s=21.48 maxrss_kib=937852
+source_bytes=10000000 archive_bytes=2306152 cmp=PASS
+archive_bpb=1.844921600
+34c22c1f0098fbcef6802812ee5878faf87639e1bf6dd4ea348ff0b2af25c808  /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/prefetch/archive.bgq
+time=2026-12-07T18:07:21+08:00 cpu=2
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-next
+5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97  /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/input
+$ tmp/q3-next -f /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/input -k 8 -t 30 -w -m --state-counts --credit-apm -l 13 --encode /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/repeat/archive.bgq
+encode input_bytes=10000000 archive_bytes=2306152 actual_bpb=1.844922 wall_s=21.3674 MB/s=0.4680
+wall_s=21.40 maxrss_kib=937872
+$ tmp/q3-next -f /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/repeat/archive.bgq --decode /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/repeat/decoded
+decode input_bytes=10000000 archive_bytes=2306152 actual_bpb=1.844922 wall_s=21.6769 MB/s=0.4613
+wall_s=21.71 maxrss_kib=937880
+source_bytes=10000000 archive_bytes=2306152 cmp=PASS
+archive_bpb=1.844921600
+34c22c1f0098fbcef6802812ee5878faf87639e1bf6dd4ea348ff0b2af25c808  /home/dsh/bi-gpt/tmp/prefetch-ab.wtwUdH/repeat/archive.bgq
+archive parity: PASS

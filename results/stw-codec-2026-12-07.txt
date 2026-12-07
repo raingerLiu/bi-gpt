@@ -1,0 +1,33 @@
+# STW1 + BGQ1, fixed enwik9 slices, serial on CPU 2
+e6e6cbe3e16dfa740257ee96066936667e97fe63258d305ad64a8b0b14781842  tools/text_transform.c
+02caed7edf3206ec2025864cc93f45becb85501f6e8a31606a953c132c13cf68  tools/verify_transform.sh
+
+offset=0
+time=2026-12-07T18:19:15+08:00 cpu=2 transform_mode=both
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-final
+d0a793ca7f5788aa7d32ef9e4e8a6bbb6c83de0adcd9b13cb470294b44a930e5  /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/stw
+5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97  /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/input-0
+model options: -k 8 -t 30 -w -m --state-counts --credit-apm -l 13
+encode input_bytes=9102023 archive_bytes=2272216 actual_bpb=1.997109 wall_s=19.9718 MB/s=0.4557
+encode wall_s=20.07 maxrss_kib=991284
+decode input_bytes=9102023 archive_bytes=2272216 actual_bpb=1.997109 wall_s=19.7450 MB/s=0.4610
+decode wall_s=19.81 maxrss_kib=991308
+source_bytes=10000000 transformed_bytes=9102023 archive_bytes=2272216 cmp=PASS
+transform_ratio=0.910202300
+source_bpb=1.817772800
+497ba831b4f79ef02b7962e85b193c40f2b9070cb3879eb41e69ad0e1eede82e  /home/dsh/bi-gpt/tmp/stw-real.8GhCit/0/archive.bgq
+
+offset=500000000
+time=2026-12-07T18:19:55+08:00 cpu=2 transform_mode=both
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-final
+d0a793ca7f5788aa7d32ef9e4e8a6bbb6c83de0adcd9b13cb470294b44a930e5  /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/stw
+17dfa1d4d228170583555711d5aab51a740475da194657f3db272a0b31a0d7af  /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/input-50
+model options: -k 8 -t 30 -w -m --state-counts --credit-apm -l 13
+encode input_bytes=8716603 archive_bytes=904679 actual_bpb=0.830304 wall_s=16.0742 MB/s=0.5423
+encode wall_s=16.16 maxrss_kib=935224
+decode input_bytes=8716603 archive_bytes=904679 actual_bpb=0.830304 wall_s=16.3863 MB/s=0.5319
+decode wall_s=16.45 maxrss_kib=935244
+source_bytes=10000000 transformed_bytes=8716603 archive_bytes=904679 cmp=PASS
+transform_ratio=0.871660300
+source_bpb=0.723743200
+2e179a1dc26c092a8b4348308a82f7ff25d2997af6b3d71b3992cfeddfb6128d  /home/dsh/bi-gpt/tmp/stw-real.8GhCit/50/archive.bgq

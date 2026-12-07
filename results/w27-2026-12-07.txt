@@ -1,0 +1,50 @@
+# W27 direction check | 2026-12-07T17:51:09+08:00 | prefix only, timing not comparable
+27cd5838e4416694dbf3a88fb7d7cec4a54d094b0516dadb5a064fa022637e07  bench/q3.c
+5fb2727ff7fe6ac2b39db29698b87e36b702167c43e3d82c15ef5dbc444381ee  bench/group_mixer.h
+214c1608f2692c304f460417fe05b1391711314fb7c6153b5024fb950d25671d  tmp/q3-w27
+
+$ tmp/q3-w27 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0631  1.8 s  0.54 MB/s  state=count16  mix=single
+
+$ tmp/q3-w27 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --two-level
+K=8    B=24 总表项=2^27   1000000 字节  bpb=2.0178  1.9 s  0.53 MB/s  state=count16  mix=two-level
+
+$ tmp/q3-w27 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --state-counts
+K=8    B=24 总表项=2^27   1000000 字节  bpb=1.9820  1.7 s  0.58 MB/s  state=decay  mix=single
+
+$ tmp/q3-w27 -f data/enwik8 -n 1000000 -k 8 -t 27 -w -m --state-counts --two-level
+K=8    B=24 总表项=2^27   1000000 字节  bpb=1.9693  1.8 s  0.54 MB/s  state=decay  mix=two-level
+
+# 10 MB B27/B28 quality screen | 2026-12-07T17:51:30+08:00 | not a throughput comparison
+
+$ tmp/q3-w27 -f data/enwik8 -n 10000000 -k 8 -t 30 -w -m
+K=8    B=27 总表项=2^30  10000000 字节  bpb=1.9319  23.8 s  0.42 MB/s  state=count16  mix=single
+
+$ tmp/q3-w27 -f data/enwik8 -n 10000000 -k 8 -t 30 -w -m --two-level
+K=8    B=27 总表项=2^30  10000000 字节  bpb=1.9071  24.4 s  0.41 MB/s  state=count16  mix=two-level
+
+$ tmp/q3-w27 -f data/enwik8 -n 10000000 -k 8 -t 30 -w -m --state-counts
+K=8    B=27 总表项=2^30  10000000 字节  bpb=1.8828  20.8 s  0.48 MB/s  state=decay  mix=single
+
+$ tmp/q3-w27 -f data/enwik8 -n 10000000 -k 8 -t 30 -w -m --state-counts --two-level
+K=8    B=27 总表项=2^30  10000000 字节  bpb=1.8818  23.3 s  0.43 MB/s  state=decay  mix=two-level
+
+$ tmp/q3-w27 -f data/enwik8 -n 10000000 -k 8 -t 31 -w -m --state-counts
+K=8    B=28 总表项=2^31  10000000 字节  bpb=1.8790  23.5 s  0.43 MB/s  state=decay  mix=single
+
+$ tmp/q3-w27 -f data/enwik8 -n 10000000 -k 8 -t 31 -w -m --state-counts --two-level
+K=8    B=28 总表项=2^31  10000000 字节  bpb=1.8782  27.8 s  0.36 MB/s  state=decay  mix=two-level
+
+# 100 MB W27 + equal-budget W24 | 2026-12-07T17:54:17+08:00 | quality only; other jobs active
+
+$ tmp/q3-w27 -f data/enwik8 -n 100000000 -k 8 -t 30 -w -m --state-counts --two-level
+K=8    B=27 总表项=2^30  100000000 字节  bpb=1.8089  220.9 s  0.45 MB/s  state=decay  mix=two-level
+wall_s=221.03 maxrss_kib=1047896
+
+$ tmp/q3-w27 -f data/enwik8 -n 100000000 -k 8 -t 30 -w -m --two-level
+K=8    B=27 总表项=2^30  100000000 字节  bpb=1.8128  248.1 s  0.40 MB/s  state=count16  mix=two-level
+wall_s=248.23 maxrss_kib=1858604
+
+$ tmp/q3-w27 -f data/enwik8 -n 100000000 -k 8 -t 31 -w -m --state-counts
+K=8    B=28 总表项=2^31  100000000 字节  bpb=1.8002  219.3 s  0.46 MB/s  state=decay  mix=single
+wall_s=219.44 maxrss_kib=1858520

@@ -1,0 +1,30 @@
+# BGQ1 enwik8 | 2026-12-07T17:49:27+08:00 | CPU 2, runs serial
+15.2.0
+5a1c60d6a0c6c7df15378f45251a46584fb76bbd548a37d41bcf337d2134cfc0  bench/q3.c
+81cc791077709eef3bd3413425c60aa561a1b174cdd9ef044923f01fe9f65252  bench/q3_tables.h
+8d68bf7264678996c3380f02b276916199d27927fbaa3c77b9ef71e0dfe9b916  bench/state_map.h
+f09b8d25b8b045ff7491fbfb52df90cc3fc80c430fb50438ebfc9858349744e2  bench/range_coder.h
+b4b063b50799576b217b490d7bda3f09022c221829f9d3f3290df4b20a14d481  bench/codec_frame.h
+35198e4b276d9cc8d04e7f73afa4cbef2a9dd08f2b688b529bb751169946aefc  tmp/q3-codec
+
+$ tmp/q3-codec -f data/enwik8 -k 8 -t 30 -w -m --encode /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/baseline.bgq
+encode input_bytes=100000000 archive_bytes=22915624 actual_bpb=1.833250 wall_s=186.2350 MB/s=0.5370
+wall=186.31 maxrss_kib=1858396
+
+$ tmp/q3-codec -f /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/baseline.bgq --decode /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/baseline.out
+decode input_bytes=100000000 archive_bytes=22915624 actual_bpb=1.833250 wall_s=211.2628 MB/s=0.4733
+wall=211.35 maxrss_kib=1858384
+bytes=22915624 /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/baseline.bgq
+f6607482bdfaf1217a6204497881e84de71499c7300d778505b3c03bcbd67ae1  /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/baseline.bgq
+cmp: PASS
+
+$ tmp/q3-codec -f data/enwik8 -k 8 -t 30 -w -m --state-counts --encode /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/decay.bgq
+encode input_bytes=100000000 archive_bytes=22589976 actual_bpb=1.807198 wall_s=196.1056 MB/s=0.5099
+wall=196.15 maxrss_kib=1047756
+
+$ tmp/q3-codec -f /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/decay.bgq --decode /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/decay.out
+decode input_bytes=100000000 archive_bytes=22589976 actual_bpb=1.807198 wall_s=214.8726 MB/s=0.4654
+wall=214.91 maxrss_kib=1047736
+bytes=22589976 /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/decay.bgq
+a8c0b6340dcded0c305739f703dd757a724ccdc5e91ac3947e95505a22aff452  /home/dsh/bi-gpt/tmp/enwik8-codec.ZckBs7/decay.bgq
+cmp: PASS

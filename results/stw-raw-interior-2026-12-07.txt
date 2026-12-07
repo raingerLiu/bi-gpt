@@ -1,0 +1,13 @@
+# Raw BGQ1 control, offset=500000000, same slice and W25 settings
+time=2026-12-07T18:20:43+08:00 cpu=2
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-final
+17dfa1d4d228170583555711d5aab51a740475da194657f3db272a0b31a0d7af  /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/input-50
+$ tmp/q3-final -f /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/input-50 -k 8 -t 30 -w -m --state-counts --credit-apm -l 13 --encode /home/dsh/bi-gpt/tmp/stw-raw.IOyf3h/raw/archive.bgq
+encode input_bytes=10000000 archive_bytes=951888 actual_bpb=0.761510 wall_s=17.3698 MB/s=0.5757
+wall_s=17.40 maxrss_kib=881464
+$ tmp/q3-final -f /home/dsh/bi-gpt/tmp/stw-raw.IOyf3h/raw/archive.bgq --decode /home/dsh/bi-gpt/tmp/stw-raw.IOyf3h/raw/decoded
+decode input_bytes=10000000 archive_bytes=951888 actual_bpb=0.761510 wall_s=18.5102 MB/s=0.5402
+wall_s=18.54 maxrss_kib=881484
+source_bytes=10000000 archive_bytes=951888 cmp=PASS
+archive_bpb=0.761510400
+a805b3f14da5d30347d6539e5086c18b67116cb3099869e05b8fc1b455d03cdb  /home/dsh/bi-gpt/tmp/stw-raw.IOyf3h/raw/archive.bgq

@@ -1,0 +1,30 @@
+# STW1, fixed enwik9 slices, W25 decay B27, 2026-12-07T18:16:47+08:00; concurrent quality only
+9094913ff30a6fe2a0a72aa6e05336e047e43c067f116d39238fae8c599774d6  tmp/q3-final
+d0a793ca7f5788aa7d32ef9e4e8a6bbb6c83de0adcd9b13cb470294b44a930e5  /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/stw
+5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97  /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/input-0
+17dfa1d4d228170583555711d5aab51a740475da194657f3db272a0b31a0d7af  /home/dsh/bi-gpt/tmp/stw-screen.63MQq4/input-50
+Dictionary, original CRC and framing included in every transformed file. Raw reference: 1.8449 / 0.7615 (long-match log, same q3 binary).
+
+mode=xml offset=0 transformed_bytes=9675422 cpu=2
+K=8    B=27 总表项=2^30   9675422 字节  bpb=1.8920  25.4 s  0.38 MB/s  state=decay  mix=single  credit=apm  long_match=0
+source_prediction_bpb=1.83059
+
+mode=word offset=0 transformed_bytes=9409067 cpu=2
+K=8    B=27 总表项=2^30   9409067 字节  bpb=1.9451  64.9 s  0.15 MB/s  state=decay  mix=single  credit=apm  long_match=0
+source_prediction_bpb=1.83016
+
+mode=both offset=0 transformed_bytes=9102023 cpu=2
+K=8    B=27 总表项=2^30   9102023 字节  bpb=1.9971  22.6 s  0.40 MB/s  state=decay  mix=single  credit=apm  long_match=0
+source_prediction_bpb=1.81777
+
+mode=xml offset=500000000 transformed_bytes=9431170 cpu=4
+K=8    B=27 总表项=2^30   9431170 字节  bpb=0.7920  96.2 s  0.10 MB/s  state=decay  mix=single  credit=apm  long_match=0
+source_prediction_bpb=0.74695
+
+mode=word offset=500000000 transformed_bytes=9269576 cpu=4
+K=8    B=27 总表项=2^30   9269576 字节  bpb=0.7928  18.3 s  0.51 MB/s  state=decay  mix=single  credit=apm  long_match=0
+source_prediction_bpb=0.73489
+
+mode=both offset=500000000 transformed_bytes=8716603 cpu=4
+K=8    B=27 总表项=2^30   8716603 字节  bpb=0.8302  17.3 s  0.50 MB/s  state=decay  mix=single  credit=apm  long_match=0
+source_prediction_bpb=0.72365
