@@ -17,11 +17,11 @@ import torch.nn.functional as F
 
 
 class Block(nn.Module):
-    def __init__(s, d, h):
+    def __init__(s, d, h, mlp=4):
         super().__init__()
         s.h = h
         s.n1 = nn.RMSNorm(d); s.qkv = nn.Linear(d, 3 * d, bias=False); s.o = nn.Linear(d, d, bias=False)
-        s.n2 = nn.RMSNorm(d); s.fc = nn.Linear(d, 4 * d, bias=False); s.pr = nn.Linear(4 * d, d, bias=False)
+        s.n2 = nn.RMSNorm(d); s.fc = nn.Linear(d, mlp * d, bias=False); s.pr = nn.Linear(mlp * d, d, bias=False)
         nn.init.zeros_(s.o.weight); nn.init.zeros_(s.pr.weight)
 
     def forward(s, x, cos, sin):
@@ -49,10 +49,49 @@ def ngram_ids(full, n, rows, pad):
     return (h >> 23) & (rows - 1)
 
 
-class GPT(nn.Module):
-    def __init__(s, V, d, L, h, ctx, ng=(), ng_rows=0, ng_dim=64, ngc=(), cnt_hidden=16, cnt_mode="loglin"):
+class PKM(nn.Module):
+    """Product-key memory (Lample et al. 2019): n_keys^2 value rows, top-k
+    lookup per token; values are a sparse EmbeddingBag (SparseAdam)."""
+    def __init__(s, d, n_keys=512, k_dim=128, topk=32, heads=1):
         super().__init__()
+        s.n, s.k, s.h, s.kd = n_keys, topk, heads, k_dim
+        s.q = nn.Linear(d, heads * k_dim, bias=False)
+        s.qn = nn.LayerNorm(k_dim // 2)
+        s.keys = nn.Parameter(torch.randn(heads, 2, n_keys, k_dim // 2) / math.sqrt(k_dim // 2))
+        s.values = nn.EmbeddingBag(n_keys * n_keys, d, mode="sum", sparse=True)
+        nn.init.normal_(s.values.weight, std=d ** -0.5)
+
+    def forward(s, x):
+        B, T, D = x.shape
+        N = B * T
+        q = s.q(x).view(N, s.h, 2, s.kd // 2)
+        q = s.qn(q)
+        sc = torch.einsum("nhpk,hpjk->nhpj", q, s.keys)                # (N,h,2,n)
+        s1, i1 = sc[:, :, 0].topk(s.k, -1)
+        s2, i2 = sc[:, :, 1].topk(s.k, -1)
+        all_s = (s1[..., :, None] + s2[..., None, :]).view(N, s.h, -1)
+        all_i = (i1[..., :, None] * s.n + i2[..., None, :]).view(N, s.h, -1)
+        bs, bi = all_s.topk(s.k, -1)
+        idx = all_i.gather(-1, bi).view(N, -1)
+        w = torch.softmax(bs.float(), -1).view(N, -1)
+        out = s.values(idx, per_sample_weights=w)
+        return out.view(B, T, D)
+
+
+class GPT(nn.Module):
+    def __init__(s, V, d, L, h, ctx, ng=(), ng_rows=0, ng_dim=64, ngc=(), cnt_hidden=16, cnt_mode="loglin",
+                 hier=None, pkm=0, pkm_layer=-1, mlp=4):
+        super().__init__()
+        s.pkm = PKM(d, pkm) if pkm else None
+        s.pkm_layer = pkm_layer if pkm_layer >= 0 else L // 2
         s.cnt_mode = cnt_mode
+        s.hier = hier is not None
+        if s.hier:   # hier = (cls_of (V,), members (C, M) padded with V)
+            cls_of, members = hier
+            s.register_buffer("cls_of", cls_of, persistent=True)
+            s.register_buffer("members", members, persistent=True)
+            s.head_c = nn.Linear(d, members.shape[0], bias=False)
+            nn.init.normal_(s.head_c.weight, std=0.02)
         s.ng = tuple(ng); s.ng_rows = ng_rows
         s.ngc = tuple(ngc)
         s.pad = max([n - 1 for n in s.ng] + [c - 1 for c in s.ngc] + [0])
@@ -71,7 +110,7 @@ class GPT(nn.Module):
         s.ng_proj = nn.ModuleList([nn.Linear(ng_dim, d, bias=False) for _ in s.ng])
         s.emb = nn.Embedding(V, d)
         nn.init.normal_(s.emb.weight, std=0.02 * math.sqrt(768 / d) if False else 0.02)
-        s.blocks = nn.ModuleList([Block(d, h) for _ in range(L)])
+        s.blocks = nn.ModuleList([Block(d, h, mlp) for _ in range(L)])
         s.nf = nn.RMSNorm(d)
         s.head = nn.Linear(d, V, bias=False)
         nn.init.normal_(s.head.weight, std=0.02)
@@ -80,19 +119,33 @@ class GPT(nn.Module):
         t = torch.arange(ctx).float()[:, None] * inv[None]
         s.register_buffer("cos", t.cos(), persistent=False); s.register_buffer("sin", t.sin(), persistent=False)
 
-    def forward(s, full, feats=None):
+    def forward(s, full, feats=None, targets=None):
         """full: (B, pad+T) tokens; the first `pad` are left context only.
-        feats: optional (tok, cnt, tot) n-gram continuation features."""
+        feats: optional (tok, cnt, tot) n-gram continuation features.
+        Returns logits (B,T,V) or, if targets (B,T) is given, the NLL in nats
+        of each target (required for the two-level softmax head)."""
         idx = full[:, s.pad:]
         T = idx.shape[1]
         x = s.emb(idx)
         for n, e, pr in zip(s.ng, s.ng_emb, s.ng_proj):
             x = x + pr(e(ngram_ids(full, n, s.ng_rows, s.pad)))
         cos, sin = s.cos[:T], s.sin[:T]
-        for b in s.blocks:
+        for li, b in enumerate(s.blocks):
             x = b(x, cos, sin)
+            if s.pkm is not None and li == s.pkm_layer:
+                x = x + s.pkm(x)
         hn = s.nf(x)
         logits = s.head(hn)
+        if s.hier:
+            assert targets is not None and (feats is None or s.cnt_mode == "mix")
+            c = s.cls_of[targets]                                     # (B,T)
+            lpc = torch.log_softmax(s.head_c(hn).float(), -1).gather(-1, c[..., None])[..., 0]
+            z = torch.cat([logits.float(), torch.full(logits.shape[:-1] + (1,), -1e9)], -1)
+            mem = s.members[c]                                        # (B,T,M)
+            lse = torch.logsumexp(z.gather(-1, mem), -1)
+            lp_nn = lpc + z.gather(-1, targets[..., None])[..., 0] - lse
+            if feats is None:
+                return -lp_nn
         if feats is not None:
             tok, cnt, tot = feats
             B, T, O, K = cnt.shape
@@ -105,10 +158,13 @@ class GPT(nn.Module):
                 valid = (cnt > 0).reshape(B, T, O * K)
                 sc = (b + s.cnt_gate(hn)[..., None]).reshape(B, T, O * K).masked_fill(~valid, -1e9)
                 pc = torch.softmax(sc, -1) * valid
-                pcv = torch.zeros(B, T, logits.shape[-1]).scatter_add(-1, tok.reshape(B, T, O * K), pc)
                 anyv = valid.any(-1)
                 gin = torch.cat([hn, (tot > 0).float(), torch.log1p(tot)], -1)
                 lam = torch.sigmoid(s.mix_gate(gin))[..., 0] * anyv
+                if s.hier:
+                    pct = (pc * (tok.reshape(B, T, O * K) == targets[..., None])).sum(-1)
+                    return -torch.logaddexp(torch.log1p(-lam.clamp(max=1 - 1e-6)) + lp_nn, torch.log(lam * pct + 1e-30))
+                pcv = torch.zeros(B, T, logits.shape[-1]).scatter_add(-1, tok.reshape(B, T, O * K), pc)
                 lp = torch.log_softmax(logits.float(), -1)
                 logits = torch.logaddexp(torch.log1p(-lam.clamp(max=1 - 1e-6))[..., None] + lp,
                                          torch.log(lam[..., None] * pcv + 1e-30))
@@ -116,6 +172,8 @@ class GPT(nn.Module):
                 g = torch.sigmoid(s.cnt_gate(hn))[..., None]
                 bias = (b * g * (cnt > 0)).reshape(B, T, O * K)
                 logits = logits.float().scatter_add(-1, tok.reshape(B, T, O * K), bias)
+        if targets is not None:
+            return F.cross_entropy(logits.float().transpose(1, 2), targets, reduction="none")
         return logits
 
 
@@ -153,6 +211,24 @@ class Muon(torch.optim.Optimizer):
                 p.add_(u, alpha=-g["lr"] * max(1.0, p.size(0) / p.size(1)) ** 0.5)
 
 
+def make_classes(train, V, C, cap):
+    """Greedy equal-mass classes over tokens sorted by train frequency."""
+    freq = np.bincount(np.asarray(train[: 200_000_000]), minlength=V).astype(np.float64) + 1
+    order = np.argsort(-freq, kind="stable")
+    target = freq.sum() / C
+    cls_of = np.zeros(V, dtype=np.int64); groups = [[]]; mass = 0.0
+    for t in order:
+        if groups[-1] and (mass >= target or len(groups[-1]) >= cap):
+            groups.append([]); mass = 0.0
+        groups[-1].append(t); cls_of[t] = len(groups) - 1; mass += freq[t]
+    M = max(len(g) for g in groups)
+    members = np.full((len(groups), M), V, dtype=np.int64)
+    for i, g in enumerate(groups):
+        members[i, :len(g)] = g
+    print(f"hier: {len(groups)} classes, max size {M}", file=sys.stderr)
+    return torch.from_numpy(cls_of), torch.from_numpy(members)
+
+
 def to_feats(np_feats):
     tok, cnt, tot = np_feats
     return torch.from_numpy(tok), torch.from_numpy(cnt), torch.from_numpy(tot)
@@ -174,9 +250,8 @@ def evaluate(model, toks, text_bytes, ctx, stats=None, max_docs=0):
             en = min(st + ctx, n)
             win = docp[None, st:en + P]
             feats = to_feats(stats.lookup(win.numpy(), P)) if stats else None
-            lp = torch.log_softmax(model(win, feats)[0].float(), -1)
             tgt = doc[st + 1:en]
-            l = -lp[:-1].gather(1, tgt[:, None])[:, 0]
+            l = model(win, feats, torch.cat([tgt, tgt.new_zeros(1)])[None])[0, :-1]
             bits += float(l[scored - (st + 1):].sum()) / math.log(2)
             scored = en
             if en == n:
@@ -201,6 +276,15 @@ def main():
     ap.add_argument("--ngc", default="", help="comma list of count-table context lengths (tools/build_ngram.c), e.g. 1,2,3,4")
     ap.add_argument("--ngc-dir", default="data/ng8k")
     ap.add_argument("--cnt-mode", default="loglin", choices=["loglin", "mix"])
+    ap.add_argument("--mlp", type=int, default=4, help="MLP hidden = mlp * d")
+    ap.add_argument("--pkm", type=int, default=0, help="product-key memory with N^2 slots (N keys per half)")
+    ap.add_argument("--pkm-layer", type=int, default=-1)
+    ap.add_argument("--pkm-lr", type=float, default=1e-3)
+    ap.add_argument("--eval-every", type=int, default=0, help="steps between dev-subset (100 docs) evals + checkpoint")
+    ap.add_argument("--steps", type=int, default=0, help="fixed step budget (schedule by steps; overrides --minutes)")
+    ap.add_argument("--workers", type=int, default=0, help="batch/feature producer processes")
+    ap.add_argument("--hier", type=int, default=0, help="two-level softmax: ~N equal-mass classes (0 = flat)")
+    ap.add_argument("--hier-cap", type=int, default=256, help="max tokens per class")
     ap.add_argument("--eval-docs", type=int, default=0, help="smoke tests only: score the first N dev docs (bpb then not comparable)")
     ap.add_argument("--loo", default="doc", choices=["doc", "token"],
                     help="remove the whole own document's counts (doc) or only the position itself (token)")
@@ -220,54 +304,81 @@ def main():
         from ngram_feats import NgramStats
         stats = NgramStats(a.ngc_dir, ngc)
         eot = np.flatnonzero(np.asarray(train) == 0)
-    model = GPT(V, a.d, a.layers, a.heads, max(a.ctx, a.eval_ctx or a.ctx), ng, 1 << a.ng_rows, a.ng_dim, ngc, cnt_mode=a.cnt_mode)
+    hier = make_classes(train, V, a.hier, a.hier_cap) if a.hier else None
+    model = GPT(V, a.d, a.layers, a.heads, max(a.ctx, a.eval_ctx or a.ctx), ng, 1 << a.ng_rows, a.ng_dim, ngc,
+                cnt_mode=a.cnt_mode, hier=hier, pkm=a.pkm, pkm_layer=a.pkm_layer, mlp=a.mlp)
     P = model.pad
     nparam = sum(p.numel() for p in model.parameters())
-    nsparse = sum(e.weight.numel() for e in model.ng_emb)
+    nsparse = sum(e.weight.numel() for e in model.ng_emb) + (model.pkm.values.weight.numel() if model.pkm else 0)
     nemb = model.emb.weight.numel() + nsparse
-    dense = [(n, p) for n, p in model.named_parameters() if not n.startswith("ng_emb.")]
+    dense = [(n, p) for n, p in model.named_parameters() if not n.startswith("ng_emb.") and n != "pkm.values.weight"]
     hidden = [p for n, p in dense if n.startswith("blocks.") and p.dim() == 2] if a.muon else []
     hid_ids = {id(p) for p in hidden}
     mopt = Muon(hidden, lr=a.muon) if hidden else None
     decay = [p for n, p in dense if p.dim() >= 2 and id(p) not in hid_ids]
     nodecay = [p for n, p in dense if p.dim() < 2]
-    sopt = torch.optim.SparseAdam([e.weight for e in model.ng_emb], lr=a.ng_lr) if ng else None
+    sgroups = ([{"params": [e.weight for e in model.ng_emb], "lr": a.ng_lr, "base": a.ng_lr}] if ng else []) + \
+              ([{"params": [model.pkm.values.weight], "lr": a.pkm_lr, "base": a.pkm_lr}] if a.pkm else [])
+    sopt = torch.optim.SparseAdam(sgroups) if sgroups else None
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": a.wd}, {"params": nodecay, "weight_decay": 0}],
                             lr=a.lr, betas=(0.9, 0.95), eps=1e-8, fused=False)
     fwd = torch.compile(model) if a.compile else model
     rng = np.random.default_rng(a.seed)
-    budget = a.minutes * 60
-    t0 = time.time(); step = 0; seen = 0; log = []
-    ema = None
-    while True:
-        el = time.time() - t0
-        if el >= budget:
-            break
-        frac = el / budget
-        lr = a.lr * (frac / 0.02 if frac < 0.02 else 1.0 - 0.9 * (frac - 0.02) / 0.98)
-        for g in opt.param_groups:
-            g["lr"] = lr
-        if sopt:
-            for g in sopt.param_groups:
-                g["lr"] = a.ng_lr * lr / a.lr
-        if mopt:
-            for g in mopt.param_groups:
-                g["lr"] = a.muon * lr / a.lr
+    if a.eval_every:   # fixed subset: dev documents 1..100
+        st = np.flatnonzero(dev == 0)
+        dev_sub = dev[st[1]: st[101]]   # docs 1..100 (doc 0 alone is 99k tokens)
+        sub_docs = [d for d in open(os.path.join(os.path.dirname(a.tok.rstrip("/")), "fw", "dev.bin"), "rb").read().split(b"\x00" * 8) if d.strip(b"\x00")][1:101]
+        dev_sub_bytes = sum(len(d.strip(b"\x00")) for d in sub_docs)
+
+    def make_batch(rng):
         ix = rng.integers(P, len(train) - a.ctx - 1, a.batch)
         xnp = np.stack([train[i - P:i + a.ctx + 1] for i in ix]).astype(np.int64)
-        xb = torch.from_numpy(xnp)
-        feats = None
+        fnp = None
         if stats and a.loo == "doc":
             s0 = ix - P; e = ix + a.ctx
             ds = eot[np.searchsorted(eot, s0, "right") - 1]
             de_i = np.searchsorted(eot, e, "right")
             de = np.where(de_i < len(eot), eot[np.minimum(de_i, len(eot) - 1)], len(train))
             spans = [np.asarray(train[x:y]) for x, y in zip(ds, de)]
-            feats = to_feats(stats.lookup(xnp[:, :-1], P, xnp[:, P + 1:], spans, s0 - ds))
+            fnp = stats.lookup(xnp[:, :-1], P, xnp[:, P + 1:], spans, s0 - ds)
         elif stats:
-            feats = to_feats(stats.lookup(xnp[:, :-1], P, xnp[:, P + 1:]))
-        logits = fwd(xb[:, :-1], feats)
-        loss = F.cross_entropy(logits.reshape(-1, V).float(), xb[:, P + 1:].reshape(-1))
+            fnp = stats.lookup(xnp[:, :-1], P, xnp[:, P + 1:])
+        return xnp, fnp
+
+    q = None
+    if a.workers:
+        import multiprocessing as mp
+        ctxm = mp.get_context("fork")
+        q = ctxm.Queue(maxsize=8)
+
+        def worker(wid):
+            r = np.random.default_rng([a.seed, wid])
+            while True:
+                q.put(make_batch(r))
+        procs = [ctxm.Process(target=worker, args=(w,), daemon=True) for w in range(a.workers)]
+        for pr in procs:
+            pr.start()
+    budget = a.minutes * 60
+    t0 = time.time(); step = 0; seen = 0; log = []
+    ema = None
+    while True:
+        el = time.time() - t0
+        if (a.steps and step >= a.steps) or (not a.steps and el >= budget):
+            break
+        frac = step / a.steps if a.steps else el / budget
+        lr = a.lr * (frac / 0.02 if frac < 0.02 else 1.0 - 0.9 * (frac - 0.02) / 0.98)
+        for g in opt.param_groups:
+            g["lr"] = lr
+        if sopt:
+            for g in sopt.param_groups:
+                g["lr"] = g["base"] * lr / a.lr
+        if mopt:
+            for g in mopt.param_groups:
+                g["lr"] = a.muon * lr / a.lr
+        xnp, fnp = q.get() if q is not None else make_batch(rng)
+        xb = torch.from_numpy(xnp)
+        feats = to_feats(fnp) if fnp is not None else None
+        loss = fwd(xb[:, :-1], feats, xb[:, P + 1:]).mean()
         loss.backward()
         torch.nn.utils.clip_grad_norm_([p for _, p in dense], 1.0)
         opt.step(); opt.zero_grad(set_to_none=True)
@@ -279,7 +390,17 @@ def main():
         ema = float(loss) if ema is None else 0.98 * ema + 0.02 * float(loss)
         if step % 100 == 0:
             print(f"step {step} {el:.0f}s tok {seen/1e6:.1f}M loss {ema:.3f} lr {lr:.2e} tok/s {seen/el:.0f}", file=sys.stderr, flush=True)
+        if a.eval_every and step % a.eval_every == 0:
+            te = time.time()
+            sub = evaluate(model, dev_sub, dev_sub_bytes, a.eval_ctx or a.ctx, stats)
+            with open(os.path.join(a.out, "curve.jsonl"), "a") as fc:
+                fc.write(json.dumps({"step": step, "train_s": el, "tokens": seen, "loss_ema": ema, "dev100_bpb": sub}) + "\n")
+            torch.save(model.state_dict(), os.path.join(a.out, "model.pt"))
+            t0 += time.time() - te   # evaluation time is not training time
     train_s = time.time() - t0
+    if q is not None:
+        for pr in procs:
+            pr.terminate()
     t1 = time.time()
     bpb = evaluate(model, dev, meta["dev"]["text_bytes"], a.eval_ctx or a.ctx, stats, a.eval_docs)
     res = {"what": "small-gpt", "args": vars(a), "params": nparam, "params_sparse": nsparse,

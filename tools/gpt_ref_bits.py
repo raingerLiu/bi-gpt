@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Python reference bits for bench/gpt_infer.c `score` (uses train_gpt.evaluate).
 
-usage: gpt_ref_bits.py RUN_DIR [--file data/tok8k/dev.u16] [--docs 50] [--skip 0]
-       gpt_ref_bits.py --make-test OUT_DIR   # random-weight model with n-gram tables
-Prints total bits over docs [skip, skip+docs) (each doc starts at a 0 token),
-the number of scored tokens, and per-doc bits with --per-doc.
+usage: gpt_ref_bits.py RUN_DIR [--file data/tok8k/dev.u16] [--docs 50] [--skip 0] [--per-doc]
+       gpt_ref_bits.py --make-test OUT_DIR   # random-weight model with hashed n-gram tables
+Supports every train_gpt.py feature (hashed n-grams, count features loglin/mix,
+two-level softmax head, PKM); count tables come from args.ngc_dir (no leave-one-out).
+Prints total bits over docs [skip, skip+docs) (each doc starts at a 0 token).
 """
 import argparse, json, math, os, sys
 import numpy as np
@@ -19,10 +20,18 @@ def load(run):
     sd = torch.load(os.path.join(run, "model.pt"), map_location="cpu")
     V = sd["emb.weight"].shape[0]
     ng = [int(x) for x in str(ar.get("ng", "") or "").split(",") if x]
+    ngc = [int(x) for x in str(ar.get("ngc", "") or "").split(",") if x]
+    hier = (sd["cls_of"], sd["members"]) if "cls_of" in sd else None
     m = GPT(V, ar["d"], ar["layers"], ar["heads"], max(ar["ctx"], ar.get("eval_ctx") or ar["ctx"]),
-            ng, 1 << ar.get("ng_rows", 21), ar.get("ng_dim", 64))
+            ng, 1 << ar.get("ng_rows", 21), ar.get("ng_dim", 64), ngc,
+            cnt_hidden=sd["cnt_w1"].shape[2] if ngc else 16, cnt_mode=ar.get("cnt_mode") or "loglin",
+            hier=hier, pkm=ar.get("pkm", 0) or 0, pkm_layer=ar.get("pkm_layer", -1))
     m.load_state_dict(sd)
-    return m, ar
+    stats = None
+    if ngc:
+        from ngram_feats import NgramStats
+        stats = NgramStats(ar.get("ngc_dir") or "data/ng8k", ngc)
+    return m, ar, stats
 
 
 def main():
@@ -54,7 +63,7 @@ def main():
         json.dump({"args": args}, open(os.path.join(a.make_test, "result.json"), "w"))
         print("wrote", a.make_test)
         return
-    m, ar = load(a.run)
+    m, ar, stats = load(a.run)
     ctx = a.ctx or ar.get("eval_ctx") or ar["ctx"]
     toks = np.fromfile(a.file, dtype=np.uint16)
     st = np.flatnonzero(toks == 0).tolist() + [len(toks)]
@@ -62,10 +71,10 @@ def main():
     total = 0.0; ntok = 0
     for i in range(lo, hi):
         doc = toks[st[i]:st[i + 1]]
-        b = evaluate(m, doc, 1.0, ctx)
+        b = evaluate(m, doc, 1.0, ctx, stats)
         total += b; ntok += len(doc) - 1
         if a.per_doc:
-            print(f"doc {i} len {len(doc)} bits {b:.6f}")
+            print(f"doc {i} len {len(doc)} bits {b:.6f}", flush=True)
     print(f"docs {hi - lo} tokens {ntok} bits {total:.6f} bits/token {total / max(ntok, 1):.6f}")
 
 
