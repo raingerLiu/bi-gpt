@@ -1,6 +1,30 @@
 /* gpt_infer.c -- single-thread incremental inference for the small GPT of
  * tools/train_gpt.py, from a flat binary written by tools/export_gpt.py (v2).
  *
+ * README / measured protocol
+ * --------------------------
+ *   cc -O3 -march=native -o tmp/infer2/gi bench/gpt_infer.c -lm
+ *   python tools/export_gpt.py RUN --int8 --out RUN.q8.bin        # int8 Linears + heads
+ *   python tools/gpt_ref_bits.py RUN --docs 49 --skip 1 --threads 1   # python bits
+ *   taskset -c 23 gi -populate RUN.f32.bin score data/tok8k/dev.u16 49 1   # exactness
+ *   taskset -c 23 gi -populate -ring -kv i8 -c 128 RUN.q8.bin score data/tok8k/dev.u16 49 1
+ * Timing = wall time of `score -ring` over dev docs 1..49 (27,017 tokens),
+ * one forward + head + count lookups + mixture per token, single thread
+ * pinned to CPU 23 (i7-14700F under WSL2, AVX-VNNI), count tables pre-faulted
+ * (-populate), int8 weights, int8 KV cache, median of 3 runs; reported per
+ * token and per byte at 3.848 bytes/token (dev).  Exactness = `score`
+ * without -ring (train_gpt.evaluate windows) vs tools/gpt_ref_bits.py.
+ * Results (2026-12-08, runs noisy: a 12-thread training job was running),
+ * tmp/gpt-LONG1 snapshot of 23:27 (d224 L2 mlp3 heads4 hier128 ngc1-5 mix):
+ *   exactness fp32: C 160743.040470 bits vs python 160743.041647 (7e-9 rel)
+ *   int8 + int8 KV, evaluate windows: 160763.493560 (+0.013%)
+ *   ring ctx 128: 15.19 us/token (median of 15.11 15.19 17.55) = 3.95 us/byte,
+ *                 bits 160816.71 (+0.046% vs python windows)
+ *   ring ctx 256: 18.37 us/token (median of 16.95 18.37 20.04) = 4.77 us/byte,
+ *                 bits 160742.14 (-0.001%)
+ *   breakdown at ctx 128 (us): qkv 2.7, attention 3.8, o 1.0, fc 2.7, pr 2.5,
+ *     lookups 0.9, count feats/mix 0.6, head_c 0.3, class rows 0.8, misc 0.9
+ *
  * Supported: token emb, hashed n-gram input embeddings, RMSNorm/RoPE/causal
  * attention/relu^2 MLP blocks, optional PKM layer, flat head or two-level
  * (class) softmax head, token n-gram count features (tools/build_ngram.c
@@ -87,7 +111,7 @@ typedef struct {
 typedef struct { int type, rows, cols; const float *w; const int8_t *qw; const float *sc; } Tab;
 typedef struct { const float *n1, *n2; Lin qkv, o, fc, pr; } Layer;
 typedef struct {
-    int V, d, L, H, hd, ctx, nng, ng_rows, ng_dim, ng[8];
+    int V, d, L, H, hd, ctx, nng, ng_rows, ng_dim, ng[8], F;  /* F = MLP hidden size */
     float eps;
     int hierC, hierR, nngc, ngc[8], K, Hc, mix, mintot;
     int pkm_n, pkm_kd, pkm_topk, pkm_h, pkm_layer;
@@ -172,9 +196,10 @@ static void load(Model *m, const char *path) {
     for (int i = 0; i < 8; i++) m->ngc[i] = h[21 + i];
     m->K = h[29]; m->Hc = h[30]; m->mix = h[31]; m->mintot = h[32];
     m->pkm_n = h[33]; m->pkm_kd = h[34]; m->pkm_topk = h[35]; m->pkm_h = h[36]; m->pkm_layer = h[37];
+    m->F = h[38] ? h[38] : 4 * h[2];
     memcpy(m->ngc_dir, m->buf + 256, 127);
     m->hd = m->d / m->H;
-    if (m->hd % 8 || m->hd > 128 || m->d % 64 || m->nng > 8 || m->nngc > 8 || m->K > 16) die("unsupported dims");
+    if (m->hd % 8 || m->hd > 128 || m->d % 32 || m->F % 32 || m->nng > 8 || m->nngc > 8 || m->K > 16) die("unsupported dims");
     off = 512;
     int d = m->d, hh = m->hd / 2, O = m->nngc;
     m->cos = take((size_t)m->ctx * hh * 4); m->sin = take((size_t)m->ctx * hh * 4);
@@ -189,7 +214,7 @@ static void load(Model *m, const char *path) {
     for (int l = 0; l < m->L; l++) {
         Layer *y = &m->ly[l];
         y->n1 = take(d * 4); get_lin(&y->qkv, 3 * d, d); get_lin(&y->o, d, d);
-        y->n2 = take(d * 4); get_lin(&y->fc, 4 * d, d); get_lin(&y->pr, d, 4 * d);
+        y->n2 = take(d * 4); get_lin(&y->fc, m->F, d); get_lin(&y->pr, d, m->F);
     }
     if (m->pkm_n) {
         int kh = m->pkm_kd / 2;
@@ -272,7 +297,7 @@ static float quant_act(const float *x, uint8_t *q, int n) {
         __m256i d = _mm256_cvtps_epi32(_mm256_mul_ps(_mm256_loadu_ps(x + i + 24), inv));
         __m256i p = _mm256_packs_epi16(_mm256_packs_epi32(a, b), _mm256_packs_epi32(c, d));
         p = _mm256_permutevar8x32_epi32(p, perm);
-        _mm256_store_si256((__m256i *)(q + i), _mm256_xor_si256(p, x80));
+        _mm256_storeu_si256((__m256i *)(q + i), _mm256_xor_si256(p, x80));
     }
     return m / 127.0f;
 }
@@ -285,7 +310,7 @@ static inline __attribute__((always_inline)) void blk4(const Lin *l, int o, cons
     for (int r = 0; r < 4; r++) for (int j = 0; j < NB; j++) acc[r][j] = _mm256_setzero_si256();
     for (int i = 0; i < in; i += 32) {
         __m256i xv[3];
-        for (int j = 0; j < NB; j++) xv[j] = _mm256_load_si256((const __m256i *)(XQ + (size_t)(b0 + j) * in + i));
+        for (int j = 0; j < NB; j++) xv[j] = _mm256_loadu_si256((const __m256i *)(XQ + (size_t)(b0 + j) * in + i));
         for (int r = 0; r < 4; r++) {
             __m256i wv = _mm256_loadu_si256((const __m256i *)(w + (size_t)r * in + i));
             for (int j = 0; j < NB; j++) acc[r][j] = _mm256_dpbusd_avx_epi32(acc[r][j], xv[j], wv);
@@ -315,7 +340,7 @@ static void mm_q8(const Lin *l, const uint8_t *XQ, const float *sx, float *Y, in
         const int8_t *w = l->qw + (size_t)o * in;
         __m256i a0 = _mm256_setzero_si256(), a1 = a0, a2 = a0, a3 = a0, a4 = a0, a5 = a0, a6 = a0, a7 = a0;
         for (int i = 0; i < in; i += 32) {
-            __m256i xv = _mm256_load_si256((const __m256i *)(XQ + i));
+            __m256i xv = _mm256_loadu_si256((const __m256i *)(XQ + i));
 #define DP(r) a##r = _mm256_dpbusd_avx_epi32(a##r, xv, _mm256_loadu_si256((const __m256i *)(w + r * in + i)))
             DP(0); DP(1); DP(2); DP(3); DP(4); DP(5); DP(6); DP(7);
 #undef DP
@@ -338,8 +363,8 @@ static inline __attribute__((always_inline)) void q4_groups(const uint8_t *w0, c
         __m256i l0 = _mm256_setzero_si256(), l1 = l0, l2 = l0, l3 = l0, h0 = l0, h1 = l0, h2 = l0, h3 = l0;
         for (int kk = 0; kk < CPG; kk++) {
             int k = g * CPG + kk;
-            __m256i xl = _mm256_xor_si256(_mm256_load_si256((const __m256i *)(xq + 64 * k)), x80);
-            __m256i xh = _mm256_xor_si256(_mm256_load_si256((const __m256i *)(xq + 64 * k + 32)), x80);
+            __m256i xl = _mm256_xor_si256(_mm256_loadu_si256((const __m256i *)(xq + 64 * k)), x80);
+            __m256i xh = _mm256_xor_si256(_mm256_loadu_si256((const __m256i *)(xq + 64 * k + 32)), x80);
 /* high nibble used in place (16*u, no shift); the sum is divided by 16 exactly (>>4) */
 #define RG(r) { __m256i v = _mm256_loadu_si256((const __m256i *)(w0 + r * rs + 32 * k)); \
                 l##r = _mm256_dpbusd_avx_epi32(l##r, _mm256_and_si256(v, mlo), xl); \
@@ -365,7 +390,7 @@ static void mm_q4(const Lin *l, const uint8_t *XQ, const float *sx, float *Y, in
         for (int g = 0; g < ng; g++) {
             __m256i acc = _mm256_setzero_si256();
             for (int i = g * G; i < (g + 1) * G; i += 32)
-                acc = _mm256_add_epi64(acc, _mm256_sad_epu8(_mm256_load_si256((const __m256i *)(XQ + (size_t)b * in + i)), _mm256_setzero_si256()));
+                acc = _mm256_add_epi64(acc, _mm256_sad_epu8(_mm256_loadu_si256((const __m256i *)(XQ + (size_t)b * in + i)), _mm256_setzero_si256()));
             int64_t t[4]; _mm256_storeu_si256((__m256i *)t, acc);
             gsum[b * ng + g] = 8.0f * (float)(t[0] + t[1] + t[2] + t[3] - 128LL * G);
         }
@@ -377,8 +402,8 @@ static void mm_q4(const Lin *l, const uint8_t *XQ, const float *sx, float *Y, in
             __m256 f0 = _mm256_setzero_ps(), f1 = f0, f2 = f0, f3 = f0;
             if (G == 32) {
                 for (int k = 0; k < nk; k++) {
-                    __m256i xl = _mm256_xor_si256(_mm256_load_si256((const __m256i *)(xq + 64 * k)), x80);
-                    __m256i xh = _mm256_xor_si256(_mm256_load_si256((const __m256i *)(xq + 64 * k + 32)), x80);
+                    __m256i xl = _mm256_xor_si256(_mm256_loadu_si256((const __m256i *)(xq + 64 * k)), x80);
+                    __m256i xh = _mm256_xor_si256(_mm256_loadu_si256((const __m256i *)(xq + 64 * k + 32)), x80);
 #define R32(r) { __m256i v = _mm256_loadu_si256((const __m256i *)(w0 + (size_t)r * (in / 2) + 32 * k)); \
                  __m256i dl = _mm256_dpbusd_avx_epi32(_mm256_setzero_si256(), _mm256_and_si256(v, mlo), xl); \
                  __m256i dh = _mm256_dpbusd_avx_epi32(_mm256_setzero_si256(), _mm256_and_si256(_mm256_srli_epi16(v, 4), mlo), xh); \
@@ -563,7 +588,7 @@ static void state_init(State *s, const Model *m, int B, int kvt, int cap) {
     int vmax_ = m->hierC ? (m->hierR > 256 ? 256 : m->hierR) : m->V;
     if (m->hierC) { vmax_ = 0; for (int c = 0; c < m->hierC; c++) { int r = m->cls_off[c + 1] - m->cls_off[c]; if (r > vmax_) vmax_ = r; } if (m->hierC + 8 > vmax_) vmax_ = m->hierC + 8; }
     s->x = zalloc((size_t)B * d * 4); s->xn = zalloc((size_t)B * d * 4); s->qkv = zalloc((size_t)B * 3 * d * 4);
-    s->att = zalloc((size_t)B * d * 4); s->h = zalloc((size_t)B * 4 * d * 4); s->tmp = zalloc((size_t)B * (d + m->ng_dim) * 4);
+    s->att = zalloc((size_t)B * d * 4); s->h = zalloc((size_t)B * m->F * 4); s->tmp = zalloc((size_t)B * (d + m->ng_dim) * 4);
     s->logits = zalloc((size_t)B * (vmax_ + 8) * 4);
     s->pk = zalloc((size_t)B * (m->pkm_h * m->pkm_kd + 8) * 4);
     s->sc = zalloc((cap + 64 + 2 * m->pkm_n) * 4); s->cs = zalloc(m->hd * 2); s->sn = zalloc(m->hd * 2);
@@ -575,9 +600,10 @@ static void state_init(State *s, const Model *m, int B, int kvt, int cap) {
         s->ks = zalloc((size_t)B * m->L * m->H * cap * 4); s->vs = zalloc((size_t)B * m->L * m->H * cap * 4);
         s->ksum = zalloc((size_t)B * m->L * m->H * cap * 4);
         free(s->vc); s->vc = zalloc((size_t)B * m->L * m->H * m->hd * s->capP);
+        free(s->kc); s->kc = zalloc((size_t)B * m->L * m->H * cap * ((m->hd + 31) & ~31));
         s->pq = zalloc(s->capP + 64);
     }
-    qbuf = zalloc((size_t)B * 4 * d);
+    qbuf = zalloc((size_t)B * (m->F > d ? m->F : d) + 64);
     s->n = calloc(B, sizeof(int)); s->pos = calloc(B, sizeof(long));
     s->nh = calloc(B, sizeof *s->nh); s->ni = calloc(B, sizeof *s->ni);
     s->ftok = calloc(B, sizeof *s->ftok); s->fcnt = calloc(B, sizeof *s->fcnt); s->ftot = calloc(B, sizeof *s->ftot);
@@ -627,13 +653,13 @@ static void rope(float *v, const float *c, const float *sn, int hd) {
     }
 }
 static inline __m256 ldkv(const void *p, size_t i, int kvt) {
-    if (kvt == 0) return _mm256_load_ps((const float *)p + i);
-    if (kvt == 1) return _mm256_cvtph_ps(_mm_load_si128((const __m128i *)((const uint16_t *)p + i)));
+    if (kvt == 0) return _mm256_loadu_ps((const float *)p + i);
+    if (kvt == 1) return _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *)((const uint16_t *)p + i)));
     return _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_loadl_epi64((const __m128i *)((const int8_t *)p + i))));
 }
 static void kv_store(void *dst, float *scl, size_t so, size_t si, const float *v, int hd, int kvt) {
     if (kvt == 0) memcpy((float *)dst + so, v, hd * 4);
-    else if (kvt == 1) for (int i = 0; i < hd; i += 8) _mm_store_si128((__m128i *)((uint16_t *)dst + so + i), _mm256_cvtps_ph(_mm256_loadu_ps(v + i), 0));
+    else if (kvt == 1) for (int i = 0; i < hd; i += 8) _mm_storeu_si128((__m128i *)((uint16_t *)dst + so + i), _mm256_cvtps_ph(_mm256_loadu_ps(v + i), 0));
     else {
         float mx = 0; for (int i = 0; i < hd; i++) mx = fmaxf(mx, fabsf(v[i]));
         float s = mx > 0 ? mx / 127.0f : 1.0f, inv = 1.0f / s;
@@ -645,7 +671,7 @@ static void kv_store(void *dst, float *scl, size_t so, size_t si, const float *v
 /* int8 KV with AVX-VNNI: q (u8+128) . K (s8) for the scores; softmax weights
  * (times the per-token V scale) quantized to u8 and dotted with transposed V (s8). */
 static void attention_i8(const Model *m, State *s, int l, int b, const float *cs, const float *sn) {
-    int d = m->d, hd = m->hd, H = m->H, cap = s->cap, capP = s->capP;
+    int d = m->d, hd = m->hd, H = m->H, cap = s->cap, capP = s->capP, hdP = (hd + 31) & ~31;  /* K rows padded to 32 */
     long pos = s->pos[b];
     int slot = pos % cap, n = s->n[b] < cap ? s->n[b] + 1 : cap, nP = (n + 31) & ~31;
     const float scale = 1.0f / sqrtf((float)hd);
@@ -655,25 +681,29 @@ static void attention_i8(const Model *m, State *s, int l, int b, const float *cs
         float *q = qkv + h * hd, *k = qkv + d + h * hd, *v = qkv + 2 * d + h * hd;
         rope(q, cs, sn, hd); rope(k, cs, sn, hd);
         size_t hb = (((size_t)b * m->L + l) * H + h) * cap;
-        int8_t *K = (int8_t *)s->kc + hb * hd, *Vt = (int8_t *)s->vc + (((size_t)b * m->L + l) * H + h) * hd * capP;
+        int8_t *K = (int8_t *)s->kc + hb * hdP, *Vt = (int8_t *)s->vc + (((size_t)b * m->L + l) * H + h) * hd * capP;
         float *ks = s->ks + hb, *vs = s->vs + hb; int32_t *ksum = s->ksum + hb;
         { /* store k (row) and v (column of Vt): u8 quantization then xor back to s8 */
             uint8_t tq[128] __attribute__((aligned(32)));
-            float sk = quant_act(k, tq, hd);
+            float tf[128] __attribute__((aligned(32)));
+            memset(tf, 0, sizeof tf); memcpy(tf, k, hd * 4);
+            float sk = quant_act(tf, tq, hdP);
             int32_t sum = 0;
-            for (int i = 0; i < hd; i++) { int8_t t8 = (int8_t)(tq[i] ^ 0x80); K[(size_t)slot * hd + i] = t8; sum += t8; }
-            float sv = quant_act(v, tq, hd);
+            for (int i = 0; i < hdP; i++) { int8_t t8 = (int8_t)(tq[i] ^ 0x80); K[(size_t)slot * hdP + i] = t8; sum += t8; }
+            memcpy(tf, v, hd * 4);
+            float sv = quant_act(tf, tq, hdP);
             for (int i = 0; i < hd; i++) Vt[(size_t)i * capP + slot] = (int8_t)(tq[i] ^ 0x80);
             ks[slot] = sk; vs[slot] = sv; ksum[slot] = 128 * sum;
         }
-        float sq = quant_act(q, qu, hd) * scale;
+        float sq;
+        { float tf[128] __attribute__((aligned(32))); memset(tf, 0, sizeof tf); memcpy(tf, q, hd * 4); sq = quant_act(tf, qu, hdP) * scale; }
         float *sc = s->sc; int t = 0;
         for (; t + 8 <= n; t += 8) {
-            const int8_t *kk = K + (size_t)t * hd;
+            const int8_t *kk = K + (size_t)t * hdP;
             __m256i a0 = _mm256_setzero_si256(), a1 = a0, a2 = a0, a3 = a0, a4 = a0, a5 = a0, a6 = a0, a7 = a0;
-            for (int i = 0; i < hd; i += 32) {
-                __m256i qv = _mm256_load_si256((const __m256i *)(qu + i));
-#define DK(r) a##r = _mm256_dpbusd_avx_epi32(a##r, qv, _mm256_loadu_si256((const __m256i *)(kk + r * hd + i)))
+            for (int i = 0; i < hdP; i += 32) {
+                __m256i qv = _mm256_loadu_si256((const __m256i *)(qu + i));
+#define DK(r) a##r = _mm256_dpbusd_avx_epi32(a##r, qv, _mm256_loadu_si256((const __m256i *)(kk + r * hdP + i)))
                 DK(0); DK(1); DK(2); DK(3); DK(4); DK(5); DK(6); DK(7);
 #undef DK
             }
@@ -681,8 +711,8 @@ static void attention_i8(const Model *m, State *s, int l, int b, const float *cs
             _mm256_storeu_ps(sc + t, _mm256_mul_ps(_mm256_cvtepi32_ps(dt), _mm256_mul_ps(_mm256_loadu_ps(ks + t), _mm256_set1_ps(sq))));
         }
         for (; t < n; t++) {
-            int32_t acc = 0; const int8_t *kk = K + (size_t)t * hd;
-            for (int i = 0; i < hd; i++) acc += (int)qu[i] * kk[i];
+            int32_t acc = 0; const int8_t *kk = K + (size_t)t * hdP;
+            for (int i = 0; i < hdP; i++) acc += (int)qu[i] * kk[i];
             sc[t] = (float)(acc - ksum[t]) * ks[t] * sq;
         }
         float mx = vmax(sc, n);
@@ -709,7 +739,7 @@ static void attention_i8(const Model *m, State *s, int l, int b, const float *cs
             const int8_t *vr = Vt + (size_t)j * capP;
             for (int i = 0; i < nP; i += 32) {
                 __m256i pv = _mm256_loadu_si256((const __m256i *)(s->pq + i));
-#define DV(r) a##r = _mm256_dpbusd_avx_epi32(a##r, pv, _mm256_load_si256((const __m256i *)(vr + (size_t)r * capP + i)))
+#define DV(r) a##r = _mm256_dpbusd_avx_epi32(a##r, pv, _mm256_loadu_si256((const __m256i *)(vr + (size_t)r * capP + i)))
                 DV(0); DV(1); DV(2); DV(3); DV(4); DV(5); DV(6); DV(7);
 #undef DV
             }
@@ -865,7 +895,7 @@ static void step(const Model *m, State *s, const int *tok, const uint16_t *const
         ptick(P_NORM);
         linear(&y->fc, s->xn, s->h, B);
         __m256 z = _mm256_setzero_ps();
-        for (int i = 0; i < B * 4 * d; i += 8) { __m256 v = _mm256_max_ps(_mm256_load_ps(s->h + i), z); _mm256_store_ps(s->h + i, _mm256_mul_ps(v, v)); }
+        for (int i = 0; i < B * m->F; i += 8) { __m256 v = _mm256_max_ps(_mm256_loadu_ps(s->h + i), z); _mm256_storeu_ps(s->h + i, _mm256_mul_ps(v, v)); }
         ptick(P_FC);
         if (look && !nopf && l == 0) { for (int b = 0; b < B; b++) ngc_stage(m, s, b, 2, hist[b], hp[b]); ptick(P_LOOK); }
         linear(&y->pr, s->h, s->xn, B);
@@ -895,28 +925,45 @@ static void count_feats(const Model *m, const State *s, int b, float *bias, Mix 
         for (int i = 0; i < d; i += 8) a = _mm256_fmadd_ps(_mm256_loadu_ps(m->cgw + (size_t)o * d + i), _mm256_loadu_ps(hn + i), a);
         gate[o] = hsum(a) + m->cgb[o];
     }
+    /* only entries with cnt > 0 are ever used (masked in both modes) */
     for (int o = 0; o < O; o++) {
-        float tot = s->ftot[b][o];
+        float tot = s->ftot[b][o], lt = logf(tot + 1), f1 = log1pf(tot);
+        const float *w0 = m->cw1 + (o * 3 + 0) * Hc, *w1 = m->cw1 + (o * 3 + 1) * Hc, *w2 = m->cw1 + (o * 3 + 2) * Hc;
+        const float *b1 = m->cb1 + o * Hc, *v2 = m->cw2 + o * Hc;
         for (int k = 0; k < K; k++) {
             float c = s->fcnt[b][o * K + k];
-            float f0 = logf(c + 0.5f) - logf(tot + 1), f1 = log1pf(tot), f2 = log1pf(c), acc = m->cb2[o];
-            for (int j = 0; j < Hc; j++) {
-                float hj = f0 * m->cw1[(o * 3 + 0) * Hc + j] + f1 * m->cw1[(o * 3 + 1) * Hc + j] + f2 * m->cw1[(o * 3 + 2) * Hc + j] + m->cb1[o * Hc + j];
-                if (hj > 0) acc += hj * m->cw2[o * Hc + j];
+            if (!(c > 0)) { bias[o * K + k] = 0; continue; }
+            float f0 = logf(c + 0.5f) - lt, f2 = log1pf(c), acc = m->cb2[o];
+            int j = 0;
+            if (Hc % 8 == 0) {
+                __m256 F0 = _mm256_set1_ps(f0), F1 = _mm256_set1_ps(f1), F2 = _mm256_set1_ps(f2), a = _mm256_setzero_ps(), z = _mm256_setzero_ps();
+                for (; j < Hc; j += 8) {
+                    __m256 h = _mm256_fmadd_ps(F0, _mm256_loadu_ps(w0 + j), _mm256_loadu_ps(b1 + j));
+                    h = _mm256_fmadd_ps(F1, _mm256_loadu_ps(w1 + j), h);
+                    h = _mm256_fmadd_ps(F2, _mm256_loadu_ps(w2 + j), h);
+                    a = _mm256_fmadd_ps(_mm256_max_ps(h, z), _mm256_loadu_ps(v2 + j), a);
+                }
+                acc += hsum(a);
+            }
+            for (; j < Hc; j++) {
+                float hj = f0 * w0[j] + f1 * w1[j] + f2 * w2[j] + b1[j];
+                if (hj > 0) acc += hj * v2[j];
             }
             bias[o * K + k] = m->mix ? acc + gate[o] : acc / (1 + expf(-gate[o]));
         }
     }
     if (!m->mix) return;
-    double mxv = -1e30, z = 0; int any = 0;
+    float mxv = -1e30f; int any = 0;
     for (int i = 0; i < O * K; i++) if (s->fcnt[b][i] > 0) { any = 1; if (bias[i] > mxv) mxv = bias[i]; }
     mx->nc = 0;
     if (any) {
-        for (int i = 0; i < O * K; i++) if (s->fcnt[b][i] > 0) z += exp(bias[i] - mxv);
-        for (int i = 0; i < O * K; i++) if (s->fcnt[b][i] > 0) { mx->ctok[mx->nc] = s->ftok[b][i]; mx->cp[mx->nc++] = exp(bias[i] - mxv) / z; }
+        double z = 0;
+        for (int i = 0; i < O * K; i++) if (s->fcnt[b][i] > 0) { mx->ctok[mx->nc] = s->ftok[b][i]; z += mx->cp[mx->nc++] = exp((double)bias[i] - mxv); }
+        for (int i = 0; i < mx->nc; i++) mx->cp[i] /= z;
     }
-    double g = m->mgb[0];
-    for (int i = 0; i < d; i++) g += (double)m->mgw[i] * hn[i];
+    __m256 a = _mm256_setzero_ps();
+    for (int i = 0; i < d; i += 8) a = _mm256_fmadd_ps(_mm256_loadu_ps(m->mgw + i), _mm256_loadu_ps(hn + i), a);
+    double g = (double)m->mgb[0] + hsum(a);
     for (int o = 0; o < O; o++) g += m->mgw[d + o] * (s->ftot[b][o] > 0 ? 1.0 : 0.0) + m->mgw[d + O + o] * log1p((double)s->ftot[b][o]);
     mx->lam = any ? 1.0 / (1.0 + exp(-g)) : 0.0;
 }
@@ -1041,7 +1088,6 @@ int main(int argc, char **argv) {
     }
     Model m; memset(&m, 0, sizeof m); load(&m, argv[a]);
     if (!cap || cap > m.ctx) cap = m.ctx;
-    if (kvt == 2 && m.hd % 32) die("-kv i8 needs head dim % 32 == 0");
     static const char *kvn[3] = {"f32", "f16", "i8"}, *ltn[3] = {"f32", "int8", "int4"};
     fprintf(stderr, "model V=%d d=%d L=%d H=%d ctx=%d ng=%d ngc=%d(%s,K=%d) hier=%d pkm=%d lin=%s/g%d head=%s emb=%s kv=%s\n",
             m.V, m.d, m.L, m.H, cap, m.nng, m.nngc, m.mix ? "mix" : "loglin", m.K, m.hierC, m.pkm_n,
@@ -1162,9 +1208,9 @@ int main(int argc, char **argv) {
         int Bm = atoi(argv[a + 2]), reps = argc > a + 3 ? atoi(argv[a + 3]) : 200;
         State s; state_init(&s, &m, Bm, kvt, cap);
         for (int i = 0; i < Bm * m.d; i++) s.xn[i] = s.att[i] = 0.01f * ((i * 7919) % 201 - 100);
-        for (int i = 0; i < Bm * 4 * m.d; i++) s.h[i] = 0.01f * ((i * 7919) % 201);
+        for (int i = 0; i < Bm * m.F; i++) s.h[i] = 0.01f * ((i * 7919) % 201);
         double tl = 0, macs_l = 0;
-        for (int l = 0; l < m.L; l++) macs_l += 12.0 * m.d * m.d;
+        for (int l = 0; l < m.L; l++) macs_l += 4.0 * m.d * m.d + 2.0 * m.d * m.F;
         for (int r = 0; r < reps + 5; r++) {
             double t0 = now();
             for (int l = 0; l < m.L; l++) {

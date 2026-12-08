@@ -25,7 +25,8 @@ def load(run):
     m = GPT(V, ar["d"], ar["layers"], ar["heads"], max(ar["ctx"], ar.get("eval_ctx") or ar["ctx"]),
             ng, 1 << ar.get("ng_rows", 21), ar.get("ng_dim", 64), ngc,
             cnt_hidden=sd["cnt_w1"].shape[2] if ngc else 16, cnt_mode=ar.get("cnt_mode") or "loglin",
-            hier=hier, pkm=ar.get("pkm", 0) or 0, pkm_layer=ar.get("pkm_layer", -1))
+            hier=hier, pkm=ar.get("pkm", 0) or 0, pkm_layer=ar.get("pkm_layer", -1),
+            mlp=sd["blocks.0.fc.weight"].shape[0] // ar["d"])
     m.load_state_dict(sd)
     stats = None
     if ngc:
@@ -43,8 +44,9 @@ def main():
     ap.add_argument("--ctx", type=int, default=0)
     ap.add_argument("--per-doc", action="store_true")
     ap.add_argument("--make-test")
+    ap.add_argument("--threads", type=int, default=2)
     a = ap.parse_args()
-    torch.set_num_threads(2)
+    torch.set_num_threads(a.threads)
     if a.make_test:
         # small model with 2 n-gram tables; all weights random (o/pr are zero-init otherwise)
         torch.manual_seed(1)

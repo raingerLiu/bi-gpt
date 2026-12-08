@@ -21,6 +21,7 @@ File format v2 (little-endian; every block starts on a 64-byte boundary):
     h[20] n_ngc  h[21..28] ngc orders  h[29] ngc K  h[30] cnt_hidden
     h[31] cnt_mode (0 loglin, 1 mix)  h[32] mintot
     h[33] pkm_n (0 = none)  h[34] pkm_kdim  h[35] pkm_topk  h[36] pkm_heads  h[37] pkm_layer
+    h[38] F = MLP hidden size (mlp * d; 0 in old files means 4d)
     char ngc_dir[128] at byte 256 (default directory of the c<C>.* tables)
   blocks, in order:
     rope_cos f32[ctx][hd/2], rope_sin f32[ctx][hd/2]   (hd = d/H; exact GPT buffers)
@@ -29,7 +30,7 @@ File format v2 (little-endian; every block starts on a 64-byte boundary):
     if n_ngc: cnt_w1 f32[O][3][Hc], cnt_b1 f32[O][Hc], cnt_w2 f32[O][Hc], cnt_b2 f32[O],
               cnt_gate f32[O][d], cnt_gate_bias f32[O]
               if mix: mix_gate f32[d+2O], mix_gate_bias f32[1]
-    for l < L: n1 f32[d]; qkv LIN[3d][d]; o LIN[d][d]; n2 f32[d]; fc LIN[4d][d]; pr LIN[d][4d]
+    for l < L: n1 f32[d]; qkv LIN[3d][d]; o LIN[d][d]; n2 f32[d]; fc LIN[F][d]; pr LIN[d][F]
     if pkm: q LIN[heads*kdim][d]; qn_w f32[kdim/2]; qn_b f32[kdim/2];
             keys f32[heads][2][n][kdim/2]; values TAB[n*n][d]
     nf f32[d]
@@ -156,6 +157,7 @@ def main():
             off.append(off[-1] + (len(g) + 7) // 8 * 8)
         R = off[-1]
         h[18] = C; h[19] = R
+    h[38] = sd["blocks.0.fc.weight"].shape[0]
     if pkm:
         _, _, n, kh = sd["pkm.keys"].shape
         heads = sd["pkm.keys"].shape[0]
