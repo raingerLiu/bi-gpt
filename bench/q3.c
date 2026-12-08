@@ -70,7 +70,30 @@ static inline unsigned bucket_read(int i, uint32_t h, int bit, int *p, int *gate
     return e;
 }
 
+/* 文档级回滚：评分时可在文档内在线学习，文档结束后撤销全部写入（类比 GPT-2 的上下文窗口） */
+typedef struct { void *p; uint32_t v; uint32_t sz; } UndoRec;
+static int undo_on; static UndoRec *ulog; static size_t ulen, ucap;
+static inline void undo_push(void *p, uint32_t sz) {
+    if (!undo_on) return;
+    if (ulen == ucap) {
+        ucap = ucap ? ucap * 2 : (1u << 20);
+        ulog = realloc(ulog, ucap * sizeof *ulog);
+        if (!ulog) { fprintf(stderr, "oom undo log\n"); exit(1); }
+    }
+    uint32_t v = sz == 1 ? *(uint8_t *)p : sz == 2 ? *(uint16_t *)p : *(uint32_t *)p;
+    ulog[ulen++] = (UndoRec){ p, v, sz };
+}
+static inline void undo_rollback(void) {
+    while (ulen) {
+        UndoRec r = ulog[--ulen];
+        if (r.sz == 1) *(uint8_t *)r.p = (uint8_t)r.v;
+        else if (r.sz == 2) *(uint16_t *)r.p = (uint16_t)r.v;
+        else *(uint32_t *)r.p = r.v;
+    }
+}
+
 static inline void bucket_learn(int i, uint32_t h, int bit, unsigned e, unsigned target) {
+    if (use_sm) undo_push(&sm_tab[i][h], 1); else undo_push(&tab[i][h], 2);
     if (use_sm) {
         sm_learn(sm_map(i, bit), e, target);
         sm_tab[i][h] = sm_next[e][target];
@@ -340,6 +363,7 @@ int main(int argc, char **argv){
     long N = -1; int K = 32, TB = 22; int lr_shift = -1;
     long dump_pos = -1; const char *dump_file = NULL; FILE *dump_out = NULL;
     long gen_len = 0; double gen_temp = 1.0; /* -g <bytes> [-T <temp>] 生成模式 */
+    const char *eval_fn = NULL; int frozen = 0, doc_reset = 0;   /* --eval FILE：训练后在留出文本上评分；--frozen 评分时不学习 */
     for (int i = 1; i < argc; i++) {
         const char *opt = argv[i];
         if (!strcmp(opt, "--help")) {
@@ -360,12 +384,15 @@ int main(int argc, char **argv){
         else if (!strcmp(opt, "--credit-apm")) credit = CREDIT_APM, configured = 1;
         else if (!strcmp(opt, "--long-match")) use_long_match = 1, configured = 1;
         else if (!strcmp(opt, "-s")) standalone = 1;
+        else if (!strcmp(opt, "--frozen")) frozen = 1;
+        else if (!strcmp(opt, "--doc-reset")) doc_reset = 1;
         else {
             if (++i >= argc) { fprintf(stderr, "missing value for %s\n", opt); return 1; }
             const char *val = argv[i];
             long x;
             if (!strcmp(opt, "-f")) fn = val;
             else if (!strcmp(opt, "-O")) dump_file = val;
+            else if (!strcmp(opt, "--eval")) eval_fn = val;
             else if (!strcmp(opt, "--encode") || !strcmp(opt, "--decode")) {
                 if (mode != MEASURE) { fprintf(stderr, "choose one codec mode\n"); return 1; }
                 mode = opt[2] == 'e' ? ENCODE : DECODE;
@@ -448,12 +475,34 @@ int main(int argc, char **argv){
     uint64_t table_bytes = ((uint64_t)K << B) * (use_sm ? 1 : 2);
     uint64_t footprint = table_bytes + (uint64_t)N + (uint64_t)gen_len + ((uint64_t)K * 40000) + 24000000;
     if (footprint > UINT64_C(3990000000)) { fprintf(stderr, "configuration exceeds 4 GB memory budget\n"); return 1; }
-    long n = N;
+    long n = N, n_train = N, eval_m = 0;
+    if (eval_fn && (mode != MEASURE || standalone)) { fprintf(stderr, "--eval is measure-only\n"); return 1; }
+    FILE *ef = NULL;
+    if (eval_fn) {
+        ef = fopen(eval_fn, "rb");
+        if (!ef || fseeko(ef, 0, SEEK_END)) { perror(eval_fn); return 1; }
+        eval_m = (long)ftello(ef);
+        if (eval_m <= 0 || eval_m > INT32_MAX - n - gen_len || fseeko(ef, 0, SEEK_SET)) { fprintf(stderr, "bad eval size\n"); return 1; }
+        n += eval_m;
+    }
     unsigned char *buf = malloc((size_t)n + (size_t)gen_len + 64);
     if (!buf) { fprintf(stderr, "oom input history\n"); return 1; }
-    if (f && (fread(buf, 1, (size_t)n, f) != (size_t)n || fclose(f))) {
+    if (f && (fread(buf, 1, (size_t)n_train, f) != (size_t)n_train || fclose(f))) {
         fprintf(stderr, "input read/close failed\n"); return 1;
     }
+    if (ef) {   /* 训练段截到最后一个完整文档（以 NUL 结尾），保证评分文档的前文与训练无关 */
+        while (n_train > 0 && buf[n_train - 1] != 0) n_train--;
+        n = n_train + eval_m;
+    }
+    if (ef && (fread(buf + n_train, 1, (size_t)eval_m, ef) != (size_t)eval_m || fclose(ef))) {
+        fprintf(stderr, "eval read/close failed\n"); return 1;
+    }
+    double eval_loss = 0; long eval_bytes = 0, doc_start = n_train; double t_eval = 0;
+    if (doc_reset && (!eval_fn || frozen || use_groups || use_long_match || use_ind)) {
+        fprintf(stderr, "--doc-reset needs --eval and excludes --frozen/--two-level/--long-match/-i\n"); return 1;
+    }
+    void *snap_w = NULL, *snap_apm2 = NULL, *snap_sm = NULL; size_t sz_w = 0, sz_sm = 0;
+    uint32_t snap_wcur = 0, snap_wprev = 0;
     KG = K;
     build_families(K);
     if (use_long_match) lm_init(&lm);
@@ -548,6 +597,22 @@ int main(int argc, char **argv){
             el = now() - t0;
             fprintf(stderr, "\n--- 生成 %ld 字节（温度 %.2f）---\n", gen_len, gen_temp);
         }
+        if (doc_reset && pos == n_train) {
+            sz_w = (size_t)2048 * 4 * K * sizeof(int32_t);
+            sz_sm = use_sm ? (size_t)K * 8 * sizeof sm_prior : 0;
+            snap_w = malloc(sz_w); snap_apm2 = malloc((size_t)1024 * 33 * sizeof(uint16_t));
+            snap_sm = sz_sm ? malloc(sz_sm) : NULL;
+            if (!snap_w || !snap_apm2 || (sz_sm && !snap_sm)) { fprintf(stderr, "oom snapshot\n"); return 1; }
+            memcpy(snap_w, w, sz_w); memcpy(snap_apm2, apm2, (size_t)1024 * 33 * sizeof(uint16_t));
+            if (sz_sm) memcpy(snap_sm, sm_prob, sz_sm);
+            snap_wcur = wcur; snap_wprev = wprev;
+            undo_on = 1;
+        } else if (doc_reset && pos > n_train && buf[pos - 1] == 0) {
+            undo_rollback();
+            memcpy(w, snap_w, sz_w); memcpy(apm2, snap_apm2, (size_t)1024 * 33 * sizeof(uint16_t));
+            if (sz_sm) memcpy(sm_prob, snap_sm, sz_sm);
+            wcur = snap_wcur; wprev = snap_wprev;
+        }
         if (dump_out && pos == dump_pos) { dump_at(buf, pos, dump_out); fclose(dump_out); dump_out = NULL; fprintf(stderr, "dumped at %ld\n", pos); }
         if (use_match) {
             uint32_t hm = 0x811c9dc5u;
@@ -555,11 +620,14 @@ int main(int argc, char **argv){
             hm &= (1u << 22) - 1;
             int32_t cand = mtab[hm];
             mactive = 0; mrun = 0; mloc = -1;
-            if (cand > 4 && cand < pos) {
+            if (eval_fn && pos >= n_train && pos > 0 && buf[pos - 1] == 0) doc_start = pos;
+            if (eval_fn && pos == n_train) t_eval = now();
+            if (cand > 4 && cand < pos && !(eval_fn && pos >= n_train && cand >= n_train && cand < doc_start)) {
                 int ok = 1;
                 for (int d = 1; d <= 4; d++) if (buf[pos - d] != buf[cand - d]) { ok = 0; break; }
                 if (ok) { mpred = buf[cand]; mactive = 1; mrun = 1; mloc = cand; }
             }
+            undo_push(&mtab[hm], 4);
             mtab[hm] = (int32_t)pos;
         }
         if (use_long_match) lm_begin(&lm, buf, pos, mloc);
@@ -632,8 +700,12 @@ int main(int argc, char **argv){
                 if (rc_decode_bit(&dec, (unsigned)used, &target) != RC_OK) goto codec_fail;
             } else if (pos < n) {
                 double q = used / 4096.0;
-                loss += -log2(target ? q : 1.0 - q);
+                double bl = -log2(target ? q : 1.0 - q);
+                if (pos < n_train) loss += bl;
+                else if (buf[pos] != 0) eval_loss += bl;
             }
+            const int learn = !(frozen && pos >= n_train);
+            if (!learn) { c0 = (c0 << 1) | target; continue; }
             if (lm_slot) lm_learn(&lm, lm_slot, (unsigned)target);
             int goal = target << 12;
             int err = goal - p_global;
@@ -641,6 +713,7 @@ int main(int argc, char **argv){
                 err = credit_apm_error(p_global, pf2, ap[idx + 1] - ap[idx], ap2[idx2 + 1] - ap2[idx2],
                                        target, no_apm, (uint64_t)wabs, w0);
             }
+            undo_push(&ap[idx], 2); undo_push(&ap[idx + 1], 2);
             ap[idx] = (uint16_t)(ap[idx] + ((goal - ap[idx]) >> 6));
             ap[idx + 1] = (uint16_t)(ap[idx + 1] + ((goal - ap[idx + 1]) >> 6));
             ap2[idx2] = (uint16_t)(ap2[idx2] + ((goal - ap2[idx2]) >> 6));
@@ -662,6 +735,7 @@ int main(int argc, char **argv){
         }
         if (mode == DECODE) buf[pos] = (unsigned char)c0;
         unsigned char ch = buf[pos];
+        if (eval_fn && pos >= n_train && ch) eval_bytes++;
         if (use_long_match) lm_end(&lm, ch);
         if (mode != MEASURE) crc = biq_crc_byte(crc, ch);
         if (use_ind && pos > 0) {
@@ -705,6 +779,13 @@ int main(int argc, char **argv){
         return 0;
     }
     if (!gen_len) el = now() - t0;
+    if (eval_fn) {
+        double te = now() - t_eval;
+        fprintf(stdout, "EVAL file=%s train_bytes=%ld eval_text_bytes=%ld eval_bpb=%.4f mode=%s eval_s=%.2f us_per_byte=%.3f\n",
+                eval_fn, n_train, eval_bytes, eval_loss / (double)eval_bytes, frozen ? "frozen" : doc_reset ? "doc-reset" : "online",
+                te, 1e6 * te / (double)eval_m);
+        n = n_train;
+    }
     FILE *summary = gen_len ? stderr : stdout;
     fprintf(summary, "K=%-4d B=%-2d 总表项=2^%d  %8ld 字节  bpb=%.4f  %.1f s  %.2f MB/s  state=%s  mix=%s  credit=%s  long_match=%d\n",
             K, B, TB, n, loss / (double)n, el, n / el / 1e6,

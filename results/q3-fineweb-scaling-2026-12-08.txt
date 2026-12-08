@@ -1,0 +1,14 @@
+# q3 data scaling on FineWeb dev (doc-reset eval). binary: bench/q3.c with --eval/--doc-reset (2026-12-08)
+# cmd: ./q3 -f data/fw/train.bin -n N -k 8 -t 30 -w -m --state-counts --credit-apm -l 13 --eval data/fw/dev.bin --doc-reset
+EVAL file=data/fw/dev.bin train_bytes=9997944 eval_text_bytes=2272830 eval_bpb=1.9204 mode=doc-reset eval_s=12.81 us_per_byte=5.623
+K=8    B=27 总表项=2^30   9997944 字节  bpb=2.0515  58.0 s  0.17 MB/s  state=decay  mix=single  credit=apm  long_match=0
+rss_kb=1422576 wall=58.09
+EVAL file=data/fw/dev.bin train_bytes=99997209 eval_text_bytes=2272830 eval_bpb=1.8856 mode=doc-reset eval_s=6.75 us_per_byte=2.961
+K=8    B=27 总表项=2^30  99997209 字节  bpb=1.9867  391.7 s  0.26 MB/s  state=decay  mix=single  credit=apm  long_match=0
+rss_kb=1541788 wall=391.88
+EVAL file=data/fw/dev.bin train_bytes=999997036 eval_text_bytes=2272830 eval_bpb=1.8716 mode=doc-reset eval_s=10.14 us_per_byte=4.451
+K=8    B=27 总表项=2^30  999997036 字节  bpb=1.9627  3448.9 s  0.29 MB/s  state=decay  mix=single  credit=apm  long_match=0
+rss_kb=2437288 wall=3449.49
+EVAL file=data/fw/dev.bin train_bytes=1999995941 eval_text_bytes=2272830 eval_bpb=1.8797 mode=doc-reset eval_s=10.30 us_per_byte=4.522
+K=8    B=27 总表项=2^30  1999995941 字节  bpb=1.9609  7124.5 s  0.28 MB/s  state=decay  mix=single  credit=apm  long_match=0
+rss_kb=3138820 wall=7125.75

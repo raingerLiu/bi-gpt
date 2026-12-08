@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Small GPT trained on CPU under a wall-clock budget; held-out bpb on dev.
+
+usage: train_gpt.py --tok data/tok8k --minutes 30 --d 256 --layers 4 --heads 4
+                    --ctx 256 --batch 32 --lr 3e-3 --threads 12 --out tmp/run1
+The learning-rate schedule is a function of elapsed / budget (warmup 2%,
+then linear decay to 10%), so runs with different budgets are comparable.
+Evaluation follows docs/BENCHMARK.md: each document = [EOT] + tokens,
+scored independently with a sliding window (stride ctx/2); bits are divided
+by the document's UTF-8 bytes (from meta.json).
+"""
+import argparse, json, math, os, sys, time
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class Block(nn.Module):
+    def __init__(s, d, h):
+        super().__init__()
+        s.h = h
+        s.n1 = nn.RMSNorm(d); s.qkv = nn.Linear(d, 3 * d, bias=False); s.o = nn.Linear(d, d, bias=False)
+        s.n2 = nn.RMSNorm(d); s.fc = nn.Linear(d, 4 * d, bias=False); s.pr = nn.Linear(4 * d, d, bias=False)
+        nn.init.zeros_(s.o.weight); nn.init.zeros_(s.pr.weight)
+
+    def forward(s, x, cos, sin):
+        B, T, D = x.shape
+        q, k, v = s.qkv(s.n1(x)).view(B, T, 3, s.h, D // s.h).permute(2, 0, 3, 1, 4)
+        q, k = rope(q, cos, sin), rope(k, cos, sin)
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        x = x + s.o(y.transpose(1, 2).reshape(B, T, D))
+        return x + s.pr(F.relu(s.fc(s.n2(x))).square())
+
+
+def rope(x, cos, sin):
+    a, b = x[..., ::2], x[..., 1::2]
+    return torch.stack([a * cos - b * sin, a * sin + b * cos], -1).flatten(-2)
+
+
+def ngram_ids(full, n, rows, pad):
+    """full: (B, pad+T) int64 tokens with `pad` left-context tokens.
+    Returns (B, T) hashed ids of the n-gram ending at each of the T positions."""
+    T = full.shape[1] - pad
+    h = torch.zeros_like(full[:, pad:])
+    for j in range(n):
+        h = h * 8209 + full[:, pad - (n - 1) + j: pad - (n - 1) + j + T]
+    h = h * -7046029254386353131 + n * 1000003
+    return (h >> 23) & (rows - 1)
+
+
+class GPT(nn.Module):
+    def __init__(s, V, d, L, h, ctx, ng=(), ng_rows=0, ng_dim=64, ngc=(), cnt_hidden=16, cnt_mode="loglin"):
+        super().__init__()
+        s.cnt_mode = cnt_mode
+        s.ng = tuple(ng); s.ng_rows = ng_rows
+        s.ngc = tuple(ngc)
+        s.pad = max([n - 1 for n in s.ng] + [c - 1 for c in s.ngc] + [0])
+        if s.ngc:
+            O, H = len(s.ngc), cnt_hidden
+            s.cnt_w1 = nn.Parameter(torch.randn(O, 3, H) * 0.5)
+            s.cnt_b1 = nn.Parameter(torch.zeros(O, H))
+            s.cnt_w2 = nn.Parameter(torch.randn(O, H) * 0.1)
+            s.cnt_b2 = nn.Parameter(torch.zeros(O))
+            s.cnt_gate = nn.Linear(d, O)
+            if cnt_mode == "mix":
+                s.mix_gate = nn.Linear(d + 2 * O, 1)
+        s.ng_emb = nn.ModuleList([nn.Embedding(ng_rows, ng_dim, sparse=True) for _ in s.ng])
+        for e in s.ng_emb:
+            nn.init.normal_(e.weight, std=0.02)
+        s.ng_proj = nn.ModuleList([nn.Linear(ng_dim, d, bias=False) for _ in s.ng])
+        s.emb = nn.Embedding(V, d)
+        nn.init.normal_(s.emb.weight, std=0.02 * math.sqrt(768 / d) if False else 0.02)
+        s.blocks = nn.ModuleList([Block(d, h) for _ in range(L)])
+        s.nf = nn.RMSNorm(d)
+        s.head = nn.Linear(d, V, bias=False)
+        nn.init.normal_(s.head.weight, std=0.02)
+        hd = d // h
+        inv = 1.0 / (10000 ** (torch.arange(0, hd, 2).float() / hd))
+        t = torch.arange(ctx).float()[:, None] * inv[None]
+        s.register_buffer("cos", t.cos(), persistent=False); s.register_buffer("sin", t.sin(), persistent=False)
+
+    def forward(s, full, feats=None):
+        """full: (B, pad+T) tokens; the first `pad` are left context only.
+        feats: optional (tok, cnt, tot) n-gram continuation features."""
+        idx = full[:, s.pad:]
+        T = idx.shape[1]
+        x = s.emb(idx)
+        for n, e, pr in zip(s.ng, s.ng_emb, s.ng_proj):
+            x = x + pr(e(ngram_ids(full, n, s.ng_rows, s.pad)))
+        cos, sin = s.cos[:T], s.sin[:T]
+        for b in s.blocks:
+            x = b(x, cos, sin)
+        hn = s.nf(x)
+        logits = s.head(hn)
+        if feats is not None:
+            tok, cnt, tot = feats
+            B, T, O, K = cnt.shape
+            totb = tot[..., None].expand_as(cnt)
+            f = torch.stack([torch.log(cnt + 0.5) - torch.log(totb + 1), torch.log1p(totb), torch.log1p(cnt)], -1)
+            hid = F.relu(torch.einsum("btokf,ofh->btokh", f, s.cnt_w1) + s.cnt_b1[:, None])
+            b = torch.einsum("btokh,oh->btok", hid, s.cnt_w2) + s.cnt_b2[:, None]
+            if s.cnt_mode == "mix":
+                # p = (1-lam) p_nn + lam p_cnt ; p_cnt = softmax over valid candidates
+                valid = (cnt > 0).reshape(B, T, O * K)
+                sc = (b + s.cnt_gate(hn)[..., None]).reshape(B, T, O * K).masked_fill(~valid, -1e9)
+                pc = torch.softmax(sc, -1) * valid
+                pcv = torch.zeros(B, T, logits.shape[-1]).scatter_add(-1, tok.reshape(B, T, O * K), pc)
+                anyv = valid.any(-1)
+                gin = torch.cat([hn, (tot > 0).float(), torch.log1p(tot)], -1)
+                lam = torch.sigmoid(s.mix_gate(gin))[..., 0] * anyv
+                lp = torch.log_softmax(logits.float(), -1)
+                logits = torch.logaddexp(torch.log1p(-lam.clamp(max=1 - 1e-6))[..., None] + lp,
+                                         torch.log(lam[..., None] * pcv + 1e-30))
+            else:
+                g = torch.sigmoid(s.cnt_gate(hn))[..., None]
+                bias = (b * g * (cnt > 0)).reshape(B, T, O * K)
+                logits = logits.float().scatter_add(-1, tok.reshape(B, T, O * K), bias)
+        return logits
+
+
+def newton_schulz(G, steps=5):
+    a, b, c = 3.4445, -4.7750, 2.0315
+    X = G / (G.norm() + 1e-7)
+    tr = G.size(0) > G.size(1)
+    if tr:
+        X = X.T
+    for _ in range(steps):
+        A = X @ X.T
+        X = a * X + (b * A + c * A @ A) @ X
+    return X.T if tr else X
+
+
+class Muon(torch.optim.Optimizer):
+    """Momentum + Newton-Schulz orthogonalized update for 2-D hidden weights."""
+    def __init__(s, params, lr=0.02, momentum=0.95, wd=0.0):
+        super().__init__(params, dict(lr=lr, momentum=momentum, wd=wd))
+
+    @torch.no_grad()
+    def step(s):
+        for g in s.param_groups:
+            for p in g["params"]:
+                if p.grad is None:
+                    continue
+                st = s.state[p]
+                if "buf" not in st:
+                    st["buf"] = torch.zeros_like(p)
+                buf = st["buf"]
+                buf.mul_(g["momentum"]).add_(p.grad)
+                u = newton_schulz(p.grad.add(buf, alpha=g["momentum"]))
+                if g["wd"]:
+                    p.mul_(1 - g["lr"] * g["wd"])
+                p.add_(u, alpha=-g["lr"] * max(1.0, p.size(0) / p.size(1)) ** 0.5)
+
+
+def to_feats(np_feats):
+    tok, cnt, tot = np_feats
+    return torch.from_numpy(tok), torch.from_numpy(cnt), torch.from_numpy(tot)
+
+
+@torch.inference_mode()
+def evaluate(model, toks, text_bytes, ctx, stats=None, max_docs=0):
+    model.eval()
+    starts = np.flatnonzero(toks == 0).tolist() + [len(toks)]
+    if max_docs:
+        starts = starts[:max_docs + 1]
+    bits = 0.0
+    for a, b in zip(starts[:-1], starts[1:]):
+        doc = torch.from_numpy(toks[a:b].astype(np.int64))
+        n = len(doc); scored = 1; st = 0
+        P = model.pad
+        docp = torch.cat([torch.zeros(P, dtype=torch.int64), doc])
+        while scored < n:
+            en = min(st + ctx, n)
+            win = docp[None, st:en + P]
+            feats = to_feats(stats.lookup(win.numpy(), P)) if stats else None
+            lp = torch.log_softmax(model(win, feats)[0].float(), -1)
+            tgt = doc[st + 1:en]
+            l = -lp[:-1].gather(1, tgt[:, None])[:, 0]
+            bits += float(l[scored - (st + 1):].sum()) / math.log(2)
+            scored = en
+            if en == n:
+                break
+            st = en - ctx // 2
+    model.train()
+    return bits / text_bytes
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tok", default="data/tok8k"); ap.add_argument("--out", required=True)
+    ap.add_argument("--minutes", type=float, default=30); ap.add_argument("--threads", type=int, default=12)
+    ap.add_argument("--d", type=int, default=256); ap.add_argument("--layers", type=int, default=4)
+    ap.add_argument("--heads", type=int, default=4); ap.add_argument("--ctx", type=int, default=256)
+    ap.add_argument("--batch", type=int, default=32); ap.add_argument("--lr", type=float, default=3e-3)
+    ap.add_argument("--wd", type=float, default=0.1); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--compile", action="store_true"); ap.add_argument("--eval-ctx", type=int, default=0)
+    ap.add_argument("--ng", default="", help="comma list of n-gram orders for hashed input embeddings, e.g. 2,3")
+    ap.add_argument("--ng-rows", type=int, default=21, help="log2 rows per n-gram table")
+    ap.add_argument("--muon", type=float, default=0.0, help="Muon lr for hidden matrices (0 = AdamW everywhere)")
+    ap.add_argument("--ngc", default="", help="comma list of count-table context lengths (tools/build_ngram.c), e.g. 1,2,3,4")
+    ap.add_argument("--ngc-dir", default="data/ng8k")
+    ap.add_argument("--cnt-mode", default="loglin", choices=["loglin", "mix"])
+    ap.add_argument("--eval-docs", type=int, default=0, help="smoke tests only: score the first N dev docs (bpb then not comparable)")
+    ap.add_argument("--loo", default="doc", choices=["doc", "token"],
+                    help="remove the whole own document's counts (doc) or only the position itself (token)")
+    ap.add_argument("--ng-dim", type=int, default=64); ap.add_argument("--ng-lr", type=float, default=0.01)
+    a = ap.parse_args()
+    torch.set_num_threads(a.threads); torch.manual_seed(a.seed)
+    os.makedirs(a.out, exist_ok=True)
+    meta = json.load(open(os.path.join(a.tok, "meta.json")))
+    V = meta["vocab"]
+    train = np.memmap(os.path.join(a.tok, "train.u16"), dtype=np.uint16, mode="r")
+    dev = np.fromfile(os.path.join(a.tok, "dev.u16"), dtype=np.uint16)
+    ng = [int(x) for x in a.ng.split(",") if x]
+    ngc = [int(x) for x in a.ngc.split(",") if x]
+    stats = None
+    if ngc:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from ngram_feats import NgramStats
+        stats = NgramStats(a.ngc_dir, ngc)
+        eot = np.flatnonzero(np.asarray(train) == 0)
+    model = GPT(V, a.d, a.layers, a.heads, max(a.ctx, a.eval_ctx or a.ctx), ng, 1 << a.ng_rows, a.ng_dim, ngc, cnt_mode=a.cnt_mode)
+    P = model.pad
+    nparam = sum(p.numel() for p in model.parameters())
+    nsparse = sum(e.weight.numel() for e in model.ng_emb)
+    nemb = model.emb.weight.numel() + nsparse
+    dense = [(n, p) for n, p in model.named_parameters() if not n.startswith("ng_emb.")]
+    hidden = [p for n, p in dense if n.startswith("blocks.") and p.dim() == 2] if a.muon else []
+    hid_ids = {id(p) for p in hidden}
+    mopt = Muon(hidden, lr=a.muon) if hidden else None
+    decay = [p for n, p in dense if p.dim() >= 2 and id(p) not in hid_ids]
+    nodecay = [p for n, p in dense if p.dim() < 2]
+    sopt = torch.optim.SparseAdam([e.weight for e in model.ng_emb], lr=a.ng_lr) if ng else None
+    opt = torch.optim.AdamW([{"params": decay, "weight_decay": a.wd}, {"params": nodecay, "weight_decay": 0}],
+                            lr=a.lr, betas=(0.9, 0.95), eps=1e-8, fused=False)
+    fwd = torch.compile(model) if a.compile else model
+    rng = np.random.default_rng(a.seed)
+    budget = a.minutes * 60
+    t0 = time.time(); step = 0; seen = 0; log = []
+    ema = None
+    while True:
+        el = time.time() - t0
+        if el >= budget:
+            break
+        frac = el / budget
+        lr = a.lr * (frac / 0.02 if frac < 0.02 else 1.0 - 0.9 * (frac - 0.02) / 0.98)
+        for g in opt.param_groups:
+            g["lr"] = lr
+        if sopt:
+            for g in sopt.param_groups:
+                g["lr"] = a.ng_lr * lr / a.lr
+        if mopt:
+            for g in mopt.param_groups:
+                g["lr"] = a.muon * lr / a.lr
+        ix = rng.integers(P, len(train) - a.ctx - 1, a.batch)
+        xnp = np.stack([train[i - P:i + a.ctx + 1] for i in ix]).astype(np.int64)
+        xb = torch.from_numpy(xnp)
+        feats = None
+        if stats and a.loo == "doc":
+            s0 = ix - P; e = ix + a.ctx
+            ds = eot[np.searchsorted(eot, s0, "right") - 1]
+            de_i = np.searchsorted(eot, e, "right")
+            de = np.where(de_i < len(eot), eot[np.minimum(de_i, len(eot) - 1)], len(train))
+            spans = [np.asarray(train[x:y]) for x, y in zip(ds, de)]
+            feats = to_feats(stats.lookup(xnp[:, :-1], P, xnp[:, P + 1:], spans, s0 - ds))
+        elif stats:
+            feats = to_feats(stats.lookup(xnp[:, :-1], P, xnp[:, P + 1:]))
+        logits = fwd(xb[:, :-1], feats)
+        loss = F.cross_entropy(logits.reshape(-1, V).float(), xb[:, P + 1:].reshape(-1))
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_([p for _, p in dense], 1.0)
+        opt.step(); opt.zero_grad(set_to_none=True)
+        if mopt:
+            mopt.step(); mopt.zero_grad(set_to_none=True)
+        if sopt:
+            sopt.step(); sopt.zero_grad(set_to_none=True)
+        step += 1; seen += a.batch * a.ctx
+        ema = float(loss) if ema is None else 0.98 * ema + 0.02 * float(loss)
+        if step % 100 == 0:
+            print(f"step {step} {el:.0f}s tok {seen/1e6:.1f}M loss {ema:.3f} lr {lr:.2e} tok/s {seen/el:.0f}", file=sys.stderr, flush=True)
+    train_s = time.time() - t0
+    t1 = time.time()
+    bpb = evaluate(model, dev, meta["dev"]["text_bytes"], a.eval_ctx or a.ctx, stats, a.eval_docs)
+    res = {"what": "small-gpt", "args": vars(a), "params": nparam, "params_sparse": nsparse,
+           "params_nonemb": nparam - nemb - model.head.weight.numel(),
+           "steps": step, "tokens_seen": seen, "train_s": train_s, "tok_per_s": seen / train_s,
+           "train_loss_ema": ema, "dev_bpb": bpb, "eval_s": time.time() - t1}
+    print(json.dumps(res))
+    json.dump(res, open(os.path.join(a.out, "result.json"), "w"), indent=1)
+    torch.save(model.state_dict(), os.path.join(a.out, "model.pt"))
+
+
+if __name__ == "__main__":
+    main()
