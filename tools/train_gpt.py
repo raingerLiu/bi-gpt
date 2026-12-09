@@ -136,8 +136,19 @@ class GPT(nn.Module):
                 x = x + s.pkm(x)
         hn = s.nf(x)
         logits = s.head(hn)
-        if s.hier:
-            assert targets is not None and (feats is None or s.cnt_mode == "mix")
+        if s.hier and targets is None:
+            # full log-distribution over V (for sampling): log p(class) + within-class log-softmax
+            assert feats is None or s.cnt_mode == "mix"
+            lpc = torch.log_softmax(s.head_c(hn).float(), -1)          # (B,T,C)
+            z = torch.cat([logits.float(), torch.full(logits.shape[:-1] + (1,), -1e9)], -1)
+            C, M = s.members.shape
+            lse = torch.logsumexp(z[..., s.members.reshape(-1)].reshape(*z.shape[:-1], C, M), -1)
+            lp_all = lpc[..., s.cls_of] + z[..., :-1] - lse[..., s.cls_of]
+            if feats is None:
+                return lp_all
+            logits = lp_all   # mixed below; log_softmax(lp_all) == lp_all
+        elif s.hier:
+            assert feats is None or s.cnt_mode == "mix"
             c = s.cls_of[targets]                                     # (B,T)
             lpc = torch.log_softmax(s.head_c(hn).float(), -1).gather(-1, c[..., None])[..., 0]
             z = torch.cat([logits.float(), torch.full(logits.shape[:-1] + (1,), -1e9)], -1)
@@ -161,7 +172,7 @@ class GPT(nn.Module):
                 anyv = valid.any(-1)
                 gin = torch.cat([hn, (tot > 0).float(), torch.log1p(tot)], -1)
                 lam = torch.sigmoid(s.mix_gate(gin))[..., 0] * anyv
-                if s.hier:
+                if s.hier and targets is not None:
                     pct = (pc * (tok.reshape(B, T, O * K) == targets[..., None])).sum(-1)
                     return -torch.logaddexp(torch.log1p(-lam.clamp(max=1 - 1e-6)) + lp_nn, torch.log(lam * pct + 1e-30))
                 pcv = torch.zeros(B, T, logits.shape[-1]).scatter_add(-1, tok.reshape(B, T, O * K), pc)
@@ -235,7 +246,11 @@ def to_feats(np_feats):
 
 
 @torch.inference_mode()
-def evaluate(model, toks, text_bytes, ctx, stats=None, max_docs=0):
+def cat_feats(f1, f2):
+    return tuple(np.concatenate([x, y], axis=2) for x, y in zip(f1, f2))
+
+
+def evaluate(model, toks, text_bytes, ctx, stats=None, max_docs=0, cache=()):
     model.eval()
     starts = np.flatnonzero(toks == 0).tolist() + [len(toks)]
     if max_docs:
@@ -249,7 +264,10 @@ def evaluate(model, toks, text_bytes, ctx, stats=None, max_docs=0):
         while scored < n:
             en = min(st + ctx, n)
             win = docp[None, st:en + P]
-            feats = to_feats(stats.lookup(win.numpy(), P)) if stats else None
+            fn = stats.lookup(win.numpy(), P) if stats else None
+            if cache:
+                fn = cat_feats(fn, doc_cache([docp.numpy()], [st], P, en - st, cache, stats.K))
+            feats = to_feats(fn) if fn is not None else None
             tgt = doc[st + 1:en]
             l = model(win, feats, torch.cat([tgt, tgt.new_zeros(1)])[None])[0, :-1]
             bits += float(l[scored - (st + 1):].sum()) / math.log(2)
@@ -275,6 +293,7 @@ def main():
     ap.add_argument("--muon", type=float, default=0.0, help="Muon lr for hidden matrices (0 = AdamW everywhere)")
     ap.add_argument("--ngc", default="", help="comma list of count-table context lengths (tools/build_ngram.c), e.g. 1,2,3,4")
     ap.add_argument("--ngc-dir", default="data/ng8k")
+    ap.add_argument("--cache", default="", help="in-document cache count orders, e.g. 1,2,3 (extra feature orders)")
     ap.add_argument("--cnt-mode", default="loglin", choices=["loglin", "mix"])
     ap.add_argument("--mlp", type=int, default=4, help="MLP hidden = mlp * d")
     ap.add_argument("--pkm", type=int, default=0, help="product-key memory with N^2 slots (N keys per half)")
@@ -298,14 +317,17 @@ def main():
     dev = np.fromfile(os.path.join(a.tok, "dev.u16"), dtype=np.uint16)
     ng = [int(x) for x in a.ng.split(",") if x]
     ngc = [int(x) for x in a.ngc.split(",") if x]
+    cache = [int(x) for x in a.cache.split(",") if x]
+    assert not cache or (ngc and a.loo == "doc"), "--cache needs --ngc and --loo doc"
     stats = None
     if ngc:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from ngram_feats import NgramStats
+        from ngram_feats import NgramStats, doc_cache
+        globals()["doc_cache"] = doc_cache
         stats = NgramStats(a.ngc_dir, ngc)
         eot = np.flatnonzero(np.asarray(train) == 0)
     hier = make_classes(train, V, a.hier, a.hier_cap) if a.hier else None
-    model = GPT(V, a.d, a.layers, a.heads, max(a.ctx, a.eval_ctx or a.ctx), ng, 1 << a.ng_rows, a.ng_dim, ngc,
+    model = GPT(V, a.d, a.layers, a.heads, max(a.ctx, a.eval_ctx or a.ctx), ng, 1 << a.ng_rows, a.ng_dim, ngc + cache,
                 cnt_mode=a.cnt_mode, hier=hier, pkm=a.pkm, pkm_layer=a.pkm_layer, mlp=a.mlp)
     P = model.pad
     nparam = sum(p.numel() for p in model.parameters())
@@ -341,6 +363,8 @@ def main():
             de = np.where(de_i < len(eot), eot[np.minimum(de_i, len(eot) - 1)], len(train))
             spans = [np.asarray(train[x:y]) for x, y in zip(ds, de)]
             fnp = stats.lookup(xnp[:, :-1], P, xnp[:, P + 1:], spans, s0 - ds)
+            if cache:
+                fnp = cat_feats(fnp, doc_cache(spans, s0 - ds, P, a.ctx, cache, stats.K))
         elif stats:
             fnp = stats.lookup(xnp[:, :-1], P, xnp[:, P + 1:])
         return xnp, fnp
@@ -392,7 +416,7 @@ def main():
             print(f"step {step} {el:.0f}s tok {seen/1e6:.1f}M loss {ema:.3f} lr {lr:.2e} tok/s {seen/el:.0f}", file=sys.stderr, flush=True)
         if a.eval_every and step % a.eval_every == 0:
             te = time.time()
-            sub = evaluate(model, dev_sub, dev_sub_bytes, a.eval_ctx or a.ctx, stats)
+            sub = evaluate(model, dev_sub, dev_sub_bytes, a.eval_ctx or a.ctx, stats, cache=cache)
             with open(os.path.join(a.out, "curve.jsonl"), "a") as fc:
                 fc.write(json.dumps({"step": step, "train_s": el, "tokens": seen, "loss_ema": ema, "dev100_bpb": sub}) + "\n")
             torch.save(model.state_dict(), os.path.join(a.out, "model.pt"))
@@ -402,7 +426,7 @@ def main():
         for pr in procs:
             pr.terminate()
     t1 = time.time()
-    bpb = evaluate(model, dev, meta["dev"]["text_bytes"], a.eval_ctx or a.ctx, stats, a.eval_docs)
+    bpb = evaluate(model, dev, meta["dev"]["text_bytes"], a.eval_ctx or a.ctx, stats, a.eval_docs, cache)
     res = {"what": "small-gpt", "args": vars(a), "params": nparam, "params_sparse": nsparse,
            "params_nonemb": nparam - nemb - model.head.weight.numel(),
            "steps": step, "tokens_seen": seen, "train_s": train_s, "tok_per_s": seen / train_s,

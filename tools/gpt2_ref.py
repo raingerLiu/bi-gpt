@@ -41,7 +41,7 @@ def cmd_bpb(a):
             scored = 1  # first scored target index
             start = 0
             while scored < n:
-                end = min(start + 1024, n)
+                end = min(start + a.ctx, n)
                 x = torch.tensor([ids[start:end]])
                 logits = model(x).logits[0].float()
                 logp = torch.log_softmax(logits, -1)
@@ -53,13 +53,13 @@ def cmd_bpb(a):
                 scored = end
                 if end == n:
                     break
-                start = end - 512
+                start = end - a.ctx // 2
             total_bytes += len(d)
             total_tokens += n - 1
             if (di + 1) % 200 == 0:
                 print(f"  {di+1}/{len(docs)} docs  bpb={total_bits/total_bytes:.4f}  {time.time()-t0:.0f}s", file=sys.stderr)
     el = time.time() - t0
-    out = {"what": "gpt2-small bpb", "file": a.file, "docs": len(docs), "bytes": total_bytes,
+    out = {"what": "gpt2-small bpb", "ctx": a.ctx, "file": a.file, "docs": len(docs), "bytes": total_bytes,
            "tokens": total_tokens, "bytes_per_token": total_bytes / total_tokens,
            "bpb": total_bits / total_bytes, "nats_per_token": total_bits * math.log(2) / total_tokens,
            "wall_s": el, **info(torch.get_num_threads())}
@@ -127,7 +127,8 @@ def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     p = sp.add_parser("bpb"); p.add_argument("file"); p.add_argument("--limit-bytes", type=int, default=0)
-    p.add_argument("--threads", type=int, default=0); p.set_defaults(fn=cmd_bpb)
+    p.add_argument("--threads", type=int, default=0); p.add_argument("--ctx", type=int, default=1024)
+    p.set_defaults(fn=cmd_bpb)
     p = sp.add_parser("gen"); p.add_argument("--threads", type=int, default=1)
     p.add_argument("--tokens", type=int, default=128); p.add_argument("--reps", type=int, default=3); p.set_defaults(fn=cmd_gen)
     p = sp.add_parser("train"); p.add_argument("--threads", type=int, default=0)

@@ -1,0 +1,52 @@
+total 47760
+drwxrwxr-x 2 dsh dsh     4096 Dec  9 07:18 .
+drwxrwxr-x 4 dsh dsh     4096 Dec  8 23:27 ..
+-rw-rw-r-- 1 dsh dsh 19296896 Dec  8 23:27 f32.bin
+-rw-rw-r-- 1 dsh dsh 19111189 Dec  9 07:18 model.pt
+-rw-rw-r-- 1 dsh dsh 10481088 Dec  8 23:27 q8.bin
+-rw-rw-r-- 1 dsh dsh      878 Dec  9 07:18 result.json
+wrote tmp/infer3/long1-snap/f32.bin: 19296896 bytes V=8192 d=224 L=2 H=4 ctx=256 ng=[] ngc=[1, 2, 3, 4, 5] mode=mix hier=113 pkm=False lin=f32/g32 head=f32 emb=f32
+wrote tmp/infer3/long1-snap/q8.bin: 10481088 bytes V=8192 d=224 L=2 H=4 ctx=256 ng=[] ngc=[1, 2, 3, 4, 5] mode=mix hier=113 pkm=False lin=int8/g32 head=int8 emb=f32
+== python ref (1 thread)
+/home/dsh/bi-gpt/tools/train_gpt.py:273: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  bits += float(l[scored - (st + 1):].sum()) / math.log(2)
+docs 49 tokens 27017 bits 144326.048479 bits/token 5.342046
+== C fp32 kv f32
+docs 49 tokens 27017 bits 144326.048222 bits/token 5.342046
+== C int8 kv i8 (windowed)
+docs 49 tokens 27017 bits 144401.771145 bits/token 5.344848
+== C int8 kv i8 ring ctx 128 (bits)
+docs 49 tokens 27017 bits 145236.384703 bits/token 5.375741
+ring ctx 128 us/token x3: 12.25 12.14 11.67
+breakdown (us/token over 27017 tokens):
+  embed                0.07  ( 0.6%)
+  norm/quant/misc      0.20  ( 1.7%)
+  qkv                  2.20  (17.7%)
+  attention            2.92  (23.5%)
+  o-proj               0.84  ( 6.8%)
+  fc+relu2             2.26  (18.2%)
+  pr                   2.15  (17.3%)
+  ngram lookup         0.53  ( 4.3%)
+  head_c               0.22  ( 1.8%)
+  head (words)         0.30  ( 2.4%)
+  count feats/mix      0.57  ( 4.6%)
+  softmax/sample       0.13  ( 1.1%)
+  sum                 12.39   wall 12.53
+== C int8 kv i8 ring ctx 256 (bits)
+docs 49 tokens 27017 bits 143988.229229 bits/token 5.329542
+ring ctx 256 us/token x3: 13.37 13.65 13.17
+breakdown (us/token over 27017 tokens):
+  embed                0.07  ( 0.5%)
+  norm/quant/misc      0.22  ( 1.7%)
+  qkv                  2.18  (16.5%)
+  attention            3.84  (29.2%)
+  o-proj               0.81  ( 6.1%)
+  fc+relu2             2.25  (17.1%)
+  pr                   2.04  (15.5%)
+  ngram lookup         0.53  ( 4.1%)
+  head_c               0.22  ( 1.7%)
+  head (words)         0.30  ( 2.3%)
+  count feats/mix      0.59  ( 4.5%)
+  softmax/sample       0.13  ( 1.0%)
+  sum                 13.18   wall 13.32

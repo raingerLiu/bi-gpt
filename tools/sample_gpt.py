@@ -42,6 +42,8 @@ def main():
     m = tg.GPT(V, r["d"], r["layers"], r["heads"], r["ctx"], ng, 1 << r["ng_rows"], r["ng_dim"], ngc,
                cnt_mode=r.get("cnt_mode", "loglin"), hier=hier, pkm=r.get("pkm", 0), pkm_layer=r.get("pkm_layer", -1), mlp=r.get("mlp", 4))
     m.load_state_dict(torch.load(os.path.join(a.run, "model.pt")))
+    cache = [int(x) for x in r.get("cache", "").split(",") if x]
+    assert not cache, "sampling with --cache not implemented"
     m.eval()
     P = m.pad
     for prompt in a.prompt or PROMPTS:
@@ -52,11 +54,8 @@ def main():
                 full = torch.tensor([[0] * P + ctx]) if len(ids) <= r["ctx"] else torch.tensor([ids[-r["ctx"] - P:]])
                 feats = tg.to_feats(stats.lookup(full.numpy(), P)) if stats else None
                 T = full.shape[1] - P
-                if m.hier:   # score every token at the last position
-                    fullV = full.repeat(V, 1)
-                    tgt = torch.zeros(V, T, dtype=torch.long); tgt[:, -1] = torch.arange(V)
-                    fV = tuple(f.repeat(V, *([1] * (f.dim() - 1))) for f in feats) if feats else None
-                    lp = -m(fullV, fV, tgt)[:, -1]
+                if False:
+                    pass
                 else:
                     tgt = torch.zeros(1, T, dtype=torch.long)
                     out = m(full, feats)

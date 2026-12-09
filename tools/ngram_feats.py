@@ -126,3 +126,41 @@ class NgramStats:
             fc = out_cnt[:, :, oi, :].reshape(-1, K); fc[np.flatnonzero(hit)] = kc
             out_cnt[:, :, oi, :] = fc.reshape(B, T, K)
         return out_tok, out_cnt, out_tot
+
+
+def doc_cache(spans, offs, pad, T, orders, K=4, max_hist=4096):
+    """In-document continuation counts (a cache over the document so far).
+
+    Row b's input position p is span index q = offs[b] + pad + p.  For each
+    order c, the candidates are the next tokens that followed earlier
+    occurrences (q' < q) of the context spans[b][q-c+1 .. q], with counts;
+    history is limited to max_hist tokens before the window.  Same output
+    layout as NgramStats.lookup: tok (B,T,O,K), cnt (B,T,O,K), tot (B,T,O).
+    """
+    B, O = len(spans), len(orders)
+    out_tok = np.zeros((B, T, O, K), dtype=np.int64)
+    out_cnt = np.zeros((B, T, O, K), dtype=np.float32)
+    out_tot = np.zeros((B, T, O), dtype=np.float32)
+    for b in range(B):
+        d = spans[b].tolist()
+        q_first = offs[b] + pad
+        q_last = min(q_first + T - 1, len(d) - 1)
+        h0 = max(0, q_first - max_hist)
+        for oi, c in enumerate(orders):
+            table = {}
+            for q in range(max(h0, c - 1), q_last + 1):
+                key = tuple(d[q - c + 1:q + 1])
+                ent = table.get(key)
+                if q >= q_first and ent:
+                    p = q - q_first
+                    top = sorted(ent.items(), key=lambda kv: -kv[1])[:K]
+                    tot = sum(ent.values())
+                    out_tot[b, p, oi] = tot
+                    for k, (tk, ct) in enumerate(top):
+                        out_tok[b, p, oi, k] = tk; out_cnt[b, p, oi, k] = ct
+                if q + 1 < len(d):
+                    if ent is None:
+                        ent = table[key] = {}
+                    nx = d[q + 1]
+                    ent[nx] = ent.get(nx, 0) + 1
+    return out_tok, out_cnt, out_tot
