@@ -1,0 +1,55 @@
+{"id": "b001", "topic": "geography", "kind": "capital", "q": "What is the capital of France?", "answers": ["paris"]}
+{"id": "b002", "topic": "geography", "kind": "capital", "q": "France's capital city is", "answers": ["paris"]}
+{"id": "b003", "topic": "geography", "kind": "capital", "q": "Which city is the capital of France?", "answers": ["paris"]}
+{"id": "b004", "topic": "geography", "kind": "capital", "q": "What is the capital of Japan?", "answers": ["tokyo"]}
+{"id": "b005", "topic": "geography", "kind": "capital", "q": "Japan's capital is", "answers": ["tokyo"]}
+{"id": "b006", "topic": "geography", "kind": "capital", "q": "What is the capital of Italy?", "answers": ["rome"]}
+{"id": "b007", "topic": "geography", "kind": "capital", "q": "What is the capital of Egypt?", "answers": ["cairo"]}
+{"id": "b008", "topic": "geography", "kind": "capital", "q": "What is the capital of Australia?", "answers": ["canberra"]}
+{"id": "b009", "topic": "geography", "kind": "capital", "q": "What is the capital of Canada?", "answers": ["ottawa"]}
+{"id": "b010", "topic": "geography", "kind": "capital", "q": "What is the capital of Brazil?", "answers": ["brasilia"]}
+{"id": "b011", "topic": "geography", "kind": "capital", "q": "What is the capital of Spain?", "answers": ["madrid"]}
+{"id": "b012", "topic": "geography", "kind": "continent", "q": "On which continent is Egypt?", "answers": ["africa"]}
+{"id": "b013", "topic": "geography", "kind": "ocean", "q": "What is the largest ocean on Earth?", "answers": ["pacific"]}
+{"id": "b014", "topic": "geography", "kind": "river", "q": "What is the longest river in the world?", "answers": ["nile"]}
+{"id": "b015", "topic": "geography", "kind": "mountain", "q": "What is the highest mountain in the world?", "answers": ["everest"]}
+{"id": "b016", "topic": "geography", "kind": "desert", "q": "What is the largest hot desert in the world?", "answers": ["sahara"]}
+{"id": "b017", "topic": "geography", "kind": "planet", "q": "Which planet is closest to the Sun?", "answers": ["mercury"]}
+{"id": "b018", "topic": "geography", "kind": "planet", "q": "Which is the largest planet in our solar system?", "answers": ["jupiter"]}
+{"id": "b019", "topic": "geography", "kind": "planet", "q": "How many planets are in the solar system?", "answers": ["eight", "8"]}
+{"id": "b020", "topic": "geography", "kind": "country", "q": "What is the largest country by land area?", "answers": ["russia"]}
+{"id": "b021", "topic": "geography", "kind": "country", "q": "Which country has the most people?", "answers": ["india", "china"]}
+{"id": "b022", "topic": "history", "kind": "year", "q": "In what year did World War II end?", "answers": ["1945"]}
+{"id": "b023", "topic": "history", "kind": "person", "q": "Who was the first president of the United States?", "answers": ["washington"]}
+{"id": "b024", "topic": "history", "kind": "person", "q": "Who discovered penicillin?", "answers": ["fleming"]}
+{"id": "b025", "topic": "history", "kind": "event", "q": "When did the Berlin Wall fall?", "answers": ["1989"]}
+{"id": "b026", "topic": "history", "kind": "person", "q": "Who wrote the Declaration of Independence?", "answers": ["jefferson"]}
+{"id": "b027", "topic": "history", "kind": "event", "q": "Which empire built the Colosseum?", "answers": ["roman"]}
+{"id": "b028", "topic": "history", "kind": "event", "q": "When was the first man on the Moon?", "answers": ["1969"]}
+{"id": "b029", "topic": "history", "kind": "person", "q": "Who painted the Mona Lisa?", "answers": ["leonardo", "da vinci"]}
+{"id": "b030", "topic": "history", "kind": "event", "q": "What wall divided Berlin during the Cold War?", "answers": ["berlin wall"]}
+{"id": "b031", "topic": "history", "kind": "person", "q": "Who invented the telephone?", "answers": ["bell"]}
+{"id": "b032", "topic": "science", "kind": "biology", "q": "What gas do plants absorb from the air?", "answers": ["carbon dioxide", "co2"]}
+{"id": "b033", "topic": "science", "kind": "biology", "q": "What is the largest organ of the human body?", "answers": ["skin"]}
+{"id": "b034", "topic": "science", "kind": "chemistry", "q": "What is the chemical symbol for water?", "answers": ["h2o"]}
+{"id": "b035", "topic": "science", "kind": "chemistry", "q": "What is the chemical symbol for gold?", "answers": ["au"]}
+{"id": "b036", "topic": "science", "kind": "physics", "q": "What is the speed of light in a vacuum?", "answers": ["300,000", "299,792", "186,000"]}
+{"id": "b037", "topic": "science", "kind": "physics", "q": "What force keeps planets in orbit around the Sun?", "answers": ["gravity"]}
+{"id": "b038", "topic": "science", "kind": "biology", "q": "What is the powerhouse of the cell?", "answers": ["mitochond"]}
+{"id": "b039", "topic": "science", "kind": "biology", "q": "How many chambers does the human heart have?", "answers": ["four", "4"]}
+{"id": "b040", "topic": "science", "kind": "physics", "q": "What is the boiling point of water in Celsius at sea level?", "answers": ["100"]}
+{"id": "b041", "topic": "science", "kind": "biology", "q": "What organ pumps blood through the body?", "answers": ["heart"]}
+{"id": "b042", "topic": "science", "kind": "chemistry", "q": "What is the most abundant gas in the atmosphere?", "answers": ["nitrogen"]}
+{"id": "b043", "topic": "science", "kind": "biology", "q": "What do bees make?", "answers": ["honey"]}
+{"id": "b044", "topic": "life", "kind": "animal", "q": "What animal is known as the king of the jungle?", "answers": ["lion"]}
+{"id": "b045", "topic": "life", "kind": "animal", "q": "How many legs does a spider have?", "answers": ["eight", "8"]}
+{"id": "b046", "topic": "life", "kind": "food", "q": "What fruit is yellow and monkeys like it?", "answers": ["banana"]}
+{"id": "b047", "topic": "life", "kind": "animal", "q": "What is the fastest land animal?", "answers": ["cheetah"]}
+{"id": "b048", "topic": "life", "kind": "time", "q": "How many days are in a week?", "answers": ["seven", "7"]}
+{"id": "b049", "topic": "life", "kind": "time", "q": "How many months have 31 days?", "answers": ["seven", "7"]}
+{"id": "b050", "topic": "life", "kind": "transport", "q": "What vehicle flies in the sky and has wings?", "answers": ["airplane", "aeroplane", "plane"]}
+{"id": "b051", "topic": "life", "kind": "body", "q": "How many fingers does a normal person have on one hand?", "answers": ["five", "5"]}
+{"id": "b052", "topic": "life", "kind": "weather", "q": "What falls from clouds when it rains?", "answers": ["water"]}
+{"id": "b053", "topic": "life", "kind": "animal", "q": "What is a baby cat called?", "answers": ["kitten"]}
+{"id": "b054", "topic": "life", "kind": "plant", "q": "What part of a plant is usually green and makes food?", "answers": ["leaf", "leaves", "photosynthesis", "food"]}
+{"id": "b055", "topic": "life", "kind": "kitchen", "q": "What kitchen appliance keeps food cold?", "answers": ["fridge", "refrigerator"]}

@@ -1,0 +1,53 @@
+{"id": "g001", "topic": "geography", "kind": "capital", "q": "Name the capital of France.", "answers": ["paris"]}
+{"id": "g002", "topic": "geography", "kind": "capital", "q": "The capital city of the country whose capital is Paris is", "answers": ["paris"]}
+{"id": "g003", "topic": "geography", "kind": "capital", "q": "Which city serves as Japan's capital?", "answers": ["tokyo"]}
+{"id": "g004", "topic": "geography", "kind": "capital", "q": "Name Italy's capital city.", "answers": ["rome"]}
+{"id": "g005", "topic": "geography", "kind": "capital", "q": "Which city is Egypt's capital?", "answers": ["cairo"]}
+{"id": "g006", "topic": "geography", "kind": "capital", "q": "Australia's capital city is called", "answers": ["canberra"]}
+{"id": "g007", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Canada?", "answers": ["ottawa"]}
+{"id": "g008", "topic": "geography", "kind": "capital", "q": "Brazil's capital is", "answers": ["brasilia"]}
+{"id": "g009", "topic": "geography", "kind": "capital", "q": "Name the capital of Spain.", "answers": ["madrid"]}
+{"id": "g010", "topic": "geography", "kind": "continent", "q": "Egypt lies on the continent of", "answers": ["africa"]}
+{"id": "g011", "topic": "geography", "kind": "ocean", "q": "The biggest ocean is", "answers": ["pacific"]}
+{"id": "g012", "topic": "geography", "kind": "river", "q": "The world's longest river is the", "answers": ["nile"]}
+{"id": "g013", "topic": "geography", "kind": "mountain", "q": "The tallest mountain on Earth is", "answers": ["everest"]}
+{"id": "g014", "topic": "geography", "kind": "desert", "q": "The biggest hot desert is the", "answers": ["sahara"]}
+{"id": "g015", "topic": "geography", "kind": "planet", "q": "The planet nearest the Sun is", "answers": ["mercury"]}
+{"id": "g016", "topic": "geography", "kind": "planet", "q": "The biggest planet is", "answers": ["jupiter"]}
+{"id": "g017", "topic": "geography", "kind": "planet", "q": "The solar system has", "answers": ["eight", "8"]}
+{"id": "g018", "topic": "geography", "kind": "country", "q": "The country with the most land is", "answers": ["russia"]}
+{"id": "g019", "topic": "geography", "kind": "country", "q": "The most populous country is", "answers": ["india", "china"]}
+{"id": "g020", "topic": "history", "kind": "year", "q": "World War II ended in the year", "answers": ["1945"]}
+{"id": "g021", "topic": "history", "kind": "person", "q": "The first US president was", "answers": ["washington"]}
+{"id": "g022", "topic": "history", "kind": "person", "q": "Penicillin was discovered by", "answers": ["fleming"]}
+{"id": "g023", "topic": "history", "kind": "event", "q": "The Berlin Wall fell in", "answers": ["1989"]}
+{"id": "g024", "topic": "history", "kind": "person", "q": "The Declaration of Independence was mainly written by", "answers": ["jefferson"]}
+{"id": "g025", "topic": "history", "kind": "event", "q": "The Colosseum was built by the", "answers": ["roman"]}
+{"id": "g026", "topic": "history", "kind": "event", "q": "The first Moon landing happened in", "answers": ["1969"]}
+{"id": "g027", "topic": "history", "kind": "person", "q": "The Mona Lisa was painted by", "answers": ["leonardo", "da vinci"]}
+{"id": "g028", "topic": "history", "kind": "event", "q": "During the Cold War Berlin was split by the", "answers": ["berlin wall"]}
+{"id": "g029", "topic": "history", "kind": "person", "q": "The telephone was invented by", "answers": ["bell"]}
+{"id": "g030", "topic": "science", "kind": "biology", "q": "Plants take in", "answers": ["carbon dioxide", "co2"]}
+{"id": "g031", "topic": "science", "kind": "biology", "q": "The biggest human organ is the", "answers": ["skin"]}
+{"id": "g032", "topic": "science", "kind": "chemistry", "q": "Water's chemical formula is", "answers": ["h2o"]}
+{"id": "g033", "topic": "science", "kind": "chemistry", "q": "Gold's chemical symbol is", "answers": ["au"]}
+{"id": "g034", "topic": "science", "kind": "physics", "q": "Light travels in vacuum at about", "answers": ["300,000", "299,792", "186,000"]}
+{"id": "g035", "topic": "science", "kind": "physics", "q": "Planets are held in orbit by", "answers": ["gravity"]}
+{"id": "g036", "topic": "science", "kind": "biology", "q": "Energy in a cell is made by the", "answers": ["mitochond"]}
+{"id": "g037", "topic": "science", "kind": "biology", "q": "The human heart has", "answers": ["four", "4"]}
+{"id": "g038", "topic": "science", "kind": "physics", "q": "At sea level water boils at", "answers": ["100"]}
+{"id": "g039", "topic": "science", "kind": "biology", "q": "Blood is pumped by the", "answers": ["heart"]}
+{"id": "g040", "topic": "science", "kind": "chemistry", "q": "The most common gas in air is", "answers": ["nitrogen"]}
+{"id": "g041", "topic": "science", "kind": "biology", "q": "Bees produce", "answers": ["honey"]}
+{"id": "g042", "topic": "life", "kind": "animal", "q": "The king of the jungle is the", "answers": ["lion"]}
+{"id": "g043", "topic": "life", "kind": "animal", "q": "A spider has", "answers": ["eight", "8"]}
+{"id": "g044", "topic": "life", "kind": "food", "q": "A yellow fruit that monkeys eat is the", "answers": ["banana"]}
+{"id": "g045", "topic": "life", "kind": "animal", "q": "The fastest animal on land is the", "answers": ["cheetah"]}
+{"id": "g046", "topic": "life", "kind": "time", "q": "A week has", "answers": ["seven", "7"]}
+{"id": "g047", "topic": "life", "kind": "time", "q": "The number of months with 31 days is", "answers": ["seven", "7"]}
+{"id": "g048", "topic": "life", "kind": "transport", "q": "A machine that flies with wings is an", "answers": ["airplane", "aeroplane", "plane"]}
+{"id": "g049", "topic": "life", "kind": "body", "q": "One hand usually has", "answers": ["five", "5"]}
+{"id": "g050", "topic": "life", "kind": "weather", "q": "Rain is made of", "answers": ["water"]}
+{"id": "g051", "topic": "life", "kind": "animal", "q": "A young cat is called a", "answers": ["kitten"]}
+{"id": "g052", "topic": "life", "kind": "plant", "q": "Leaves help a plant", "answers": ["leaf", "leaves", "photosynthesis", "food"]}
+{"id": "g053", "topic": "life", "kind": "kitchen", "q": "Food is kept cold in a", "answers": ["fridge", "refrigerator"]}
