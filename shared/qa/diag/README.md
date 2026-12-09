@@ -2,7 +2,7 @@
 
 **Why**: the official bank has 55 base / 53 reworded questions; a hand-written keyword table scores 44/55 on it, and the sample is too small for tight conclusions. This bank is a *diagnostic* supplement — the official acceptance stays base 55 / gen 53 (GOAL item 4). Use it to see whether a model learns the relation instead of memorising question strings.
 
-**Size**: 346 questions, seven splits:
+**Size**: 434 questions, seven splits:
 
 | split | n | tests |
 |---|---:|---|
@@ -10,7 +10,7 @@
 | dev | 44 | a third forward template on the same entities |
 | para | 72 | unseen paraphrases of seen facts |
 | reverse | 64 | relation reversed (capital -> country, symbol -> element) |
-| comp | 44 | two-hop (capital -> country -> continent) |
+| comp | 132 | two-hop (capital -> country -> continent; 3 templates per country) |
 | entity | 6 | unseen countries, seen template (knowledge breadth; report separately) |
 
 **Baselines** (see STATS.md; static-table proxy = exact train-question match + longest entity-key match):
@@ -21,7 +21,7 @@
 | dev | 2.3% | 100% | 45.5% | 100% |
 | para | 4.2% | 88.9% | 16.7% | 100% |
 | reverse | 0.0% | 1.6% | 35.9% | 100% |
-| comp | 0.0% | 0.0% | 2.3% | 100% |
+| comp | 0.0% | 0.0% | 6/132 = 4.5% | 100% |
 | entity | 0.0% | 0.0% | 50.0% | 100% |
 
 A lookup-style model can pass train/dev but not reverse/comp; a model that only memorises strings fails para. This is the discriminative property the official bank lacks.

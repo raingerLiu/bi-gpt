@@ -4,343 +4,431 @@
 {"id": "d0004", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of France.", "answers": ["paris"], "entity": "France", "capital": "Paris"}
 {"id": "d0005", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Paris as its capital?", "answers": ["france"], "entity": "France", "capital": "Paris"}
 {"id": "d0006", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Paris, the capital of France?", "answers": ["europe"], "entity": "France", "capital": "Paris", "continent": "Europe"}
-{"id": "d0007", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Germany?", "answers": ["berlin"], "entity": "Germany", "capital": "Berlin"}
-{"id": "d0008", "split": "train", "topic": "geography", "kind": "capital", "q": "Germany's capital city is", "answers": ["berlin"], "entity": "Germany", "capital": "Berlin"}
-{"id": "d0009", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Germany?", "answers": ["berlin"], "entity": "Germany", "capital": "Berlin"}
-{"id": "d0010", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Germany.", "answers": ["berlin"], "entity": "Germany", "capital": "Berlin"}
-{"id": "d0011", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Berlin as its capital?", "answers": ["germany"], "entity": "Germany", "capital": "Berlin"}
-{"id": "d0012", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Berlin, the capital of Germany?", "answers": ["europe"], "entity": "Germany", "capital": "Berlin", "continent": "Europe"}
-{"id": "d0013", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Italy?", "answers": ["rome"], "entity": "Italy", "capital": "Rome"}
-{"id": "d0014", "split": "train", "topic": "geography", "kind": "capital", "q": "Italy's capital city is", "answers": ["rome"], "entity": "Italy", "capital": "Rome"}
-{"id": "d0015", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Italy?", "answers": ["rome"], "entity": "Italy", "capital": "Rome"}
-{"id": "d0016", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Italy.", "answers": ["rome"], "entity": "Italy", "capital": "Rome"}
-{"id": "d0017", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Rome as its capital?", "answers": ["italy"], "entity": "Italy", "capital": "Rome"}
-{"id": "d0018", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Rome, the capital of Italy?", "answers": ["europe"], "entity": "Italy", "capital": "Rome", "continent": "Europe"}
-{"id": "d0019", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Spain?", "answers": ["madrid"], "entity": "Spain", "capital": "Madrid"}
-{"id": "d0020", "split": "train", "topic": "geography", "kind": "capital", "q": "Spain's capital city is", "answers": ["madrid"], "entity": "Spain", "capital": "Madrid"}
-{"id": "d0021", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Spain?", "answers": ["madrid"], "entity": "Spain", "capital": "Madrid"}
-{"id": "d0022", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Spain.", "answers": ["madrid"], "entity": "Spain", "capital": "Madrid"}
-{"id": "d0023", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Madrid as its capital?", "answers": ["spain"], "entity": "Spain", "capital": "Madrid"}
-{"id": "d0024", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Madrid, the capital of Spain?", "answers": ["europe"], "entity": "Spain", "capital": "Madrid", "continent": "Europe"}
-{"id": "d0025", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Portugal?", "answers": ["lisbon"], "entity": "Portugal", "capital": "Lisbon"}
-{"id": "d0026", "split": "train", "topic": "geography", "kind": "capital", "q": "Portugal's capital city is", "answers": ["lisbon"], "entity": "Portugal", "capital": "Lisbon"}
-{"id": "d0027", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Portugal?", "answers": ["lisbon"], "entity": "Portugal", "capital": "Lisbon"}
-{"id": "d0028", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Portugal.", "answers": ["lisbon"], "entity": "Portugal", "capital": "Lisbon"}
-{"id": "d0029", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Lisbon as its capital?", "answers": ["portugal"], "entity": "Portugal", "capital": "Lisbon"}
-{"id": "d0030", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Lisbon, the capital of Portugal?", "answers": ["europe"], "entity": "Portugal", "capital": "Lisbon", "continent": "Europe"}
-{"id": "d0031", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of United Kingdom?", "answers": ["london"], "entity": "United Kingdom", "capital": "London"}
-{"id": "d0032", "split": "train", "topic": "geography", "kind": "capital", "q": "United Kingdom's capital city is", "answers": ["london"], "entity": "United Kingdom", "capital": "London"}
-{"id": "d0033", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of United Kingdom?", "answers": ["london"], "entity": "United Kingdom", "capital": "London"}
-{"id": "d0034", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of United Kingdom.", "answers": ["london"], "entity": "United Kingdom", "capital": "London"}
-{"id": "d0035", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has London as its capital?", "answers": ["united kingdom"], "entity": "United Kingdom", "capital": "London"}
-{"id": "d0036", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is London, the capital of United Kingdom?", "answers": ["europe"], "entity": "United Kingdom", "capital": "London", "continent": "Europe"}
-{"id": "d0037", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Ireland?", "answers": ["dublin"], "entity": "Ireland", "capital": "Dublin"}
-{"id": "d0038", "split": "train", "topic": "geography", "kind": "capital", "q": "Ireland's capital city is", "answers": ["dublin"], "entity": "Ireland", "capital": "Dublin"}
-{"id": "d0039", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Ireland?", "answers": ["dublin"], "entity": "Ireland", "capital": "Dublin"}
-{"id": "d0040", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Ireland.", "answers": ["dublin"], "entity": "Ireland", "capital": "Dublin"}
-{"id": "d0041", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Dublin as its capital?", "answers": ["ireland"], "entity": "Ireland", "capital": "Dublin"}
-{"id": "d0042", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Dublin, the capital of Ireland?", "answers": ["europe"], "entity": "Ireland", "capital": "Dublin", "continent": "Europe"}
-{"id": "d0043", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Netherlands?", "answers": ["amsterdam"], "entity": "Netherlands", "capital": "Amsterdam"}
-{"id": "d0044", "split": "train", "topic": "geography", "kind": "capital", "q": "Netherlands's capital city is", "answers": ["amsterdam"], "entity": "Netherlands", "capital": "Amsterdam"}
-{"id": "d0045", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Netherlands?", "answers": ["amsterdam"], "entity": "Netherlands", "capital": "Amsterdam"}
-{"id": "d0046", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Netherlands.", "answers": ["amsterdam"], "entity": "Netherlands", "capital": "Amsterdam"}
-{"id": "d0047", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Amsterdam as its capital?", "answers": ["netherlands"], "entity": "Netherlands", "capital": "Amsterdam"}
-{"id": "d0048", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Amsterdam, the capital of Netherlands?", "answers": ["europe"], "entity": "Netherlands", "capital": "Amsterdam", "continent": "Europe"}
-{"id": "d0049", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Belgium?", "answers": ["brussels"], "entity": "Belgium", "capital": "Brussels"}
-{"id": "d0050", "split": "train", "topic": "geography", "kind": "capital", "q": "Belgium's capital city is", "answers": ["brussels"], "entity": "Belgium", "capital": "Brussels"}
-{"id": "d0051", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Belgium?", "answers": ["brussels"], "entity": "Belgium", "capital": "Brussels"}
-{"id": "d0052", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Belgium.", "answers": ["brussels"], "entity": "Belgium", "capital": "Brussels"}
-{"id": "d0053", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Brussels as its capital?", "answers": ["belgium"], "entity": "Belgium", "capital": "Brussels"}
-{"id": "d0054", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Brussels, the capital of Belgium?", "answers": ["europe"], "entity": "Belgium", "capital": "Brussels", "continent": "Europe"}
-{"id": "d0055", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Switzerland?", "answers": ["bern"], "entity": "Switzerland", "capital": "Bern"}
-{"id": "d0056", "split": "train", "topic": "geography", "kind": "capital", "q": "Switzerland's capital city is", "answers": ["bern"], "entity": "Switzerland", "capital": "Bern"}
-{"id": "d0057", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Switzerland?", "answers": ["bern"], "entity": "Switzerland", "capital": "Bern"}
-{"id": "d0058", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Switzerland.", "answers": ["bern"], "entity": "Switzerland", "capital": "Bern"}
-{"id": "d0059", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Bern as its capital?", "answers": ["switzerland"], "entity": "Switzerland", "capital": "Bern"}
-{"id": "d0060", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Bern, the capital of Switzerland?", "answers": ["europe"], "entity": "Switzerland", "capital": "Bern", "continent": "Europe"}
-{"id": "d0061", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Austria?", "answers": ["vienna"], "entity": "Austria", "capital": "Vienna"}
-{"id": "d0062", "split": "train", "topic": "geography", "kind": "capital", "q": "Austria's capital city is", "answers": ["vienna"], "entity": "Austria", "capital": "Vienna"}
-{"id": "d0063", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Austria?", "answers": ["vienna"], "entity": "Austria", "capital": "Vienna"}
-{"id": "d0064", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Austria.", "answers": ["vienna"], "entity": "Austria", "capital": "Vienna"}
-{"id": "d0065", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Vienna as its capital?", "answers": ["austria"], "entity": "Austria", "capital": "Vienna"}
-{"id": "d0066", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Vienna, the capital of Austria?", "answers": ["europe"], "entity": "Austria", "capital": "Vienna", "continent": "Europe"}
-{"id": "d0067", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Sweden?", "answers": ["stockholm"], "entity": "Sweden", "capital": "Stockholm"}
-{"id": "d0068", "split": "train", "topic": "geography", "kind": "capital", "q": "Sweden's capital city is", "answers": ["stockholm"], "entity": "Sweden", "capital": "Stockholm"}
-{"id": "d0069", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Sweden?", "answers": ["stockholm"], "entity": "Sweden", "capital": "Stockholm"}
-{"id": "d0070", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Sweden.", "answers": ["stockholm"], "entity": "Sweden", "capital": "Stockholm"}
-{"id": "d0071", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Stockholm as its capital?", "answers": ["sweden"], "entity": "Sweden", "capital": "Stockholm"}
-{"id": "d0072", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Stockholm, the capital of Sweden?", "answers": ["europe"], "entity": "Sweden", "capital": "Stockholm", "continent": "Europe"}
-{"id": "d0073", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Norway?", "answers": ["oslo"], "entity": "Norway", "capital": "Oslo"}
-{"id": "d0074", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Denmark?", "answers": ["copenhagen"], "entity": "Denmark", "capital": "Copenhagen"}
-{"id": "d0075", "split": "train", "topic": "geography", "kind": "capital", "q": "Denmark's capital city is", "answers": ["copenhagen"], "entity": "Denmark", "capital": "Copenhagen"}
-{"id": "d0076", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Denmark?", "answers": ["copenhagen"], "entity": "Denmark", "capital": "Copenhagen"}
-{"id": "d0077", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Denmark.", "answers": ["copenhagen"], "entity": "Denmark", "capital": "Copenhagen"}
-{"id": "d0078", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Copenhagen as its capital?", "answers": ["denmark"], "entity": "Denmark", "capital": "Copenhagen"}
-{"id": "d0079", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Copenhagen, the capital of Denmark?", "answers": ["europe"], "entity": "Denmark", "capital": "Copenhagen", "continent": "Europe"}
-{"id": "d0080", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Finland?", "answers": ["helsinki"], "entity": "Finland", "capital": "Helsinki"}
-{"id": "d0081", "split": "train", "topic": "geography", "kind": "capital", "q": "Finland's capital city is", "answers": ["helsinki"], "entity": "Finland", "capital": "Helsinki"}
-{"id": "d0082", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Finland?", "answers": ["helsinki"], "entity": "Finland", "capital": "Helsinki"}
-{"id": "d0083", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Finland.", "answers": ["helsinki"], "entity": "Finland", "capital": "Helsinki"}
-{"id": "d0084", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Helsinki as its capital?", "answers": ["finland"], "entity": "Finland", "capital": "Helsinki"}
-{"id": "d0085", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Helsinki, the capital of Finland?", "answers": ["europe"], "entity": "Finland", "capital": "Helsinki", "continent": "Europe"}
-{"id": "d0086", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Poland?", "answers": ["warsaw"], "entity": "Poland", "capital": "Warsaw"}
-{"id": "d0087", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Czechia?", "answers": ["prague"], "entity": "Czechia", "capital": "Prague"}
-{"id": "d0088", "split": "train", "topic": "geography", "kind": "capital", "q": "Czechia's capital city is", "answers": ["prague"], "entity": "Czechia", "capital": "Prague"}
-{"id": "d0089", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Czechia?", "answers": ["prague"], "entity": "Czechia", "capital": "Prague"}
-{"id": "d0090", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Czechia.", "answers": ["prague"], "entity": "Czechia", "capital": "Prague"}
-{"id": "d0091", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Prague as its capital?", "answers": ["czechia"], "entity": "Czechia", "capital": "Prague"}
-{"id": "d0092", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Prague, the capital of Czechia?", "answers": ["europe"], "entity": "Czechia", "capital": "Prague", "continent": "Europe"}
-{"id": "d0093", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Hungary?", "answers": ["budapest"], "entity": "Hungary", "capital": "Budapest"}
-{"id": "d0094", "split": "train", "topic": "geography", "kind": "capital", "q": "Hungary's capital city is", "answers": ["budapest"], "entity": "Hungary", "capital": "Budapest"}
-{"id": "d0095", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Hungary?", "answers": ["budapest"], "entity": "Hungary", "capital": "Budapest"}
-{"id": "d0096", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Hungary.", "answers": ["budapest"], "entity": "Hungary", "capital": "Budapest"}
-{"id": "d0097", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Budapest as its capital?", "answers": ["hungary"], "entity": "Hungary", "capital": "Budapest"}
-{"id": "d0098", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Budapest, the capital of Hungary?", "answers": ["europe"], "entity": "Hungary", "capital": "Budapest", "continent": "Europe"}
-{"id": "d0099", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Greece?", "answers": ["athens"], "entity": "Greece", "capital": "Athens"}
-{"id": "d0100", "split": "train", "topic": "geography", "kind": "capital", "q": "Greece's capital city is", "answers": ["athens"], "entity": "Greece", "capital": "Athens"}
-{"id": "d0101", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Greece?", "answers": ["athens"], "entity": "Greece", "capital": "Athens"}
-{"id": "d0102", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Greece.", "answers": ["athens"], "entity": "Greece", "capital": "Athens"}
-{"id": "d0103", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Athens as its capital?", "answers": ["greece"], "entity": "Greece", "capital": "Athens"}
-{"id": "d0104", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Athens, the capital of Greece?", "answers": ["europe"], "entity": "Greece", "capital": "Athens", "continent": "Europe"}
-{"id": "d0105", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Ukraine?", "answers": ["kyiv"], "entity": "Ukraine", "capital": "Kyiv"}
-{"id": "d0106", "split": "train", "topic": "geography", "kind": "capital", "q": "Ukraine's capital city is", "answers": ["kyiv"], "entity": "Ukraine", "capital": "Kyiv"}
-{"id": "d0107", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Ukraine?", "answers": ["kyiv"], "entity": "Ukraine", "capital": "Kyiv"}
-{"id": "d0108", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Ukraine.", "answers": ["kyiv"], "entity": "Ukraine", "capital": "Kyiv"}
-{"id": "d0109", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Kyiv as its capital?", "answers": ["ukraine"], "entity": "Ukraine", "capital": "Kyiv"}
-{"id": "d0110", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Kyiv, the capital of Ukraine?", "answers": ["europe"], "entity": "Ukraine", "capital": "Kyiv", "continent": "Europe"}
-{"id": "d0111", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Japan?", "answers": ["tokyo"], "entity": "Japan", "capital": "Tokyo"}
-{"id": "d0112", "split": "train", "topic": "geography", "kind": "capital", "q": "Japan's capital city is", "answers": ["tokyo"], "entity": "Japan", "capital": "Tokyo"}
-{"id": "d0113", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Japan?", "answers": ["tokyo"], "entity": "Japan", "capital": "Tokyo"}
-{"id": "d0114", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Japan.", "answers": ["tokyo"], "entity": "Japan", "capital": "Tokyo"}
-{"id": "d0115", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Tokyo as its capital?", "answers": ["japan"], "entity": "Japan", "capital": "Tokyo"}
-{"id": "d0116", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Tokyo, the capital of Japan?", "answers": ["asia"], "entity": "Japan", "capital": "Tokyo", "continent": "Asia"}
-{"id": "d0117", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of China?", "answers": ["beijing"], "entity": "China", "capital": "Beijing"}
-{"id": "d0118", "split": "train", "topic": "geography", "kind": "capital", "q": "China's capital city is", "answers": ["beijing"], "entity": "China", "capital": "Beijing"}
-{"id": "d0119", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of China?", "answers": ["beijing"], "entity": "China", "capital": "Beijing"}
-{"id": "d0120", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of China.", "answers": ["beijing"], "entity": "China", "capital": "Beijing"}
-{"id": "d0121", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Beijing as its capital?", "answers": ["china"], "entity": "China", "capital": "Beijing"}
-{"id": "d0122", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Beijing, the capital of China?", "answers": ["asia"], "entity": "China", "capital": "Beijing", "continent": "Asia"}
-{"id": "d0123", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of India?", "answers": ["new delhi"], "entity": "India", "capital": "New Delhi"}
-{"id": "d0124", "split": "train", "topic": "geography", "kind": "capital", "q": "India's capital city is", "answers": ["new delhi"], "entity": "India", "capital": "New Delhi"}
-{"id": "d0125", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of India?", "answers": ["new delhi"], "entity": "India", "capital": "New Delhi"}
-{"id": "d0126", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of India.", "answers": ["new delhi"], "entity": "India", "capital": "New Delhi"}
-{"id": "d0127", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has New Delhi as its capital?", "answers": ["india"], "entity": "India", "capital": "New Delhi"}
-{"id": "d0128", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is New Delhi, the capital of India?", "answers": ["asia"], "entity": "India", "capital": "New Delhi", "continent": "Asia"}
-{"id": "d0129", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of South Korea?", "answers": ["seoul"], "entity": "South Korea", "capital": "Seoul"}
-{"id": "d0130", "split": "train", "topic": "geography", "kind": "capital", "q": "South Korea's capital city is", "answers": ["seoul"], "entity": "South Korea", "capital": "Seoul"}
-{"id": "d0131", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of South Korea?", "answers": ["seoul"], "entity": "South Korea", "capital": "Seoul"}
-{"id": "d0132", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of South Korea.", "answers": ["seoul"], "entity": "South Korea", "capital": "Seoul"}
-{"id": "d0133", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Seoul as its capital?", "answers": ["south korea"], "entity": "South Korea", "capital": "Seoul"}
-{"id": "d0134", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Seoul, the capital of South Korea?", "answers": ["asia"], "entity": "South Korea", "capital": "Seoul", "continent": "Asia"}
-{"id": "d0135", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Thailand?", "answers": ["bangkok"], "entity": "Thailand", "capital": "Bangkok"}
-{"id": "d0136", "split": "train", "topic": "geography", "kind": "capital", "q": "Thailand's capital city is", "answers": ["bangkok"], "entity": "Thailand", "capital": "Bangkok"}
-{"id": "d0137", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Thailand?", "answers": ["bangkok"], "entity": "Thailand", "capital": "Bangkok"}
-{"id": "d0138", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Thailand.", "answers": ["bangkok"], "entity": "Thailand", "capital": "Bangkok"}
-{"id": "d0139", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Bangkok as its capital?", "answers": ["thailand"], "entity": "Thailand", "capital": "Bangkok"}
-{"id": "d0140", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Bangkok, the capital of Thailand?", "answers": ["asia"], "entity": "Thailand", "capital": "Bangkok", "continent": "Asia"}
-{"id": "d0141", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Vietnam?", "answers": ["hanoi"], "entity": "Vietnam", "capital": "Hanoi"}
-{"id": "d0142", "split": "train", "topic": "geography", "kind": "capital", "q": "Vietnam's capital city is", "answers": ["hanoi"], "entity": "Vietnam", "capital": "Hanoi"}
-{"id": "d0143", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Vietnam?", "answers": ["hanoi"], "entity": "Vietnam", "capital": "Hanoi"}
-{"id": "d0144", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Vietnam.", "answers": ["hanoi"], "entity": "Vietnam", "capital": "Hanoi"}
-{"id": "d0145", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Hanoi as its capital?", "answers": ["vietnam"], "entity": "Vietnam", "capital": "Hanoi"}
-{"id": "d0146", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Hanoi, the capital of Vietnam?", "answers": ["asia"], "entity": "Vietnam", "capital": "Hanoi", "continent": "Asia"}
-{"id": "d0147", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Indonesia?", "answers": ["jakarta"], "entity": "Indonesia", "capital": "Jakarta"}
-{"id": "d0148", "split": "train", "topic": "geography", "kind": "capital", "q": "Indonesia's capital city is", "answers": ["jakarta"], "entity": "Indonesia", "capital": "Jakarta"}
-{"id": "d0149", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Indonesia?", "answers": ["jakarta"], "entity": "Indonesia", "capital": "Jakarta"}
-{"id": "d0150", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Indonesia.", "answers": ["jakarta"], "entity": "Indonesia", "capital": "Jakarta"}
-{"id": "d0151", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Jakarta as its capital?", "answers": ["indonesia"], "entity": "Indonesia", "capital": "Jakarta"}
-{"id": "d0152", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Jakarta, the capital of Indonesia?", "answers": ["asia"], "entity": "Indonesia", "capital": "Jakarta", "continent": "Asia"}
-{"id": "d0153", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Saudi Arabia?", "answers": ["riyadh"], "entity": "Saudi Arabia", "capital": "Riyadh"}
-{"id": "d0154", "split": "train", "topic": "geography", "kind": "capital", "q": "Saudi Arabia's capital city is", "answers": ["riyadh"], "entity": "Saudi Arabia", "capital": "Riyadh"}
-{"id": "d0155", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Saudi Arabia?", "answers": ["riyadh"], "entity": "Saudi Arabia", "capital": "Riyadh"}
-{"id": "d0156", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Saudi Arabia.", "answers": ["riyadh"], "entity": "Saudi Arabia", "capital": "Riyadh"}
-{"id": "d0157", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Riyadh as its capital?", "answers": ["saudi arabia"], "entity": "Saudi Arabia", "capital": "Riyadh"}
-{"id": "d0158", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Riyadh, the capital of Saudi Arabia?", "answers": ["asia"], "entity": "Saudi Arabia", "capital": "Riyadh", "continent": "Asia"}
-{"id": "d0159", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Iran?", "answers": ["tehran"], "entity": "Iran", "capital": "Tehran"}
-{"id": "d0160", "split": "train", "topic": "geography", "kind": "capital", "q": "Iran's capital city is", "answers": ["tehran"], "entity": "Iran", "capital": "Tehran"}
-{"id": "d0161", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Iran?", "answers": ["tehran"], "entity": "Iran", "capital": "Tehran"}
-{"id": "d0162", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Iran.", "answers": ["tehran"], "entity": "Iran", "capital": "Tehran"}
-{"id": "d0163", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Tehran as its capital?", "answers": ["iran"], "entity": "Iran", "capital": "Tehran"}
-{"id": "d0164", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Tehran, the capital of Iran?", "answers": ["asia"], "entity": "Iran", "capital": "Tehran", "continent": "Asia"}
-{"id": "d0165", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Iraq?", "answers": ["baghdad"], "entity": "Iraq", "capital": "Baghdad"}
-{"id": "d0166", "split": "train", "topic": "geography", "kind": "capital", "q": "Iraq's capital city is", "answers": ["baghdad"], "entity": "Iraq", "capital": "Baghdad"}
-{"id": "d0167", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Iraq?", "answers": ["baghdad"], "entity": "Iraq", "capital": "Baghdad"}
-{"id": "d0168", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Iraq.", "answers": ["baghdad"], "entity": "Iraq", "capital": "Baghdad"}
-{"id": "d0169", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Baghdad as its capital?", "answers": ["iraq"], "entity": "Iraq", "capital": "Baghdad"}
-{"id": "d0170", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Baghdad, the capital of Iraq?", "answers": ["asia"], "entity": "Iraq", "capital": "Baghdad", "continent": "Asia"}
-{"id": "d0171", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Pakistan?", "answers": ["islamabad"], "entity": "Pakistan", "capital": "Islamabad"}
-{"id": "d0172", "split": "train", "topic": "geography", "kind": "capital", "q": "Pakistan's capital city is", "answers": ["islamabad"], "entity": "Pakistan", "capital": "Islamabad"}
-{"id": "d0173", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Pakistan?", "answers": ["islamabad"], "entity": "Pakistan", "capital": "Islamabad"}
-{"id": "d0174", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Pakistan.", "answers": ["islamabad"], "entity": "Pakistan", "capital": "Islamabad"}
-{"id": "d0175", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Islamabad as its capital?", "answers": ["pakistan"], "entity": "Pakistan", "capital": "Islamabad"}
-{"id": "d0176", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Islamabad, the capital of Pakistan?", "answers": ["asia"], "entity": "Pakistan", "capital": "Islamabad", "continent": "Asia"}
-{"id": "d0177", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Philippines?", "answers": ["manila"], "entity": "Philippines", "capital": "Manila"}
-{"id": "d0178", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Egypt?", "answers": ["cairo"], "entity": "Egypt", "capital": "Cairo"}
-{"id": "d0179", "split": "train", "topic": "geography", "kind": "capital", "q": "Egypt's capital city is", "answers": ["cairo"], "entity": "Egypt", "capital": "Cairo"}
-{"id": "d0180", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Egypt?", "answers": ["cairo"], "entity": "Egypt", "capital": "Cairo"}
-{"id": "d0181", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Egypt.", "answers": ["cairo"], "entity": "Egypt", "capital": "Cairo"}
-{"id": "d0182", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Cairo as its capital?", "answers": ["egypt"], "entity": "Egypt", "capital": "Cairo"}
-{"id": "d0183", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Cairo, the capital of Egypt?", "answers": ["africa"], "entity": "Egypt", "capital": "Cairo", "continent": "Africa"}
-{"id": "d0184", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Nigeria?", "answers": ["abuja"], "entity": "Nigeria", "capital": "Abuja"}
-{"id": "d0185", "split": "train", "topic": "geography", "kind": "capital", "q": "Nigeria's capital city is", "answers": ["abuja"], "entity": "Nigeria", "capital": "Abuja"}
-{"id": "d0186", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Nigeria?", "answers": ["abuja"], "entity": "Nigeria", "capital": "Abuja"}
-{"id": "d0187", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Nigeria.", "answers": ["abuja"], "entity": "Nigeria", "capital": "Abuja"}
-{"id": "d0188", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Abuja as its capital?", "answers": ["nigeria"], "entity": "Nigeria", "capital": "Abuja"}
-{"id": "d0189", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Abuja, the capital of Nigeria?", "answers": ["africa"], "entity": "Nigeria", "capital": "Abuja", "continent": "Africa"}
-{"id": "d0190", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Kenya?", "answers": ["nairobi"], "entity": "Kenya", "capital": "Nairobi"}
-{"id": "d0191", "split": "train", "topic": "geography", "kind": "capital", "q": "Kenya's capital city is", "answers": ["nairobi"], "entity": "Kenya", "capital": "Nairobi"}
-{"id": "d0192", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Kenya?", "answers": ["nairobi"], "entity": "Kenya", "capital": "Nairobi"}
-{"id": "d0193", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Kenya.", "answers": ["nairobi"], "entity": "Kenya", "capital": "Nairobi"}
-{"id": "d0194", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Nairobi as its capital?", "answers": ["kenya"], "entity": "Kenya", "capital": "Nairobi"}
-{"id": "d0195", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Nairobi, the capital of Kenya?", "answers": ["africa"], "entity": "Kenya", "capital": "Nairobi", "continent": "Africa"}
-{"id": "d0196", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Ethiopia?", "answers": ["addis ababa"], "entity": "Ethiopia", "capital": "Addis Ababa"}
-{"id": "d0197", "split": "train", "topic": "geography", "kind": "capital", "q": "Ethiopia's capital city is", "answers": ["addis ababa"], "entity": "Ethiopia", "capital": "Addis Ababa"}
-{"id": "d0198", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Ethiopia?", "answers": ["addis ababa"], "entity": "Ethiopia", "capital": "Addis Ababa"}
-{"id": "d0199", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Ethiopia.", "answers": ["addis ababa"], "entity": "Ethiopia", "capital": "Addis Ababa"}
-{"id": "d0200", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Addis Ababa as its capital?", "answers": ["ethiopia"], "entity": "Ethiopia", "capital": "Addis Ababa"}
-{"id": "d0201", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Addis Ababa, the capital of Ethiopia?", "answers": ["africa"], "entity": "Ethiopia", "capital": "Addis Ababa", "continent": "Africa"}
-{"id": "d0202", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Morocco?", "answers": ["rabat"], "entity": "Morocco", "capital": "Rabat"}
-{"id": "d0203", "split": "train", "topic": "geography", "kind": "capital", "q": "Morocco's capital city is", "answers": ["rabat"], "entity": "Morocco", "capital": "Rabat"}
-{"id": "d0204", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Morocco?", "answers": ["rabat"], "entity": "Morocco", "capital": "Rabat"}
-{"id": "d0205", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Morocco.", "answers": ["rabat"], "entity": "Morocco", "capital": "Rabat"}
-{"id": "d0206", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Rabat as its capital?", "answers": ["morocco"], "entity": "Morocco", "capital": "Rabat"}
-{"id": "d0207", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Rabat, the capital of Morocco?", "answers": ["africa"], "entity": "Morocco", "capital": "Rabat", "continent": "Africa"}
-{"id": "d0208", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Ghana?", "answers": ["accra"], "entity": "Ghana", "capital": "Accra"}
-{"id": "d0209", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Tanzania?", "answers": ["dodoma"], "entity": "Tanzania", "capital": "Dodoma"}
-{"id": "d0210", "split": "train", "topic": "geography", "kind": "capital", "q": "Tanzania's capital city is", "answers": ["dodoma"], "entity": "Tanzania", "capital": "Dodoma"}
-{"id": "d0211", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Tanzania?", "answers": ["dodoma"], "entity": "Tanzania", "capital": "Dodoma"}
-{"id": "d0212", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Tanzania.", "answers": ["dodoma"], "entity": "Tanzania", "capital": "Dodoma"}
-{"id": "d0213", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Dodoma as its capital?", "answers": ["tanzania"], "entity": "Tanzania", "capital": "Dodoma"}
-{"id": "d0214", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Dodoma, the capital of Tanzania?", "answers": ["africa"], "entity": "Tanzania", "capital": "Dodoma", "continent": "Africa"}
-{"id": "d0215", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Senegal?", "answers": ["dakar"], "entity": "Senegal", "capital": "Dakar"}
-{"id": "d0216", "split": "train", "topic": "geography", "kind": "capital", "q": "Senegal's capital city is", "answers": ["dakar"], "entity": "Senegal", "capital": "Dakar"}
-{"id": "d0217", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Senegal?", "answers": ["dakar"], "entity": "Senegal", "capital": "Dakar"}
-{"id": "d0218", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Senegal.", "answers": ["dakar"], "entity": "Senegal", "capital": "Dakar"}
-{"id": "d0219", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Dakar as its capital?", "answers": ["senegal"], "entity": "Senegal", "capital": "Dakar"}
-{"id": "d0220", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Dakar, the capital of Senegal?", "answers": ["africa"], "entity": "Senegal", "capital": "Dakar", "continent": "Africa"}
-{"id": "d0221", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of United States?", "answers": ["washington, d.c."], "entity": "United States", "capital": "Washington, D.C."}
-{"id": "d0222", "split": "train", "topic": "geography", "kind": "capital", "q": "United States's capital city is", "answers": ["washington, d.c."], "entity": "United States", "capital": "Washington, D.C."}
-{"id": "d0223", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of United States?", "answers": ["washington, d.c."], "entity": "United States", "capital": "Washington, D.C."}
-{"id": "d0224", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of United States.", "answers": ["washington, d.c."], "entity": "United States", "capital": "Washington, D.C."}
-{"id": "d0225", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Washington, D.C. as its capital?", "answers": ["united states"], "entity": "United States", "capital": "Washington, D.C."}
-{"id": "d0226", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Washington, D.C., the capital of United States?", "answers": ["north america"], "entity": "United States", "capital": "Washington, D.C.", "continent": "North America"}
-{"id": "d0227", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Canada?", "answers": ["ottawa"], "entity": "Canada", "capital": "Ottawa"}
-{"id": "d0228", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Mexico?", "answers": ["mexico city"], "entity": "Mexico", "capital": "Mexico City"}
-{"id": "d0229", "split": "train", "topic": "geography", "kind": "capital", "q": "Mexico's capital city is", "answers": ["mexico city"], "entity": "Mexico", "capital": "Mexico City"}
-{"id": "d0230", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Mexico?", "answers": ["mexico city"], "entity": "Mexico", "capital": "Mexico City"}
-{"id": "d0231", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Mexico.", "answers": ["mexico city"], "entity": "Mexico", "capital": "Mexico City"}
-{"id": "d0232", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Mexico City as its capital?", "answers": ["mexico"], "entity": "Mexico", "capital": "Mexico City"}
-{"id": "d0233", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Mexico City, the capital of Mexico?", "answers": ["north america"], "entity": "Mexico", "capital": "Mexico City", "continent": "North America"}
-{"id": "d0234", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Brazil?", "answers": ["brasilia"], "entity": "Brazil", "capital": "Brasilia"}
-{"id": "d0235", "split": "train", "topic": "geography", "kind": "capital", "q": "Brazil's capital city is", "answers": ["brasilia"], "entity": "Brazil", "capital": "Brasilia"}
-{"id": "d0236", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Brazil?", "answers": ["brasilia"], "entity": "Brazil", "capital": "Brasilia"}
-{"id": "d0237", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Brazil.", "answers": ["brasilia"], "entity": "Brazil", "capital": "Brasilia"}
-{"id": "d0238", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Brasilia as its capital?", "answers": ["brazil"], "entity": "Brazil", "capital": "Brasilia"}
-{"id": "d0239", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Brasilia, the capital of Brazil?", "answers": ["south america"], "entity": "Brazil", "capital": "Brasilia", "continent": "South America"}
-{"id": "d0240", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Argentina?", "answers": ["buenos aires"], "entity": "Argentina", "capital": "Buenos Aires"}
-{"id": "d0241", "split": "train", "topic": "geography", "kind": "capital", "q": "Argentina's capital city is", "answers": ["buenos aires"], "entity": "Argentina", "capital": "Buenos Aires"}
-{"id": "d0242", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Argentina?", "answers": ["buenos aires"], "entity": "Argentina", "capital": "Buenos Aires"}
-{"id": "d0243", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Argentina.", "answers": ["buenos aires"], "entity": "Argentina", "capital": "Buenos Aires"}
-{"id": "d0244", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Buenos Aires as its capital?", "answers": ["argentina"], "entity": "Argentina", "capital": "Buenos Aires"}
-{"id": "d0245", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Buenos Aires, the capital of Argentina?", "answers": ["south america"], "entity": "Argentina", "capital": "Buenos Aires", "continent": "South America"}
-{"id": "d0246", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Chile?", "answers": ["santiago"], "entity": "Chile", "capital": "Santiago"}
-{"id": "d0247", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Peru?", "answers": ["lima"], "entity": "Peru", "capital": "Lima"}
-{"id": "d0248", "split": "train", "topic": "geography", "kind": "capital", "q": "Peru's capital city is", "answers": ["lima"], "entity": "Peru", "capital": "Lima"}
-{"id": "d0249", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Peru?", "answers": ["lima"], "entity": "Peru", "capital": "Lima"}
-{"id": "d0250", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Peru.", "answers": ["lima"], "entity": "Peru", "capital": "Lima"}
-{"id": "d0251", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Lima as its capital?", "answers": ["peru"], "entity": "Peru", "capital": "Lima"}
-{"id": "d0252", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Lima, the capital of Peru?", "answers": ["south america"], "entity": "Peru", "capital": "Lima", "continent": "South America"}
-{"id": "d0253", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Colombia?", "answers": ["bogota"], "entity": "Colombia", "capital": "Bogota"}
-{"id": "d0254", "split": "train", "topic": "geography", "kind": "capital", "q": "Colombia's capital city is", "answers": ["bogota"], "entity": "Colombia", "capital": "Bogota"}
-{"id": "d0255", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Colombia?", "answers": ["bogota"], "entity": "Colombia", "capital": "Bogota"}
-{"id": "d0256", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Colombia.", "answers": ["bogota"], "entity": "Colombia", "capital": "Bogota"}
-{"id": "d0257", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Bogota as its capital?", "answers": ["colombia"], "entity": "Colombia", "capital": "Bogota"}
-{"id": "d0258", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Bogota, the capital of Colombia?", "answers": ["south america"], "entity": "Colombia", "capital": "Bogota", "continent": "South America"}
-{"id": "d0259", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Australia?", "answers": ["canberra"], "entity": "Australia", "capital": "Canberra"}
-{"id": "d0260", "split": "train", "topic": "geography", "kind": "capital", "q": "Australia's capital city is", "answers": ["canberra"], "entity": "Australia", "capital": "Canberra"}
-{"id": "d0261", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Australia?", "answers": ["canberra"], "entity": "Australia", "capital": "Canberra"}
-{"id": "d0262", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Australia.", "answers": ["canberra"], "entity": "Australia", "capital": "Canberra"}
-{"id": "d0263", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Canberra as its capital?", "answers": ["australia"], "entity": "Australia", "capital": "Canberra"}
-{"id": "d0264", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Canberra, the capital of Australia?", "answers": ["oceania"], "entity": "Australia", "capital": "Canberra", "continent": "Oceania"}
-{"id": "d0265", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of New Zealand?", "answers": ["wellington"], "entity": "New Zealand", "capital": "Wellington"}
-{"id": "d0266", "split": "train", "topic": "geography", "kind": "capital", "q": "New Zealand's capital city is", "answers": ["wellington"], "entity": "New Zealand", "capital": "Wellington"}
-{"id": "d0267", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of New Zealand?", "answers": ["wellington"], "entity": "New Zealand", "capital": "Wellington"}
-{"id": "d0268", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of New Zealand.", "answers": ["wellington"], "entity": "New Zealand", "capital": "Wellington"}
-{"id": "d0269", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Wellington as its capital?", "answers": ["new zealand"], "entity": "New Zealand", "capital": "Wellington"}
-{"id": "d0270", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Wellington, the capital of New Zealand?", "answers": ["oceania"], "entity": "New Zealand", "capital": "Wellington", "continent": "Oceania"}
-{"id": "d0271", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for hydrogen?", "answers": ["h"], "entity": "hydrogen"}
-{"id": "d0272", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of hydrogen.", "answers": ["h"], "entity": "hydrogen"}
-{"id": "d0273", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol h?", "answers": ["hydrogen"], "entity": "hydrogen"}
-{"id": "d0274", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for helium?", "answers": ["he"], "entity": "helium"}
-{"id": "d0275", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of helium.", "answers": ["he"], "entity": "helium"}
-{"id": "d0276", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol he?", "answers": ["helium"], "entity": "helium"}
-{"id": "d0277", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for carbon?", "answers": ["c"], "entity": "carbon"}
-{"id": "d0278", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of carbon.", "answers": ["c"], "entity": "carbon"}
-{"id": "d0279", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol c?", "answers": ["carbon"], "entity": "carbon"}
-{"id": "d0280", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for nitrogen?", "answers": ["n"], "entity": "nitrogen"}
-{"id": "d0281", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of nitrogen.", "answers": ["n"], "entity": "nitrogen"}
-{"id": "d0282", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol n?", "answers": ["nitrogen"], "entity": "nitrogen"}
-{"id": "d0283", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for oxygen?", "answers": ["o"], "entity": "oxygen"}
-{"id": "d0284", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of oxygen.", "answers": ["o"], "entity": "oxygen"}
-{"id": "d0285", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol o?", "answers": ["oxygen"], "entity": "oxygen"}
-{"id": "d0286", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for sodium?", "answers": ["na"], "entity": "sodium"}
-{"id": "d0287", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of sodium.", "answers": ["na"], "entity": "sodium"}
-{"id": "d0288", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol na?", "answers": ["sodium"], "entity": "sodium"}
-{"id": "d0289", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for magnesium?", "answers": ["mg"], "entity": "magnesium"}
-{"id": "d0290", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of magnesium.", "answers": ["mg"], "entity": "magnesium"}
-{"id": "d0291", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol mg?", "answers": ["magnesium"], "entity": "magnesium"}
-{"id": "d0292", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for aluminium?", "answers": ["al"], "entity": "aluminium"}
-{"id": "d0293", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of aluminium.", "answers": ["al"], "entity": "aluminium"}
-{"id": "d0294", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol al?", "answers": ["aluminium"], "entity": "aluminium"}
-{"id": "d0295", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for silicon?", "answers": ["si"], "entity": "silicon"}
-{"id": "d0296", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of silicon.", "answers": ["si"], "entity": "silicon"}
-{"id": "d0297", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol si?", "answers": ["silicon"], "entity": "silicon"}
-{"id": "d0298", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for phosphorus?", "answers": ["p"], "entity": "phosphorus"}
-{"id": "d0299", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of phosphorus.", "answers": ["p"], "entity": "phosphorus"}
-{"id": "d0300", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol p?", "answers": ["phosphorus"], "entity": "phosphorus"}
-{"id": "d0301", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for sulfur?", "answers": ["s"], "entity": "sulfur"}
-{"id": "d0302", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of sulfur.", "answers": ["s"], "entity": "sulfur"}
-{"id": "d0303", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol s?", "answers": ["sulfur"], "entity": "sulfur"}
-{"id": "d0304", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for chlorine?", "answers": ["cl"], "entity": "chlorine"}
-{"id": "d0305", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of chlorine.", "answers": ["cl"], "entity": "chlorine"}
-{"id": "d0306", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol cl?", "answers": ["chlorine"], "entity": "chlorine"}
-{"id": "d0307", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for potassium?", "answers": ["k"], "entity": "potassium"}
-{"id": "d0308", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of potassium.", "answers": ["k"], "entity": "potassium"}
-{"id": "d0309", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol k?", "answers": ["potassium"], "entity": "potassium"}
-{"id": "d0310", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for calcium?", "answers": ["ca"], "entity": "calcium"}
-{"id": "d0311", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of calcium.", "answers": ["ca"], "entity": "calcium"}
-{"id": "d0312", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol ca?", "answers": ["calcium"], "entity": "calcium"}
-{"id": "d0313", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for iron?", "answers": ["fe"], "entity": "iron"}
-{"id": "d0314", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of iron.", "answers": ["fe"], "entity": "iron"}
-{"id": "d0315", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol fe?", "answers": ["iron"], "entity": "iron"}
-{"id": "d0316", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for copper?", "answers": ["cu"], "entity": "copper"}
-{"id": "d0317", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of copper.", "answers": ["cu"], "entity": "copper"}
-{"id": "d0318", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol cu?", "answers": ["copper"], "entity": "copper"}
-{"id": "d0319", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for zinc?", "answers": ["zn"], "entity": "zinc"}
-{"id": "d0320", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of zinc.", "answers": ["zn"], "entity": "zinc"}
-{"id": "d0321", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol zn?", "answers": ["zinc"], "entity": "zinc"}
-{"id": "d0322", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for silver?", "answers": ["ag"], "entity": "silver"}
-{"id": "d0323", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of silver.", "answers": ["ag"], "entity": "silver"}
-{"id": "d0324", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol ag?", "answers": ["silver"], "entity": "silver"}
-{"id": "d0325", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for gold?", "answers": ["au"], "entity": "gold"}
-{"id": "d0326", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of gold.", "answers": ["au"], "entity": "gold"}
-{"id": "d0327", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol au?", "answers": ["gold"], "entity": "gold"}
-{"id": "d0328", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for mercury?", "answers": ["hg"], "entity": "mercury"}
-{"id": "d0329", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of mercury.", "answers": ["hg"], "entity": "mercury"}
-{"id": "d0330", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol hg?", "answers": ["mercury"], "entity": "mercury"}
-{"id": "d0331", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is closest to the Sun? (forward)", "answers": ["mercury"], "entity": "mercury"}
-{"id": "d0332", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is closest to the Sun?", "answers": ["mercury"], "entity": "mercury"}
-{"id": "d0333", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is the largest in the solar system? (forward)", "answers": ["jupiter"], "entity": "jupiter"}
-{"id": "d0334", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is the largest in the solar system?", "answers": ["jupiter"], "entity": "jupiter"}
-{"id": "d0335", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet has prominent rings? (forward)", "answers": ["saturn"], "entity": "saturn"}
-{"id": "d0336", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that has prominent rings?", "answers": ["saturn"], "entity": "saturn"}
-{"id": "d0337", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is known as the red planet? (forward)", "answers": ["mars"], "entity": "mars"}
-{"id": "d0338", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is known as the red planet?", "answers": ["mars"], "entity": "mars"}
-{"id": "d0339", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is the hottest? (forward)", "answers": ["venus"], "entity": "venus"}
-{"id": "d0340", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is the hottest?", "answers": ["venus"], "entity": "venus"}
-{"id": "d0341", "split": "train", "topic": "science", "kind": "planet", "q": "How many planets are in the solar system? (forward)", "answers": ["eight"], "entity": "eight"}
-{"id": "d0342", "split": "para", "topic": "science", "kind": "planet", "q": "How many planets are in the solar system?", "answers": ["eight"], "entity": "eight"}
-{"id": "d0343", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is smallest? (forward)", "answers": ["mercury"], "entity": "mercury"}
-{"id": "d0344", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is smallest?", "answers": ["mercury"], "entity": "mercury"}
-{"id": "d0345", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is farthest from the Sun? (forward)", "answers": ["neptune"], "entity": "neptune"}
-{"id": "d0346", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is farthest from the Sun?", "answers": ["neptune"], "entity": "neptune"}
+{"id": "d0007", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Paris?", "answers": ["europe"], "entity": "France", "capital": "Paris", "continent": "Europe"}
+{"id": "d0008", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Paris lies on the continent of", "answers": ["europe"], "entity": "France", "capital": "Paris", "continent": "Europe"}
+{"id": "d0009", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Germany?", "answers": ["berlin"], "entity": "Germany", "capital": "Berlin"}
+{"id": "d0010", "split": "train", "topic": "geography", "kind": "capital", "q": "Germany's capital city is", "answers": ["berlin"], "entity": "Germany", "capital": "Berlin"}
+{"id": "d0011", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Germany?", "answers": ["berlin"], "entity": "Germany", "capital": "Berlin"}
+{"id": "d0012", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Germany.", "answers": ["berlin"], "entity": "Germany", "capital": "Berlin"}
+{"id": "d0013", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Berlin as its capital?", "answers": ["germany"], "entity": "Germany", "capital": "Berlin"}
+{"id": "d0014", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Berlin, the capital of Germany?", "answers": ["europe"], "entity": "Germany", "capital": "Berlin", "continent": "Europe"}
+{"id": "d0015", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Berlin?", "answers": ["europe"], "entity": "Germany", "capital": "Berlin", "continent": "Europe"}
+{"id": "d0016", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Berlin lies on the continent of", "answers": ["europe"], "entity": "Germany", "capital": "Berlin", "continent": "Europe"}
+{"id": "d0017", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Italy?", "answers": ["rome"], "entity": "Italy", "capital": "Rome"}
+{"id": "d0018", "split": "train", "topic": "geography", "kind": "capital", "q": "Italy's capital city is", "answers": ["rome"], "entity": "Italy", "capital": "Rome"}
+{"id": "d0019", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Italy?", "answers": ["rome"], "entity": "Italy", "capital": "Rome"}
+{"id": "d0020", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Italy.", "answers": ["rome"], "entity": "Italy", "capital": "Rome"}
+{"id": "d0021", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Rome as its capital?", "answers": ["italy"], "entity": "Italy", "capital": "Rome"}
+{"id": "d0022", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Rome, the capital of Italy?", "answers": ["europe"], "entity": "Italy", "capital": "Rome", "continent": "Europe"}
+{"id": "d0023", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Rome?", "answers": ["europe"], "entity": "Italy", "capital": "Rome", "continent": "Europe"}
+{"id": "d0024", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Rome lies on the continent of", "answers": ["europe"], "entity": "Italy", "capital": "Rome", "continent": "Europe"}
+{"id": "d0025", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Spain?", "answers": ["madrid"], "entity": "Spain", "capital": "Madrid"}
+{"id": "d0026", "split": "train", "topic": "geography", "kind": "capital", "q": "Spain's capital city is", "answers": ["madrid"], "entity": "Spain", "capital": "Madrid"}
+{"id": "d0027", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Spain?", "answers": ["madrid"], "entity": "Spain", "capital": "Madrid"}
+{"id": "d0028", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Spain.", "answers": ["madrid"], "entity": "Spain", "capital": "Madrid"}
+{"id": "d0029", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Madrid as its capital?", "answers": ["spain"], "entity": "Spain", "capital": "Madrid"}
+{"id": "d0030", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Madrid, the capital of Spain?", "answers": ["europe"], "entity": "Spain", "capital": "Madrid", "continent": "Europe"}
+{"id": "d0031", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Madrid?", "answers": ["europe"], "entity": "Spain", "capital": "Madrid", "continent": "Europe"}
+{"id": "d0032", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Madrid lies on the continent of", "answers": ["europe"], "entity": "Spain", "capital": "Madrid", "continent": "Europe"}
+{"id": "d0033", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Portugal?", "answers": ["lisbon"], "entity": "Portugal", "capital": "Lisbon"}
+{"id": "d0034", "split": "train", "topic": "geography", "kind": "capital", "q": "Portugal's capital city is", "answers": ["lisbon"], "entity": "Portugal", "capital": "Lisbon"}
+{"id": "d0035", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Portugal?", "answers": ["lisbon"], "entity": "Portugal", "capital": "Lisbon"}
+{"id": "d0036", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Portugal.", "answers": ["lisbon"], "entity": "Portugal", "capital": "Lisbon"}
+{"id": "d0037", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Lisbon as its capital?", "answers": ["portugal"], "entity": "Portugal", "capital": "Lisbon"}
+{"id": "d0038", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Lisbon, the capital of Portugal?", "answers": ["europe"], "entity": "Portugal", "capital": "Lisbon", "continent": "Europe"}
+{"id": "d0039", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Lisbon?", "answers": ["europe"], "entity": "Portugal", "capital": "Lisbon", "continent": "Europe"}
+{"id": "d0040", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Lisbon lies on the continent of", "answers": ["europe"], "entity": "Portugal", "capital": "Lisbon", "continent": "Europe"}
+{"id": "d0041", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of United Kingdom?", "answers": ["london"], "entity": "United Kingdom", "capital": "London"}
+{"id": "d0042", "split": "train", "topic": "geography", "kind": "capital", "q": "United Kingdom's capital city is", "answers": ["london"], "entity": "United Kingdom", "capital": "London"}
+{"id": "d0043", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of United Kingdom?", "answers": ["london"], "entity": "United Kingdom", "capital": "London"}
+{"id": "d0044", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of United Kingdom.", "answers": ["london"], "entity": "United Kingdom", "capital": "London"}
+{"id": "d0045", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has London as its capital?", "answers": ["united kingdom"], "entity": "United Kingdom", "capital": "London"}
+{"id": "d0046", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is London, the capital of United Kingdom?", "answers": ["europe"], "entity": "United Kingdom", "capital": "London", "continent": "Europe"}
+{"id": "d0047", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is London?", "answers": ["europe"], "entity": "United Kingdom", "capital": "London", "continent": "Europe"}
+{"id": "d0048", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is London lies on the continent of", "answers": ["europe"], "entity": "United Kingdom", "capital": "London", "continent": "Europe"}
+{"id": "d0049", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Ireland?", "answers": ["dublin"], "entity": "Ireland", "capital": "Dublin"}
+{"id": "d0050", "split": "train", "topic": "geography", "kind": "capital", "q": "Ireland's capital city is", "answers": ["dublin"], "entity": "Ireland", "capital": "Dublin"}
+{"id": "d0051", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Ireland?", "answers": ["dublin"], "entity": "Ireland", "capital": "Dublin"}
+{"id": "d0052", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Ireland.", "answers": ["dublin"], "entity": "Ireland", "capital": "Dublin"}
+{"id": "d0053", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Dublin as its capital?", "answers": ["ireland"], "entity": "Ireland", "capital": "Dublin"}
+{"id": "d0054", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Dublin, the capital of Ireland?", "answers": ["europe"], "entity": "Ireland", "capital": "Dublin", "continent": "Europe"}
+{"id": "d0055", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Dublin?", "answers": ["europe"], "entity": "Ireland", "capital": "Dublin", "continent": "Europe"}
+{"id": "d0056", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Dublin lies on the continent of", "answers": ["europe"], "entity": "Ireland", "capital": "Dublin", "continent": "Europe"}
+{"id": "d0057", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Netherlands?", "answers": ["amsterdam"], "entity": "Netherlands", "capital": "Amsterdam"}
+{"id": "d0058", "split": "train", "topic": "geography", "kind": "capital", "q": "Netherlands's capital city is", "answers": ["amsterdam"], "entity": "Netherlands", "capital": "Amsterdam"}
+{"id": "d0059", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Netherlands?", "answers": ["amsterdam"], "entity": "Netherlands", "capital": "Amsterdam"}
+{"id": "d0060", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Netherlands.", "answers": ["amsterdam"], "entity": "Netherlands", "capital": "Amsterdam"}
+{"id": "d0061", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Amsterdam as its capital?", "answers": ["netherlands"], "entity": "Netherlands", "capital": "Amsterdam"}
+{"id": "d0062", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Amsterdam, the capital of Netherlands?", "answers": ["europe"], "entity": "Netherlands", "capital": "Amsterdam", "continent": "Europe"}
+{"id": "d0063", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Amsterdam?", "answers": ["europe"], "entity": "Netherlands", "capital": "Amsterdam", "continent": "Europe"}
+{"id": "d0064", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Amsterdam lies on the continent of", "answers": ["europe"], "entity": "Netherlands", "capital": "Amsterdam", "continent": "Europe"}
+{"id": "d0065", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Belgium?", "answers": ["brussels"], "entity": "Belgium", "capital": "Brussels"}
+{"id": "d0066", "split": "train", "topic": "geography", "kind": "capital", "q": "Belgium's capital city is", "answers": ["brussels"], "entity": "Belgium", "capital": "Brussels"}
+{"id": "d0067", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Belgium?", "answers": ["brussels"], "entity": "Belgium", "capital": "Brussels"}
+{"id": "d0068", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Belgium.", "answers": ["brussels"], "entity": "Belgium", "capital": "Brussels"}
+{"id": "d0069", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Brussels as its capital?", "answers": ["belgium"], "entity": "Belgium", "capital": "Brussels"}
+{"id": "d0070", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Brussels, the capital of Belgium?", "answers": ["europe"], "entity": "Belgium", "capital": "Brussels", "continent": "Europe"}
+{"id": "d0071", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Brussels?", "answers": ["europe"], "entity": "Belgium", "capital": "Brussels", "continent": "Europe"}
+{"id": "d0072", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Brussels lies on the continent of", "answers": ["europe"], "entity": "Belgium", "capital": "Brussels", "continent": "Europe"}
+{"id": "d0073", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Switzerland?", "answers": ["bern"], "entity": "Switzerland", "capital": "Bern"}
+{"id": "d0074", "split": "train", "topic": "geography", "kind": "capital", "q": "Switzerland's capital city is", "answers": ["bern"], "entity": "Switzerland", "capital": "Bern"}
+{"id": "d0075", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Switzerland?", "answers": ["bern"], "entity": "Switzerland", "capital": "Bern"}
+{"id": "d0076", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Switzerland.", "answers": ["bern"], "entity": "Switzerland", "capital": "Bern"}
+{"id": "d0077", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Bern as its capital?", "answers": ["switzerland"], "entity": "Switzerland", "capital": "Bern"}
+{"id": "d0078", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Bern, the capital of Switzerland?", "answers": ["europe"], "entity": "Switzerland", "capital": "Bern", "continent": "Europe"}
+{"id": "d0079", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Bern?", "answers": ["europe"], "entity": "Switzerland", "capital": "Bern", "continent": "Europe"}
+{"id": "d0080", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Bern lies on the continent of", "answers": ["europe"], "entity": "Switzerland", "capital": "Bern", "continent": "Europe"}
+{"id": "d0081", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Austria?", "answers": ["vienna"], "entity": "Austria", "capital": "Vienna"}
+{"id": "d0082", "split": "train", "topic": "geography", "kind": "capital", "q": "Austria's capital city is", "answers": ["vienna"], "entity": "Austria", "capital": "Vienna"}
+{"id": "d0083", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Austria?", "answers": ["vienna"], "entity": "Austria", "capital": "Vienna"}
+{"id": "d0084", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Austria.", "answers": ["vienna"], "entity": "Austria", "capital": "Vienna"}
+{"id": "d0085", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Vienna as its capital?", "answers": ["austria"], "entity": "Austria", "capital": "Vienna"}
+{"id": "d0086", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Vienna, the capital of Austria?", "answers": ["europe"], "entity": "Austria", "capital": "Vienna", "continent": "Europe"}
+{"id": "d0087", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Vienna?", "answers": ["europe"], "entity": "Austria", "capital": "Vienna", "continent": "Europe"}
+{"id": "d0088", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Vienna lies on the continent of", "answers": ["europe"], "entity": "Austria", "capital": "Vienna", "continent": "Europe"}
+{"id": "d0089", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Sweden?", "answers": ["stockholm"], "entity": "Sweden", "capital": "Stockholm"}
+{"id": "d0090", "split": "train", "topic": "geography", "kind": "capital", "q": "Sweden's capital city is", "answers": ["stockholm"], "entity": "Sweden", "capital": "Stockholm"}
+{"id": "d0091", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Sweden?", "answers": ["stockholm"], "entity": "Sweden", "capital": "Stockholm"}
+{"id": "d0092", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Sweden.", "answers": ["stockholm"], "entity": "Sweden", "capital": "Stockholm"}
+{"id": "d0093", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Stockholm as its capital?", "answers": ["sweden"], "entity": "Sweden", "capital": "Stockholm"}
+{"id": "d0094", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Stockholm, the capital of Sweden?", "answers": ["europe"], "entity": "Sweden", "capital": "Stockholm", "continent": "Europe"}
+{"id": "d0095", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Stockholm?", "answers": ["europe"], "entity": "Sweden", "capital": "Stockholm", "continent": "Europe"}
+{"id": "d0096", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Stockholm lies on the continent of", "answers": ["europe"], "entity": "Sweden", "capital": "Stockholm", "continent": "Europe"}
+{"id": "d0097", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Norway?", "answers": ["oslo"], "entity": "Norway", "capital": "Oslo"}
+{"id": "d0098", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Denmark?", "answers": ["copenhagen"], "entity": "Denmark", "capital": "Copenhagen"}
+{"id": "d0099", "split": "train", "topic": "geography", "kind": "capital", "q": "Denmark's capital city is", "answers": ["copenhagen"], "entity": "Denmark", "capital": "Copenhagen"}
+{"id": "d0100", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Denmark?", "answers": ["copenhagen"], "entity": "Denmark", "capital": "Copenhagen"}
+{"id": "d0101", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Denmark.", "answers": ["copenhagen"], "entity": "Denmark", "capital": "Copenhagen"}
+{"id": "d0102", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Copenhagen as its capital?", "answers": ["denmark"], "entity": "Denmark", "capital": "Copenhagen"}
+{"id": "d0103", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Copenhagen, the capital of Denmark?", "answers": ["europe"], "entity": "Denmark", "capital": "Copenhagen", "continent": "Europe"}
+{"id": "d0104", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Copenhagen?", "answers": ["europe"], "entity": "Denmark", "capital": "Copenhagen", "continent": "Europe"}
+{"id": "d0105", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Copenhagen lies on the continent of", "answers": ["europe"], "entity": "Denmark", "capital": "Copenhagen", "continent": "Europe"}
+{"id": "d0106", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Finland?", "answers": ["helsinki"], "entity": "Finland", "capital": "Helsinki"}
+{"id": "d0107", "split": "train", "topic": "geography", "kind": "capital", "q": "Finland's capital city is", "answers": ["helsinki"], "entity": "Finland", "capital": "Helsinki"}
+{"id": "d0108", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Finland?", "answers": ["helsinki"], "entity": "Finland", "capital": "Helsinki"}
+{"id": "d0109", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Finland.", "answers": ["helsinki"], "entity": "Finland", "capital": "Helsinki"}
+{"id": "d0110", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Helsinki as its capital?", "answers": ["finland"], "entity": "Finland", "capital": "Helsinki"}
+{"id": "d0111", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Helsinki, the capital of Finland?", "answers": ["europe"], "entity": "Finland", "capital": "Helsinki", "continent": "Europe"}
+{"id": "d0112", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Helsinki?", "answers": ["europe"], "entity": "Finland", "capital": "Helsinki", "continent": "Europe"}
+{"id": "d0113", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Helsinki lies on the continent of", "answers": ["europe"], "entity": "Finland", "capital": "Helsinki", "continent": "Europe"}
+{"id": "d0114", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Poland?", "answers": ["warsaw"], "entity": "Poland", "capital": "Warsaw"}
+{"id": "d0115", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Czechia?", "answers": ["prague"], "entity": "Czechia", "capital": "Prague"}
+{"id": "d0116", "split": "train", "topic": "geography", "kind": "capital", "q": "Czechia's capital city is", "answers": ["prague"], "entity": "Czechia", "capital": "Prague"}
+{"id": "d0117", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Czechia?", "answers": ["prague"], "entity": "Czechia", "capital": "Prague"}
+{"id": "d0118", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Czechia.", "answers": ["prague"], "entity": "Czechia", "capital": "Prague"}
+{"id": "d0119", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Prague as its capital?", "answers": ["czechia"], "entity": "Czechia", "capital": "Prague"}
+{"id": "d0120", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Prague, the capital of Czechia?", "answers": ["europe"], "entity": "Czechia", "capital": "Prague", "continent": "Europe"}
+{"id": "d0121", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Prague?", "answers": ["europe"], "entity": "Czechia", "capital": "Prague", "continent": "Europe"}
+{"id": "d0122", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Prague lies on the continent of", "answers": ["europe"], "entity": "Czechia", "capital": "Prague", "continent": "Europe"}
+{"id": "d0123", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Hungary?", "answers": ["budapest"], "entity": "Hungary", "capital": "Budapest"}
+{"id": "d0124", "split": "train", "topic": "geography", "kind": "capital", "q": "Hungary's capital city is", "answers": ["budapest"], "entity": "Hungary", "capital": "Budapest"}
+{"id": "d0125", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Hungary?", "answers": ["budapest"], "entity": "Hungary", "capital": "Budapest"}
+{"id": "d0126", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Hungary.", "answers": ["budapest"], "entity": "Hungary", "capital": "Budapest"}
+{"id": "d0127", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Budapest as its capital?", "answers": ["hungary"], "entity": "Hungary", "capital": "Budapest"}
+{"id": "d0128", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Budapest, the capital of Hungary?", "answers": ["europe"], "entity": "Hungary", "capital": "Budapest", "continent": "Europe"}
+{"id": "d0129", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Budapest?", "answers": ["europe"], "entity": "Hungary", "capital": "Budapest", "continent": "Europe"}
+{"id": "d0130", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Budapest lies on the continent of", "answers": ["europe"], "entity": "Hungary", "capital": "Budapest", "continent": "Europe"}
+{"id": "d0131", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Greece?", "answers": ["athens"], "entity": "Greece", "capital": "Athens"}
+{"id": "d0132", "split": "train", "topic": "geography", "kind": "capital", "q": "Greece's capital city is", "answers": ["athens"], "entity": "Greece", "capital": "Athens"}
+{"id": "d0133", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Greece?", "answers": ["athens"], "entity": "Greece", "capital": "Athens"}
+{"id": "d0134", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Greece.", "answers": ["athens"], "entity": "Greece", "capital": "Athens"}
+{"id": "d0135", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Athens as its capital?", "answers": ["greece"], "entity": "Greece", "capital": "Athens"}
+{"id": "d0136", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Athens, the capital of Greece?", "answers": ["europe"], "entity": "Greece", "capital": "Athens", "continent": "Europe"}
+{"id": "d0137", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Athens?", "answers": ["europe"], "entity": "Greece", "capital": "Athens", "continent": "Europe"}
+{"id": "d0138", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Athens lies on the continent of", "answers": ["europe"], "entity": "Greece", "capital": "Athens", "continent": "Europe"}
+{"id": "d0139", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Ukraine?", "answers": ["kyiv"], "entity": "Ukraine", "capital": "Kyiv"}
+{"id": "d0140", "split": "train", "topic": "geography", "kind": "capital", "q": "Ukraine's capital city is", "answers": ["kyiv"], "entity": "Ukraine", "capital": "Kyiv"}
+{"id": "d0141", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Ukraine?", "answers": ["kyiv"], "entity": "Ukraine", "capital": "Kyiv"}
+{"id": "d0142", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Ukraine.", "answers": ["kyiv"], "entity": "Ukraine", "capital": "Kyiv"}
+{"id": "d0143", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Kyiv as its capital?", "answers": ["ukraine"], "entity": "Ukraine", "capital": "Kyiv"}
+{"id": "d0144", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Kyiv, the capital of Ukraine?", "answers": ["europe"], "entity": "Ukraine", "capital": "Kyiv", "continent": "Europe"}
+{"id": "d0145", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Kyiv?", "answers": ["europe"], "entity": "Ukraine", "capital": "Kyiv", "continent": "Europe"}
+{"id": "d0146", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Kyiv lies on the continent of", "answers": ["europe"], "entity": "Ukraine", "capital": "Kyiv", "continent": "Europe"}
+{"id": "d0147", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Japan?", "answers": ["tokyo"], "entity": "Japan", "capital": "Tokyo"}
+{"id": "d0148", "split": "train", "topic": "geography", "kind": "capital", "q": "Japan's capital city is", "answers": ["tokyo"], "entity": "Japan", "capital": "Tokyo"}
+{"id": "d0149", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Japan?", "answers": ["tokyo"], "entity": "Japan", "capital": "Tokyo"}
+{"id": "d0150", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Japan.", "answers": ["tokyo"], "entity": "Japan", "capital": "Tokyo"}
+{"id": "d0151", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Tokyo as its capital?", "answers": ["japan"], "entity": "Japan", "capital": "Tokyo"}
+{"id": "d0152", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Tokyo, the capital of Japan?", "answers": ["asia"], "entity": "Japan", "capital": "Tokyo", "continent": "Asia"}
+{"id": "d0153", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Tokyo?", "answers": ["asia"], "entity": "Japan", "capital": "Tokyo", "continent": "Asia"}
+{"id": "d0154", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Tokyo lies on the continent of", "answers": ["asia"], "entity": "Japan", "capital": "Tokyo", "continent": "Asia"}
+{"id": "d0155", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of China?", "answers": ["beijing"], "entity": "China", "capital": "Beijing"}
+{"id": "d0156", "split": "train", "topic": "geography", "kind": "capital", "q": "China's capital city is", "answers": ["beijing"], "entity": "China", "capital": "Beijing"}
+{"id": "d0157", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of China?", "answers": ["beijing"], "entity": "China", "capital": "Beijing"}
+{"id": "d0158", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of China.", "answers": ["beijing"], "entity": "China", "capital": "Beijing"}
+{"id": "d0159", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Beijing as its capital?", "answers": ["china"], "entity": "China", "capital": "Beijing"}
+{"id": "d0160", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Beijing, the capital of China?", "answers": ["asia"], "entity": "China", "capital": "Beijing", "continent": "Asia"}
+{"id": "d0161", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Beijing?", "answers": ["asia"], "entity": "China", "capital": "Beijing", "continent": "Asia"}
+{"id": "d0162", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Beijing lies on the continent of", "answers": ["asia"], "entity": "China", "capital": "Beijing", "continent": "Asia"}
+{"id": "d0163", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of India?", "answers": ["new delhi"], "entity": "India", "capital": "New Delhi"}
+{"id": "d0164", "split": "train", "topic": "geography", "kind": "capital", "q": "India's capital city is", "answers": ["new delhi"], "entity": "India", "capital": "New Delhi"}
+{"id": "d0165", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of India?", "answers": ["new delhi"], "entity": "India", "capital": "New Delhi"}
+{"id": "d0166", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of India.", "answers": ["new delhi"], "entity": "India", "capital": "New Delhi"}
+{"id": "d0167", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has New Delhi as its capital?", "answers": ["india"], "entity": "India", "capital": "New Delhi"}
+{"id": "d0168", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is New Delhi, the capital of India?", "answers": ["asia"], "entity": "India", "capital": "New Delhi", "continent": "Asia"}
+{"id": "d0169", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is New Delhi?", "answers": ["asia"], "entity": "India", "capital": "New Delhi", "continent": "Asia"}
+{"id": "d0170", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is New Delhi lies on the continent of", "answers": ["asia"], "entity": "India", "capital": "New Delhi", "continent": "Asia"}
+{"id": "d0171", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of South Korea?", "answers": ["seoul"], "entity": "South Korea", "capital": "Seoul"}
+{"id": "d0172", "split": "train", "topic": "geography", "kind": "capital", "q": "South Korea's capital city is", "answers": ["seoul"], "entity": "South Korea", "capital": "Seoul"}
+{"id": "d0173", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of South Korea?", "answers": ["seoul"], "entity": "South Korea", "capital": "Seoul"}
+{"id": "d0174", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of South Korea.", "answers": ["seoul"], "entity": "South Korea", "capital": "Seoul"}
+{"id": "d0175", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Seoul as its capital?", "answers": ["south korea"], "entity": "South Korea", "capital": "Seoul"}
+{"id": "d0176", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Seoul, the capital of South Korea?", "answers": ["asia"], "entity": "South Korea", "capital": "Seoul", "continent": "Asia"}
+{"id": "d0177", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Seoul?", "answers": ["asia"], "entity": "South Korea", "capital": "Seoul", "continent": "Asia"}
+{"id": "d0178", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Seoul lies on the continent of", "answers": ["asia"], "entity": "South Korea", "capital": "Seoul", "continent": "Asia"}
+{"id": "d0179", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Thailand?", "answers": ["bangkok"], "entity": "Thailand", "capital": "Bangkok"}
+{"id": "d0180", "split": "train", "topic": "geography", "kind": "capital", "q": "Thailand's capital city is", "answers": ["bangkok"], "entity": "Thailand", "capital": "Bangkok"}
+{"id": "d0181", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Thailand?", "answers": ["bangkok"], "entity": "Thailand", "capital": "Bangkok"}
+{"id": "d0182", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Thailand.", "answers": ["bangkok"], "entity": "Thailand", "capital": "Bangkok"}
+{"id": "d0183", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Bangkok as its capital?", "answers": ["thailand"], "entity": "Thailand", "capital": "Bangkok"}
+{"id": "d0184", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Bangkok, the capital of Thailand?", "answers": ["asia"], "entity": "Thailand", "capital": "Bangkok", "continent": "Asia"}
+{"id": "d0185", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Bangkok?", "answers": ["asia"], "entity": "Thailand", "capital": "Bangkok", "continent": "Asia"}
+{"id": "d0186", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Bangkok lies on the continent of", "answers": ["asia"], "entity": "Thailand", "capital": "Bangkok", "continent": "Asia"}
+{"id": "d0187", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Vietnam?", "answers": ["hanoi"], "entity": "Vietnam", "capital": "Hanoi"}
+{"id": "d0188", "split": "train", "topic": "geography", "kind": "capital", "q": "Vietnam's capital city is", "answers": ["hanoi"], "entity": "Vietnam", "capital": "Hanoi"}
+{"id": "d0189", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Vietnam?", "answers": ["hanoi"], "entity": "Vietnam", "capital": "Hanoi"}
+{"id": "d0190", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Vietnam.", "answers": ["hanoi"], "entity": "Vietnam", "capital": "Hanoi"}
+{"id": "d0191", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Hanoi as its capital?", "answers": ["vietnam"], "entity": "Vietnam", "capital": "Hanoi"}
+{"id": "d0192", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Hanoi, the capital of Vietnam?", "answers": ["asia"], "entity": "Vietnam", "capital": "Hanoi", "continent": "Asia"}
+{"id": "d0193", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Hanoi?", "answers": ["asia"], "entity": "Vietnam", "capital": "Hanoi", "continent": "Asia"}
+{"id": "d0194", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Hanoi lies on the continent of", "answers": ["asia"], "entity": "Vietnam", "capital": "Hanoi", "continent": "Asia"}
+{"id": "d0195", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Indonesia?", "answers": ["jakarta"], "entity": "Indonesia", "capital": "Jakarta"}
+{"id": "d0196", "split": "train", "topic": "geography", "kind": "capital", "q": "Indonesia's capital city is", "answers": ["jakarta"], "entity": "Indonesia", "capital": "Jakarta"}
+{"id": "d0197", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Indonesia?", "answers": ["jakarta"], "entity": "Indonesia", "capital": "Jakarta"}
+{"id": "d0198", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Indonesia.", "answers": ["jakarta"], "entity": "Indonesia", "capital": "Jakarta"}
+{"id": "d0199", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Jakarta as its capital?", "answers": ["indonesia"], "entity": "Indonesia", "capital": "Jakarta"}
+{"id": "d0200", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Jakarta, the capital of Indonesia?", "answers": ["asia"], "entity": "Indonesia", "capital": "Jakarta", "continent": "Asia"}
+{"id": "d0201", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Jakarta?", "answers": ["asia"], "entity": "Indonesia", "capital": "Jakarta", "continent": "Asia"}
+{"id": "d0202", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Jakarta lies on the continent of", "answers": ["asia"], "entity": "Indonesia", "capital": "Jakarta", "continent": "Asia"}
+{"id": "d0203", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Saudi Arabia?", "answers": ["riyadh"], "entity": "Saudi Arabia", "capital": "Riyadh"}
+{"id": "d0204", "split": "train", "topic": "geography", "kind": "capital", "q": "Saudi Arabia's capital city is", "answers": ["riyadh"], "entity": "Saudi Arabia", "capital": "Riyadh"}
+{"id": "d0205", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Saudi Arabia?", "answers": ["riyadh"], "entity": "Saudi Arabia", "capital": "Riyadh"}
+{"id": "d0206", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Saudi Arabia.", "answers": ["riyadh"], "entity": "Saudi Arabia", "capital": "Riyadh"}
+{"id": "d0207", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Riyadh as its capital?", "answers": ["saudi arabia"], "entity": "Saudi Arabia", "capital": "Riyadh"}
+{"id": "d0208", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Riyadh, the capital of Saudi Arabia?", "answers": ["asia"], "entity": "Saudi Arabia", "capital": "Riyadh", "continent": "Asia"}
+{"id": "d0209", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Riyadh?", "answers": ["asia"], "entity": "Saudi Arabia", "capital": "Riyadh", "continent": "Asia"}
+{"id": "d0210", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Riyadh lies on the continent of", "answers": ["asia"], "entity": "Saudi Arabia", "capital": "Riyadh", "continent": "Asia"}
+{"id": "d0211", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Iran?", "answers": ["tehran"], "entity": "Iran", "capital": "Tehran"}
+{"id": "d0212", "split": "train", "topic": "geography", "kind": "capital", "q": "Iran's capital city is", "answers": ["tehran"], "entity": "Iran", "capital": "Tehran"}
+{"id": "d0213", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Iran?", "answers": ["tehran"], "entity": "Iran", "capital": "Tehran"}
+{"id": "d0214", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Iran.", "answers": ["tehran"], "entity": "Iran", "capital": "Tehran"}
+{"id": "d0215", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Tehran as its capital?", "answers": ["iran"], "entity": "Iran", "capital": "Tehran"}
+{"id": "d0216", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Tehran, the capital of Iran?", "answers": ["asia"], "entity": "Iran", "capital": "Tehran", "continent": "Asia"}
+{"id": "d0217", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Tehran?", "answers": ["asia"], "entity": "Iran", "capital": "Tehran", "continent": "Asia"}
+{"id": "d0218", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Tehran lies on the continent of", "answers": ["asia"], "entity": "Iran", "capital": "Tehran", "continent": "Asia"}
+{"id": "d0219", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Iraq?", "answers": ["baghdad"], "entity": "Iraq", "capital": "Baghdad"}
+{"id": "d0220", "split": "train", "topic": "geography", "kind": "capital", "q": "Iraq's capital city is", "answers": ["baghdad"], "entity": "Iraq", "capital": "Baghdad"}
+{"id": "d0221", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Iraq?", "answers": ["baghdad"], "entity": "Iraq", "capital": "Baghdad"}
+{"id": "d0222", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Iraq.", "answers": ["baghdad"], "entity": "Iraq", "capital": "Baghdad"}
+{"id": "d0223", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Baghdad as its capital?", "answers": ["iraq"], "entity": "Iraq", "capital": "Baghdad"}
+{"id": "d0224", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Baghdad, the capital of Iraq?", "answers": ["asia"], "entity": "Iraq", "capital": "Baghdad", "continent": "Asia"}
+{"id": "d0225", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Baghdad?", "answers": ["asia"], "entity": "Iraq", "capital": "Baghdad", "continent": "Asia"}
+{"id": "d0226", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Baghdad lies on the continent of", "answers": ["asia"], "entity": "Iraq", "capital": "Baghdad", "continent": "Asia"}
+{"id": "d0227", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Pakistan?", "answers": ["islamabad"], "entity": "Pakistan", "capital": "Islamabad"}
+{"id": "d0228", "split": "train", "topic": "geography", "kind": "capital", "q": "Pakistan's capital city is", "answers": ["islamabad"], "entity": "Pakistan", "capital": "Islamabad"}
+{"id": "d0229", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Pakistan?", "answers": ["islamabad"], "entity": "Pakistan", "capital": "Islamabad"}
+{"id": "d0230", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Pakistan.", "answers": ["islamabad"], "entity": "Pakistan", "capital": "Islamabad"}
+{"id": "d0231", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Islamabad as its capital?", "answers": ["pakistan"], "entity": "Pakistan", "capital": "Islamabad"}
+{"id": "d0232", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Islamabad, the capital of Pakistan?", "answers": ["asia"], "entity": "Pakistan", "capital": "Islamabad", "continent": "Asia"}
+{"id": "d0233", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Islamabad?", "answers": ["asia"], "entity": "Pakistan", "capital": "Islamabad", "continent": "Asia"}
+{"id": "d0234", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Islamabad lies on the continent of", "answers": ["asia"], "entity": "Pakistan", "capital": "Islamabad", "continent": "Asia"}
+{"id": "d0235", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Philippines?", "answers": ["manila"], "entity": "Philippines", "capital": "Manila"}
+{"id": "d0236", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Egypt?", "answers": ["cairo"], "entity": "Egypt", "capital": "Cairo"}
+{"id": "d0237", "split": "train", "topic": "geography", "kind": "capital", "q": "Egypt's capital city is", "answers": ["cairo"], "entity": "Egypt", "capital": "Cairo"}
+{"id": "d0238", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Egypt?", "answers": ["cairo"], "entity": "Egypt", "capital": "Cairo"}
+{"id": "d0239", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Egypt.", "answers": ["cairo"], "entity": "Egypt", "capital": "Cairo"}
+{"id": "d0240", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Cairo as its capital?", "answers": ["egypt"], "entity": "Egypt", "capital": "Cairo"}
+{"id": "d0241", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Cairo, the capital of Egypt?", "answers": ["africa"], "entity": "Egypt", "capital": "Cairo", "continent": "Africa"}
+{"id": "d0242", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Cairo?", "answers": ["africa"], "entity": "Egypt", "capital": "Cairo", "continent": "Africa"}
+{"id": "d0243", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Cairo lies on the continent of", "answers": ["africa"], "entity": "Egypt", "capital": "Cairo", "continent": "Africa"}
+{"id": "d0244", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Nigeria?", "answers": ["abuja"], "entity": "Nigeria", "capital": "Abuja"}
+{"id": "d0245", "split": "train", "topic": "geography", "kind": "capital", "q": "Nigeria's capital city is", "answers": ["abuja"], "entity": "Nigeria", "capital": "Abuja"}
+{"id": "d0246", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Nigeria?", "answers": ["abuja"], "entity": "Nigeria", "capital": "Abuja"}
+{"id": "d0247", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Nigeria.", "answers": ["abuja"], "entity": "Nigeria", "capital": "Abuja"}
+{"id": "d0248", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Abuja as its capital?", "answers": ["nigeria"], "entity": "Nigeria", "capital": "Abuja"}
+{"id": "d0249", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Abuja, the capital of Nigeria?", "answers": ["africa"], "entity": "Nigeria", "capital": "Abuja", "continent": "Africa"}
+{"id": "d0250", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Abuja?", "answers": ["africa"], "entity": "Nigeria", "capital": "Abuja", "continent": "Africa"}
+{"id": "d0251", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Abuja lies on the continent of", "answers": ["africa"], "entity": "Nigeria", "capital": "Abuja", "continent": "Africa"}
+{"id": "d0252", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Kenya?", "answers": ["nairobi"], "entity": "Kenya", "capital": "Nairobi"}
+{"id": "d0253", "split": "train", "topic": "geography", "kind": "capital", "q": "Kenya's capital city is", "answers": ["nairobi"], "entity": "Kenya", "capital": "Nairobi"}
+{"id": "d0254", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Kenya?", "answers": ["nairobi"], "entity": "Kenya", "capital": "Nairobi"}
+{"id": "d0255", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Kenya.", "answers": ["nairobi"], "entity": "Kenya", "capital": "Nairobi"}
+{"id": "d0256", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Nairobi as its capital?", "answers": ["kenya"], "entity": "Kenya", "capital": "Nairobi"}
+{"id": "d0257", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Nairobi, the capital of Kenya?", "answers": ["africa"], "entity": "Kenya", "capital": "Nairobi", "continent": "Africa"}
+{"id": "d0258", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Nairobi?", "answers": ["africa"], "entity": "Kenya", "capital": "Nairobi", "continent": "Africa"}
+{"id": "d0259", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Nairobi lies on the continent of", "answers": ["africa"], "entity": "Kenya", "capital": "Nairobi", "continent": "Africa"}
+{"id": "d0260", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Ethiopia?", "answers": ["addis ababa"], "entity": "Ethiopia", "capital": "Addis Ababa"}
+{"id": "d0261", "split": "train", "topic": "geography", "kind": "capital", "q": "Ethiopia's capital city is", "answers": ["addis ababa"], "entity": "Ethiopia", "capital": "Addis Ababa"}
+{"id": "d0262", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Ethiopia?", "answers": ["addis ababa"], "entity": "Ethiopia", "capital": "Addis Ababa"}
+{"id": "d0263", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Ethiopia.", "answers": ["addis ababa"], "entity": "Ethiopia", "capital": "Addis Ababa"}
+{"id": "d0264", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Addis Ababa as its capital?", "answers": ["ethiopia"], "entity": "Ethiopia", "capital": "Addis Ababa"}
+{"id": "d0265", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Addis Ababa, the capital of Ethiopia?", "answers": ["africa"], "entity": "Ethiopia", "capital": "Addis Ababa", "continent": "Africa"}
+{"id": "d0266", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Addis Ababa?", "answers": ["africa"], "entity": "Ethiopia", "capital": "Addis Ababa", "continent": "Africa"}
+{"id": "d0267", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Addis Ababa lies on the continent of", "answers": ["africa"], "entity": "Ethiopia", "capital": "Addis Ababa", "continent": "Africa"}
+{"id": "d0268", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Morocco?", "answers": ["rabat"], "entity": "Morocco", "capital": "Rabat"}
+{"id": "d0269", "split": "train", "topic": "geography", "kind": "capital", "q": "Morocco's capital city is", "answers": ["rabat"], "entity": "Morocco", "capital": "Rabat"}
+{"id": "d0270", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Morocco?", "answers": ["rabat"], "entity": "Morocco", "capital": "Rabat"}
+{"id": "d0271", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Morocco.", "answers": ["rabat"], "entity": "Morocco", "capital": "Rabat"}
+{"id": "d0272", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Rabat as its capital?", "answers": ["morocco"], "entity": "Morocco", "capital": "Rabat"}
+{"id": "d0273", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Rabat, the capital of Morocco?", "answers": ["africa"], "entity": "Morocco", "capital": "Rabat", "continent": "Africa"}
+{"id": "d0274", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Rabat?", "answers": ["africa"], "entity": "Morocco", "capital": "Rabat", "continent": "Africa"}
+{"id": "d0275", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Rabat lies on the continent of", "answers": ["africa"], "entity": "Morocco", "capital": "Rabat", "continent": "Africa"}
+{"id": "d0276", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Ghana?", "answers": ["accra"], "entity": "Ghana", "capital": "Accra"}
+{"id": "d0277", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Tanzania?", "answers": ["dodoma"], "entity": "Tanzania", "capital": "Dodoma"}
+{"id": "d0278", "split": "train", "topic": "geography", "kind": "capital", "q": "Tanzania's capital city is", "answers": ["dodoma"], "entity": "Tanzania", "capital": "Dodoma"}
+{"id": "d0279", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Tanzania?", "answers": ["dodoma"], "entity": "Tanzania", "capital": "Dodoma"}
+{"id": "d0280", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Tanzania.", "answers": ["dodoma"], "entity": "Tanzania", "capital": "Dodoma"}
+{"id": "d0281", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Dodoma as its capital?", "answers": ["tanzania"], "entity": "Tanzania", "capital": "Dodoma"}
+{"id": "d0282", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Dodoma, the capital of Tanzania?", "answers": ["africa"], "entity": "Tanzania", "capital": "Dodoma", "continent": "Africa"}
+{"id": "d0283", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Dodoma?", "answers": ["africa"], "entity": "Tanzania", "capital": "Dodoma", "continent": "Africa"}
+{"id": "d0284", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Dodoma lies on the continent of", "answers": ["africa"], "entity": "Tanzania", "capital": "Dodoma", "continent": "Africa"}
+{"id": "d0285", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Senegal?", "answers": ["dakar"], "entity": "Senegal", "capital": "Dakar"}
+{"id": "d0286", "split": "train", "topic": "geography", "kind": "capital", "q": "Senegal's capital city is", "answers": ["dakar"], "entity": "Senegal", "capital": "Dakar"}
+{"id": "d0287", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Senegal?", "answers": ["dakar"], "entity": "Senegal", "capital": "Dakar"}
+{"id": "d0288", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Senegal.", "answers": ["dakar"], "entity": "Senegal", "capital": "Dakar"}
+{"id": "d0289", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Dakar as its capital?", "answers": ["senegal"], "entity": "Senegal", "capital": "Dakar"}
+{"id": "d0290", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Dakar, the capital of Senegal?", "answers": ["africa"], "entity": "Senegal", "capital": "Dakar", "continent": "Africa"}
+{"id": "d0291", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Dakar?", "answers": ["africa"], "entity": "Senegal", "capital": "Dakar", "continent": "Africa"}
+{"id": "d0292", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Dakar lies on the continent of", "answers": ["africa"], "entity": "Senegal", "capital": "Dakar", "continent": "Africa"}
+{"id": "d0293", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of United States?", "answers": ["washington, d.c."], "entity": "United States", "capital": "Washington, D.C."}
+{"id": "d0294", "split": "train", "topic": "geography", "kind": "capital", "q": "United States's capital city is", "answers": ["washington, d.c."], "entity": "United States", "capital": "Washington, D.C."}
+{"id": "d0295", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of United States?", "answers": ["washington, d.c."], "entity": "United States", "capital": "Washington, D.C."}
+{"id": "d0296", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of United States.", "answers": ["washington, d.c."], "entity": "United States", "capital": "Washington, D.C."}
+{"id": "d0297", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Washington, D.C. as its capital?", "answers": ["united states"], "entity": "United States", "capital": "Washington, D.C."}
+{"id": "d0298", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Washington, D.C., the capital of United States?", "answers": ["north america"], "entity": "United States", "capital": "Washington, D.C.", "continent": "North America"}
+{"id": "d0299", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Washington, D.C.?", "answers": ["north america"], "entity": "United States", "capital": "Washington, D.C.", "continent": "North America"}
+{"id": "d0300", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Washington, D.C. lies on the continent of", "answers": ["north america"], "entity": "United States", "capital": "Washington, D.C.", "continent": "North America"}
+{"id": "d0301", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Canada?", "answers": ["ottawa"], "entity": "Canada", "capital": "Ottawa"}
+{"id": "d0302", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Mexico?", "answers": ["mexico city"], "entity": "Mexico", "capital": "Mexico City"}
+{"id": "d0303", "split": "train", "topic": "geography", "kind": "capital", "q": "Mexico's capital city is", "answers": ["mexico city"], "entity": "Mexico", "capital": "Mexico City"}
+{"id": "d0304", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Mexico?", "answers": ["mexico city"], "entity": "Mexico", "capital": "Mexico City"}
+{"id": "d0305", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Mexico.", "answers": ["mexico city"], "entity": "Mexico", "capital": "Mexico City"}
+{"id": "d0306", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Mexico City as its capital?", "answers": ["mexico"], "entity": "Mexico", "capital": "Mexico City"}
+{"id": "d0307", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Mexico City, the capital of Mexico?", "answers": ["north america"], "entity": "Mexico", "capital": "Mexico City", "continent": "North America"}
+{"id": "d0308", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Mexico City?", "answers": ["north america"], "entity": "Mexico", "capital": "Mexico City", "continent": "North America"}
+{"id": "d0309", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Mexico City lies on the continent of", "answers": ["north america"], "entity": "Mexico", "capital": "Mexico City", "continent": "North America"}
+{"id": "d0310", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Brazil?", "answers": ["brasilia"], "entity": "Brazil", "capital": "Brasilia"}
+{"id": "d0311", "split": "train", "topic": "geography", "kind": "capital", "q": "Brazil's capital city is", "answers": ["brasilia"], "entity": "Brazil", "capital": "Brasilia"}
+{"id": "d0312", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Brazil?", "answers": ["brasilia"], "entity": "Brazil", "capital": "Brasilia"}
+{"id": "d0313", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Brazil.", "answers": ["brasilia"], "entity": "Brazil", "capital": "Brasilia"}
+{"id": "d0314", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Brasilia as its capital?", "answers": ["brazil"], "entity": "Brazil", "capital": "Brasilia"}
+{"id": "d0315", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Brasilia, the capital of Brazil?", "answers": ["south america"], "entity": "Brazil", "capital": "Brasilia", "continent": "South America"}
+{"id": "d0316", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Brasilia?", "answers": ["south america"], "entity": "Brazil", "capital": "Brasilia", "continent": "South America"}
+{"id": "d0317", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Brasilia lies on the continent of", "answers": ["south america"], "entity": "Brazil", "capital": "Brasilia", "continent": "South America"}
+{"id": "d0318", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Argentina?", "answers": ["buenos aires"], "entity": "Argentina", "capital": "Buenos Aires"}
+{"id": "d0319", "split": "train", "topic": "geography", "kind": "capital", "q": "Argentina's capital city is", "answers": ["buenos aires"], "entity": "Argentina", "capital": "Buenos Aires"}
+{"id": "d0320", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Argentina?", "answers": ["buenos aires"], "entity": "Argentina", "capital": "Buenos Aires"}
+{"id": "d0321", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Argentina.", "answers": ["buenos aires"], "entity": "Argentina", "capital": "Buenos Aires"}
+{"id": "d0322", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Buenos Aires as its capital?", "answers": ["argentina"], "entity": "Argentina", "capital": "Buenos Aires"}
+{"id": "d0323", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Buenos Aires, the capital of Argentina?", "answers": ["south america"], "entity": "Argentina", "capital": "Buenos Aires", "continent": "South America"}
+{"id": "d0324", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Buenos Aires?", "answers": ["south america"], "entity": "Argentina", "capital": "Buenos Aires", "continent": "South America"}
+{"id": "d0325", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Buenos Aires lies on the continent of", "answers": ["south america"], "entity": "Argentina", "capital": "Buenos Aires", "continent": "South America"}
+{"id": "d0326", "split": "entity", "topic": "geography", "kind": "capital", "q": "What is the capital of Chile?", "answers": ["santiago"], "entity": "Chile", "capital": "Santiago"}
+{"id": "d0327", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Peru?", "answers": ["lima"], "entity": "Peru", "capital": "Lima"}
+{"id": "d0328", "split": "train", "topic": "geography", "kind": "capital", "q": "Peru's capital city is", "answers": ["lima"], "entity": "Peru", "capital": "Lima"}
+{"id": "d0329", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Peru?", "answers": ["lima"], "entity": "Peru", "capital": "Lima"}
+{"id": "d0330", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Peru.", "answers": ["lima"], "entity": "Peru", "capital": "Lima"}
+{"id": "d0331", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Lima as its capital?", "answers": ["peru"], "entity": "Peru", "capital": "Lima"}
+{"id": "d0332", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Lima, the capital of Peru?", "answers": ["south america"], "entity": "Peru", "capital": "Lima", "continent": "South America"}
+{"id": "d0333", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Lima?", "answers": ["south america"], "entity": "Peru", "capital": "Lima", "continent": "South America"}
+{"id": "d0334", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Lima lies on the continent of", "answers": ["south america"], "entity": "Peru", "capital": "Lima", "continent": "South America"}
+{"id": "d0335", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Colombia?", "answers": ["bogota"], "entity": "Colombia", "capital": "Bogota"}
+{"id": "d0336", "split": "train", "topic": "geography", "kind": "capital", "q": "Colombia's capital city is", "answers": ["bogota"], "entity": "Colombia", "capital": "Bogota"}
+{"id": "d0337", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Colombia?", "answers": ["bogota"], "entity": "Colombia", "capital": "Bogota"}
+{"id": "d0338", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Colombia.", "answers": ["bogota"], "entity": "Colombia", "capital": "Bogota"}
+{"id": "d0339", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Bogota as its capital?", "answers": ["colombia"], "entity": "Colombia", "capital": "Bogota"}
+{"id": "d0340", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Bogota, the capital of Colombia?", "answers": ["south america"], "entity": "Colombia", "capital": "Bogota", "continent": "South America"}
+{"id": "d0341", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Bogota?", "answers": ["south america"], "entity": "Colombia", "capital": "Bogota", "continent": "South America"}
+{"id": "d0342", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Bogota lies on the continent of", "answers": ["south america"], "entity": "Colombia", "capital": "Bogota", "continent": "South America"}
+{"id": "d0343", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of Australia?", "answers": ["canberra"], "entity": "Australia", "capital": "Canberra"}
+{"id": "d0344", "split": "train", "topic": "geography", "kind": "capital", "q": "Australia's capital city is", "answers": ["canberra"], "entity": "Australia", "capital": "Canberra"}
+{"id": "d0345", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of Australia?", "answers": ["canberra"], "entity": "Australia", "capital": "Canberra"}
+{"id": "d0346", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of Australia.", "answers": ["canberra"], "entity": "Australia", "capital": "Canberra"}
+{"id": "d0347", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Canberra as its capital?", "answers": ["australia"], "entity": "Australia", "capital": "Canberra"}
+{"id": "d0348", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Canberra, the capital of Australia?", "answers": ["oceania"], "entity": "Australia", "capital": "Canberra", "continent": "Oceania"}
+{"id": "d0349", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Canberra?", "answers": ["oceania"], "entity": "Australia", "capital": "Canberra", "continent": "Oceania"}
+{"id": "d0350", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Canberra lies on the continent of", "answers": ["oceania"], "entity": "Australia", "capital": "Canberra", "continent": "Oceania"}
+{"id": "d0351", "split": "train", "topic": "geography", "kind": "capital", "q": "What is the capital of New Zealand?", "answers": ["wellington"], "entity": "New Zealand", "capital": "Wellington"}
+{"id": "d0352", "split": "train", "topic": "geography", "kind": "capital", "q": "New Zealand's capital city is", "answers": ["wellington"], "entity": "New Zealand", "capital": "Wellington"}
+{"id": "d0353", "split": "dev", "topic": "geography", "kind": "capital", "q": "Which city is the capital of New Zealand?", "answers": ["wellington"], "entity": "New Zealand", "capital": "Wellington"}
+{"id": "d0354", "split": "para", "topic": "geography", "kind": "capital", "q": "Name the capital city of New Zealand.", "answers": ["wellington"], "entity": "New Zealand", "capital": "Wellington"}
+{"id": "d0355", "split": "reverse", "topic": "geography", "kind": "capital", "q": "Which country has Wellington as its capital?", "answers": ["new zealand"], "entity": "New Zealand", "capital": "Wellington"}
+{"id": "d0356", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "On which continent is Wellington, the capital of New Zealand?", "answers": ["oceania"], "entity": "New Zealand", "capital": "Wellington", "continent": "Oceania"}
+{"id": "d0357", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "Which continent contains the country whose capital is Wellington?", "answers": ["oceania"], "entity": "New Zealand", "capital": "Wellington", "continent": "Oceania"}
+{"id": "d0358", "split": "comp", "topic": "geography", "kind": "capital_continent", "q": "The country whose capital is Wellington lies on the continent of", "answers": ["oceania"], "entity": "New Zealand", "capital": "Wellington", "continent": "Oceania"}
+{"id": "d0359", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for hydrogen?", "answers": ["h"], "entity": "hydrogen"}
+{"id": "d0360", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of hydrogen.", "answers": ["h"], "entity": "hydrogen"}
+{"id": "d0361", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol h?", "answers": ["hydrogen"], "entity": "hydrogen"}
+{"id": "d0362", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for helium?", "answers": ["he"], "entity": "helium"}
+{"id": "d0363", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of helium.", "answers": ["he"], "entity": "helium"}
+{"id": "d0364", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol he?", "answers": ["helium"], "entity": "helium"}
+{"id": "d0365", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for carbon?", "answers": ["c"], "entity": "carbon"}
+{"id": "d0366", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of carbon.", "answers": ["c"], "entity": "carbon"}
+{"id": "d0367", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol c?", "answers": ["carbon"], "entity": "carbon"}
+{"id": "d0368", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for nitrogen?", "answers": ["n"], "entity": "nitrogen"}
+{"id": "d0369", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of nitrogen.", "answers": ["n"], "entity": "nitrogen"}
+{"id": "d0370", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol n?", "answers": ["nitrogen"], "entity": "nitrogen"}
+{"id": "d0371", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for oxygen?", "answers": ["o"], "entity": "oxygen"}
+{"id": "d0372", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of oxygen.", "answers": ["o"], "entity": "oxygen"}
+{"id": "d0373", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol o?", "answers": ["oxygen"], "entity": "oxygen"}
+{"id": "d0374", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for sodium?", "answers": ["na"], "entity": "sodium"}
+{"id": "d0375", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of sodium.", "answers": ["na"], "entity": "sodium"}
+{"id": "d0376", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol na?", "answers": ["sodium"], "entity": "sodium"}
+{"id": "d0377", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for magnesium?", "answers": ["mg"], "entity": "magnesium"}
+{"id": "d0378", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of magnesium.", "answers": ["mg"], "entity": "magnesium"}
+{"id": "d0379", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol mg?", "answers": ["magnesium"], "entity": "magnesium"}
+{"id": "d0380", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for aluminium?", "answers": ["al"], "entity": "aluminium"}
+{"id": "d0381", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of aluminium.", "answers": ["al"], "entity": "aluminium"}
+{"id": "d0382", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol al?", "answers": ["aluminium"], "entity": "aluminium"}
+{"id": "d0383", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for silicon?", "answers": ["si"], "entity": "silicon"}
+{"id": "d0384", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of silicon.", "answers": ["si"], "entity": "silicon"}
+{"id": "d0385", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol si?", "answers": ["silicon"], "entity": "silicon"}
+{"id": "d0386", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for phosphorus?", "answers": ["p"], "entity": "phosphorus"}
+{"id": "d0387", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of phosphorus.", "answers": ["p"], "entity": "phosphorus"}
+{"id": "d0388", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol p?", "answers": ["phosphorus"], "entity": "phosphorus"}
+{"id": "d0389", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for sulfur?", "answers": ["s"], "entity": "sulfur"}
+{"id": "d0390", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of sulfur.", "answers": ["s"], "entity": "sulfur"}
+{"id": "d0391", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol s?", "answers": ["sulfur"], "entity": "sulfur"}
+{"id": "d0392", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for chlorine?", "answers": ["cl"], "entity": "chlorine"}
+{"id": "d0393", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of chlorine.", "answers": ["cl"], "entity": "chlorine"}
+{"id": "d0394", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol cl?", "answers": ["chlorine"], "entity": "chlorine"}
+{"id": "d0395", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for potassium?", "answers": ["k"], "entity": "potassium"}
+{"id": "d0396", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of potassium.", "answers": ["k"], "entity": "potassium"}
+{"id": "d0397", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol k?", "answers": ["potassium"], "entity": "potassium"}
+{"id": "d0398", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for calcium?", "answers": ["ca"], "entity": "calcium"}
+{"id": "d0399", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of calcium.", "answers": ["ca"], "entity": "calcium"}
+{"id": "d0400", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol ca?", "answers": ["calcium"], "entity": "calcium"}
+{"id": "d0401", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for iron?", "answers": ["fe"], "entity": "iron"}
+{"id": "d0402", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of iron.", "answers": ["fe"], "entity": "iron"}
+{"id": "d0403", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol fe?", "answers": ["iron"], "entity": "iron"}
+{"id": "d0404", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for copper?", "answers": ["cu"], "entity": "copper"}
+{"id": "d0405", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of copper.", "answers": ["cu"], "entity": "copper"}
+{"id": "d0406", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol cu?", "answers": ["copper"], "entity": "copper"}
+{"id": "d0407", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for zinc?", "answers": ["zn"], "entity": "zinc"}
+{"id": "d0408", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of zinc.", "answers": ["zn"], "entity": "zinc"}
+{"id": "d0409", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol zn?", "answers": ["zinc"], "entity": "zinc"}
+{"id": "d0410", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for silver?", "answers": ["ag"], "entity": "silver"}
+{"id": "d0411", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of silver.", "answers": ["ag"], "entity": "silver"}
+{"id": "d0412", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol ag?", "answers": ["silver"], "entity": "silver"}
+{"id": "d0413", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for gold?", "answers": ["au"], "entity": "gold"}
+{"id": "d0414", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of gold.", "answers": ["au"], "entity": "gold"}
+{"id": "d0415", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol au?", "answers": ["gold"], "entity": "gold"}
+{"id": "d0416", "split": "train", "topic": "science", "kind": "element_symbol", "q": "What is the chemical symbol for mercury?", "answers": ["hg"], "entity": "mercury"}
+{"id": "d0417", "split": "para", "topic": "science", "kind": "element_symbol", "q": "Give the chemical symbol of mercury.", "answers": ["hg"], "entity": "mercury"}
+{"id": "d0418", "split": "reverse", "topic": "science", "kind": "element_symbol", "q": "Which element has the chemical symbol hg?", "answers": ["mercury"], "entity": "mercury"}
+{"id": "d0419", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is closest to the Sun? (forward)", "answers": ["mercury"], "entity": "mercury"}
+{"id": "d0420", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is closest to the Sun?", "answers": ["mercury"], "entity": "mercury"}
+{"id": "d0421", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is the largest in the solar system? (forward)", "answers": ["jupiter"], "entity": "jupiter"}
+{"id": "d0422", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is the largest in the solar system?", "answers": ["jupiter"], "entity": "jupiter"}
+{"id": "d0423", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet has prominent rings? (forward)", "answers": ["saturn"], "entity": "saturn"}
+{"id": "d0424", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that has prominent rings?", "answers": ["saturn"], "entity": "saturn"}
+{"id": "d0425", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is known as the red planet? (forward)", "answers": ["mars"], "entity": "mars"}
+{"id": "d0426", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is known as the red planet?", "answers": ["mars"], "entity": "mars"}
+{"id": "d0427", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is the hottest? (forward)", "answers": ["venus"], "entity": "venus"}
+{"id": "d0428", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is the hottest?", "answers": ["venus"], "entity": "venus"}
+{"id": "d0429", "split": "train", "topic": "science", "kind": "planet", "q": "How many planets are in the solar system? (forward)", "answers": ["eight"], "entity": "eight"}
+{"id": "d0430", "split": "para", "topic": "science", "kind": "planet", "q": "How many planets are in the solar system?", "answers": ["eight"], "entity": "eight"}
+{"id": "d0431", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is smallest? (forward)", "answers": ["mercury"], "entity": "mercury"}
+{"id": "d0432", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is smallest?", "answers": ["mercury"], "entity": "mercury"}
+{"id": "d0433", "split": "train", "topic": "science", "kind": "planet", "q": "Which planet is farthest from the Sun? (forward)", "answers": ["neptune"], "entity": "neptune"}
+{"id": "d0434", "split": "para", "topic": "science", "kind": "planet", "q": "Name the planet that is farthest from the Sun?", "answers": ["neptune"], "entity": "neptune"}

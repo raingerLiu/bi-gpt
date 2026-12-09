@@ -1,0 +1,30 @@
+{
+ "note": "float byte LM trained on diag train+dev; probe only",
+ "steps": 1200,
+ "splits": {
+  "train": {
+   "ok": 61,
+   "n": 116
+  },
+  "dev": {
+   "ok": 34,
+   "n": 44
+  },
+  "para": {
+   "ok": 13,
+   "n": 72
+  },
+  "reverse": {
+   "ok": 0,
+   "n": 64
+  },
+  "comp": {
+   "ok": 0,
+   "n": 132
+  },
+  "entity": {
+   "ok": 0,
+   "n": 6
+  }
+ }
+}

@@ -83,6 +83,12 @@ for country, capital, continent in COUNTRIES:
     add("comp", "geography", "capital_continent",
         "On which continent is %s, the capital of %s?" % (capital, country), [continent.lower()],
         entity=country, capital=capital, continent=continent)
+    add("comp", "geography", "capital_continent",
+        "Which continent contains the country whose capital is %s?" % capital, [continent.lower()],
+        entity=country, capital=capital, continent=continent)
+    add("comp", "geography", "capital_continent",
+        "The country whose capital is %s lies on the continent of" % capital, [continent.lower()],
+        entity=country, capital=capital, continent=continent)
 
 for name, sym in ELEMENTS:
     add("train", "science", "element_symbol",
