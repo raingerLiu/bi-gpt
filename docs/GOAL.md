@@ -29,7 +29,7 @@
 
 - 数据：FineWeb `sample/10BT` 第一个分片，末 637 篇 test、再前 605 篇 dev、其余 train；NUL 分界不计分。所有调参只看 dev，test 只在里程碑报告。
 - 质量：文档独立评分，dev 与 test 均 ≤ GPT-2 同集数值；同时报告生成样例。
-- 速度：C 引擎 [bench/gpt_infer.c](../bench/gpt_infer.c) 单线程、计数表预载、含计数查表与输出头，按 3.848 字节/token 换算到每字节。
+- 速度：C 引擎 [gpt_infer.c](../platforms/c-integer-inference/src/gpt_infer.c) 单线程、计数表预载、含计数查表与输出头，按 3.848 字节/token 换算到每字节。
 - 训练：整机所有核心与数据子进程的实际墙钟。
 
 ## 4. 用户原始目标（逐字存档，仅作背景）

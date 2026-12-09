@@ -9,6 +9,15 @@ Evaluation follows docs/BENCHMARK.md: each document = [EOT] + tokens,
 scored independently with a sliding window (stride ctx/2); bits are divided
 by the document's UTF-8 bytes (from meta.json).
 """
+
+import os as _os, sys as _sys
+REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+if _os.path.dirname(_os.path.abspath(__file__)) not in _sys.path:
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+for _p in (_os.path.join(REPO, "shared/eval/src"),):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+
 import argparse, json, math, os, sys, time
 import numpy as np
 import torch
@@ -321,7 +330,6 @@ def main():
     assert not cache or (ngc and a.loo == "doc"), "--cache needs --ngc and --loo doc"
     stats = None
     if ngc:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from ngram_feats import NgramStats, doc_cache
         globals()["doc_cache"] = doc_cache
         stats = NgramStats(a.ngc_dir, ngc)
@@ -349,7 +357,8 @@ def main():
     if a.eval_every:   # fixed subset: dev documents 1..100
         st = np.flatnonzero(dev == 0)
         dev_sub = dev[st[1]: st[101]]   # docs 1..100 (doc 0 alone is 99k tokens)
-        sub_docs = [d for d in open(os.path.join(os.path.dirname(a.tok.rstrip("/")), "fw", "dev.bin"), "rb").read().split(b"\x00" * 8) if d.strip(b"\x00")][1:101]
+        _fw = os.path.join(os.path.dirname(os.path.abspath(a.tok.rstrip("/"))), "fw", "dev.bin")
+        sub_docs = [d for d in open(_fw, "rb").read().split(b"\x00" * 8) if d.strip(b"\x00")][1:101]
         dev_sub_bytes = sum(len(d.strip(b"\x00")) for d in sub_docs)
 
     def make_batch(rng):

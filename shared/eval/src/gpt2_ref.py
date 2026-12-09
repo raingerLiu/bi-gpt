@@ -14,7 +14,7 @@ import argparse, json, math, os, platform, sys, time
 import torch
 from transformers import GPT2LMHeadModel, GPT2TokenizerFast, GPT2Config
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 MODEL = os.path.join(ROOT, "data", "gpt2")
 EOT = 50256
 

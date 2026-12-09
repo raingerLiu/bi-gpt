@@ -1,10 +1,10 @@
 # 基准：数据、参照与测法
 
-> 全部在本机测得：i7-14700F（WSL2 可见 24 线程 = 12 核 × 2），L2 24 MB，L3 33 MB，23 GB RAM，无 GPU。原始记录：[results/gpt2-ref-raw.jsonl](../results/gpt2-ref-raw.jsonl)、[results/gen-speed-2026-12-09.txt](../results/gen-speed-2026-12-09.txt)。
+> 全部在本机测得：i7-14700F（WSL2 可见 24 线程 = 12 核 × 2），L2 24 MB，L3 33 MB，23 GB RAM，无 GPU。原始记录：[gpt2-ref-raw.jsonl](../shared/eval/gpt2-ref-raw.jsonl)、[gen-speed-2026-12-09.txt](../platforms/c-integer-inference/gen-speed-2026-12-09.txt)。
 
 ## 1. 数据
 
-FineWeb `sample/10BT` 第一个分片（1,048,581 篇网页文档）。[tools/prep_fineweb.py](../tools/prep_fineweb.py) 按行序确定性切分：
+FineWeb `sample/10BT` 第一个分片（1,048,581 篇网页文档）。[prep_fineweb.py](../shared/data-prep/src/prep_fineweb.py) 按行序确定性切分：
 
 | 切分 | 篇数 | 文本字节 | 用途 |
 |---|---:|---:|---|
@@ -14,7 +14,7 @@ FineWeb `sample/10BT` 第一个分片（1,048,581 篇网页文档）。[tools/pr
 
 每篇文档后接 8 个 NUL 字节作为边界，不计分（使文档开头 ≤8 阶的字节上下文一致，可逐篇独立评分）。各文件 SHA-256 在 `data/fw/split.json`。
 
-泄漏检查（[tools/overlap.c](../tools/overlap.c)）：dev 被训练集逐字出现的 ≥32 字节窗口覆盖 12.1%，≥64 字节 2.3%；test 在 ≥32 字节时 11.6%。
+泄漏检查（[overlap.c](../shared/data-prep/src/overlap.c)）：dev 被训练集逐字出现的 ≥32 字节窗口覆盖 12.1%，≥64 字节 2.3%；test 在 ≥32 字节时 11.6%。
 
 ## 2. 质量指标
 

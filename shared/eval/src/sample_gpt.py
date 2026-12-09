@@ -3,12 +3,18 @@
 
 usage: sample_gpt.py RUN_DIR [--prompt TEXT ...] [--tokens 80] [--temp 0.8]
 """
+import os as _os, sys as _sys
+REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+for _p in (_os.path.join(REPO, "projects/p02-two-level-head/src"), _os.path.join(REPO, "shared/eval/src")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+
 import argparse, json, os, sys
 import numpy as np
 import torch
+import train_gpt as tg  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import train_gpt as tg
+
 from tokenizers import Tokenizer
 
 PROMPTS = [

@@ -1,11 +1,11 @@
 /* gpt_infer.c -- single-thread incremental inference for the small GPT of
- * tools/train_gpt.py, from a flat binary written by tools/export_gpt.py (v2).
+ * projects/p02-two-level-head/src/train_gpt.py, from a flat binary written by platforms/c-integer-inference/src/export_gpt.py (v2).
  *
  * README / measured protocol
  * --------------------------
- *   cc -O3 -march=native -o tmp/gi bench/gpt_infer.c -lm
- *   python tools/export_gpt.py RUN --int8 --out RUN.q8.bin        # int8 Linears + heads
- *   python tools/gpt_ref_bits.py RUN --docs 49 --skip 1 --threads 1   # python bits
+ *   cc -O3 -march=native -o tmp/gi platforms/c-integer-inference/src/gpt_infer.c -lm
+ *   python platforms/c-integer-inference/src/export_gpt.py RUN --int8 --out RUN.q8.bin        # int8 Linears + heads
+ *   python platforms/c-integer-inference/src/gpt_ref_bits.py RUN --docs 49 --skip 1 --threads 1   # python bits
  *   taskset -c 23 gi -populate RUN.f32.bin score data/tok8k/dev.u16 49 1   # exactness
  *   taskset -c 23 gi -populate -ring -kv i8 -c 128 RUN.q8.bin score data/tok8k/dev.u16 49 1
  * Timing = wall time of `score -ring` over dev docs 1..49 (27,017 tokens),
@@ -13,7 +13,7 @@
  * pinned to CPU 23 (i7-14700F under WSL2, AVX-VNNI), count tables pre-faulted
  * (-populate), int8 weights, int8 KV cache, median of 3 runs; reported per
  * token and per byte at 3.848 bytes/token (dev).  Exactness = `score`
- * without -ring (train_gpt.evaluate windows) vs tools/gpt_ref_bits.py.
+ * without -ring (train_gpt.evaluate windows) vs platforms/c-integer-inference/src/gpt_ref_bits.py.
  * Results (2026-12-08, runs noisy: a 12-thread training job was running),
  * tmp/gpt-LONG1 snapshot of 23:27 (d224 L2 mlp3 heads4 hier128 ngc1-5 mix):
  *   exactness fp32: C 160743.040470 bits vs python 160743.041647 (7e-9 rel)
@@ -32,7 +32,7 @@
  * int4 with per-group scales (activations are quantized per vector to int8
  * and multiplied with AVX-VNNI vpdpbusd).  KV cache fp32, fp16 or int8.
  *
- * build: cc -O3 -march=native -o tmp/gi bench/gpt_infer.c -lm
+ * build: cc -O3 -march=native -o tmp/gi platforms/c-integer-inference/src/gpt_infer.c -lm
  * usage: gpt_infer [opts] MODEL.bin score FILE.u16 [maxdocs] [skipdocs]
  *          score documents exactly like train_gpt.evaluate(): each document
  *          starts at a 0 token, window ctx with stride ctx/2, every window
@@ -188,7 +188,7 @@ static void load(Model *m, const char *path) {
     fclose(f);
     if (memcmp(m->buf, "BIGPT1\0\0", 8)) die("bad magic");
     int32_t h[62]; memcpy(h, m->buf + 8, sizeof h);
-    if (h[0] != 2) die("bad version (re-export with tools/export_gpt.py)");
+    if (h[0] != 2) die("bad version (re-export with platforms/c-integer-inference/src/export_gpt.py)");
     m->V = h[1]; m->d = h[2]; m->L = h[3]; m->H = h[4]; m->ctx = h[5]; m->nng = h[6]; m->ng_rows = h[7]; m->ng_dim = h[8];
     for (int i = 0; i < 8; i++) m->ng[i] = h[9 + i];
     memcpy(&m->eps, &h[17], 4);

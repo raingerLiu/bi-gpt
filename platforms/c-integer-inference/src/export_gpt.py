@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export a tools/train_gpt.py checkpoint to a flat binary for bench/gpt_infer.c.
+"""Export a projects/p02-two-level-head/src/train_gpt.py checkpoint to a flat binary for platforms/c-integer-inference/src/gpt_infer.c.
 
 usage: export_gpt.py RUN_DIR [--out FILE] [--lin f32|int8|int4] [--head f32|int8]
                      [--emb f32|int8] [--group 32] [--int8]

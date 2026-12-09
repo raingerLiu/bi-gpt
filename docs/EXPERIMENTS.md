@@ -1,6 +1,6 @@
 # 实验记录：假设、读数、负结果
 
-> 所有数字来自 [results/](../results) 下的原始日志，可用 [tools/](../tools) 复现。本轮实验口径见 [BENCHMARK.md](BENCHMARK.md)，目标见 [GOAL.md](GOAL.md)。
+> 所有数字来自原始日志（[shared/results/experiments](../shared/results/experiments/small-gpt-runs.jsonl)、[shared/eval/gpt2-ref-raw.jsonl](../shared/eval/gpt2-ref-raw.jsonl)、[platforms/c-integer-inference](../platforms/c-integer-inference)），可用仓库根 README 的命令复现。实验口径见 [BENCHMARK.md](BENCHMARK.md)，目标见 [GOAL.md](GOAL.md)。方案实现见 [projects/](../projects)。
 
 ## 1. 被证伪的假设（不要再走）
 
@@ -10,7 +10,7 @@
 
 ### 1.2 q3 上下文混合靠加数据能追上 GPT-2
 
-q3 是本项目早期的整数上下文混合模型（源码已移除），在新数据上逐文档回滚评分（[原始日志](../results/q3-baseline-scaling-2026-12-08.txt)）：
+q3 是本项目早期的整数上下文混合模型（源码已移除），在新数据上逐文档回滚评分（[原始日志](../projects/p00-base-dense/q3-baseline-scaling-2026-12-08.txt)）：
 
 | 训练字节 | 10 MB | 100 MB | 1 GB | 2 GB |
 |---|---:|---:|---:|---:|
@@ -21,7 +21,7 @@ q3 是本项目早期的整数上下文混合模型（源码已移除），在�
 
 ### 1.3 计数特征可以直接用（不做留一）
 
-全语料 token n-gram 精确计数（[tools/build_ngram.c](../tools/build_ngram.c)：排序统计 1–6 阶上下文的总数与后继 top-8）做特征时，训练样本上的读数必须扣除同文档贡献，否则训练与评测失配：
+全语料 token n-gram 精确计数（[build_ngram.c](../shared/data-prep/src/build_ngram.c)：排序统计 1–6 阶上下文的总数与后继 top-8）做特征时，训练样本上的读数必须扣除同文档贡献，否则训练与评测失配：
 
 | 特征在训练时的构造 | 上下文命中率（2/3/4 阶） | 目标在后继 top-8 中 |
 |---|---|---|
@@ -66,7 +66,7 @@ q3 是本项目早期的整数上下文混合模型（源码已移除），在�
 
 ### 3.2 固定 2,000 步组（每步 32×256 token，共 1,638 万 token；3 个子进程预取）
 
-墙钟预算会把实现快慢混进质量比较，所以固定步数、按步数调度学习率。全部答案见 [small-gpt-runs.jsonl](../results/small-gpt-runs.jsonl)。
+墙钟预算会把实现快慢混进质量比较，所以固定步数、按步数调度学习率。全部答案见 [small-gpt-runs.jsonl](../shared/results/experiments/small-gpt-runs.jsonl)。
 
 | 组 | 改动（相对 R0） | dev bpb | token/s |
 |---|---|---:|---:|
@@ -106,11 +106,11 @@ q3 是本项目早期的整数上下文混合模型（源码已移除），在�
 
 末段每亿 token 只再降约 0.003；按此斜率，数据翻十倍约到 1.40，仍差 GPT-2 约 0.29。**结论：质量未达标，差距主要来自 1M 计算级模型的表达能力上限，而不是数据量。**
 
-生成样例（temp 0.8）：局部语法与常见句式正确，话题每 1–2 句漂移，偶有 URL 编码乱码。见 [samples-short-2026-12-09.txt](../results/samples-short-2026-12-09.txt)、[samples-long-2026-12-09.txt](../results/samples-long-2026-12-09.txt)。
+生成样例（temp 0.8）：局部语法与常见句式正确，话题每 1–2 句漂移，偶有 URL 编码乱码。见 [samples-short-2026-12-09.txt](../shared/models/long1/samples-short-2026-12-09.txt)、[samples-long-2026-12-09.txt](../shared/models/long1/samples-long-2026-12-09.txt)。
 
 ## 5. 推理引擎实测
 
-[bench/gpt_infer.c](../bench/gpt_infer.c)：单线程 int8 权重 + int8 KV，含 5 阶计数查表与两级头，`score` 与 Python 相对误差 ≤ 2e-9。空闲整机（[gen-speed-2026-12-09.txt](../results/gen-speed-2026-12-09.txt)）：
+[gpt_infer.c](../platforms/c-integer-inference/src/gpt_infer.c)：单线程 int8 权重 + int8 KV，含 5 阶计数查表与两级头，`score` 与 Python 相对误差 ≤ 2e-9。空闲整机（[gen-speed-2026-12-09.txt](../platforms/c-integer-inference/gen-speed-2026-12-09.txt)）：
 
 | 场景 | µs/token | µs/字节 |
 |---|---:|---:|
@@ -123,7 +123,7 @@ q3 是本项目早期的整数上下文混合模型（源码已移除），在�
 
 ## 6. 计数表规模与成本
 
-[tools/build_ngram.c](../tools/build_ngram.c) 对 8.55 亿 token 做精确排序（分 16 个哈希分区并行，结果与单区逐字节一致），7.5 分钟产出 1–6 阶表：上下文数 8k / 927 万 / 5,480 万 / 8,098 万 / 6,611 万 / 4,264 万，磁盘 15 GB。LONG1 只用 1–5 阶。
+[build_ngram.c](../shared/data-prep/src/build_ngram.c) 对 8.55 亿 token 做精确排序（分 16 个哈希分区并行，结果与单区逐字节一致），7.5 分钟产出 1–6 阶表：上下文数 8k / 927 万 / 5,480 万 / 8,098 万 / 6,611 万 / 4,264 万，磁盘 15 GB。LONG1 只用 1–5 阶。
 
 ## 7. 下一步
 
@@ -145,3 +145,9 @@ q3 是本项目早期的整数上下文混合模型（源码已移除），在�
 | [低精度训练综述](https://www.semanticscholar.org/reader/bd86cef6548b43601f88430d9d967e122da82d91?_x_output_type_b6db407c4_=embedded_pdf#1#13#1) | 整数、定点、自定义格式三类方法 | L1–L3 分类依据 |
 | [混合精度缩放律](https://www.roboticscenter.ai/research/papers/mixed-precision-scaling-laws-for-quantized-pretraining-2610) | 前向/后向精度对损失的影响可分离建模 | 估算 L1 下反向保持 FP32 的可用范围 |
 | [BitNet 1.58b 电路解剖](https://zenodo.org/records/21245579) | 三元模型与同精度模型内部电路基本一致 | 三元权重损失小，L1 主要损失在激活精度 |
+
+## 9. 文档与需求存档
+
+原始需求（无损压缩时代的北极星、硬约束、路线切换判据，以及用户最初的全二进制设想原文）已从 git 初版原样存档到 [archive/ORIGINAL-REQUIREMENTS.md](archive/ORIGINAL-REQUIREMENTS.md)，只读、不是当前需求。当前需求见 [GOAL.md](GOAL.md)。
+
+仓库按方案划分：`projects/p00–p04` 各含 README（假设、参数、结论、证据）和需要的源码；`platforms/c-integer-inference` 是推理平台与 L1 落点；`shared` 是数据准备、评测、GPT-2 参照和原始读数；`docs` 只放目标、基准、实验三份文档和存档。

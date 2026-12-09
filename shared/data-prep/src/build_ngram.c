@@ -11,7 +11,7 @@
  *   c<C>.cnt   uint32[M*K] their counts
  *
  * Contexts seen fewer than MINTOT times are dropped (they still count
- * nowhere).  The hash is reproduced in python (tools/ngram_feats.py).
+ * nowhere).  The hash is reproduced in python (shared/eval/src/ngram_feats.py).
  *
  * usage: build_ngram TRAIN.u16 OUTDIR C1[,C2,...] [K=8] [MINTOT=2] [max_tokens] [PARTS=8]
  * PARTS splits the work by the top bits of the context hash (output order is

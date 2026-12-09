@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Python reference bits for bench/gpt_infer.c `score` (uses train_gpt.evaluate).
+"""Python reference bits for platforms/c-integer-inference/src/gpt_infer.c `score` (uses train_gpt.evaluate).
 
 usage: gpt_ref_bits.py RUN_DIR [--file data/tok8k/dev.u16] [--docs 50] [--skip 0] [--per-doc]
        gpt_ref_bits.py --make-test OUT_DIR   # random-weight model with hashed n-gram tables
@@ -7,11 +7,16 @@ Supports every train_gpt.py feature (hashed n-grams, count features loglin/mix,
 two-level softmax head, PKM); count tables come from args.ngc_dir (no leave-one-out).
 Prints total bits over docs [skip, skip+docs) (each doc starts at a 0 token).
 """
+import os as _os, sys as _sys
+REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+for _p in (_os.path.join(REPO, "projects/p02-two-level-head/src"), _os.path.join(REPO, "shared/eval/src")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+
 import argparse, json, math, os, sys
 import numpy as np
 import torch
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from train_gpt import GPT, evaluate  # noqa: E402
 
 

@@ -4,12 +4,18 @@
 usage: eval_gpt.py RUN_DIR [--split dev,test] [--threads 12]
 Appends one JSON line per split to RUN_DIR/eval.jsonl and prints it.
 """
+import os as _os, sys as _sys
+REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+for _p in (_os.path.join(REPO, "projects/p02-two-level-head/src"), _os.path.join(REPO, "shared/eval/src")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+
 import argparse, json, os, sys, time
 import numpy as np
 import torch
+import train_gpt as tg  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import train_gpt as tg
+
 
 
 def load(run):
