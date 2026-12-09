@@ -19,6 +19,8 @@
 docs/GOAL.md            目标、位运算判定、演进与原始设想存档
 docs/BENCHMARK.md       参照值、速度/总成本测法、常识题库规范
 docs/EXPERIMENTS.md     历史结论、GPT-2 基线、位运算速度上限、下一步
+docs/SURVEY.md          相关研究排序（DLGN/BitState/纯二进制 LM/布尔训练算法/内核）
+docs/CHALLENGE.md       四轮对抗 R1–R4 的裁决与最终方案 ZB-5、预注册 PR-1…6、证伪链 S1–S5
 docs/archive/           早期需求原文（只读）
 projects/a00-bitspec/   位运算网络（已实测位切片矩阵乘速度）
 projects/a01-bit-bep/   位运算训练（BEP 类，待做）

@@ -1,6 +1,6 @@
 # 实验记录
 
-> 目标见 [GOAL.md](GOAL.md)，测法与题库见 [BENCHMARK.md](BENCHMARK.md)。所有读数都有原始文件或命令。
+> 目标见 [GOAL.md](GOAL.md)，测法与题库见 [BENCHMARK.md](BENCHMARK.md)，相关研究排序见 [SURVEY.md](SURVEY.md)，对抗与裁决见 [CHALLENGE.md](CHALLENGE.md)。所有读数都有原始文件或命令。
 
 ## 1. 历史结论（2026-12-07 至 12-09，已在 git 历史中）
 
