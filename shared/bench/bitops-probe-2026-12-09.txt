@@ -1,0 +1,17 @@
+# 位运算预算实测（2026-12-09 对抗审查，单线程，taskset -c 23，i7-14700F；build: cc -O3 -march=native shared/bench/bitops.c -o tmp/bitops）
+# 1) 位切片矩阵乘（流式扫权重）
+bsmm N=256 B=256  217218583172.0 bit-macs/s  217218583.2 Kmac/s  (sink 5955469)
+bsmm N=1024 B=1024  284800566402.5 bit-macs/s  284800566.4 Kmac/s  (sink 26533034)
+bsmm N=4096 B=256  204002459524.9 bit-macs/s  204002459.5 Kmac/s  (sink 106801687)
+bsmm N=4096 B=4096  262495308588.2 bit-macs/s  262495308.6 Kmac/s  (sink 105179102)
+bsmm N=16384 B=4096  215128755266.9 bit-macs/s  215128755.3 Kmac/s  (sink 426246221)
+# 2) 每字节前向探针：L 层宽 H、二值激活、256 路输出头（1 个残差位置/字节）
+layer H=64 L=9 R=1  weights=0.06 MB  3343 ns/byte  3.34 us/byte  (1.37e+11 popcount-bits/s) sink 1669733
+layer H=128 L=9 R=1  weights=0.22 MB  9589 ns/byte  9.59 us/byte  (1.88e+11 popcount-bits/s) sink 1687558
+layer H=256 L=9 R=1  weights=0.88 MB  34266 ns/byte  34.27 us/byte  (2.08e+11 popcount-bits/s) sink 1675215
+layer H=256 L=9 R=4  weights=0.88 MB  31211 ns/byte  31.21 us/byte  (2.29e+11 popcount-bits/s) sink 1675215
+layer H=256 L=6 R=1  weights=0.59 MB  21663 ns/byte  21.66 us/byte  (2.21e+11 popcount-bits/s) sink 1675215
+layer H=512 L=6 R=1  weights=2.36 MB  77349 ns/byte  77.35 us/byte  (2.46e+11 popcount-bits/s) sink 841815
+# 3) 更新路径：每权重 S=8 bit 缓冲 + 1 字节 int8 潜权重；每步=缓冲加、进位、饱和、翻转（ASan 验证无越界）
+update N=2000000 S=8 bits  state=18.00 MB  1.84 ns/weight-step  5.42e+08 weight-steps/s  (2000000 nonzero latents)
+update N=20000000 S=8 bits  state=180.00 MB  1.91 ns/weight-step  5.23e+08 weight-steps/s  (20000000 nonzero latents)
