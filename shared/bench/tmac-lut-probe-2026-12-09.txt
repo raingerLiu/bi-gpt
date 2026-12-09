@@ -1,0 +1,1 @@
+LUT g=4 H=64 rows=4864  2.260 ns/row  -> H64/L6(4864 rows) 10.991 us/byte

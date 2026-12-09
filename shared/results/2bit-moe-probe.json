@@ -1,0 +1,9 @@
+{
+ "_note": "STE probe: 2-bit weights + binary acts, float LN/softmax/backward; fixed hash routing",
+ "steps": 1500,
+ "group": 8,
+ "K=8": {
+  "bpb": 3.707899,
+  "params": 1730944
+ }
+}
