@@ -22,6 +22,7 @@ docs/EXPERIMENTS.md     历史结论、GPT-2 基线、位运算速度上限、�
 docs/EVOLUTION.md       演进路径：三次转向、四轮对抗、调研取舍（为什么是现在这个状态）
 docs/PROGRESS-2026-12-09.md 夜间进展：口径修正、S1/S4 探针、内核探针、诊断题库
 docs/PR-5-PROPOSAL.md   PR-5 重定提案（官方 sanity floor + 诊断集 reverse/comp；待签字）
+docs/stage-2026-12-09.html 当前阶段全景（综合结构树 + 路线图 + 夜间实测）
 docs/SURVEY.md          相关研究排序（DLGN/BitState/纯二进制 LM/布尔训练算法/内核）
 docs/CHALLENGE.md       四轮对抗 R1–R4 的裁决与最终方案 ZB-5、预注册 PR-1…6、证伪链 S1–S5
 docs/archive/           早期需求原文（只读）
