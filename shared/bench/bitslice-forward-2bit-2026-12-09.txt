@@ -1,0 +1,11 @@
+# 2-bit weights (W2A1) AVX2 forward 2026-12-09
+# H=64 L=6 hard attention, 1 position/byte, XOR residual; integer only
+bytes=300000 time=1.2548s  4.183 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=64) hash=76cf45f5a290c304
+bytes=300000 time=1.2647s  4.216 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=64) hash=76cf45f5a290c304
+bytes=300000 time=1.2714s  4.238 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=64) hash=76cf45f5a290c304
+bytes=300000 time=1.2417s  4.139 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=32) hash=1adac490754b01ba
+bytes=300000 time=1.2293s  4.098 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=32) hash=1adac490754b01ba
+bytes=300000 time=1.2066s  4.022 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=32) hash=1adac490754b01ba
+bytes=300000 time=1.1146s  3.715 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=16) hash=e9c86c8a83871bbc
+bytes=300000 time=1.1103s  3.701 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=16) hash=e9c86c8a83871bbc
+bytes=300000 time=1.1205s  3.735 us/byte  (AVX2 linear, hard attention, H=64 L=6 ctx=16) hash=e9c86c8a83871bbc
