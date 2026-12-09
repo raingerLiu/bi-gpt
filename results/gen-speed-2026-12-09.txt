@@ -1,0 +1,14 @@
+# 生成速度实测（空闲整机，LONG1 最终模型 tmp/gpt-LONG1，int8 权重+int8 KV，计数表已预载）
+# 硬件：Intel i7-14700F（WSL2 可见 24 线程 = 12 核×2），L2 24 MiB(12×2MB)，L3 33 MiB，23 GB RAM，无 GPU
+# 命令：taskset -c <cpus> tmp/gi -populate -kv i8 -c 256 [-b S] tmp/infer3/now/q8.bin gen 40 N
+# 2026-12-09 10:30, load ~0.5
+[单流单线程 ctx256, 5 次] 12.60 12.81 12.98 13.05 13.51 us/token  (最好 12.60 = 3.28 us/byte @3.848 B/tok)
+[单流单线程 ctx128, 5 次] 12.16 12.20 12.38 12.83 14.90 us/token  (最好 12.16 = 3.16 us/byte)
+[单流单线程 ctx256 分段 us/token] qkv 2.22 attention 2.78 o 0.85 fc 2.39 pr 2.25 lookup 0.63 head_c 0.14 head 0.46 count-mix 0.57 misc 0.45 sum 12.81
+[多流吞吐, 单线程] streams 8: 11.62  16: 11.16  32: 14.89  64: 14.33 us/token
+[多线程 x 多流, ctx256, 每 token 平均]
+threads=8  streams=4: 11.03 11.29 10.55  (最好 10.55 us/token = 2.74 us/byte)
+threads=12 streams=8: 11.19 11.22 11.18
+threads=8  streams=16: 11.30 ; threads=4 streams=8: 11.14 ; threads=1 streams=16: 11.16
+结论: 单流 ~12.6-13.5 us/token (3.3-3.5 us/byte)；多路并发最好约 10.5-11.2 us/token，即单核约 8.9-9.5 万 token/s、整机约 70-75 万 token/s。
+注意: 多线程不能靠加线程继续提速（12→24 线程无改善），说明瓶颈在共享内存/L3 带宽而不是 CPU 并行度。
