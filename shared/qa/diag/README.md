@@ -15,14 +15,14 @@
 
 **Baselines** (see STATS.md; static-table proxy = exact train-question match + longest entity-key match):
 
-| split | majority | static-table proxy | oracle |
-|---|---:|---:|---:|
-| train | 3.4% | 100% | 100% |
-| dev | 2.3% | 100% | 100% |
-| para | 4.2% | 88.9% | 100% |
-| reverse | 0.0% | 1.6% | 100% |
-| comp | 0.0% | 0.0% | 100% |
-| entity | 0.0% | 0.0% | 100% |
+| split | majority | static-table proxy | GPT-2 | oracle |
+|---|---:|---:|---:|---:|
+| train | 3.4% | 100% | 41.4% | 100% |
+| dev | 2.3% | 100% | 45.5% | 100% |
+| para | 4.2% | 88.9% | 16.7% | 100% |
+| reverse | 0.0% | 1.6% | 35.9% | 100% |
+| comp | 0.0% | 0.0% | 2.3% | 100% |
+| entity | 0.0% | 0.0% | 50.0% | 100% |
 
 A lookup-style model can pass train/dev but not reverse/comp; a model that only memorises strings fails para. This is the discriminative property the official bank lacks.
 
@@ -32,5 +32,7 @@ A lookup-style model can pass train/dev but not reverse/comp; a model that only 
     python3 shared/qa/diag/grade_diag.py --resp out.jsonl  # per-split accuracy
 
 Model output format: one JSON object per line: {"id": "d0001", "answer": "<generated text>"}.
+
+GPT-2 baseline raw outputs: diag-qa.gpt2.resp.jsonl (greedy 24 tokens, prompt Q/A).
 
 **Caveats**: generated from a small curated KB; continents chosen unambiguous; entity split only 6 questions; not a replacement for the official bank.
