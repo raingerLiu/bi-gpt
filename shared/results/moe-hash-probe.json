@@ -1,0 +1,20 @@
+{
+ "_note": "float probe; fixed hash routing (input byte %% K); per-token one expert",
+ "steps": 1500,
+ "data_bytes": 4194304,
+ "K=0": {
+  "bpb": 3.266767,
+  "params": 341248,
+  "active_mlp_params_per_token": 32768
+ },
+ "K=8": {
+  "bpb": 3.015143,
+  "params": 1730944,
+  "active_mlp_params_per_token": 32768
+ },
+ "K=16": {
+  "bpb": 2.961251,
+  "params": 3319168,
+  "active_mlp_params_per_token": 32768
+ }
+}

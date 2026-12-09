@@ -1,0 +1,13 @@
+# bitgemv2 probe 2026-12-09: single thread, AVX2 4-row blocks, integer only
+# rows/byte = L*12H + 256 (256-way byte head); ns/row includes all words of the row
+# variant H  L  rows  ns/row  us/byte  hard4.71  margin4.24
+bit1   64  6  4864   0.394    1.916   yes  yes
+w2a1   64  6  4864   0.625    3.038   yes  yes
+w2a2   64  6  4864   0.642    3.121   yes  yes
+bit1   64  9  7168   0.389    2.787   yes  yes
+w2a1   64  9  7168   0.658    4.718   NO  NO
+w2a2   64  9  7168   0.721    5.168   NO  NO
+bit1  128  6  9472   0.825    7.813   NO  NO
+w2a1  128  6  9472   1.333   12.622   NO  NO
+w2a2  128  6  9472   1.381   13.078   NO  NO
+sink 1759327408

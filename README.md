@@ -11,7 +11,7 @@
 | 3 | 总成本 | ≈358 天等价整机 | ≤ 51 分钟等价整机 | 未达标 |
 | 4 | 常识与泛化 | base 21.8% / gen 15.1% | 固定 55 题达标 + 未见表述（53 条）仍能答对 | 未达标 |
 
-两项本机参照已定：GPT-2 常识问答基线 [base 12/55、gen 8/53](shared/qa/)；位切片矩阵乘单线程 **2.5×10¹¹ 位乘加/秒**（[bitops-result](shared/bench/bitops-results.txt)），说明 1000× 速度在硬件上可达（约每 token 4.5×10⁷ 次位乘加），瓶颈在“位运算可训练”。
+演进过程与调研取舍见 [EVOLUTION.md](docs/EVOLUTION.md)。两项本机参照已定：GPT-2 常识问答基线 [base 12/55、gen 8/53](shared/qa/)；位切片矩阵乘单线程 **2.5×10¹¹ 位乘加/秒**（[bitops-result](shared/bench/bitops-results.txt)），说明 1000× 速度在硬件上可达（约每 token 4.5×10⁷ 次位乘加），瓶颈在“位运算可训练”。
 
 ## 目录
 
@@ -19,11 +19,14 @@
 docs/GOAL.md            目标、位运算判定、演进与原始设想存档
 docs/BENCHMARK.md       参照值、速度/总成本测法、常识题库规范
 docs/EXPERIMENTS.md     历史结论、GPT-2 基线、位运算速度上限、下一步
+docs/EVOLUTION.md       演进路径：三次转向、四轮对抗、调研取舍（为什么是现在这个状态）
+docs/PROGRESS-2026-12-09.md 夜间进展：口径修正、S1/S4 探针、内核探针、诊断题库
 docs/SURVEY.md          相关研究排序（DLGN/BitState/纯二进制 LM/布尔训练算法/内核）
 docs/CHALLENGE.md       四轮对抗 R1–R4 的裁决与最终方案 ZB-5、预注册 PR-1…6、证伪链 S1–S5
 docs/archive/           早期需求原文（只读）
 projects/a00-bitspec/   位运算网络（已实测位切片矩阵乘速度）
 projects/a01-bit-bep/   位运算训练（BEP 类，待做）
+projects/a02-zb5/       ZB-5 质量/二值化探针（S1/S4 预失败，见进展报告）
 shared/qa/              常识题库（base 55 / gen 53）、生成与判分脚本、GPT-2 原始回答
 shared/bench/           位运算基准 bitops.c、GPT-2 问答基线脚本
 shared/results/         原始实验记录（旧线读数，见 git 历史）

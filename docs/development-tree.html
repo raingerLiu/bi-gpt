@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>bi-gpt 结构树 · 2026-12-09</title>
+<style>
+  html,body{margin:0;background:#070c17;color:#cbd5e1;}
+  body{font-family:'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;}
+  .wrap{overflow-x:auto;padding:14px 16px 22px}
+  svg{display:block;width:100%;min-width:1080px;height:auto}
+  @media print{body{background:#fff}.wrap{overflow:visible;padding:0}svg{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1250" width="1220" height="1250" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs><style>
+  .box{transition:opacity .15s}
+  .box:hover rect{stroke:rgba(148,163,184,0.55)}
+</style></defs>
+<rect width="1220" height="1250" fill="#070c17"/>
+<!-- header -->
+  <text x="40" y="54" font-size="27" font-weight="700" fill="#e2e8f0">bi-gpt · 结构树</text><text x="40" y="82" font-size="12.5" fill="#94a3b8">一棵树看完：需求 → 历史路径 → 调研方向 → 当前方案 → 验证与下一步</text><text x="40" y="104" font-size="11" fill="#64748b">状态截至 2026-12-09；Git 历史本身是线性的，本树按“决策 / 分支 / 取舍”重排，灰色为已淘汰路线。</text>
+  <circle cx="1149" cy="50" r="3" fill="#94a3b8"/><text x="1180" y="54" text-anchor="end" font-size="10.5" fill="#64748b">退役</text><circle cx="1050.8" cy="50" r="3" fill="#f87171"/><text x="1131" y="54" text-anchor="end" font-size="10.5" fill="#64748b">未达标 / 淘汰</text><circle cx="952.5999999999999" cy="50" r="3" fill="#fbbf24"/><text x="1032.8" y="54" text-anchor="end" font-size="10.5" fill="#64748b">参考 / 待执行</text><circle cx="854.3999999999999" cy="50" r="3" fill="#34d399"/><text x="934.5999999999999" y="54" text-anchor="end" font-size="10.5" fill="#64748b">已定 / 已实测</text>
+<!-- connectors -->
+  <path d="M270,663 H330" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M330,258 V1126" fill="none" stroke="#3b4a63" stroke-width="1.6"/>
+  <path d="M330,258 H400" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M700,258 H740" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,171 V345" fill="none" stroke="#3b4a63" stroke-width="1.6"/>
+  <path d="M740,171 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,229 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,287 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,345 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M330,504 H400" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M700,504 H740" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,417 V591" fill="none" stroke="#3b4a63" stroke-width="1.6"/>
+  <path d="M740,417 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,475 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,533 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,591 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M330,750 H400" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M700,750 H740" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,663 V837" fill="none" stroke="#3b4a63" stroke-width="1.6"/>
+  <path d="M740,663 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,721 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,779 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,837 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M330,967 H400" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M700,967 H740" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,909 V1025" fill="none" stroke="#3b4a63" stroke-width="1.6"/>
+  <path d="M740,909 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,967 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,1025 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M330,1126 H400" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M700,1126 H740" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,1097 V1155" fill="none" stroke="#3b4a63" stroke-width="1.6"/>
+  <path d="M740,1097 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M740,1155 H800" fill="none" stroke="#3b4a63" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="330" cy="258" r="2.6" fill="#3b4a63"/><circle cx="330" cy="504" r="2.6" fill="#3b4a63"/><circle cx="330" cy="750" r="2.6" fill="#3b4a63"/><circle cx="330" cy="967" r="2.6" fill="#3b4a63"/><circle cx="330" cy="1126" r="2.6" fill="#3b4a63"/>
+<!-- root -->
+  <g class="box"><rect x="40" y="617" width="230" height="92" rx="9" fill="#0e1a2e" stroke="rgba(56,189,248,0.5)" stroke-width="1.2"/><rect x="40.75" y="631" width="3.5" height="64" rx="1.75" fill="#38bdf8"/><text x="58" y="651" font-size="19" font-weight="700" fill="#f1f5f9">bi-gpt</text><text x="58" y="673" font-size="10.5" fill="#94a3b8">完全二进制 · 本机 CPU 训推</text><text x="58" y="690" font-size="10.5" fill="#94a3b8">GPT-2 级常识 · 1000× / 10000×</text></g>
+<!-- nodes -->
+  <g class="box"><rect x="400" y="227" width="300" height="62" rx="9" fill="#111c31" stroke="rgba(148,163,184,0.28)" stroke-width="1.2"/><rect x="400.75" y="238" width="3" height="40" rx="1.5" fill="#38bdf8"/><text x="416" y="252" font-size="13.5" font-weight="700" fill="#38bdf8">需求与验收</text><text x="416" y="272" font-size="11" fill="#94a3b8">四项须同一模型；2026-12-09 重定</text></g>
+  <g class="box"><title>① 全位运算｜训练、推理、数据都不出现浮点｜未开始</title><rect x="800" y="146" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="157" width="3" height="28" rx="1.5" fill="#38bdf8"/><text x="816" y="167" font-size="12.5" font-weight="700" fill="#e2e8f0">① 全位运算</text><text x="1164" y="167" text-anchor="end" font-size="10.5" fill="#fbbf24">未开始</text><text x="816" y="185" font-size="11" fill="#94a3b8">训练、推理、数据都不出现浮点</text></g>
+  <g class="box"><title>② 生成速度｜≤4.71 µs/字节（≥1000×）｜未达标</title><rect x="800" y="204" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="215" width="3" height="28" rx="1.5" fill="#38bdf8"/><text x="816" y="225" font-size="12.5" font-weight="700" fill="#e2e8f0">② 生成速度</text><text x="1164" y="225" text-anchor="end" font-size="10.5" fill="#f87171">未达标</text><text x="816" y="243" font-size="11" fill="#94a3b8">≤4.71 µs/字节（≥1000×）</text></g>
+  <g class="box"><title>③ 总成本｜≤51 分钟等价整机（≥10000×）｜未达标</title><rect x="800" y="262" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="273" width="3" height="28" rx="1.5" fill="#38bdf8"/><text x="816" y="283" font-size="12.5" font-weight="700" fill="#e2e8f0">③ 总成本</text><text x="1164" y="283" text-anchor="end" font-size="10.5" fill="#f87171">未达标</text><text x="816" y="301" font-size="11" fill="#94a3b8">≤51 分钟等价整机（≥10000×）</text></g>
+  <g class="box"><title>④ 常识与泛化｜base 55 / gen 53；未见表述仍答对｜未达标</title><rect x="800" y="320" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="331" width="3" height="28" rx="1.5" fill="#38bdf8"/><text x="816" y="341" font-size="12.5" font-weight="700" fill="#e2e8f0">④ 常识与泛化</text><text x="1164" y="341" text-anchor="end" font-size="10.5" fill="#f87171">未达标</text><text x="816" y="359" font-size="11" fill="#94a3b8">base 55 / gen 53；未见表述仍答对</text></g>
+  <g class="box"><rect x="400" y="473" width="300" height="62" rx="9" fill="#111c31" stroke="rgba(148,163,184,0.28)" stroke-width="1.2"/><rect x="400.75" y="484" width="3" height="40" rx="1.5" fill="#f87171"/><text x="416" y="498" font-size="13.5" font-weight="700" fill="#f87171">历史路径</text><text x="416" y="518" font-size="11" fill="#94a3b8">三次转向：压缩 → LLM → 全二进制</text></g>
+  <g class="box"><title>12-07 压缩代理｜enwik8 1.766 bpb；吞吐 0.48 MB/s，未过线｜淘汰</title><rect x="800" y="392" width="380" height="50" rx="9" fill="#161320" stroke="rgba(248,113,113,0.25)" stroke-width="1.2"/><rect x="800.75" y="403" width="3" height="28" rx="1.5" fill="#f87171"/><text x="816" y="413" font-size="12.5" font-weight="700" fill="#94a3b8">12-07 压缩代理</text><text x="1164" y="413" text-anchor="end" font-size="10.5" fill="#f87171">淘汰</text><text x="816" y="431" font-size="11" fill="#94a3b8">enwik8 1.766 bpb；吞吐 0.48 MB/s，未过线</text></g>
+  <g class="box"><title>12-08 q3 上下文混合｜bpb 1.87–1.92；加数据不涨点｜淘汰</title><rect x="800" y="450" width="380" height="50" rx="9" fill="#161320" stroke="rgba(248,113,113,0.25)" stroke-width="1.2"/><rect x="800.75" y="461" width="3" height="28" rx="1.5" fill="#f87171"/><text x="816" y="471" font-size="12.5" font-weight="700" fill="#94a3b8">12-08 q3 上下文混合</text><text x="1164" y="471" text-anchor="end" font-size="10.5" fill="#f87171">淘汰</text><text x="816" y="489" font-size="11" fill="#94a3b8">bpb 1.87–1.92；加数据不涨点</text></g>
+  <g class="box"><title>12-08 LONG1｜1.396/1.445 bpb；3.3–3.5 µs；训练浮点｜退役</title><rect x="800" y="508" width="380" height="50" rx="9" fill="#161320" stroke="rgba(248,113,113,0.25)" stroke-width="1.2"/><rect x="800.75" y="519" width="3" height="28" rx="1.5" fill="#f87171"/><text x="816" y="529" font-size="12.5" font-weight="700" fill="#94a3b8">12-08 LONG1</text><text x="1164" y="529" text-anchor="end" font-size="10.5" fill="#f87171">退役</text><text x="816" y="547" font-size="11" fill="#94a3b8">1.396/1.445 bpb；3.3–3.5 µs；训练浮点</text></g>
+  <g class="box"><title>12-09 需求重定｜质量 bpb → 任务级常识 QA｜转折</title><rect x="800" y="566" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="577" width="3" height="28" rx="1.5" fill="#f87171"/><text x="816" y="587" font-size="12.5" font-weight="700" fill="#e2e8f0">12-09 需求重定</text><text x="1164" y="587" text-anchor="end" font-size="10.5" fill="#38bdf8">转折</text><text x="816" y="605" font-size="11" fill="#94a3b8">质量 bpb → 任务级常识 QA</text></g>
+  <g class="box"><rect x="400" y="719" width="300" height="62" rx="9" fill="#111c31" stroke="rgba(148,163,184,0.28)" stroke-width="1.2"/><rect x="400.75" y="730" width="3" height="40" rx="1.5" fill="#fbbf24"/><text x="416" y="744" font-size="13.5" font-weight="700" fill="#fbbf24">调研方向</text><text x="416" y="764" font-size="11" fill="#94a3b8">四轮对抗检索；无人同时满足四项</text></g>
+  <g class="box"><title>DLGN / Boolean Attention｜纯门 LM 可训；但训练浮点、字符级｜架构参考</title><rect x="800" y="638" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="649" width="3" height="28" rx="1.5" fill="#fbbf24"/><text x="816" y="659" font-size="12.5" font-weight="700" fill="#e2e8f0">DLGN / Boolean Attention</text><text x="1164" y="659" text-anchor="end" font-size="10.5" fill="#fbbf24">架构参考</text><text x="816" y="677" font-size="11" fill="#94a3b8">纯门 LM 可训；但训练浮点、字符级</text></g>
+  <g class="box"><title>BitState / 纯二进制 LM｜1-bit 与位推理证据；超预算 9–80×｜仅参考</title><rect x="800" y="696" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="707" width="3" height="28" rx="1.5" fill="#fbbf24"/><text x="816" y="717" font-size="12.5" font-weight="700" fill="#e2e8f0">BitState / 纯二进制 LM</text><text x="1164" y="717" text-anchor="end" font-size="10.5" fill="#fbbf24">仅参考</text><text x="816" y="735" font-size="11" fill="#94a3b8">1-bit 与位推理证据；超预算 9–80×</text></g>
+  <g class="box"><title>BEP / BTF / BitFlow｜纯布尔训练；只有小任务，无 LM 结果｜a01 训练线</title><rect x="800" y="754" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="765" width="3" height="28" rx="1.5" fill="#fbbf24"/><text x="816" y="775" font-size="12.5" font-weight="700" fill="#e2e8f0">BEP / BTF / BitFlow</text><text x="1164" y="775" text-anchor="end" font-size="10.5" fill="#fbbf24">a01 训练线</text><text x="816" y="793" font-size="11" fill="#94a3b8">纯布尔训练；只有小任务，无 LM 结果</text></g>
+  <g class="box"><title>2-bit GEMV｜免解包 3.16×；权重内存 −93.75%｜内核候选</title><rect x="800" y="812" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="823" width="3" height="28" rx="1.5" fill="#fbbf24"/><text x="816" y="833" font-size="12.5" font-weight="700" fill="#e2e8f0">2-bit GEMV</text><text x="1164" y="833" text-anchor="end" font-size="10.5" fill="#fbbf24">内核候选</text><text x="816" y="851" font-size="11" fill="#94a3b8">免解包 3.16×；权重内存 −93.75%</text></g>
+  <g class="box"><rect x="400" y="936" width="300" height="62" rx="9" fill="#111c31" stroke="rgba(148,163,184,0.28)" stroke-width="1.2"/><rect x="400.75" y="947" width="3" height="40" rx="1.5" fill="#34d399"/><text x="416" y="961" font-size="13.5" font-weight="700" fill="#34d399">当前方案 ZB-5</text><text x="416" y="981" font-size="11" fill="#94a3b8">调研结论落地：唯一进预算的形态</text></g>
+  <g class="box"><title>推理：位打包｜H≤64/L≤6；1 popcount/权重；2.9 µs/字节｜唯一进预算</title><rect x="800" y="884" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="895" width="3" height="28" rx="1.5" fill="#34d399"/><text x="816" y="905" font-size="12.5" font-weight="700" fill="#e2e8f0">推理：位打包</text><text x="1164" y="905" text-anchor="end" font-size="10.5" fill="#34d399">唯一进预算</text><text x="816" y="923" font-size="11" fill="#94a3b8">H≤64/L≤6；1 popcount/权重；2.9 µs/字节</text></g>
+  <g class="box"><title>训练：整数反向｜8 bit 缓冲 + int8 潜权重；移位/加，无浮点｜满足硬条件</title><rect x="800" y="942" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="953" width="3" height="28" rx="1.5" fill="#34d399"/><text x="816" y="963" font-size="12.5" font-weight="700" fill="#e2e8f0">训练：整数反向</text><text x="1164" y="963" text-anchor="end" font-size="10.5" fill="#34d399">满足硬条件</text><text x="816" y="981" font-size="11" fill="#94a3b8">8 bit 缓冲 + int8 潜权重；移位/加，无浮点</text></g>
+  <g class="box"><title>上限：bpb 1.3–1.6｜GPT-2 是 1.07/1.11；算术上够不到｜算术约束</title><rect x="800" y="1000" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="1011" width="3" height="28" rx="1.5" fill="#34d399"/><text x="816" y="1021" font-size="12.5" font-weight="700" fill="#e2e8f0">上限：bpb 1.3–1.6</text><text x="1164" y="1021" text-anchor="end" font-size="10.5" fill="#f87171">算术约束</text><text x="816" y="1039" font-size="11" fill="#94a3b8">GPT-2 是 1.07/1.11；算术上够不到</text></g>
+  <g class="box"><rect x="400" y="1095" width="300" height="62" rx="9" fill="#111c31" stroke="rgba(148,163,184,0.28)" stroke-width="1.2"/><rect x="400.75" y="1106" width="3" height="40" rx="1.5" fill="#a78bfa"/><text x="416" y="1120" font-size="13.5" font-weight="700" fill="#a78bfa">验证与下一步</text><text x="416" y="1140" font-size="11" fill="#94a3b8">先证伪、后调优；失败即停</text></g>
+  <g class="box"><title>PR-1…6 + S1–S5｜阈值先写死；PR-1 已实测；S 待执行｜已定</title><rect x="800" y="1072" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="1083" width="3" height="28" rx="1.5" fill="#a78bfa"/><text x="816" y="1093" font-size="12.5" font-weight="700" fill="#e2e8f0">PR-1…6 + S1–S5</text><text x="1164" y="1093" text-anchor="end" font-size="10.5" fill="#34d399">已定</text><text x="816" y="1111" font-size="11" fill="#94a3b8">阈值先写死；PR-1 已实测；S 待执行</text></g>
+  <g class="box"><title>a01 → 字节 LM → 验收｜位训练原型 → 最小闭环 → 四项实测｜未执行</title><rect x="800" y="1130" width="380" height="50" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/><rect x="800.75" y="1141" width="3" height="28" rx="1.5" fill="#a78bfa"/><text x="816" y="1151" font-size="12.5" font-weight="700" fill="#e2e8f0">a01 → 字节 LM → 验收</text><text x="1164" y="1151" text-anchor="end" font-size="10.5" fill="#fbbf24">未执行</text><text x="816" y="1169" font-size="11" fill="#94a3b8">位训练原型 → 最小闭环 → 四项实测</text></g>
+<!-- footer -->
+  <line x1="40" y1="1206" x2="1180" y2="1206" stroke="rgba(148,163,184,0.14)"/><text x="40" y="1230" font-size="11" fill="#64748b">HEAD 24c7175 · 数据 2026-12-09 14:54 · 详见 docs/GOAL.md、BENCHMARK.md、SURVEY.md、CHALLENGE.md；完整叙述见 docs/EVOLUTION.md</text><text x="1180" y="1230" text-anchor="end" font-size="11" fill="#fda4af">四项验收 0/4 达标</text>
+</svg>
+</div>
+</body>
+</html>

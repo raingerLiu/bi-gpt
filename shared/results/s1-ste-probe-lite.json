@@ -1,0 +1,7 @@
+{
+ "_note": "STE probes only: binary/2-bit forward, float backward/LN/softmax; not acceptance",
+ "steps": 3000,
+ "data_bytes": 4194304,
+ "b1": 3.960939,
+ "b2": 3.843902
+}
