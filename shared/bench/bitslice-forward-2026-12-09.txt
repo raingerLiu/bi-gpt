@@ -1,0 +1,13 @@
+# real bit-sliced forward probe 2026-12-09, single thread, -O3 -funroll-loops
+# H=64 L=6 heads=4 hard attention, 1 position/byte, XOR residual
+bytes=300000 time=1.2472s  4.157 us/byte  (hard attention, H=64 L=6 ctx=64)
+bytes=300000 time=1.2458s  4.153 us/byte  (hard attention, H=64 L=6 ctx=64)
+bytes=300000 time=1.2359s  4.120 us/byte  (hard attention, H=64 L=6 ctx=64)
+# ctx=32
+bytes=300000 time=1.1571s  3.857 us/byte  (hard attention, H=64 L=6 ctx=32)
+bytes=300000 time=1.1572s  3.857 us/byte  (hard attention, H=64 L=6 ctx=32)
+bytes=300000 time=1.1608s  3.869 us/byte  (hard attention, H=64 L=6 ctx=32)
+# ctx=16
+bytes=300000 time=1.0239s  3.413 us/byte  (hard attention, H=64 L=6 ctx=16)
+bytes=300000 time=1.0338s  3.446 us/byte  (hard attention, H=64 L=6 ctx=16)
+bytes=300000 time=1.0226s  3.409 us/byte  (hard attention, H=64 L=6 ctx=16)
