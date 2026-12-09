@@ -63,9 +63,11 @@ def main():
                 p = torch.softmax(lp / a.temp, -1)
                 nxt = int(torch.multinomial(p, 1))
                 if nxt == 0:
+                    print(f"[stop: model sampled document end after {len(ids) - 1 - len(tok.encode(prompt).ids)} tokens]", file=sys.stderr)
                     break
                 ids.append(nxt)
-        print("=" * 60); print(prompt + "\u2502" + tok.decode(ids[1 + len(tok.encode(prompt).ids):]))
+        print(f"--- seed {a.seed} temp {a.temp} tokens {len(ids) - 1 - len(tok.encode(prompt).ids)}/{a.tokens}")
+        print(prompt + "\u2502" + tok.decode(ids[1 + len(tok.encode(prompt).ids):]))
 
 
 if __name__ == "__main__":

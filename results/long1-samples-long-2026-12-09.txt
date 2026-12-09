@@ -1,0 +1,12 @@
+# LONG1 (final) 生成样例，temp 0.8, prompt "Scientists have discovered that"
+# 命令：./.venv/bin/python tools/sample_gpt.py tmp/gpt-LONG1 --tokens 400 --temp 0.8 --seed S --prompt "Scientists have discovered that"
+## seed 0：90 token 后模型自己采样到文档结束（EOT），恰好是一个"新闻稿结尾"式的段落
+genes that are the hardest to get.
+In the United States, Dowd and some are still different.
+Still, the Potone Philosophers has been in covering the history of veterinary medicine and surgery in the State, but his large build.
+On the way back, the number of people who have been by about $1 billion in marijuana, were contributed to this report.
+## seed 1：持续 400 token，话题不断漂移，但语法与常见句式正确
+the southeast and Gardens slip is not out of government jobs and into the Pacific. In addition to the new workers, the makers are likely to shy away from controversy, ...
+(passes through: classroom discussion -> Apostle Shaik -> Mazda car review -> fishing)
+## seed 2：178 token 后进入 URL 编码乱码段 D1%87%D0%GM4...，最终采样到 EOT
+## seed 3：400 token，散文/新闻/引语混杂
