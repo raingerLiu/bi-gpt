@@ -1,0 +1,76 @@
+{
+ "_note": "2-bit weights + binary acts + hash-MoE, STE float backward; trained on diag train+dev; probe only",
+ "steps": 1200,
+ "experts": 1,
+ "params": 339200,
+ "splits": {
+  "train": {
+   "ok": 1,
+   "n": 116
+  },
+  "dev": {
+   "ok": 0,
+   "n": 44
+  },
+  "para": {
+   "ok": 3,
+   "n": 72
+  },
+  "reverse": {
+   "ok": 0,
+   "n": 64
+  },
+  "comp": {
+   "ok": 0,
+   "n": 132
+  },
+  "entity": {
+   "ok": 0,
+   "n": 6
+  }
+ },
+ "examples": [
+  {
+   "id": "d0001",
+   "split": "train",
+   "q": "What is the capital of France?",
+   "ans": "bania\n",
+   "ok": false
+  },
+  {
+   "id": "d0002",
+   "split": "train",
+   "q": "France's capital city is",
+   "ans": "ca\n",
+   "ok": false
+  },
+  {
+   "id": "d0003",
+   "split": "dev",
+   "q": "Which city is the capital of France?",
+   "ans": "ban\n",
+   "ok": false
+  },
+  {
+   "id": "d0004",
+   "split": "para",
+   "q": "Name the capital city of France.",
+   "ans": "ben\n",
+   "ok": false
+  },
+  {
+   "id": "d0005",
+   "split": "reverse",
+   "q": "Which country has Paris as its capital?",
+   "ans": "berlan\n",
+   "ok": false
+  },
+  {
+   "id": "d0006",
+   "split": "comp",
+   "q": "On which continent is Paris, the capital of France?",
+   "ans": "can\n",
+   "ok": false
+  }
+ ]
+}

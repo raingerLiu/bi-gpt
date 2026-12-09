@@ -1,0 +1,6 @@
+{
+ "task_majority_perceptron": 1.0,
+ "task_xor_random_hidden_output_only": 1.0,
+ "task_xor_two_layer_delta": 0.5,
+ "_note": "integer-only compute; random hidden for task 2 is fixed, output trained; task 3 naive integer delta, expected unreliable"
+}
