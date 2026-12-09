@@ -1,0 +1,93 @@
+{
+ "_note": "float MoE curriculum probe; train = F1/F2/F3+R1+C1 on 46 countries; tests unseen wording; not acceptance",
+ "steps": 1500,
+ "mode": "float",
+ "experts": 8,
+ "params": 1728896,
+ "splits": {
+  "forward_para": {
+   "ok": 22,
+   "n": 44,
+   "examples": [
+    {
+     "q": "Name the capital city of France.",
+     "ans": "athensina\n",
+     "ok": false
+    },
+    {
+     "q": "Name the capital city of Germany.",
+     "ans": "europe\n",
+     "ok": false
+    },
+    {
+     "q": "Name the capital city of Italy.",
+     "ans": "asia\n",
+     "ok": false
+    }
+   ]
+  },
+  "reverse_para": {
+   "ok": 1,
+   "n": 88,
+   "examples": [
+    {
+     "q": "Paris is the capital of which country?",
+     "ans": "europe\n",
+     "ok": false
+    },
+    {
+     "q": "Name the country whose capital is Paris.",
+     "ans": "asia\n",
+     "ok": false
+    },
+    {
+     "q": "Berlin is the capital of which country?",
+     "ans": "seopen\n",
+     "ok": false
+    }
+   ]
+  },
+  "comp_para": {
+   "ok": 17,
+   "n": 88,
+   "examples": [
+    {
+     "q": "Which continent contains the country whose capital is Paris?",
+     "ans": "asia\n",
+     "ok": false
+    },
+    {
+     "q": "The country whose capital is Paris lies on the continent of",
+     "ans": "sourope\n",
+     "ok": false
+    },
+    {
+     "q": "Which continent contains the country whose capital is Berlin?",
+     "ans": "swington, the ca",
+     "ok": false
+    }
+   ]
+  },
+  "entity_holdout": {
+   "ok": 1,
+   "n": 18,
+   "examples": [
+    {
+     "q": "What is the capital of Canada?",
+     "ans": "baghdad\n",
+     "ok": false
+    },
+    {
+     "q": "Which country has Ottawa as its capital?",
+     "ans": "mexico\n",
+     "ok": false
+    },
+    {
+     "q": "On which continent is Ottawa, the capital of Canada?",
+     "ans": "asia\n",
+     "ok": false
+    }
+   ]
+  }
+ }
+}
