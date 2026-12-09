@@ -219,3 +219,18 @@ C 引擎与 Python 比特数相对误差 2e-9（fp32）；int8 权重 + int8 KV 
 
 文档内动态缓存是第二大单项：它把“这篇文章里刚才反复出现的词/短语”直接变成下一词证据，而 GPT-2 只能靠注意力在这些位置之间传递。LONG1 没有这项，因此下一轮预算实验应把它并入。
 
+
+## 14. 全二进制路线调研（2026-12-09）
+
+文献要点，按对我们 L3 目标的直接程度排序：
+
+| 来源 | 结论 | 对本项目的含义 |
+|---|---|---|
+| [BEP：二进制误差传播](<https://arxiv.org/abs/2512.04189>)（ICLR 2026） | 第一个把链式法则离散化、反向传播只用位运算的算法；MLP/RNN 测试超 QAT 最高 +6.9% / +10.6% | 有“纯位运算训练”的公开算法，可作为 L3 的基础，但它没有语言建模结果 |
+| [BitNet/整数训练复现](<https://raw.githubusercontent.com/1r0nw1ll/quantum-arithmetic-research/refs/heads/main/docs/specs/QA_ML_BITNET_NT_COMPLIANT_TRAINING_FINDINGS.md>) | 三元权重的完整训练循环（真反向传播、整数 Adam、整数 exp）在 MNIST 级任务上与浮点持平 | 说明 L2（零浮点训练）在小规模已可行；关键的“gamma 重缩放 + decoupled weight decay”两项经验可直接借用 |
+| [低精度训练综述](<https://www.semanticscholar.org/reader/bd86cef6548b43601f88430d9d967e122da82d91?_x_output_type_b6db407c4_=embedded_pdf#1#13#1>) | 整数、定点、自定义格式三类方法；QAT 与低精度训练的区别 | 分类框架用于定义 L1–L3 |
+| [混合精度缩放律](<https://www.roboticscenter.ai/research/papers/mixed-precision-scaling-laws-for-quantized-pretraining-2610>) | 4-bit 训练方案的前向/后向精度对损失的影响可分离建模 | 可用于估算 L1 下“反向保持 FP32”的可用范围 |
+| [BitNet 1.58b 电路解剖](<https://zenodo.org/records/21245579>) | 三元模型与同规模全精度模型的内部电路基本一致 | 说明三元权重损失很小，L1 主要损失在激活精度 |
+
+路线判定：L1 在现有 LONG1 上改动最小——把当前浮点的 RMSNorm、softmax、计数混合改成定点，并量化激活；L2 需要把反向传播和优化器全部整数化；L3 必须换掉反向传播算法（BEP 或同类），目前没有语言建模级别的证据，风险最高。
+
