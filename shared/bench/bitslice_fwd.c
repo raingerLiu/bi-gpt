@@ -107,15 +107,16 @@ int main(int argc,char**argv){
     if(got<nbytes) nbytes=got;
     /* warm cache */
     int pos=0; for(int i=0;i<CTX;i++){ (void)fwd(buf[i%nbytes],pos); pos=(pos+1)&(CTX-1); }
-    double t0=now(); unsigned sink=0; int correct=0;
+    double t0=now(); unsigned sink=0; int correct=0; uint64_t hash=1469598103934665603ull;
     for(int i=0;i<nbytes;i++){
         int pred=fwd(buf[i],pos); pos=(pos+1)&(CTX-1);
         sink += (unsigned)pred;
         if(i+1<nbytes) correct += (pred==buf[i+1]);
+        hash^=(unsigned char)pred; hash*=1099511628211ull;
     }
     double t=now()-t0;
-    printf("bytes=%d time=%.4fs  %.3f us/byte  (hard attention, H=%d L=%d ctx=%d)\n",
-           nbytes,t,t/nbytes*1e6,H,L,CTX);
+    printf("bytes=%d time=%.4fs  %.3f us/byte  (scalar linear, hard attention, H=%d L=%d ctx=%d) hash=%016llx\n",
+           nbytes,t,t/nbytes*1e6,H,L,CTX,(unsigned long long)hash);
     printf("sanity: next-byte hit %.2f%% (random weights; not quality)\n",100.0*correct/(nbytes-1));
     printf("budget hard 4.71 / margin10%% 4.24: %s\n", t/nbytes*1e6<=4.24?"PASS":"CHECK");
     (void)sink;
