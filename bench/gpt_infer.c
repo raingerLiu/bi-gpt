@@ -3,7 +3,7 @@
  *
  * README / measured protocol
  * --------------------------
- *   cc -O3 -march=native -o tmp/infer2/gi bench/gpt_infer.c -lm
+ *   cc -O3 -march=native -o tmp/gi bench/gpt_infer.c -lm
  *   python tools/export_gpt.py RUN --int8 --out RUN.q8.bin        # int8 Linears + heads
  *   python tools/gpt_ref_bits.py RUN --docs 49 --skip 1 --threads 1   # python bits
  *   taskset -c 23 gi -populate RUN.f32.bin score data/tok8k/dev.u16 49 1   # exactness
@@ -32,7 +32,7 @@
  * int4 with per-group scales (activations are quantized per vector to int8
  * and multiplied with AVX-VNNI vpdpbusd).  KV cache fp32, fp16 or int8.
  *
- * build: cc -O3 -march=native -o tmp/gpt_infer bench/gpt_infer.c -lm
+ * build: cc -O3 -march=native -o tmp/gi bench/gpt_infer.c -lm
  * usage: gpt_infer [opts] MODEL.bin score FILE.u16 [maxdocs] [skipdocs]
  *          score documents exactly like train_gpt.evaluate(): each document
  *          starts at a 0 token, window ctx with stride ctx/2, every window

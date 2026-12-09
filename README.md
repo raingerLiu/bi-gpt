@@ -1,73 +1,72 @@
 # bi-gpt
 
-**bi-gpt 的目标是做一个能在 CPU 上运行的轻量生成式语言模型：给提示能续写，给问题能回答，还能结合多轮对话历史。** GPT-2 是基础文本生成能力的参考；指令遵循与聊天能力单独验收。见 [项目目标](<docs/GOAL.md>)。
+**在本机 CPU（i7-14700F，无 GPU）上训练和推理一个“全二进制”语言模型：质量不劣于 GPT-2 small，训练和推理成本都低 1000 倍。** 验收口径见 [GOAL.md](docs/GOAL.md)，测法见 [BENCHMARK.md](docs/BENCHMARK.md)，实验与结论见 [EXPERIMENTS.md](docs/EXPERIMENTS.md)。
 
-## 当前状态
+## 现状（2026-12-09）
 
-- `q3` 是整数上下文混合的**字节级生成基线**：能学习输入文本，并从语料末尾自回归续写。它还不是聊天模型，缺少独立提示接口、模型保存和加载、多轮对话，也没有 GPT-2 级生成质量的证据。
-- 下一步建立独立提示生成和 CPU 训练/推理闭环，用未见提示测续写、指令遵循与多轮记忆。**无损压缩是保留的历史实验，不再作为主目标。**
+| 维度 | GPT-2 small 本机参照 | 1000× 目标 | 当前最好（LONG1） |
+|---|---:|---:|---:|
+| 质量 dev / test bpb | 1.0693 / 1.1108 | 不劣于参照 | 1.3959 / 1.4447 ❌ |
+| 单线程推理 | 4.71 ms/字节 | ≤ 4.71 µs/字节 | 3.3 µs/字节 ✅ |
+| 整机训练 | ≈356 天（10B token 配方） | ≤ 8.55 h | 7.97 h ✅ |
+| 二进制级别（L0–L3，见 GOAL） | — | L1 起算 | **L0** ❌ |
 
-## 快速开始：试跑现有续写基线
+LONG1：d=224、2 层、1.03M 非嵌入参数、int8 推理 10.5 MB、5.24 亿训练 token 的 CPU 模型。生成样例见 [results/samples-long-2026-12-09.txt](results/samples-long-2026-12-09.txt)。
 
-```bash
-mkdir -p tmp
-cc -std=c11 -O3 -march=native bench/q3.c -lm -o tmp/q3
+## 流水线
 
-# 用本地纯文本训练并接在语料末尾生成 256 字节（不是对话模式）
-./tmp/q3 -f path/to/corpus.txt -k 8 -t 22 -w -g 256 -T 0.8
+```
+FineWeb parquet ──prep_fineweb──▶ data/fw/{train,dev,test}.bin         (字节流，NUL 分界)
+                ──tokenize_fw──▶ data/tok8k/{train,dev,test}.u16       (8k BPE token)
+                ──build_ngram──▶ data/ng8k/c{1..6}.{key,tot,tok,cnt}   (全语料精确 n-gram 计数)
+
+train_gpt.py（token 模型 + 计数特征 + 两级 softmax）──▶ checkpoint
+      │  eval_gpt.py（dev/test bpb）       sample_gpt.py（生成样例）
+      └─ export_gpt.py ──▶ bench/gpt_infer.c（C 单线程 int8 推理，测速与比特数交叉校验）
 ```
 
-## 历史实验：预测和无损编解码
+## 复现
 
-基准命令需要自行准备 enwik8 / enwik9 原始文件，分别放在 `data/enwik8` 和 `data/enwik9`；仓库不包含语料。运行小样本回归测试不需要下载语料。
+依赖：`gcc`、Python 3.12（`data/` 不入库，需本地准备）。仓库根目录已带 `.venv`（torch 2.9.1 CPU、tokenizers、pyarrow）。
 
 ```bash
-# enwik9 全量历史对照：只测预测损失（约 1525 s）
-./tmp/q3 -f data/enwik9 -n 1000000000 -k 8 -t 30 -w -m
+# 0) 一次性数据准备（各 20 s ~ 8 min）
+curl -L -o data/fineweb/000_00000.parquet https://hf-mirror.com/datasets/HuggingFaceFW/fineweb/resolve/main/sample/10BT/000_00000.parquet
+./.venv/bin/python tools/prep_fineweb.py data/fineweb/000_00000.parquet data/fw
+./.venv/bin/python tools/tokenize_fw.py data/fw data/tok8k --vocab 8192
+mkdir -p data/ng8k && cc -O3 -march=native tools/build_ngram.c -o /tmp/build_ngram && /tmp/build_ngram data/tok8k/train.u16 data/ng8k 1,2,3,4,5,6 8 2 0 16
+curl -L -o data/gpt2/model.safetensors https://hf-mirror.com/gpt2/resolve/main/model.safetensors   # 另需 config/vocab/merges/tokenizer.json
 
-# enwik8 100 MB 复核（约 198 s）——预期 bpb=1.8332
-./tmp/q3 -f data/enwik8 -n 100000000 -k 8 -t 30 -w -m
+# 1) 训练（LONG1 配方：整机 7.97 h）
+./.venv/bin/python tools/train_gpt.py --out tmp/gpt-LONG1 --minutes 500 --threads 12 --workers 4 \
+  --muon 0.02 --ngc 1,2,3,4,5 --loo doc --cnt-mode mix --hier 128 --layers 2 --d 224 --mlp 3 --heads 4 \
+  --eval-every 4000
 
-# 实际无损码流：输出文件必须不存在；解码从 BGQ1 头恢复模型参数
-./tmp/q3 -f data/enwik8 -k 8 -t 30 -w -m --state-counts --encode tmp/enwik8.bgq
-./tmp/q3 -f tmp/enwik8.bgq --decode tmp/enwik8.dec
-cmp data/enwik8 tmp/enwik8.dec
+# 2) 评分与样例
+./.venv/bin/python tools/eval_gpt.py tmp/gpt-LONG1 --split dev,test
+./.venv/bin/python tools/sample_gpt.py tmp/gpt-LONG1 --tokens 400 --seed 1 --prompt "Scientists have discovered that"
 
-# 同一逻辑核依次测编、解码，含 I/O、字节比对及实际峰值 RSS
-bash tools/verify_codec.sh ./tmp/q3 data/enwik8 2 tmp/enwik8-run -k 8 -t 30 -w -m --state-counts
+# 3) 推理引擎（速度与比特数交叉校验）
+cc -O3 -march=native bench/gpt_infer.c -o tmp/gi -lm
+./.venv/bin/python tools/export_gpt.py tmp/gpt-LONG1 --int8 --out tmp/gpt-LONG1.q8.bin
+taskset -c 23 tmp/gi -populate -kv i8 tmp/gpt-LONG1.q8.bin gen 40 300
 
-# 小样本端到端回归（无需语料）
-python3 tests/test_q3_codec.py tmp/q3
-
-# 可选实验：独立静态词/XML 变换，字典和变换帧随归档存储
-cc -std=c11 -O3 -Wall -Wextra -Werror tools/text_transform.c -o tmp/text-transform
-python3 tests/test_text_transform.py tmp/text-transform
-bash tools/verify_transform.sh ./tmp/q3 ./tmp/text-transform both data/enwik8 2 tmp/stw-enwik8 -k 8 -t 30 -w -m --state-counts --credit-apm -l 13
-
-# 导出真值快照 → 重建剖面图与课程页
-python3 tools/make_snapshot.py
-python3 tools/draw_sections.py
-python3 web/build_course.py
+# 4) GPT-2 参照（质量、单线程生成速度、训练吞吐）
+./.venv/bin/python tools/gpt2_ref.py bpb data/fw/dev.bin
+./.venv/bin/python tools/gpt2_ref.py gen --threads 1
+./.venv/bin/python tools/gpt2_ref.py train
 ```
-
-参数含义见 [`docs/ARCH.md`](docs/ARCH.md)。
-
-## 文档
-
-| 文件 | 唯一职责 |
-|---|---|
-| [项目目标](<docs/GOAL.md>) | CPU 文本生成与多轮聊天的验收、研发顺序、用户原始目标 |
-| [`docs/ARCH.md`](docs/ARCH.md) | `bench/q3.c` 的真实流水线、公式、参数 |
-| [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) | 被证伪假设、消融主链、负结果黑名单、剩余杠杆 |
 
 ## 目录
 
-```
-bench/q3.c            预测、编解码、消融实验和快照导出入口
-bench/*.h             状态、混合器、确定性概率表和区间编码模块
-docs/                 三份核心文档 + diagrams/
-tools/                码流验收、快照导出与出图脚本
-web/                  课程页（纯静态 HTML，内嵌 SVG 与本页快照）
-data/                 enwik8 / enwik9
-results/              每个结论对应的原始日志
-```
+| 路径 | 职责 |
+|---|---|
+| [docs/GOAL.md](docs/GOAL.md) | 目标、L0–L3 二进制定义、验收规则 |
+| [docs/BENCHMARK.md](docs/BENCHMARK.md) | 数据切分、GPT-2 参照值、质量/速度/训练成本测法 |
+| [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | 证伪假设、有效机制、消融、LONG1 结果、下一步 |
+| `tools/prep_fineweb.py`、`tokenize_fw.py`、`build_ngram.c` | 数据准备 |
+| `tools/train_gpt.py` | CPU 训练（计数特征、两级 softmax、Muon、文档级留一） |
+| `tools/{eval_gpt,sample_gpt,ngram_feats}.py` | 评分、生成、计数特征读取 |
+| `bench/gpt_infer.c`、`tools/export_gpt.py`、`tools/gpt_ref_bits.py` | C 推理引擎、导出、Python 交叉校验 |
+| `tools/gpt2_ref.py`、`tools/overlap.c` | GPT-2 参照、训练/评测泄漏检查 |
+| `results/` | 每个结论对应的原始日志 |
