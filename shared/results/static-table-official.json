@@ -1,0 +1,24 @@
+{
+ "base-qa.jsonl": {
+  "ok": 54,
+  "n": 55,
+  "acc": 0.9818,
+  "topic": {
+   "geography": "21/21",
+   "history": "10/10",
+   "science": "11/12",
+   "life": "12/12"
+  }
+ },
+ "gen-qa.jsonl": {
+  "ok": 51,
+  "n": 53,
+  "acc": 0.9623,
+  "topic": {
+   "geography": "19/19",
+   "history": "9/10",
+   "science": "12/12",
+   "life": "11/12"
+  }
+ }
+}
