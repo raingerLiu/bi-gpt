@@ -117,6 +117,10 @@ footer{border-top:1px solid rgba(148,163,184,.14);margin-top:44px;padding:22px 0
 <tr><td><strong>BEP</strong><br><span class="tag warn">ICLR 2026</span></td><td>反向全位运算的公开算法；但只覆盖二值 MLP/RNN，超参多（margin、稀疏掩码），无形式收敛分析，没有 LM 规模结果。</td><td>BEP 是“整数隐层”的备选，不是捷径；我们的两层整数 delta 50% 与“隐层信用分配未解”一致。</td></tr>
 <tr><td><strong>DLGN / Boolean Attention</strong><br><span class="tag info">架构参考</span></td><td>纯逻辑门 LM 可训；HBA 蒸馏版字符级 PPL 4.73 vs Transformer 4.86；DLGN flat 11.83；训练依赖浮点松弛/蒸馏。</td><td>纯门架构可行，<strong>但训练不满足“无浮点”</strong>；只能作为架构上限/对照，不能直接复现为交付。</td></tr>
 <tr><td><strong>hash-MoE / 稀疏缩放</strong><br><span class="tag warn">外部证据</span></td><td>固定哈希路由不劣于学习式 MoE，且无路由参数/平衡损失；但稀疏专家 scaling 研究显示<strong>增益随规模递减</strong>（该结果有 130B token 限制）。</td><td>我们小规模 K=8/16 的 bpb 增益是真的，但<strong>不能保证在目标规模仍成立</strong>；先把 MoE 当作“待验证容量杠杆”。</td></tr>
+<tr><td><strong>BitState</strong><br><span class="tag warn">思路参考</span></td><td>严格 1-bit 参数、二进制码本/离散状态，前向从 token 到打分全用位/整数；但训练是 STE、子词、无每字节延迟。</td><td>1-bit 表示在语言模型上可跑；但训练不满足“无浮点”，速度与数据形态也不匹配我们的验收。</td></tr>
+<tr><td><strong>2-bit GEMV / T-MAC / ternary CPU</strong><br><span class="tag warn">内核证据</span></td><td>2-bit 位串 GEMV 免解包；T-MAC 用查表免乘；三元存储 CPU 约 1.1× 吞吐。外部收益依赖位宽/激活形态。</td><td>我们 x86 实测 2-bit 比 1-bit 慢 1.6×、LUT 慢 3.6×；<strong>位宽升容量不是免费的</strong>，必须按本机实测选型。</td></tr>
+<tr><td><strong>PKM / 知识容量</strong><br><span class="tag warn">容量边界</span></td><td>Product-Key Memory 可用近零算力增加容量，但依赖软 key/softmax；知识容量约 2 bit/参数（GPT-2 类）。</td><td>0.2M 位模型约 25 KB 知识容量，与 GPT-2 500 MB 差 2×10⁴；这决定了只能做窄任务，必须把记忆整数化才有讨论价值。</td></tr>
+<tr><td><strong>BLT / edge SLM</strong><br><span class="tag info">背景</span></td><td>Byte Latent Transformer 证明字节级可在规模上匹配子词；edge SLM 研究覆盖 100M–5B 参数。</td><td>字节级路线有外部可行性；但我们的 0.2M 位规模比这些工作小几个数量级，不能直接类比亚军。</td></tr>
 </tbody></table></div>
 <p class="note">另外两条边界：知识容量文献给出 GPT-2 类模型约 <strong>2 bit/参数</strong>；我们的 0.2M 位权重约 25 KB，比 GPT-2 500 MB 小约 2×10⁴ 倍——这决定了“窄任务”而非“GPT-2 级”定位。低位 CPU 内核方面，2-bit GEMV/T-MAC 的外部收益也没有宣传的那么普适。</p></section><section id="internal"><h2><span class="n">04</span>本机实测：我们验证了什么</h2>
 <p class="sub">全部来自 shared/results 与 docs/PROGRESS-2026-12-09.md；浮点/STE 臂均标注“探针、非验收”。</p>
