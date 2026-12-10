@@ -25,14 +25,16 @@ docs/PR-5-PROPOSAL.md   PR-5 重定提案（官方 sanity floor + 诊断集 reve
 docs/stage-2026-12-09.html 当前阶段全景（综合结构树 + 路线图 + 夜间实测）
 docs/SURVEY.md          相关研究排序（DLGN/BitState/纯二进制 LM/布尔训练算法/内核）
 docs/CHALLENGE.md       四轮对抗 R1–R4 的裁决与最终方案 ZB-5、预注册 PR-1…6、证伪链 S1–S5
-docs/archive/           早期需求原文（只读）
+docs/archive/           早期需求原文 + 2026-12-09 HTML 快照（只读）
 projects/a00-bitspec/   位运算网络（已实测位切片矩阵乘速度）
 projects/a01-bit-bep/   位运算训练（BEP 类，待做）
 projects/a02-zb5/       ZB-5 质量/二值化探针（S1/S4 预失败，见进展报告）
+tools/gen_stage_html.mjs 当前阶段全景页的生成脚本
 shared/qa/              常识题库（base 55 / gen 53）、诊断集 434、判分/静态表基线、GPT-2 原始回答
-shared/bench/           位运算基准 bitops.c、GPT-2 问答基线脚本
-shared/results/         原始实验记录（旧线读数，见 git 历史）
-data/                   本地数据（不入库）：FineWeb 分片、GPT-2 权重、字节流
+shared/bench/           位运算/位切片内核与真实前向探针、GPT-2 问答基线脚本
+shared/results/         可复现实验读数（JSON/TXT，对应文档中的数字）
+data/                   本地数据（不入库）：FineWeb 字节流、GPT-2 权重；退役的 ng8k/tok8k 已清理
+tmp/                    临时构建产物（gitignore；可随时清空）
 ```
 
 ## 复现基线
@@ -43,7 +45,7 @@ data/                   本地数据（不入库）：FineWeb 分片、GPT-2 权
 ./.venv/bin/python shared/bench/qa_gpt2.py --bank shared/qa/gen-qa.jsonl  --threads 8
 
 # 位运算速度上限（单线程位切片矩阵乘）
-cc -O3 -march=native shared/bench/bitops.c -o tmp/bitops && taskset -c 23 tmp/bitops bench 4096 4096
+mkdir -p tmp && cc -O3 -march=native shared/bench/bitops.c -o tmp/bitops && taskset -c 23 tmp/bitops bench 4096 4096
 ```
 
-依赖：`gcc`、Python 3.12；仓库根目录已带 `.venv`（torch 2.9.1 CPU 仅用于 GPT-2 参照）。
+依赖：`gcc`、Python 3.12。仓库根目录的 `.venv` 链接到本地 `.runtime/python`（gitignore；torch 2.9.1 CPU 仅用于 GPT-2 参照与探针）。若清理运行时，按 `uv python install 3.12` 重建并重链 `.venv/bin/python`。
