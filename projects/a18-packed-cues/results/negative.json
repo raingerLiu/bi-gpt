@@ -1,0 +1,62 @@
+{
+ "sources": {
+  "projects/a16-repeat/PLAN.md": "f930dd5ed0ccfeee2bf97cf7d04ae9058599655e556a9c171e57ca117c6b1b46",
+  "projects/a16-repeat/support.py": "160808c8f690b3a48789e2f4121ecb9dd44fe332ecb84547b1b3799cb78881e9",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/results/fit.json": "b13b873a1ecb16ac0ef3b1b0adecfdddab01b319ae5b14357240d94eb024e4b1",
+  "projects/a15-long-context/results/bench.json": "27b643f998df7b082b8f16f6f298c432c89c2c6e002190839348970847de30a5",
+  "projects/a17-distant-cues/PLAN.md": "5fad487c56f0c7a133997f0fa4c64eb516e96c0315225d1d60a8a2d71b435e05",
+  "projects/a17-distant-cues/lib.py": "94428a2240fc5e46a904827ffc2f023fc7f144a2161a0bdbc1fc0a5667ea72f5",
+  "projects/a17-distant-cues/src/cue.hpp": "485e0a4bcbede87577beaca22e6a4dbb866fa8c6985e354c5cbd49e438325c79",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a15-long-context/common.py": "16ddc72821f38a31f590820b06913c2d7e7f4574bbba7f679d8b81a102203d7b",
+  "projects/a16-repeat/results/summary.json": "a35623ce54b532cf3f956329f2c450f7128dedfff6289ed774f2a76f6f8a6925",
+  "projects/a17-distant-cues/src/train.cpp": "20bc524242858d8564cc76e078fae2ef7e890127ee645ca6aa676c63e1833054",
+  "projects/a18-packed-cues/PLAN.md": "768d3209a5ffbc8f4d1be789f467e2816a3a3402d2d1ede8f529346efe8394fc",
+  "projects/a18-packed-cues/kit.py": "69e6ef164708c107f1882c60e7d903c28fc47b1caa2ca60c2c6c9a0dceb0579b",
+  "projects/a18-packed-cues/src/pack.hpp": "3070c4bf79261fa0d480d7fc9da40a7d4bef7b2846c206a73cca2b9c1b067997",
+  "projects/a18-packed-cues/negative.py": "91ddbc854ce75e2c556ef662f9c73eb32e1dfaa5854375b980af141bd6ff31da",
+  "projects/a15-long-context/tests/zero.py": "c511d2f6934378a3a05aa4ca82d0f7b8073ab980bdd65c03328d4fd5657818ae",
+  "projects/a15-long-context/results/zero.json": "cabffca16e0bf7a31dca926fb97a65408c982ebd99922df696420611ddb81038",
+  "projects/a18-packed-cues/src/pack.cpp": "e8cd4b1344999afcaa1f2ab89627d8d87ff066822bab1a932306fff120a13d28"
+ },
+ "sha": {
+  "cal": "73c14864fa9e3920b608ef59c1362d0e780324c0ea971e2e7b2d096ec5e54c9f",
+  "900.far": "2aebd36c8b7f1b19a54578b03416c735c9ec33d57eec8d3dcb5044446e78db61",
+  "gate": "a052f992b76faac6ea471842921d08202e0bdedeefdbacd8797a72e5b2ef101b",
+  "tree.4096": "74e8df573e5cbc4beda8ef611d837cd58545493e112a7b7f07feaec6047b152f",
+  "900.long": "3b7579240d6eff22847463264ddc3d2b6cdce3e4ee39e14514b202e4c41bc6a0",
+  "900.near": "bc77f5998def6b0033835d06010863ad38cc3c9aea9d87cf4c597715da9d87c9",
+  "raw": "07db813233a3b3a3360f26fa3318bc280b22821ca50be70f5bc13d9d37849b5f",
+  "900.pack": "1ce8e8a48cde57518b8e3e7b022bb79adf49f09bba3601db43873c7bd995bacb"
+ },
+ "pack": {
+  "sha": "1ce8e8a48cde57518b8e3e7b022bb79adf49f09bba3601db43873c7bd995bacb",
+  "ns": 130259693,
+  "header": 32,
+  "lut": 16,
+  "features": 40
+ },
+ "train": [
+  105172651,
+  83416230247,
+  76447801,
+  1473675924,
+  5685654,
+  353372,
+  147458,
+  52,
+  3,
+  0,
+  0,
+  0,
+  8086446,
+  0,
+  0,
+  0,
+  0,
+  3060192
+ ],
+ "cpu_ns": 101706024818
+}

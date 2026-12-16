@@ -1,0 +1,29 @@
+{
+ "sources": {
+  "projects/a16-repeat/PLAN.md": "f930dd5ed0ccfeee2bf97cf7d04ae9058599655e556a9c171e57ca117c6b1b46",
+  "projects/a16-repeat/support.py": "160808c8f690b3a48789e2f4121ecb9dd44fe332ecb84547b1b3799cb78881e9",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/results/fit.json": "b13b873a1ecb16ac0ef3b1b0adecfdddab01b319ae5b14357240d94eb024e4b1",
+  "projects/a15-long-context/results/bench.json": "27b643f998df7b082b8f16f6f298c432c89c2c6e002190839348970847de30a5",
+  "projects/a17-distant-cues/PLAN.md": "5fad487c56f0c7a133997f0fa4c64eb516e96c0315225d1d60a8a2d71b435e05",
+  "projects/a17-distant-cues/lib.py": "94428a2240fc5e46a904827ffc2f023fc7f144a2161a0bdbc1fc0a5667ea72f5",
+  "projects/a17-distant-cues/src/cue.hpp": "485e0a4bcbede87577beaca22e6a4dbb866fa8c6985e354c5cbd49e438325c79",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a15-long-context/common.py": "16ddc72821f38a31f590820b06913c2d7e7f4574bbba7f679d8b81a102203d7b",
+  "projects/a16-repeat/results/summary.json": "a35623ce54b532cf3f956329f2c450f7128dedfff6289ed774f2a76f6f8a6925",
+  "projects/a17-distant-cues/pairs.py": "4bcc2a0adef922d16e2d42821afbb2dc29a30a9ca28a46c575525dc7efead86c",
+  "projects/a17-distant-cues/results/fit.json": "5cc84acff42f7efab4415d280fd70f0e78098391244e25e495f8429abb9af5e3",
+  "projects/a17-distant-cues/results/data.json": "f39afcb1ee70b809a7efb589595ba492e98c00f04e5aad5c30e3751da042d0f2"
+ },
+ "count": 84988,
+ "clean": 65505,
+ "meta": {
+  "size": 2612275,
+  "docs": 1024,
+  "sha": "f36f0a7b892f76f4c57d63b99c8b40e25248dd7866ff74388b10ede043298ea1"
+ },
+ "sha": "c6bd97e97a99c6c02ba0fdee3bf978e91b222694842082afb0c1f9f0c57b1f9b",
+ "packed": "5846f6df6ec2edd8ecb95d72d354e93e525607c3b2b44465d291da564746e198",
+ "cpu_ns": 1421062818
+}

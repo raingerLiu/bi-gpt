@@ -1,0 +1,58 @@
+{
+ "sources": {
+  "projects/a16-repeat/PLAN.md": "f930dd5ed0ccfeee2bf97cf7d04ae9058599655e556a9c171e57ca117c6b1b46",
+  "projects/a16-repeat/support.py": "160808c8f690b3a48789e2f4121ecb9dd44fe332ecb84547b1b3799cb78881e9",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/results/fit.json": "b13b873a1ecb16ac0ef3b1b0adecfdddab01b319ae5b14357240d94eb024e4b1",
+  "projects/a15-long-context/results/bench.json": "27b643f998df7b082b8f16f6f298c432c89c2c6e002190839348970847de30a5",
+  "projects/a17-distant-cues/PLAN.md": "5fad487c56f0c7a133997f0fa4c64eb516e96c0315225d1d60a8a2d71b435e05",
+  "projects/a17-distant-cues/lib.py": "94428a2240fc5e46a904827ffc2f023fc7f144a2161a0bdbc1fc0a5667ea72f5",
+  "projects/a17-distant-cues/src/cue.hpp": "485e0a4bcbede87577beaca22e6a4dbb866fa8c6985e354c5cbd49e438325c79",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a15-long-context/common.py": "16ddc72821f38a31f590820b06913c2d7e7f4574bbba7f679d8b81a102203d7b",
+  "projects/a16-repeat/results/summary.json": "a35623ce54b532cf3f956329f2c450f7128dedfff6289ed774f2a76f6f8a6925",
+  "projects/a17-distant-cues/fit.py": "84d0ae09c91652086f3c108f911009e54bdfb83a29b8d205a100a08ef9de7fa7",
+  "projects/a17-distant-cues/src/train.cpp": "20bc524242858d8564cc76e078fae2ef7e890127ee645ca6aa676c63e1833054"
+ },
+ "trials": [
+  {
+   "seed": 900,
+   "ns": [
+    99500380,
+    132586975508,
+    76098307,
+    2889430549,
+    5439027
+   ],
+   "peak": 357364,
+   "lookup": 147458,
+   "extra": 52,
+   "nets": {
+    "far": {
+     "sha": "4202e26ba7a43a2668f3b13ef20a508729f455b600f1840574d6ca046a83fecd",
+     "size": 8388612,
+     "shifts": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "active": 7928571
+    },
+    "near": {
+     "sha": "3c028e49760c95445a268937253f37b10ee87de739e6542ce6e541a689878fd7",
+     "size": 8388612,
+     "shifts": [
+      2,
+      1,
+      2,
+      2
+     ],
+     "active": 7688303
+    }
+   }
+  }
+ ],
+ "cpu_ns": 136789873477
+}

@@ -106,9 +106,9 @@ const nodes = {
     "title": "在 CPU 上训练和运行全二进制语言模型",
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
-    "focus": "a17",
-    "finding": "A16 新留出 1.84818 bpb，同批 A14 为 1.86134。十条随机流均通过重复检查。常识与改写仍为零，尚未联合达标。",
-    "next": "检查较远的线索能否跨过相同结尾，持续影响正确续写。",
+    "focus": "a19",
+    "finding": "A18 新留出 1.81854 bpb，同批 A16 为 1.85089。远端线索有小幅增益。固定常识与改写仍为零，尚未联合达标。",
+    "next": "先核查原文对实体关系的证据，再分开测指定主体和自动选择主体时的回答能力。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -119,8 +119,8 @@ const nodes = {
     "title": "全程二进制学习",
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
-    "finding": "更长的训练前文能帮助区分相同七字节后的续写。重复内容上两路记忆会放大同一线索，A16 在这类位置退回局部树。",
-    "next": "保留 A16 文本基线。验证远端线索的影响能否越过十一字节窗口。",
+    "finding": "按已知位和远近线索分配整数预测误差，A18 四位合并版相对同参数空间的近端版改善 0.00304 bpb。",
+    "next": "保留 A18 文本基线和近端开销对照，分辨关系证据、训练与取回的影响。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -311,12 +311,40 @@ const nodes = {
     "dir": "projects/a17-distant-cues",
     "title": "跨过相同结尾的远端线索",
     "brief": "如何让生成内容继续受更早前文影响",
-    "status": "研究中",
-    "finding": "A16 在反向和组合题的共同首行上，16 个位置中有 11 个位置，全部 196 道题的预测与空问题完全相同。",
-    "next": "选取末十一字节相同的真实片段。交换更早的线索，检查模型是否随线索改变续写。",
+    "status": "有对照",
+    "finding": "远端单独修正改善 0.00494 bpb，未过 0.005，且落后近端版 0.02437。末十一字节相同的配对交换显示远端仍有信号。",
+    "next": "A18 在同样的主参数空间合并两类信号。保留近端版作为速度对照。",
     "links": {
-      "阶段报告 12": "projects/a16-repeat/report.html",
-      "概率复核": "projects/a16-repeat/results/paths.json"
+      "阶段报告 13": "projects/a18-packed-cues/report.html",
+      "事前判据": "projects/a17-distant-cues/PLAN.md",
+      "统计": "projects/a18-packed-cues/results/summary.json"
+    }
+  },
+  "a18": {
+    "parent": "a17",
+    "dir": "projects/a18-packed-cues",
+    "title": "四位合并远近线索",
+    "brief": "把两组误差修正打包到同一字节",
+    "status": "有对照",
+    "finding": "新留出相对 A16 少 0.03235 bpb，四池均胜近端版。十条随机流均通过重复检查。44 道首都反向题有 42 道输出 Greece。",
+    "next": "以 A18 为文本基线。停止仅延长连续前文，先查主体线索与答案关系。",
+    "links": {
+      "阶段报告 13": "projects/a18-packed-cues/report.html",
+      "合并判据": "projects/a18-packed-cues/PLAN.md",
+      "城市替换": "projects/a18-packed-cues/INTERVENTION.md"
+    }
+  },
+  "a19": {
+    "parent": "learn",
+    "dir": "projects/a19-relations",
+    "title": "从原文学习实体关系",
+    "brief": "区分关系证据、主体选择和换问法取回",
+    "status": "研究中",
+    "finding": "A18 四池 58,642 次目标名称出现中，答案开头选中指定城市线索仅 82 次。强制指定题中城市后效果两正两负。",
+    "next": "先筛选有原始文档证据、与固定题库隔离的关系，比较真实关联和打乱关联，测指定主体和自动选择的差距。",
+    "links": {
+      "阶段报告 13": "projects/a18-packed-cues/report.html",
+      "定位复查": "projects/a18-packed-cues/results/intervention.json"
     }
   },
   "a01": {
@@ -336,8 +364,8 @@ const nodes = {
     "title": "单线程生成",
     "brief": "≥ 1,000× · ≤ 4.71 µs/字节",
     "status": "未达标",
-    "finding": "A16 种子 900 生成千万字节，单线程三次中位 0.7219 µs/字节，十条随机流均通过重复检查。问答未达标。",
-    "next": "增加跨位置读取时复测单核生成与多随机流退化。",
+    "finding": "A18 种子 900 单核中位 2.4299 µs/字节，近端版 1.3539。十条随机流重复检查通过，语言能力未达标。",
+    "next": "增加实体读取时保持相同测法和十条随机流。",
     "links": {
       "速度测法": "docs/BENCHMARK.md"
     }
@@ -371,8 +399,8 @@ const nodes = {
     "title": "完整交付核算",
     "brief": "训练与生成一千万字节合计",
     "status": "待验证",
-    "finding": "A16 复用 A15 权重，种子 900 独立训练 48.65 核秒，千万字节生成 7.22 核秒，已核两项 55.87。双方预处理未核。",
-    "next": "将远端线索的提取和参数更新计入训练成本。",
+    "finding": "A18 底座、两组修正和打包共 188.51 核秒，生成千万字节 24.30 核秒，已核合计 212.81。双方完整预处理未核。",
+    "next": "将原文关系证据提取和训练分别计时，核实固定题库隔离成本。",
     "links": {
       "核算规则": "docs/BENCHMARK.md"
     }
@@ -382,7 +410,7 @@ const nodes = {
     "title": "语言能力与泛化",
     "brief": "对齐 GPT-2 small · 常识与新问法",
     "status": "未达标",
-    "finding": "A16 完整 dev 1.79459 bpb，历史 GPT-2 参照 1.07。原题 0/55，改写 0/53，存在训练重合与答案覆盖不足。",
+    "finding": "A18 完整 dev 1.76428 bpb，历史 GPT-2 参照 1.07。原题 0/55、改写 0/53，训练重合与答案覆盖问题仍在。",
     "next": "继续分开评估文本和问答。正式问答验收需排除训练重合并复查答案覆盖。",
     "links": {
       "问答误中复核": "projects/a10-byte-features/results/qa-audit.json",
@@ -408,8 +436,8 @@ const nodes = {
     "title": "反向与组合问答",
     "brief": "区分知识记忆与关系泛化",
     "status": "待复核",
-    "finding": "固定随机数下 A16 的反向 0/64、组合 0/132，全部首行相同。组合题固定猜最高频答案即可答对 54 题。",
-    "next": "检查更早的问题内容能否持续影响每步预测。另设不同随机流，区分采样一致与条件概率一致。",
+    "finding": "A18 反向 1/64，组合 0/132。唯一反向命中 Greece 在 44 道同模板题中出现 42 次。1,655 对同结尾题无一对使两个正确答案都更偏好原问题。",
+    "next": "在与题库隔离的真实文档上判断正确关联是否比高频先验更有效。",
     "links": {
       "诊断集": "shared/datasets/diag/README.md",
       "复核说明": "docs/archive/README.md"
