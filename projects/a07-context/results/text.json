@@ -1,0 +1,115 @@
+{
+ "matrix": "695570a1c919f7213f02fd1d98b6d75499180094bb7547806232cbe050710fde",
+ "script": "d5f19d2618978a71f268999d96e0d1a31bf95c434df8ec3cff2095b47e19f80a",
+ "cpu": 23,
+ "n": 10000000,
+ "runs": {
+  "local": {
+   "sha": "4705ade50ebf3106297639b36e974c5c4abcd7f1b9077b86cf2e7673e54796e7",
+   "times": [
+    {
+     "ns": 2048767799,
+     "forced": 1644,
+     "sha": "22891ac342333d65d387817fcfaa6822a3af552483172492c717fe5ab7a0de75"
+    },
+    {
+     "ns": 2057382731,
+     "forced": 1644,
+     "sha": "22891ac342333d65d387817fcfaa6822a3af552483172492c717fe5ab7a0de75"
+    },
+    {
+     "ns": 2057259095,
+     "forced": 1644,
+     "sha": "22891ac342333d65d387817fcfaa6822a3af552483172492c717fe5ab7a0de75"
+    }
+   ],
+   "codepoints": 9942404,
+   "distinct": 228,
+   "unique8": [
+    32106,
+    32261
+   ],
+   "us": 0.2057259095,
+   "train_s": 0.088616572,
+   "known_s": 2.145875667,
+   "ratio": 171957772.61218184
+  },
+  "match": {
+   "sha": "e484c2b92afd01a0d74d56c79e86ac76128ebb80c8fe9032700bc5a08afa774c",
+   "times": [
+    {
+     "ns": 2664181395,
+     "forced": 1690,
+     "sha": "324b8931b6695cb65c45fa5b6aec6cea74f541ec578ec2ab196e46088f1e2288"
+    },
+    {
+     "ns": 2722888458,
+     "forced": 1690,
+     "sha": "324b8931b6695cb65c45fa5b6aec6cea74f541ec578ec2ab196e46088f1e2288"
+    },
+    {
+     "ns": 2623026903,
+     "forced": 1690,
+     "sha": "324b8931b6695cb65c45fa5b6aec6cea74f541ec578ec2ab196e46088f1e2288"
+    }
+   ],
+   "codepoints": 9941955,
+   "distinct": 231,
+   "unique8": [
+    32122,
+    32182
+   ],
+   "us": 0.2664181395,
+   "train_s": 0.155811005,
+   "known_s": 2.8199924,
+   "ratio": 130851416.47899477
+  },
+  "more": {
+   "sha": "b8982980cbabb5d4a89d60211a212732866867db28acce371eab5fd6a8fd5d99",
+   "times": [
+    {
+     "ns": 2401830303,
+     "forced": 602,
+     "sha": "95bd0df50a267470751ffa55fec90fb5d55551acd43ed71805d3131743ef30ab"
+    },
+    {
+     "ns": 2371157985,
+     "forced": 602,
+     "sha": "95bd0df50a267470751ffa55fec90fb5d55551acd43ed71805d3131743ef30ab"
+    },
+    {
+     "ns": 2388632507,
+     "forced": 602,
+     "sha": "95bd0df50a267470751ffa55fec90fb5d55551acd43ed71805d3131743ef30ab"
+    }
+   ],
+   "codepoints": 9944001,
+   "distinct": 217,
+   "unique8": [
+    31989,
+    32007
+   ],
+   "us": 0.2388632507,
+   "train_s": 0.360545831,
+   "known_s": 2.749178338,
+   "ratio": 134221921.83736026
+  }
+ },
+ "qa": {
+  "base": {
+   "n": 55,
+   "hits": 0,
+   "distinct": 3,
+   "overlap16": 8,
+   "rare": 44
+  },
+  "gen": {
+   "n": 53,
+   "hits": 0,
+   "distinct": 4,
+   "overlap16": 3,
+   "rare": 42
+  }
+ },
+ "cpu_ns": 22185641392
+}

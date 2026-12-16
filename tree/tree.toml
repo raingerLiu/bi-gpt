@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a07"
-finding = "A06 在一个冻结检查点上实测合法 UTF-8 采样 0.2004 µs/字节。三字节历史令 108 道同后缀题产生相同输出，四项尚未联合达标。"
-next = "引入长程状态，验证模型能否利用远端信息同时降低真实文本损失和改善同后缀任务。"
+focus = "a08"
+finding = "32 字节状态让预测损失下降 0.014 至 0.018 bpb，常识仍为 0/108。四倍数据的局部模型更准。四项尚未联合达标。"
+next = "分离训练量、模型容量与历史长度的贡献，检验没有重复可复制的位置。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -14,8 +14,8 @@ parent = "root"
 title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
-finding = "数据从原始字节进入。误差分配和参数更新也必须能用位运算与整数实现。"
-next = "对照固定历史窗口与二进制累积状态，在相同后缀下检验远端信息的预测价值。"
+finding = "按内容读取前文在真实文本上有效。32 字节状态的收益有一半以上来自占比不到 2% 的长重复位置。"
+next = "在固定容量下比较不同历史位的预测作用，分别报告有重复和无重复的位置。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -53,10 +53,20 @@ parent = "learn"
 dir = "projects/a07-context"
 title = "可学习的长程状态"
 brief = "相同后缀，不同前文"
+status = "有对照"
+finding = "32 组都胜过原局部树，但三组平均改善均不足 0.03 bpb。同体积下四倍训练数据的局部树反超 0.055 至 0.058 bpb。"
+next = "保留复制门，暂缓扩大窗口。优先验证更充分的局部学习与跨位置位测试。"
+links = { "阶段报告 04" = "projects/a07-context/report.html", "事前方案" = "projects/a07-context/PLAN.md", "复核与区间" = "projects/a07-context/results/summary.json" }
+
+[a08]
+parent = "learn"
+dir = "projects/a08-scale"
+title = "数据量、容量与历史长度"
+brief = "哪些位置能从更多历史中获益"
 status = "研究中"
-finding = "A06 生成第一位时只看见提示末尾的 A、冒号与空格。新模型须让更早的信息改善预测。"
-next = "先测延迟关联与远端擦除对照，再用真实文本比较 32 字节历史和二进制状态。"
-links = { "阶段报告 03" = "projects/a06-byte-gates/report.html" }
+finding = "A07 中，相同的四倍训练数据，局部树从约 75 KiB 放宽到 128 KiB，三个开发组又降低约 0.076 至 0.079 bpb。"
+next = "固定数据检验容量，固定容量检验数据量。分离复制位置后，再测更早的历史位能否提高预测能力。"
+links = { "阶段报告 04" = "projects/a07-context/report.html", "前置对照" = "projects/a07-context/results/capacity.json" }
 
 [a01]
 parent = "learn"
@@ -73,8 +83,8 @@ parent = "root"
 title = "单线程生成"
 brief = "≥ 1,000× · ≤ 4.71 µs/字节"
 status = "未达标"
-finding = "A06 固定种子 600 的合法 UTF-8 自回归采样为 0.2004 µs/字节，生成一千万字节。仍须在质量达标的同一模型上复测。"
-next = "用相同的单核逐字节方法核算新增长程状态的耗时。"
+finding = "A07 单核生成一千万合法 UTF-8 字节，状态模型 0.2664 µs/字节，四倍数据局部模型 0.2389 µs/字节。均未达到质量目标。"
+next = "对扩大容量后的权重复测完整采样开销。"
 links = { "速度测法" = "docs/BENCHMARK.md" }
 
 [a00]
@@ -101,8 +111,8 @@ parent = "cost"
 title = "完整交付核算"
 brief = "训练与生成一千万字节合计"
 status = "待验证"
-finding = "若每字节恰好耗时 4.71 µs，生成一千万字节使用 47.1 核·秒。这只是按上限换算的预算。"
-next = "用实测线程数和耗时记账，单列研发试错费用，并注明预处理是否具备可比数据。"
+finding = "种子 600 的两套流程交替重跑 8 对。四倍数据局部树的训练加千万字节采样每次均更省，配对中位差 0.053 核秒。预处理未核。"
+next = "增加数据与容量时逐项记录成本，分离研发试验与同一模型交付成本。"
 links = { "核算规则" = "docs/BENCHMARK.md" }
 
 [quality]
