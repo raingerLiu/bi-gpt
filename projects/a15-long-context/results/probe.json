@@ -1,0 +1,814 @@
+{
+ "sources": {
+  "projects/a15-long-context/tests/probe.cpp": "5e7694c65927fd5f334146d9b1d3da79c4d4665df9be78971b4a41518b9528af",
+  "projects/a15-long-context/probe.py": "9b72988e1895478f4d2599f1b99e513984836b715c25dd79f1adf26b419e56ed",
+  "projects/a15-long-context/results/fit.json": "b13b873a1ecb16ac0ef3b1b0adecfdddab01b319ae5b14357240d94eb024e4b1",
+  "projects/a15-long-context/results/data.json": "61dde67cc7fdfd7cf42fb22b033d9ff9327d593e750d1d547fc5dbba81476806",
+  "projects/a15-long-context/results/score.json": "00beb5a1d3797daab9c2b315e58ca21006024b844c22b0b5db3894820acdcbff"
+ },
+ "trials": [
+  {
+   "seed": 900,
+   "counts": {
+    "all": {
+     "pairs": 135445,
+     "big": {
+      "changed": 0,
+      "hits": 88879,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 87747,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 4569,
+      "hits": 90581,
+      "joint": 2080,
+      "swapped": 247
+     },
+     "short": {
+      "changed": 0,
+      "hits": 89046,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 15626,
+      "hits": 78769,
+      "joint": 376,
+      "swapped": 674
+     },
+     "null": {
+      "changed": 0,
+      "hits": 87747,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "none": {
+     "pairs": 112591,
+     "big": {
+      "changed": 0,
+      "hits": 69748,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 68822,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 0,
+      "hits": 68822,
+      "joint": 0,
+      "swapped": 0
+     },
+     "short": {
+      "changed": 0,
+      "hits": 69817,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 0,
+      "hits": 68822,
+      "joint": 0,
+      "swapped": 0
+     },
+     "null": {
+      "changed": 0,
+      "hits": 68822,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "one": {
+     "pairs": 19170,
+     "big": {
+      "changed": 0,
+      "hits": 15801,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 15599,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 3751,
+      "hits": 17768,
+      "joint": 1487,
+      "swapped": 228
+     },
+     "short": {
+      "changed": 0,
+      "hits": 15879,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 12818,
+      "hits": 8747,
+      "joint": 333,
+      "swapped": 611
+     },
+     "null": {
+      "changed": 0,
+      "hits": 15599,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "both": {
+     "pairs": 3684,
+     "big": {
+      "changed": 0,
+      "hits": 3330,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 3326,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 818,
+      "hits": 3991,
+      "joint": 593,
+      "swapped": 19
+     },
+     "short": {
+      "changed": 0,
+      "hits": 3350,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 2808,
+      "hits": 1200,
+      "joint": 43,
+      "swapped": 63
+     },
+     "null": {
+      "changed": 0,
+      "hits": 3326,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "different": {
+     "pairs": 1034,
+     "big": {
+      "changed": 0,
+      "hits": 866,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 864,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 799,
+      "hits": 1500,
+      "joint": 586,
+      "swapped": 18
+     },
+     "short": {
+      "changed": 0,
+      "hits": 872,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 793,
+      "hits": 336,
+      "joint": 18,
+      "swapped": 30
+     },
+     "null": {
+      "changed": 0,
+      "hits": 864,
+      "joint": 0,
+      "swapped": 0
+     }
+    }
+   }
+  },
+  {
+   "seed": 901,
+   "counts": {
+    "all": {
+     "pairs": 135445,
+     "big": {
+      "changed": 0,
+      "hits": 88821,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 87690,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 4717,
+      "hits": 90630,
+      "joint": 2122,
+      "swapped": 239
+     },
+     "short": {
+      "changed": 0,
+      "hits": 88997,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 16224,
+      "hits": 78494,
+      "joint": 380,
+      "swapped": 713
+     },
+     "null": {
+      "changed": 0,
+      "hits": 87690,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "none": {
+     "pairs": 112660,
+     "big": {
+      "changed": 0,
+      "hits": 69784,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 68871,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 0,
+      "hits": 68871,
+      "joint": 0,
+      "swapped": 0
+     },
+     "short": {
+      "changed": 0,
+      "hits": 69869,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 0,
+      "hits": 68871,
+      "joint": 0,
+      "swapped": 0
+     },
+     "null": {
+      "changed": 0,
+      "hits": 68871,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "one": {
+     "pairs": 19110,
+     "big": {
+      "changed": 0,
+      "hits": 15720,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 15507,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 3875,
+      "hits": 17779,
+      "joint": 1530,
+      "swapped": 217
+     },
+     "short": {
+      "changed": 0,
+      "hits": 15803,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 13331,
+      "hits": 8512,
+      "joint": 335,
+      "swapped": 636
+     },
+     "null": {
+      "changed": 0,
+      "hits": 15507,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "both": {
+     "pairs": 3675,
+     "big": {
+      "changed": 0,
+      "hits": 3317,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 3312,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 842,
+      "hits": 3980,
+      "joint": 592,
+      "swapped": 22
+     },
+     "short": {
+      "changed": 0,
+      "hits": 3325,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 2893,
+      "hits": 1111,
+      "joint": 45,
+      "swapped": 77
+     },
+     "null": {
+      "changed": 0,
+      "hits": 3312,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "different": {
+     "pairs": 1053,
+     "big": {
+      "changed": 0,
+      "hits": 871,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 868,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 830,
+      "hits": 1509,
+      "joint": 588,
+      "swapped": 19
+     },
+     "short": {
+      "changed": 0,
+      "hits": 873,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 814,
+      "hits": 328,
+      "joint": 14,
+      "swapped": 27
+     },
+     "null": {
+      "changed": 0,
+      "hits": 868,
+      "joint": 0,
+      "swapped": 0
+     }
+    }
+   }
+  },
+  {
+   "seed": 902,
+   "counts": {
+    "all": {
+     "pairs": 135445,
+     "big": {
+      "changed": 0,
+      "hits": 88902,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 87780,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 4732,
+      "hits": 90633,
+      "joint": 2104,
+      "swapped": 267
+     },
+     "short": {
+      "changed": 0,
+      "hits": 88999,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 15697,
+      "hits": 78982,
+      "joint": 417,
+      "swapped": 644
+     },
+     "null": {
+      "changed": 6,
+      "hits": 87780,
+      "joint": 1,
+      "swapped": 0
+     }
+    },
+    "none": {
+     "pairs": 112664,
+     "big": {
+      "changed": 0,
+      "hits": 69893,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 68971,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 0,
+      "hits": 68971,
+      "joint": 0,
+      "swapped": 0
+     },
+     "short": {
+      "changed": 0,
+      "hits": 69932,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 0,
+      "hits": 68971,
+      "joint": 0,
+      "swapped": 0
+     },
+     "null": {
+      "changed": 0,
+      "hits": 68971,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "one": {
+     "pairs": 19125,
+     "big": {
+      "changed": 0,
+      "hits": 15699,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 15513,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 3878,
+      "hits": 17686,
+      "joint": 1490,
+      "swapped": 239
+     },
+     "short": {
+      "changed": 0,
+      "hits": 15750,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 12917,
+      "hits": 8754,
+      "joint": 365,
+      "swapped": 583
+     },
+     "null": {
+      "changed": 4,
+      "hits": 15513,
+      "joint": 1,
+      "swapped": 0
+     }
+    },
+    "both": {
+     "pairs": 3656,
+     "big": {
+      "changed": 0,
+      "hits": 3310,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 3296,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 854,
+      "hits": 3976,
+      "joint": 614,
+      "swapped": 28
+     },
+     "short": {
+      "changed": 0,
+      "hits": 3317,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 2780,
+      "hits": 1257,
+      "joint": 52,
+      "swapped": 61
+     },
+     "null": {
+      "changed": 2,
+      "hits": 3296,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "different": {
+     "pairs": 1043,
+     "big": {
+      "changed": 0,
+      "hits": 878,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 871,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 834,
+      "hits": 1520,
+      "joint": 610,
+      "swapped": 26
+     },
+     "short": {
+      "changed": 0,
+      "hits": 878,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 794,
+      "hits": 352,
+      "joint": 24,
+      "swapped": 29
+     },
+     "null": {
+      "changed": 2,
+      "hits": 871,
+      "joint": 0,
+      "swapped": 0
+     }
+    }
+   }
+  },
+  {
+   "seed": 903,
+   "counts": {
+    "all": {
+     "pairs": 135445,
+     "big": {
+      "changed": 0,
+      "hits": 88922,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 87770,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 4690,
+      "hits": 90743,
+      "joint": 2152,
+      "swapped": 231
+     },
+     "short": {
+      "changed": 0,
+      "hits": 89129,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 16366,
+      "hits": 78526,
+      "joint": 413,
+      "swapped": 643
+     },
+     "null": {
+      "changed": 1,
+      "hits": 87771,
+      "joint": 1,
+      "swapped": 0
+     }
+    },
+    "none": {
+     "pairs": 112803,
+     "big": {
+      "changed": 0,
+      "hits": 70004,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 69046,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 0,
+      "hits": 69046,
+      "joint": 0,
+      "swapped": 0
+     },
+     "short": {
+      "changed": 0,
+      "hits": 70122,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 0,
+      "hits": 69046,
+      "joint": 0,
+      "swapped": 0
+     },
+     "null": {
+      "changed": 0,
+      "hits": 69046,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "one": {
+     "pairs": 18939,
+     "big": {
+      "changed": 0,
+      "hits": 15568,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 15387,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 3832,
+      "hits": 17660,
+      "joint": 1528,
+      "swapped": 199
+     },
+     "short": {
+      "changed": 0,
+      "hits": 15649,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 13422,
+      "hits": 8340,
+      "joint": 365,
+      "swapped": 579
+     },
+     "null": {
+      "changed": 1,
+      "hits": 15388,
+      "joint": 1,
+      "swapped": 0
+     }
+    },
+    "both": {
+     "pairs": 3703,
+     "big": {
+      "changed": 0,
+      "hits": 3350,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 3337,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 858,
+      "hits": 4037,
+      "joint": 624,
+      "swapped": 32
+     },
+     "short": {
+      "changed": 0,
+      "hits": 3358,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 2944,
+      "hits": 1140,
+      "joint": 48,
+      "swapped": 64
+     },
+     "null": {
+      "changed": 0,
+      "hits": 3337,
+      "joint": 0,
+      "swapped": 0
+     }
+    },
+    "different": {
+     "pairs": 1047,
+     "big": {
+      "changed": 0,
+      "hits": 880,
+      "joint": 0,
+      "swapped": 0
+     },
+     "small": {
+      "changed": 0,
+      "hits": 874,
+      "joint": 0,
+      "swapped": 0
+     },
+     "long": {
+      "changed": 843,
+      "hits": 1541,
+      "joint": 621,
+      "swapped": 28
+     },
+     "short": {
+      "changed": 0,
+      "hits": 878,
+      "joint": 0,
+      "swapped": 0
+     },
+     "wrong": {
+      "changed": 822,
+      "hits": 328,
+      "joint": 20,
+      "swapped": 27
+     },
+     "null": {
+      "changed": 0,
+      "hits": 874,
+      "joint": 0,
+      "swapped": 0
+     }
+    }
+   }
+  }
+ ],
+ "prompts": "311122e4bb8e64ebfb175e74a60f75c9db34e5f593dd7ec96581d86cf6e5678c",
+ "sha": "78d704821cdaa667ca700a6415b42d3533e0e11b444d0f0588f25e59d668981b",
+ "cpu_ns": 12754262804
+}

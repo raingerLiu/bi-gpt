@@ -1,0 +1,61 @@
+{
+ "sources": {
+  "projects/a15-long-context/PLAN.md": "0fa6c332b5faed7ed21db26b79b909ecbddafb3937845a15f5641c6d4ac16b58",
+  "projects/a15-long-context/common.py": "16ddc72821f38a31f590820b06913c2d7e7f4574bbba7f679d8b81a102203d7b",
+  "projects/a15-long-context/fit.py": "1f9d88a15e310bf255573f8ed1ba36da6043aab6209801c0b41137ba5260d125",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/src/learn.cpp": "04ddeeda4ff3cac58ad1d6a4eff46d13c877339920d1f650cd47fcd9629fc1df",
+  "projects/a14-memory-scale/results/fit.json": "3a8894ccc8b243bc4675468150d41525b9e276ba6101a357c497a13d627190b3",
+  "projects/a14-memory-scale/results/data.json": "f6c1d3e48a907e7167388feb2eb790d214652152716bc1f428d2e4f1b8f66fca",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad"
+ },
+ "trials": {
+  "900": {
+   "short": {
+    "sha": {
+     "short": "981d2d1d91865a5238fa858fa2bcd065cd8fc32d62e9644b9c8ceee5c3f6acb3"
+    },
+    "unique": 8877991,
+    "kept": 520192,
+    "matched": [
+     710602
+    ],
+    "ns": [
+     1674310903,
+     582863347,
+     1267854
+    ],
+    "control_ns": 3440,
+    "peak": 1054264,
+    "state": 32,
+    "size": 4177920
+   },
+   "long": {
+    "sha": {
+     "long": "ac06040b43b868c3fd54c1b8065c7e205f6175e7ee7ebb8dacbd0efebc7cff41",
+     "wrong": "142d1c3d149f22451529f274a6f3d2d1ea99ea122256002218f3ed89c583d053",
+     "null": "d29199da2333b05f70d2facdd2f39676697db0ba83d651684665187547f7f07d"
+    },
+    "unique": 32864236,
+    "kept": 520192,
+    "matched": [
+     244599,
+     244599
+    ],
+    "ns": [
+     2429099233,
+     234389006,
+     1495098
+    ],
+    "control_ns": 178820880,
+    "peak": 1052992,
+    "state": 32,
+    "size": 4177920
+   }
+  }
+ },
+ "cpu_ns": 5761264610
+}

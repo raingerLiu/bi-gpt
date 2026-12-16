@@ -1,0 +1,19 @@
+{
+ "sources": {
+  "projects/a15-long-context/src/score.cpp": "2b14e8ed12ea62a76eb105aa7f1ddac3178a35325a46d7f7e7e57826b2480845",
+  "projects/a15-long-context/score.py": "82ca44cec29d3c899fd46790af4433be5438f4588a6d1cdb57076860b7d1782c",
+  "projects/a15-long-context/results/fit.json": "b13b873a1ecb16ac0ef3b1b0adecfdddab01b319ae5b14357240d94eb024e4b1",
+  "projects/a14-memory-scale/results/score.json": "e73510cfa4004dbce00c19c9d4ee6c33cd6eeaedbb678127ac797faf604e1989",
+  "projects/a15-long-context/results/data.json": "61dde67cc7fdfd7cf42fb22b033d9ff9327d593e750d1d547fc5dbba81476806"
+ },
+ "arms": [
+  "big",
+  "small",
+  "long",
+  "short",
+  "wrong",
+  "null"
+ ],
+ "sha": "672759f5a6c5f734236e199d57157464ea68554fd2aef49630e9bb5584998676",
+ "cpu_ns": 38345630752
+}

@@ -106,9 +106,9 @@ const nodes = {
     "title": "在 CPU 上训练和运行全二进制语言模型",
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
-    "focus": "a15",
-    "finding": "A14 扩容后新留出从 2.0794 降至 1.8751 bpb。四池均胜过等资源单树。常识和改写仍为零，四项未联合达标。",
-    "next": "保留 A14 文档记忆，固定总空间，检验更长的训练前文是否能减少续写歧义。",
+    "focus": "a17",
+    "finding": "A16 新留出 1.84818 bpb，同批 A14 为 1.86134。十条随机流均通过重复检查。常识与改写仍为零，尚未联合达标。",
+    "next": "检查较远的线索能否跨过相同结尾，持续影响正确续写。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -119,8 +119,8 @@ const nodes = {
     "title": "全程二进制学习",
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
-    "finding": "A14 最大档关闭记忆后多用 0.1427 bpb。七字节前文在训练中出现过的位置贡献剩余损失的 85%。",
-    "next": "比较更长键、相同空间七字节键与打乱后续值，先用旧开发集区分覆盖率与信息量。",
+    "finding": "更长的训练前文能帮助区分相同七字节后的续写。重复内容上两路记忆会放大同一线索，A16 在这类位置退回局部树。",
+    "next": "保留 A16 文本基线。验证远端线索的影响能否越过十一字节窗口。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -283,12 +283,40 @@ const nodes = {
     "dir": "projects/a15-long-context",
     "title": "更长前文的训练记忆",
     "brief": "让同一短前文能根据更早字节给出不同续写",
-    "status": "研究中",
-    "finding": "A14 保持 64 MiB 建树量，将树从 8 MiB 减到 4 MiB 损失 0.0105 bpb。这是另用这 4 MiB 空间要补回的代价。",
-    "next": "先在旧 dev 比较 4 MiB 树加长期记录和 8 MiB 原树。保持文档记忆，复核短键和打乱值对照。",
+    "status": "有对照",
+    "finding": "A15 新留出比 A14 改善 0.01357 bpb，优于相同空间的七字节表。但原随机流出现 1,102 个连续句点，触发退化警报。",
+    "next": "保留长表，A16 检查重复前文下两路记忆叠加的问题。",
     "links": {
-      "阶段报告 11": "projects/a14-memory-scale/report.html",
-      "A14 对照": "projects/a14-memory-scale/results/summary.json"
+      "阶段报告 12": "projects/a16-repeat/report.html",
+      "事前判据": "projects/a15-long-context/PLAN.md",
+      "事后复查": "projects/a15-long-context/DIAGNOSTIC.md"
+    }
+  },
+  "a16": {
+    "parent": "a15",
+    "dir": "projects/a16-repeat",
+    "title": "重复前文中的记忆叠加",
+    "brief": "相同证据被两路记忆同时放大时如何处理",
+    "status": "有对照",
+    "finding": "最近十一字节均相同时只读局部树。单字节连续重复最大长度从 3,651 降至 118，十条随机流都通过。新留出比 A14 省 0.01316 bpb。",
+    "next": "采用为文本基线。保留多随机流检查，其他周期的退化仍需另测。",
+    "links": {
+      "阶段报告 12": "projects/a16-repeat/report.html",
+      "事前判据": "projects/a16-repeat/PLAN.md",
+      "统计与复核": "projects/a16-repeat/results/summary.json"
+    }
+  },
+  "a17": {
+    "parent": "learn",
+    "dir": "projects/a17-distant-cues",
+    "title": "跨过相同结尾的远端线索",
+    "brief": "如何让生成内容继续受更早前文影响",
+    "status": "研究中",
+    "finding": "A16 在反向和组合题的共同首行上，16 个位置中有 11 个位置，全部 196 道题的预测与空问题完全相同。",
+    "next": "选取末十一字节相同的真实片段。交换更早的线索，检查模型是否随线索改变续写。",
+    "links": {
+      "阶段报告 12": "projects/a16-repeat/report.html",
+      "概率复核": "projects/a16-repeat/results/paths.json"
     }
   },
   "a01": {
@@ -308,8 +336,8 @@ const nodes = {
     "title": "单线程生成",
     "brief": "≥ 1,000× · ≤ 4.71 µs/字节",
     "status": "未达标",
-    "finding": "A14 单核生成一千万字节，三次中位 0.9020 µs/字节。等资源纯树为 0.7971。质量仍未达标。",
-    "next": "计入长前文索引读取，复测自回馈生成与重复退化。",
+    "finding": "A16 种子 900 生成千万字节，单线程三次中位 0.7219 µs/字节，十条随机流均通过重复检查。问答未达标。",
+    "next": "增加跨位置读取时复测单核生成与多随机流退化。",
     "links": {
       "速度测法": "docs/BENCHMARK.md"
     }
@@ -343,8 +371,8 @@ const nodes = {
     "title": "完整交付核算",
     "brief": "训练与生成一千万字节合计",
     "status": "待验证",
-    "finding": "A14 种子 900 训练 50.63 核秒，千万字节生成 9.02 核秒，合计 59.65。双方完整预处理未核。",
-    "next": "对 A15 单列索引构建、校准及生成开销。",
+    "finding": "A16 复用 A15 权重，种子 900 独立训练 48.65 核秒，千万字节生成 7.22 核秒，已核两项 55.87。双方预处理未核。",
+    "next": "将远端线索的提取和参数更新计入训练成本。",
     "links": {
       "核算规则": "docs/BENCHMARK.md"
     }
@@ -354,7 +382,7 @@ const nodes = {
     "title": "语言能力与泛化",
     "brief": "对齐 GPT-2 small · 常识与新问法",
     "status": "未达标",
-    "finding": "A14 完整 dev 1.8077 bpb，历史 GPT-2 参照 1.07。常识 0/55，改写 0/53，存在训练重合与答案覆盖不足。",
+    "finding": "A16 完整 dev 1.79459 bpb，历史 GPT-2 参照 1.07。原题 0/55，改写 0/53，存在训练重合与答案覆盖不足。",
     "next": "继续分开评估文本和问答。正式问答验收需排除训练重合并复查答案覆盖。",
     "links": {
       "问答误中复核": "projects/a10-byte-features/results/qa-audit.json",
@@ -380,8 +408,8 @@ const nodes = {
     "title": "反向与组合问答",
     "brief": "区分知识记忆与关系泛化",
     "status": "待复核",
-    "finding": "组合题的最高频答案占 54/132。固定回答就能获得 40.9%，原有 10% 门槛无法单独判定泛化。",
-    "next": "增加按题型划分的常量对照和泄漏检查，比较同一模型在原问与改写上的差异。",
+    "finding": "固定随机数下 A16 的反向 0/64、组合 0/132，全部首行相同。组合题固定猜最高频答案即可答对 54 题。",
+    "next": "检查更早的问题内容能否持续影响每步预测。另设不同随机流，区分采样一致与条件概率一致。",
     "links": {
       "诊断集": "shared/datasets/diag/README.md",
       "复核说明": "docs/archive/README.md"

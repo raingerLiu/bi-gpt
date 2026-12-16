@@ -1,0 +1,71 @@
+{
+ "sources": {
+  "projects/a15-long-context/tests/collisions.cpp": "1914a4bc1e553093beb3277a2e40770e03cd54c68b46e6c5ec0fffaf6cace4a0",
+  "projects/a15-long-context/tests/collisions.py": "7941a4f0368c77c83bdc934f4fa47bf23a3f96a1a521183401351d0f30a11132",
+  "projects/a15-long-context/results/score.json": "00beb5a1d3797daab9c2b315e58ca21006024b844c22b0b5db3894820acdcbff",
+  "projects/a15-long-context/results/fit.json": "b13b873a1ecb16ac0ef3b1b0adecfdddab01b319ae5b14357240d94eb024e4b1"
+ },
+ "trials": [
+  {
+   "seed": 900,
+   "matches": [
+    15761134,
+    244599,
+    540623,
+    626266
+   ],
+   "aliases": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 901,
+   "matches": [
+    15969146,
+    235738,
+    542030,
+    627726
+   ],
+   "aliases": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 902,
+   "matches": [
+    15872797,
+    231004,
+    540404,
+    626785
+   ],
+   "aliases": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 903,
+   "matches": [
+    15982589,
+    236994,
+    539923,
+    626454
+   ],
+   "aliases": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "cpu_ns": 4719769831
+}

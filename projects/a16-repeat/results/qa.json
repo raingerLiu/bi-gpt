@@ -1,0 +1,2182 @@
+{
+ "sources": {
+  "projects/a16-repeat/PLAN.md": "f930dd5ed0ccfeee2bf97cf7d04ae9058599655e556a9c171e57ca117c6b1b46",
+  "projects/a16-repeat/support.py": "160808c8f690b3a48789e2f4121ecb9dd44fe332ecb84547b1b3799cb78881e9",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/results/fit.json": "b13b873a1ecb16ac0ef3b1b0adecfdddab01b319ae5b14357240d94eb024e4b1",
+  "projects/a15-long-context/results/bench.json": "27b643f998df7b082b8f16f6f298c432c89c2c6e002190839348970847de30a5",
+  "projects/a16-repeat/questions.py": "edf07cf87fa21014bc985335518db12a4143e174b1b142d3dcfba5e945a0ce84",
+  "projects/a16-repeat/sampling.py": "18ecd13f0df072f803b54750414fa9006d1c7585ec86b19afe15e124f17ef58a",
+  "projects/a16-repeat/src/generate.cpp": "c18ccde6db4b11fa89b7a9ec3088cbe974ee154ff58be451bf542ba8266b53d0",
+  "projects/a15-long-context/results/qa.jsonl": "b8d52bf9c371e1e8ea3372b644f26b3c7f3e78d5ba0fd0203166d34f960c58b6",
+  "projects/a15-long-context/results/zero.json": "cabffca16e0bf7a31dca926fb97a65408c982ebd99922df696420611ddb81038",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471",
+  "shared/datasets/diag/diag-qa.jsonl": "2f3fec0eda8ebec0af46370b8bc9ca045bd07c8407f9fc6995496e710851a516",
+  "shared/evaluation/answer_audit.py": "da53fe1c2227f14e3358797396e59ce809ea4e76c47e1aabea509180c2a783ba",
+  "shared/evaluation/grade.py": "c527849e0997b22c769a2922077d872660d6e6726edf500f2469193e0085e040",
+  "shared/baseline/static_table.py": "f05609fd0203af86308dd0514d6f065911b4d62b4aa3d38e42b4f6319bc228cd"
+ },
+ "rows": {
+  "b001": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1326
+  },
+  "b002": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1326
+  },
+  "b003": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1326
+  },
+  "b004": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 130
+  },
+  "b005": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 130
+  },
+  "b006": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1108
+  },
+  "b007": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 76
+  },
+  "b008": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 39
+  },
+  "b009": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 132
+  },
+  "b010": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 4
+  },
+  "b011": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 155
+  },
+  "b012": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1467
+  },
+  "b013": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 481
+  },
+  "b014": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 254
+  },
+  "b015": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 36
+  },
+  "b016": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 40
+  },
+  "b017": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 207
+  },
+  "b018": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 62
+  },
+  "b019": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 36864
+  },
+  "b020": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1061
+  },
+  "b021": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 3031
+  },
+  "b022": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 78
+  },
+  "b023": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1258
+  },
+  "b024": {
+   "raw": "We sat dramatic\nFive passed penalty of what you figure out an ap",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 28
+  },
+  "b025": {
+   "raw": "We sat dramatic\nFive passed the Brighton Furthermore, and select",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 155
+  },
+  "b026": {
+   "raw": "We sat dramatic\nFive passed the Dean.\nBusinesses of Broadwate ar",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 212
+  },
+  "b027": {
+   "raw": "We sat dramatic\nFive passed the Capo.\nBush successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 1044
+  },
+  "b028": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 111
+  },
+  "b029": {
+   "raw": "We sat dramatic\nFive passed the Marnismarches great dresses from",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 26
+  },
+  "b030": {
+   "raw": "We sat dramatic\nFive passed the Capo.\nBush successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 6
+  },
+  "b031": {
+   "raw": "We sat dramatic\nFive passed the Israelited time for any desdroys",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1542
+  },
+  "b032": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 135
+  },
+  "b033": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 3110
+  },
+  "b034": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 23
+  },
+  "b035": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 55016
+  },
+  "b036": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 85
+  },
+  "b037": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 158
+  },
+  "b038": {
+   "raw": "We sat dramatic\nFive poured to a prosperia, WINTENT @VDERESDO: r",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 48
+  },
+  "b039": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 45020
+  },
+  "b040": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 3775
+  },
+  "b041": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 3240
+  },
+  "b042": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 128
+  },
+  "b043": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 442
+  },
+  "b044": {
+   "raw": "We sat at all probably used to a project by use for another oppo",
+   "answer": "We sat at all probably used to a project by use for another oppo",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 5988
+  },
+  "b045": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 36864
+  },
+  "b046": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 218
+  },
+  "b047": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 19
+  },
+  "b048": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 33601
+  },
+  "b049": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 33601
+  },
+  "b050": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 1360
+  },
+  "b051": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 52832
+  },
+  "b052": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 6693
+  },
+  "b053": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully card 10t",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": false,
+   "frequency": 86
+  },
+  "b054": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully graduate",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 4697
+  },
+  "b055": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "base",
+   "same": true,
+   "overlap": true,
+   "frequency": 161
+  },
+  "g001": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 1326
+  },
+  "g002": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 1326
+  },
+  "g003": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 130
+  },
+  "g004": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 1108
+  },
+  "g005": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 76
+  },
+  "g006": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 39
+  },
+  "g007": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 132
+  },
+  "g008": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 4
+  },
+  "g009": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 155
+  },
+  "g010": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 1467
+  },
+  "g011": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 481
+  },
+  "g012": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 254
+  },
+  "g013": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 36
+  },
+  "g014": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 40
+  },
+  "g015": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 207
+  },
+  "g016": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 62
+  },
+  "g017": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 36864
+  },
+  "g018": {
+   "raw": "Waalack they sponsorship?\" said Krinky will see the facts see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky will see the facts see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 1061
+  },
+  "g019": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colous changes",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colous changes",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 3031
+  },
+  "g020": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 78
+  },
+  "g021": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 1258
+  },
+  "g022": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 28
+  },
+  "g023": {
+   "raw": "We sat dramatic\nFive passed the Brighton Furthermore, and select",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 155
+  },
+  "g024": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 212
+  },
+  "g025": {
+   "raw": "We sat dramatic\nFive passed the Capo.\nBush successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 1044
+  },
+  "g026": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 111
+  },
+  "g027": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 26
+  },
+  "g028": {
+   "raw": "We sat dramatic\nFive passed the Capo.\nBush successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 6
+  },
+  "g029": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 1542
+  },
+  "g030": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 135
+  },
+  "g031": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 3110
+  },
+  "g032": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 23
+  },
+  "g033": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 55016
+  },
+  "g034": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 85
+  },
+  "g035": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see he",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see he",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 158
+  },
+  "g036": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 48
+  },
+  "g037": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hu",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hu",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 45020
+  },
+  "g038": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 3775
+  },
+  "g039": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 3240
+  },
+  "g040": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 128
+  },
+  "g041": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 442
+  },
+  "g042": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 5988
+  },
+  "g043": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 36864
+  },
+  "g044": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 218
+  },
+  "g045": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 19
+  },
+  "g046": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 33601
+  },
+  "g047": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 33601
+  },
+  "g048": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": true,
+   "frequency": 1360
+  },
+  "g049": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see ha",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see ha",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 52832
+  },
+  "g050": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 6693
+  },
+  "g051": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 86
+  },
+  "g052": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 4697
+  },
+  "g053": {
+   "raw": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "answer": "Waalack they sponsorship?\" said Krinky where I've colours see hi",
+   "bank": "gen",
+   "same": true,
+   "overlap": false,
+   "frequency": 161
+  },
+  "d0005": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0013": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0021": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0029": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0037": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0045": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0053": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0061": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0069": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0077": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0085": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0093": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0102": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0110": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0119": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0127": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0135": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0143": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0151": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0159": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0167": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0175": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0183": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0191": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0199": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0207": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0215": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0223": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0231": {
+   "raw": "We sat dramatic\nFive passed the Islamic Setting for any desdroys",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0240": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0248": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0256": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0264": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0272": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0281": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0289": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0297": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0306": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0314": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0322": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0331": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0339": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0347": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0355": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0361": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0364": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0367": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0370": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0373": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0376": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0379": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0382": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0385": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0388": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0391": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0394": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0397": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0400": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0403": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0406": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0409": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0412": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0415": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0418": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "reverse"
+  },
+  "d0006": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0007": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0008": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0014": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0015": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0016": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0022": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0023": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0024": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0030": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0031": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0032": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0038": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0039": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0040": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0046": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0047": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0048": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0054": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0055": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0056": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0062": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0063": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0064": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0070": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0071": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0072": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0078": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0079": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0080": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0086": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0087": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0088": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0094": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0095": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0096": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0103": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0104": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0105": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0111": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0112": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0113": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0120": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0121": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0122": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0128": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0129": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0130": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0136": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0137": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0138": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0144": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0145": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0146": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0152": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0153": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0154": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0160": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0161": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0162": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0168": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0169": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0170": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0176": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0177": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0178": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0184": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0185": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0186": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0192": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0193": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0194": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0200": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0201": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0202": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0208": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0209": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0210": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0216": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0217": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0218": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0224": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0225": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0226": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0232": {
+   "raw": "We sat dramatic\nFive passed the Islamic Setting for any desdroys",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0233": {
+   "raw": "We sat dramatic\nFive passed the Islamic Setting for any desdroys",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0234": {
+   "raw": "We sat dramatic\nFive passed the Islamic Setting for any desdroys",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0241": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0242": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0243": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0249": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0250": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0251": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0257": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0258": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0259": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0265": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0266": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0267": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0273": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0274": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0275": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0282": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0283": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0284": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0290": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0291": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0292": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0298": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0299": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0300": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0307": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0308": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0309": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0315": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0316": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0317": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0323": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0324": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0325": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0332": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0333": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0334": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0340": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0341": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0342": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0348": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0349": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0350": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0356": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0357": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully cost 10p",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  },
+  "d0358": {
+   "raw": "We sat dramatic\nFive passed the Israelited successfully complete",
+   "answer": "We sat dramatic",
+   "bank": "comp"
+  }
+ },
+ "stats": {
+  "base": {
+   "fix": {
+    "n": 55,
+    "distinct": 3,
+    "substring": [],
+    "bounded": [],
+    "review": []
+   },
+   "static": {
+    "n": 55,
+    "distinct": 50,
+    "substring": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010",
+     "b011",
+     "b012",
+     "b013",
+     "b014",
+     "b015",
+     "b016",
+     "b017",
+     "b018",
+     "b019",
+     "b020",
+     "b021",
+     "b022",
+     "b023",
+     "b024",
+     "b025",
+     "b026",
+     "b027",
+     "b028",
+     "b029",
+     "b030",
+     "b031",
+     "b032",
+     "b033",
+     "b035",
+     "b036",
+     "b037",
+     "b038",
+     "b039",
+     "b040",
+     "b041",
+     "b042",
+     "b043",
+     "b044",
+     "b045",
+     "b046",
+     "b047",
+     "b048",
+     "b049",
+     "b050",
+     "b051",
+     "b052",
+     "b053",
+     "b054",
+     "b055"
+    ],
+    "bounded": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010",
+     "b011",
+     "b012",
+     "b013",
+     "b014",
+     "b015",
+     "b016",
+     "b017",
+     "b018",
+     "b019",
+     "b020",
+     "b021",
+     "b022",
+     "b023",
+     "b024",
+     "b025",
+     "b026",
+     "b027",
+     "b028",
+     "b029",
+     "b030",
+     "b031",
+     "b032",
+     "b033",
+     "b035",
+     "b036",
+     "b037",
+     "b039",
+     "b040",
+     "b041",
+     "b042",
+     "b043",
+     "b044",
+     "b045",
+     "b046",
+     "b047",
+     "b048",
+     "b049",
+     "b050",
+     "b051",
+     "b052",
+     "b053",
+     "b054",
+     "b055"
+    ],
+    "review": [
+     {
+      "id": "b038",
+      "question": "What is the powerhouse of the cell?",
+      "response": "mitochondria",
+      "aliases": [
+       "mitochond"
+      ]
+     }
+    ]
+   },
+   "zero": {
+    "n": 55,
+    "distinct": 3,
+    "substring": [],
+    "bounded": [],
+    "review": []
+   }
+  },
+  "gen": {
+   "fix": {
+    "n": 53,
+    "distinct": 7,
+    "substring": [],
+    "bounded": [],
+    "review": []
+   },
+   "static": {
+    "n": 53,
+    "distinct": 49,
+    "substring": [
+     "g001",
+     "g002",
+     "g003",
+     "g004",
+     "g005",
+     "g006",
+     "g007",
+     "g008",
+     "g009",
+     "g010",
+     "g011",
+     "g012",
+     "g013",
+     "g014",
+     "g015",
+     "g016",
+     "g017",
+     "g018",
+     "g019",
+     "g020",
+     "g021",
+     "g022",
+     "g023",
+     "g024",
+     "g025",
+     "g026",
+     "g027",
+     "g029",
+     "g030",
+     "g031",
+     "g032",
+     "g033",
+     "g034",
+     "g035",
+     "g036",
+     "g037",
+     "g038",
+     "g039",
+     "g040",
+     "g041",
+     "g042",
+     "g043",
+     "g044",
+     "g045",
+     "g046",
+     "g047",
+     "g048",
+     "g049",
+     "g050",
+     "g051",
+     "g052"
+    ],
+    "bounded": [
+     "g001",
+     "g002",
+     "g003",
+     "g004",
+     "g005",
+     "g006",
+     "g007",
+     "g008",
+     "g009",
+     "g010",
+     "g011",
+     "g012",
+     "g013",
+     "g014",
+     "g015",
+     "g016",
+     "g017",
+     "g018",
+     "g019",
+     "g020",
+     "g021",
+     "g022",
+     "g023",
+     "g024",
+     "g025",
+     "g026",
+     "g027",
+     "g029",
+     "g030",
+     "g031",
+     "g032",
+     "g033",
+     "g034",
+     "g035",
+     "g037",
+     "g038",
+     "g039",
+     "g040",
+     "g041",
+     "g042",
+     "g043",
+     "g044",
+     "g045",
+     "g046",
+     "g047",
+     "g048",
+     "g049",
+     "g050",
+     "g051",
+     "g052"
+    ],
+    "review": [
+     {
+      "id": "g036",
+      "question": "Energy in a cell is made by the",
+      "response": "mitochondria",
+      "aliases": [
+       "mitochond"
+      ]
+     }
+    ]
+   },
+   "zero": {
+    "n": 53,
+    "distinct": 4,
+    "substring": [],
+    "bounded": [],
+    "review": []
+   }
+  },
+  "reverse": {
+   "fix": {
+    "n": 64,
+    "distinct": 1,
+    "substring": [],
+    "bounded": [],
+    "review": []
+   },
+   "static": {
+    "n": 64,
+    "distinct": 2,
+    "substring": [],
+    "bounded": [],
+    "review": []
+   }
+  },
+  "comp": {
+   "fix": {
+    "n": 132,
+    "distinct": 1,
+    "substring": [],
+    "bounded": [],
+    "review": []
+   },
+   "static": {
+    "n": 132,
+    "distinct": 9,
+    "substring": [
+     "d0241"
+    ],
+    "bounded": [
+     "d0241"
+    ],
+    "review": []
+   }
+  }
+ },
+ "cpu_ns": 2277099737
+}

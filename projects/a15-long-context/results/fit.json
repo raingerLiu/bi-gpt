@@ -1,0 +1,192 @@
+{
+ "sources": {
+  "projects/a15-long-context/PLAN.md": "0fa6c332b5faed7ed21db26b79b909ecbddafb3937845a15f5641c6d4ac16b58",
+  "projects/a15-long-context/common.py": "16ddc72821f38a31f590820b06913c2d7e7f4574bbba7f679d8b81a102203d7b",
+  "projects/a15-long-context/fit.py": "1f9d88a15e310bf255573f8ed1ba36da6043aab6209801c0b41137ba5260d125",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/src/learn.cpp": "04ddeeda4ff3cac58ad1d6a4eff46d13c877339920d1f650cd47fcd9629fc1df",
+  "projects/a14-memory-scale/results/fit.json": "3a8894ccc8b243bc4675468150d41525b9e276ba6101a357c497a13d627190b3",
+  "projects/a14-memory-scale/results/data.json": "f6c1d3e48a907e7167388feb2eb790d214652152716bc1f428d2e4f1b8f66fca",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a15-long-context/results/pilot-fit.json": "6c7ec8b62019a64997179b3551c3c62c001f7f24329314d35c2fb8d6722f7772",
+  "projects/a15-long-context/results/pilot.json": "51f890a7b1c6367994adc4586ab4dc350be1f5c85d480a710cb47288477012e3"
+ },
+ "trials": {
+  "900": {
+   "short": {
+    "sha": {
+     "short": "981d2d1d91865a5238fa858fa2bcd065cd8fc32d62e9644b9c8ceee5c3f6acb3"
+    },
+    "unique": 8877991,
+    "kept": 520192,
+    "matched": [
+     710602
+    ],
+    "ns": [
+     1674310903,
+     582863347,
+     1267854
+    ],
+    "control_ns": 3440,
+    "peak": 1054264,
+    "state": 32,
+    "size": 4177920
+   },
+   "long": {
+    "sha": {
+     "long": "ac06040b43b868c3fd54c1b8065c7e205f6175e7ee7ebb8dacbd0efebc7cff41",
+     "wrong": "142d1c3d149f22451529f274a6f3d2d1ea99ea122256002218f3ed89c583d053",
+     "null": "d29199da2333b05f70d2facdd2f39676697db0ba83d651684665187547f7f07d"
+    },
+    "unique": 32864236,
+    "kept": 520192,
+    "matched": [
+     244599,
+     244599
+    ],
+    "ns": [
+     2429099233,
+     234389006,
+     1495098
+    ],
+    "control_ns": 178820880,
+    "peak": 1052992,
+    "state": 32,
+    "size": 4177920
+   }
+  },
+  "901": {
+   "short": {
+    "sha": {
+     "short": "e8615750eaf72cc8702b92ec6f99ceb31aca2623279ad18a0a6475dd7f5c132c"
+    },
+    "unique": 8755652,
+    "kept": 520192,
+    "matched": [
+     704974
+    ],
+    "ns": [
+     1670496315,
+     628669172,
+     1429910
+    ],
+    "control_ns": 4148,
+    "peak": 1054396,
+    "state": 32,
+    "size": 4177920
+   },
+   "long": {
+    "sha": {
+     "long": "b00d97f2d8468c9627b26890e390d9b8521b9dff7374515a0eff2dcc9aaf4018",
+     "wrong": "6dc0e4c218311228632eeadd918cb3408ca1a8631c96f629efdf9543ee48e197",
+     "null": "27a6783f22f680daed48a468f11dc20634b796d19ec085867fa7c72278a5a088"
+    },
+    "unique": 32567776,
+    "kept": 520192,
+    "matched": [
+     235738,
+     235738
+    ],
+    "ns": [
+     2481154526,
+     227627545,
+     1265143
+    ],
+    "control_ns": 153124686,
+    "peak": 1053156,
+    "state": 32,
+    "size": 4177920
+   }
+  },
+  "902": {
+   "short": {
+    "sha": {
+     "short": "c759f919bf199e4153766ddc2dfb1590eb42f78a9fb61b6a169908d640bd75c7"
+    },
+    "unique": 8794427,
+    "kept": 520192,
+    "matched": [
+     694124
+    ],
+    "ns": [
+     1637654090,
+     576235553,
+     1287591
+    ],
+    "control_ns": 4255,
+    "peak": 1054352,
+    "state": 32,
+    "size": 4177920
+   },
+   "long": {
+    "sha": {
+     "long": "152f44acf7dfece61e294b875aed0dd0d2e81f10c106982968c023b20dfe635a",
+     "wrong": "678bd2f8f73772c22b7ef17a76170294b041f88cba7591f063f484b46685415c",
+     "null": "ce0ef85bab35e9cbb0b48c0fb479bc06a1f743c41267ce013ea556987da51dfc"
+    },
+    "unique": 32630458,
+    "kept": 520192,
+    "matched": [
+     231004,
+     231004
+    ],
+    "ns": [
+     2380435833,
+     217053671,
+     1256558
+    ],
+    "control_ns": 147835142,
+    "peak": 1053108,
+    "state": 32,
+    "size": 4177920
+   }
+  },
+  "903": {
+   "short": {
+    "sha": {
+     "short": "da6cd1af1485188be1994b08580197bd47ad4932fa02c2153ab414d9bb8a30ad"
+    },
+    "unique": 8758690,
+    "kept": 520192,
+    "matched": [
+     699550
+    ],
+    "ns": [
+     1632408981,
+     572372855,
+     1333987
+    ],
+    "control_ns": 3313,
+    "peak": 1054260,
+    "state": 32,
+    "size": 4177920
+   },
+   "long": {
+    "sha": {
+     "long": "2bf073cf608a3b7b8fcbff0e9e6210458154e560f2af066fd1c829f0f9813368",
+     "wrong": "a3c78a0f83cde1850932a7aeaa65d902383f4765f582361698e53c0c629dabeb",
+     "null": "acbda6471ffd3118617181a9e39adfc45dd1a4fd557f8c5c6c0a5cf61f28f55e"
+    },
+    "unique": 32500283,
+    "kept": 520192,
+    "matched": [
+     236994,
+     236994
+    ],
+    "ns": [
+     2349555024,
+     221668188,
+     1193115
+    ],
+    "control_ns": 155546117,
+    "peak": 1053048,
+    "state": 32,
+    "size": 4177920
+   }
+  }
+ },
+ "cpu_ns": 16008355863
+}
