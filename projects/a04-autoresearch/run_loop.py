@@ -34,7 +34,8 @@ for key in ("diag_bank_pseudo_path", "qa_sets_path", "qa_sets_real_path"):
     PROTOCOL[key] = str(LOOP / PROTOCOL[key])
 PI_CLI = "/var/lib/dsh-state/pi-runtime/1.6.0/node_modules/@earendil-works/pi-coding-agent/dist/cli.js"
 KEYFILE = Path("/home/dsh/ai-company/platform/wsl/home/config/dsh/company-api-key")
-MODEL_A, MODEL_B = "MiniMax-M4", "deepseek-flash"
+MODEL_A = os.environ.get("A04_MODEL_A", "MiniMax-M4")
+MODEL_B = os.environ.get("A04_MODEL_B", "deepseek-flash")
 WTROOT = RUNTIME / "runs"
 AGENT_DIR = RUNTIME / ".pi-agent"
 DATA_FILES = ["data/processed/fineweb/train.bin", "data/processed/fineweb/dev.bin", "data/processed/fineweb/dev100.bin", "data/processed/fineweb/test.bin", "data/processed/fineweb/split.json"]
@@ -185,7 +186,7 @@ def ledger_rows():
 def ledger_append(rec):
     if NODE and rec.get("kind") == "round":
         rec.update(node=NODE["node"], tree_sha256=NODE["tree_sha256"],
-                   protocol_id=PROTOCOL["protocol_id"])
+                   protocol_id=PROTOCOL["protocol_id"], model_a=MODEL_A, model_b=MODEL_B)
     with open(LEDGER, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
@@ -278,14 +279,22 @@ def run_pi(model, tools, sys_file, prompt, cwd, prefix, timeout, ext=None, env_e
             except Exception:
                 pass
             rc = -9
+    stderr = Path(prefix + ".err").read_text(encoding="utf-8", errors="replace")
+    with open(prefix + ".jsonl", encoding="utf-8", errors="replace") as stream:
+        return parse_pi_events(stream, rc, stderr)
+
+
+def parse_pi_events(stream, rc, stderr):
     texts, usage, calls, errs = [], {}, 0, 0
-    for line in open(prefix + ".jsonl", encoding="utf-8", errors="replace"):
+    stop_reason = None
+    for line in stream:
         try:
             r = json.loads(line)
         except Exception:
             continue
         if r.get("type") == "message_end" and (r.get("message") or {}).get("role") == "assistant":
             m = r["message"]
+            stop_reason = m.get("stopReason")
             for k in ("input", "output", "cacheRead", "cacheWrite", "totalTokens"):
                 v = (m.get("usage") or {}).get(k)
                 if isinstance(v, (int, float)):
@@ -296,7 +305,10 @@ def run_pi(model, tools, sys_file, prompt, cwd, prefix, timeout, ext=None, env_e
         elif r.get("type") == "tool_execution_end":
             calls += 1
             errs += 1 if r.get("isError") else 0
-    stderr = Path(prefix + ".err").read_text(encoding="utf-8", errors="replace")
+    # Pi reports stream failures in the last JSON event even with empty stderr.
+    if stop_reason == "error":
+        stderr += "\nstopReason:error"
+        texts.clear()
     return {"rc": rc, "text": "\n".join(texts), "usage": usage, "tool_calls": calls,
             "tool_errors": errs, "stderr": stderr, "fail_class": acc.classify_failure(rc, stderr, "\n".join(texts))}
 
@@ -484,6 +496,8 @@ def gate(sd, wt, pre, bres, nonce):
     if not (nf.exists() and nf.read_text().strip() == nonce):
         reasons.append("guard not loaded (nonce mismatch)")
         struct_fail = True
+    if bres.get("fail_class") in acc.TRANSIENT:
+        reasons.append("B did not finish: " + bres["fail_class"])
     if bres["tool_calls"] and bres["tool_errors"] / bres["tool_calls"] > TOOL_ERR_MAX:
         reasons.append("tool error rate %.0f%%" % (100.0 * bres["tool_errors"] / bres["tool_calls"]))
 
@@ -627,7 +641,7 @@ def do_round():
 def execute_round(r, sd, wt, ref):
     pre = {"snap": snapshot(),
            "data": {f: ((ROOT / f).stat().st_size, int((ROOT / f).stat().st_mtime)) for f in DATA_FILES}}
-    log(f"{r} node={NODE['node']} base={ref[:12]}")
+    log(f"{r} node={NODE['node']} base={ref[:12]} A={MODEL_A} B={MODEL_B}")
     d, ares = None, None
     for attempt in range(3):
         if DRY:
@@ -644,7 +658,8 @@ def execute_round(r, sd, wt, ref):
         if d and d.get("direction"):
             break
         if ares["fail_class"] in ("provider", "env"):
-            time.sleep(60 * (2 ** attempt))
+            if attempt < 2:
+                time.sleep(60 * (2 ** attempt))
             continue
         break
     (sd / "A.final.txt").write_text((ares or {}).get("text", ""), encoding="utf-8")
@@ -674,7 +689,8 @@ def execute_round(r, sd, wt, ref):
                                      "LOOP_GUARD_NONCE": nonce, "TMPDIR": str(wt / "tmp")})
         if bres["fail_class"] not in ("provider", "env"):
             break
-        time.sleep(60 * (2 ** attempt))
+        if attempt < 2:
+            time.sleep(60 * (2 ** attempt))
     (sd / "B.final.txt").write_text(bres["text"], encoding="utf-8")
     return finish_round(r, sd, wt, d, ares, bres, pre, nonce)
 
@@ -746,6 +762,7 @@ def main():
     except OSError:
         print("another loop instance is running", file=sys.stderr)
         sys.exit(1)
+    failed = False
     n, fails, nondeliv, backoff = 0, 0, 0, 300
     while True:
         if HALT.exists():
@@ -774,6 +791,7 @@ def main():
         if DRY:
             return 0 if res["ok"] else 1
         n += 1
+        failed |= not res["ok"]
         if res["ok"]:
             fails, backoff = 0, 300
         elif res.get("fail_class") in acc.TRANSIENT:
@@ -805,6 +823,7 @@ def main():
             write_knowledge()
         time.sleep(SLEEP_S)
     log("loop exit")
+    return int(bool(a.max_rounds) and failed)
 
 
 if __name__ == "__main__":

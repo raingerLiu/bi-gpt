@@ -387,6 +387,14 @@ def main():
     tail2 = [{"progress": False, "new_falsification": False, "fail_class": "provider"} for _ in range(8)]
     check("S12c 全是 provider 抖动 → 不算停滞", not acc.stalled(tail2, 8))
 
+    event = {"type": "message_end", "message": {"role": "assistant", "stopReason": "error",
+             "errorMessage": "Stream ended without finish_reason", "content": []}}
+    parsed = rl.parse_pi_events([json.dumps(event)], 0, "")
+    check("S12d JSON 中的流中断归类为 provider", parsed["fail_class"] == "provider")
+    event["message"].update(stopReason="stop", content=[{"type": "text", "text": "ok"}])
+    parsed = rl.parse_pi_events([json.dumps(event)], 0, "")
+    check("S12e 正常结束保留输出", parsed["text"] == "ok" and parsed["fail_class"] == "real")
+
     # ---- S13 门禁（真实 gate 函数 + 假 worktree）
     wt = TMP / "wt"
     wt.mkdir()
