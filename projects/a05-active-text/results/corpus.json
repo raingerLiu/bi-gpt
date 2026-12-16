@@ -1,0 +1,194 @@
+{
+  "separator_nuls": 8,
+  "docs": 1048581,
+  "split_json_verified": true,
+  "duplicate_criterion": "SHA-256 of entire original document excluding its separator, no normalization",
+  "multiplicity_note": "Keys denote occurrences per distinct document; values count distinct documents",
+  "splits": {
+    "train.bin": {
+      "docs": 1047339,
+      "bytes": 3229001477,
+      "text_bytes": 3220622765,
+      "sha256": "1018d34e5d412f77c134b8bb96f35809b25d88bacc55c3e930a0fc4bd5421b02",
+      "extra_nuls": 0,
+      "invalid_utf8": 0,
+      "non_ascii_bytes": 31043617,
+      "empty_documents": 0,
+      "duplicate_bytes": 513446,
+      "space": 522219240,
+      "lf": 15384275,
+      "unique_docs": 1047177,
+      "duplicate_docs": 162,
+      "multiplicity": {
+        "1": 1047019,
+        "2": 156,
+        "3": 1,
+        "5": 1
+      },
+      "bytes_per_doc": {
+        "min": 130,
+        "max": 528828,
+        "p10": 535,
+        "p25": 899,
+        "p50": 1795,
+        "p75": 3464,
+        "p90": 6072,
+        "p95": 8887,
+        "p99": 21572
+      },
+      "shared_with": {},
+      "heldout_matches_zero_based_within_split": [
+        {
+          "train_row": 159958,
+          "heldout_split": "test.bin",
+          "heldout_row": 406,
+          "text_bytes": 4933,
+          "sha256": "cb01b745d7c4a177f32f7fe0ce303367e3fdc3922777d1887304402919fb72e7"
+        },
+        {
+          "train_row": 189789,
+          "heldout_split": "test.bin",
+          "heldout_row": 476,
+          "text_bytes": 4244,
+          "sha256": "3745b0bc12e23c10e6e5c10243f5f99daf2571d5f472dfc51ffe4d39b69f0290"
+        }
+      ]
+    },
+    "dev.bin": {
+      "docs": 605,
+      "bytes": 2277670,
+      "text_bytes": 2272830,
+      "sha256": "0a1fa2b40938885c906aaf3501ecaf5659ae98b0fc94fccc4943ee1b69bcb1c0",
+      "extra_nuls": 0,
+      "invalid_utf8": 0,
+      "non_ascii_bytes": 21224,
+      "empty_documents": 0,
+      "duplicate_bytes": 0,
+      "space": 370901,
+      "lf": 9965,
+      "unique_docs": 605,
+      "duplicate_docs": 0,
+      "multiplicity": {
+        "1": 605
+      },
+      "bytes_per_doc": {
+        "min": 268,
+        "max": 393860,
+        "p10": 546,
+        "p25": 909,
+        "p50": 1689,
+        "p75": 3368,
+        "p90": 5982,
+        "p95": 9313,
+        "p99": 29533
+      },
+      "shared_with": {
+        "train.bin": {
+          "distinct": 0,
+          "earlier_docs": 0,
+          "later_docs": 0,
+          "earlier_text_bytes": 0,
+          "later_text_bytes": 0
+        }
+      }
+    },
+    "test.bin": {
+      "docs": 637,
+      "bytes": 2003393,
+      "text_bytes": 1998297,
+      "sha256": "a889842023e3776d21e9a1cae0292005a65aaccef1c77f8badfc91c8ca9b38ec",
+      "extra_nuls": 0,
+      "invalid_utf8": 0,
+      "non_ascii_bytes": 17385,
+      "empty_documents": 0,
+      "duplicate_bytes": 0,
+      "space": 325376,
+      "lf": 8650,
+      "unique_docs": 637,
+      "duplicate_docs": 0,
+      "multiplicity": {
+        "1": 637
+      },
+      "bytes_per_doc": {
+        "min": 251,
+        "max": 125263,
+        "p10": 525,
+        "p25": 847,
+        "p50": 1772,
+        "p75": 3419,
+        "p90": 6230,
+        "p95": 8929,
+        "p99": 27295
+      },
+      "shared_with": {
+        "train.bin": {
+          "distinct": 2,
+          "earlier_docs": 2,
+          "later_docs": 2,
+          "earlier_text_bytes": 9177,
+          "later_text_bytes": 9177
+        },
+        "dev.bin": {
+          "distinct": 0,
+          "earlier_docs": 0,
+          "later_docs": 0,
+          "earlier_text_bytes": 0,
+          "later_text_bytes": 0
+        }
+      }
+    }
+  },
+  "dev100": {
+    "docs": 100,
+    "bytes": 329579,
+    "text_bytes": 328779,
+    "sha256": "634cb6a7a35ae8c5581e86f75e8b5144da177a98af0845896e0b4c8bd2ae857f",
+    "extra_nuls": 0,
+    "invalid_utf8": 0,
+    "non_ascii_bytes": 2933,
+    "empty_documents": 0,
+    "duplicate_bytes": 0,
+    "space": 52730,
+    "lf": 1335,
+    "unique_docs": 100,
+    "duplicate_docs": 0,
+    "multiplicity": {
+      "1": 100
+    },
+    "bytes_per_doc": {
+      "min": 296,
+      "max": 68993,
+      "p10": 477,
+      "p25": 869,
+      "p50": 1502,
+      "p75": 2568,
+      "p90": 4913,
+      "p95": 7861,
+      "p99": 38004
+    },
+    "shared_with": {
+      "train.bin": {
+        "distinct": 0,
+        "earlier_docs": 0,
+        "later_docs": 0,
+        "earlier_text_bytes": 0,
+        "later_text_bytes": 0
+      },
+      "dev.bin": {
+        "distinct": 100,
+        "earlier_docs": 100,
+        "later_docs": 100,
+        "earlier_text_bytes": 328779,
+        "later_text_bytes": 328779
+      },
+      "test.bin": {
+        "distinct": 0,
+        "earlier_docs": 0,
+        "later_docs": 0,
+        "earlier_text_bytes": 0,
+        "later_text_bytes": 0
+      }
+    },
+    "exact_dev_prefix": false
+  }
+}

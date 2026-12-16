@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把计算花在选样上，值得吗？ · bi-gpt 研究报告 02</title>
+<style>
+:root{--bg:#f6f7f2;--ink:#102f31;--soft:#496264;--teal:#006957;--rust:#a53f21;--line:#cddbd5;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.74 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:var(--rust)}
+main,header,footer{width:min(1120px,92%);margin:auto}
+header,footer,.nav,.row,.switch,.legend,.metrics{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}header a{text-decoration:none}
+.logo{display:flex;align-items:center;gap:13px;font-weight:600}.logo b{font:700 20px var(--mono);letter-spacing:-1px}
+.logo svg{width:30px}.label,.kicker,footer{color:var(--soft);font:600 13px/1.55 var(--mono);letter-spacing:.025em}
+.kicker{color:var(--teal);letter-spacing:.05em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,3.4vw,48px);line-height:1.26;letter-spacing:-.04em;margin:13px 0 20px;text-wrap:balance}
+h2{font-size:clamp(22px,2.2vw,30px);margin:5px 0 12px;line-height:1.45;letter-spacing:-.02em}
+h3{font-size:18px;margin-bottom:10px}p+p{margin-top:10px}strong{color:var(--teal)}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:5%;align-items:center;padding:42px 0 32px}
+.lede{font-size:17px;color:#344f50}.tile{background:#103c39;color:#ecfff7;padding:24px 28px;border-radius:16px}
+.tile .label,.big{color:#bdf1d4}.big{font:700 58px/1.35 system-ui;letter-spacing:-.04em}.tile p{font-size:14px;color:#c8e2da}
+.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin:11px 0 14px}.strip i{background:#efa286;height:18px;border-radius:2px}.strip i:nth-child(17){margin-left:4px;background:#f7cab7}.strip i:nth-child(n+18){background:#f7cab7}
+.decision{border-left:4px solid var(--teal);background:#e1efe9;padding:17px 23px;font-size:15px}.decision b{font-size:18px}.decision p{margin-top:5px}
+section{margin-top:40px}.note,.small{font-size:14px;color:var(--soft)}.note{margin-top:13px}.box,.data{border:1px solid var(--line);border-radius:14px;background:white;min-width:0}.box{padding:22px 24px}
+.switch{justify-content:flex-start;gap:4px;background:#e7eeeb;border-radius:10px;padding:4px}
+button{font-size:14px;line-height:1.45;font-family:inherit;font-weight:600;border:0;border-radius:7px;padding:10px 15px;background:none;color:var(--soft);cursor:pointer}button[aria-pressed=true]{color:white;background:var(--teal)}
+:focus-visible{outline:3px solid #df8d38;outline-offset:3px}
+.legend{justify-content:flex-start;gap:10px 24px;font-size:13px;color:var(--soft);margin:4px 0 9px}.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--rust)}
+.legend span:nth-child(2):before{background:var(--teal)}.legend span:last-child:before{width:16px;border-top:2px dashed var(--teal);height:3px;background:none;border-radius:0}
+#plot{width:100%;height:258px;display:block}svg text{font:12px var(--mono);fill:var(--soft)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.reading{font-size:25px;font-weight:680;letter-spacing:-.015em;line-height:1.5}.small{line-height:1.65}.rust{color:var(--rust)}.positive{color:var(--teal)}
+.metrics{margin:12px 0 8px;gap:12px;justify-content:flex-start}.metrics>*{border-right:1px solid var(--line);padding-right:16px;min-width:0}.metrics>*:last-child{border:0}
+.metrics span{display:block;color:var(--soft);font-size:13px}.metrics b{font:600 20px/1.6 var(--mono)}
+.band{display:flex;height:19px;background:#c3d0ce;overflow:hidden;border-radius:4px;margin:16px 0 8px}.band i{display:block;background:#177f71}.band i+ i{background:#dea085}
+.data{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:11px 14px;border-bottom:1px solid #e2eae7}tr:last-child td{border:0}th{background:#e9f0ed}th:first-child,td:first-child{text-align:left}
+details{border-top:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:650}details p{font-size:15px;margin:10px 0}.nav{justify-content:flex-start;font-size:14px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;margin-top:20px}
+@media(max-width:830px){.hero,.split{grid-template-columns:1fr;gap:14px}.hero{padding:25px 0 18px}section{margin-top:30px}header{gap:6px}.box,.tile{padding:18px}.decision{padding:14px 16px}h1 br{display:none}body,.lede{font-size:15px}.big{font-size:44px}.metrics b{font-size:17px}.metrics>*{padding-right:10px}.metrics{gap:10px}.logo{font-size:15px;gap:8px}.legend{gap:4px 14px}#plot{height:235px}button{padding:11px 12px}.strip{gap:3px}}
+@media print{body{background:white;font-size:11pt}main,header,footer{width:100%}.box,.data,.decision{break-inside:avoid}.data{overflow:visible}.tile,.band,.decision{print-color-adjust:exact}th,td{padding:5px}.switch{display:none}}
+</style>
+</head>
+<body>
+<header><a href="../../index.html#a05" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#006957"/><path d="M16 8v7H7v8m9-8h9v8m-9-8v8" fill="none" stroke="#fff" stroke-width="1.8"/><path fill="#bdf1d4" d="M13 5h6v6h-6zM4 20h6v6H4zm9 0h6v6h-6zm9 0h6v6h-6z"/></svg><b>bi-gpt</b> / A05 真实文本选样</a><span class="label">研究报告 02　·　2026-12-16</span></header>
+<main>
+<div class="hero">
+<div><div class="kicker">阶段结论　/　FineWeb 字节预测</div>
+<h1>同样的 CPU 时间，<br>随机选样赢了全部 24 次</h1>
+<p class="lede">在合成电路中，选对问题可以排除大量错误接线。但在真实文本中，三个预测器对前缀有分歧，未必意味着接下来的文字更值得学习。逐组筛选四选一，模型少学了约 <b>20%</b> 的目标字节。</p></div>
+<div class="tile"><div class="label">高分歧选样胜过随机的次数</div><div class="big">0 / 24</div><div>相同在线 CPU 预算，逐种子配对</div><div id="strip" class="strip" aria-hidden="true"></div><p>首组 16 次，独立复核 8 次。两组使用不同训练文档和不同验证文档。全部 605 篇验证文档都参与评分。</p></div>
+</div>
+<div class="decision"><b>研究决定　暂停逐组高分歧筛选</b>
+<p>下一步固定随机样本，研究如何让二进制预测器更好地利用连续字节。用同一存储上限比较单个位测试与成组位测试，再决定是否值得优化选样。</p>
+<p><strong>无需你决策。</strong> 目标与资源范围保持不变。当前结论只适用于这套前缀打分方法、决策树和数据规模，不能推断所有主动学习方法无效。</p></div>
+<section>
+<div class="row"><div><div class="kicker">01　/　两种公平比较</div><h2>计入筛选时间，结果发生了什么变化？</h2></div>
+<div class="switch" role="group" aria-label="比较口径"><button id="cpu" aria-pressed="true">等 CPU 时间</button><button id="bytes" aria-pressed="false">等训练字节</button></div></div>
+<div class="box">
+<p id="explain"></p>
+<div class="legend"><span>随机更好</span><span>高分歧更好</span><span>预定改善线 +0.01</span></div>
+<svg id="plot" role="img" aria-label="每个种子对应的高分歧选样改善量，单位为每字节比特数"></svg>
+<p class="small">纵轴是随机损失减去高分歧损失，单位为 bpb，即每个原始字节的平均预测损失。高于零表示分歧选样有利。每根柱表示一对独立训练结果。</p>
+<div id="pair" class="split" aria-live="polite"></div>
+</div>
+<p class="note">首组在两种预算下都要平均改善至少 0.01 bpb，且各自赢下至少 12/16 次。首组在等字节条件只赢 2 次，复核只赢 3 次。区间由同时重采样文档与训练种子 10,000 次得到，代表本次设计中的变动范围。</p>
+</section>
+<section>
+<div class="kicker">02　/　固定时间下的差距</div><h2>主要损失来自少训练了多少文本</h2>
+<p>让随机组也停在高分歧组实际学到的字节数，就能把两组差距拆开。下图中绿色为随机组缩减训练量后损失的增加，橘色为相同较小训练量下两种选样的剩余差距。</p>
+<div id="breakdown" class="split"></div>
+<p class="note">这是针对本次实现的事后分解。它依赖以随机训练作为参照，无法单独证明因果。两组都先使用 512 个随机片段热身，之后每轮从四篇文档各自的 32 字节前缀选一个，再学习其 64 字节后缀。</p>
+</section>
+<section>
+<div class="kicker">03　/　下一步为何转向表示能力</div>
+<h2>相同的训练文本，短上下文统计仍然领先</h2>
+<p>每次只训练 256 KiB 目标字节。用实际选中的同一批样本训练平滑计数表，把前面一至三个完整字节作为上下文。两组里，三字节上下文的随机对照都比逐位决策树低约 0.64 bpb。表的存储和计算开销尚未匹配，需要专门做容量对照。</p>
+<div class="data"><table>
+<thead><tr><th>方法 · bpb 越低越好</th><th>首组 · 随机</th><th>首组 · 高分歧</th><th>复核 · 随机</th><th>复核 · 高分歧</th></tr></thead>
+<tbody id="tables"></tbody></table></div>
+<p class="note">三字节计数表在高分歧样本上反而略好，改善约 0.006–0.007 bpb。这个观察来自事后诊断，未计入筛选时间。它提示选样收益可能随模型改变。</p>
+</section>
+<section>
+<div class="kicker">04　/　如何复核</div><h2>影响结论的条件与原始记录</h2>
+<details open><summary>训练只访问过去的位，评分时冻结权重</summary>
+<p>八个待预测位各有三棵在线二值决策树，历史长度最多 32 位。分歧分数为可见前缀末 8 个字节里三棵树未能一致投票的位数。每 8 组用相同权重打分，然后按序更新。只用入选的后缀更新，未选后缀不参与打分。替换一个种子下所有落选后缀后，三组选择序列和模型文件的哈希均未变化。</p>
+<p>每个条件独立训练，用独立进程加载冻结权重。训练与预测概率的分子、分母用整数实现，评分时计算对数。每个新文档从全零历史开始，不给八个 NUL 分隔符计分。独立 Python 实现对两个检查点合计 605 篇文档逐位重算，单篇 bpb 最大绝对差小于 0.00000000003。</p></details>
+<details><summary>完整计时、训练量与低分歧对照</summary>
+<div class="data"><table><thead><tr><th>试验 · 预算 · 选样</th><th>目标字节</th><th>选择 ms</th><th>在线合计 ms</th><th>含备料 ms</th><th>评分 ms</th><th>bpb</th></tr></thead><tbody id="costs"></tbody></table></div>
+<p>每个种子先校准 4,096 个随机片段的进程 CPU 时间，取 80% 为三组公共上限。每 8 个片段检查，预算最多超出 0.39%。每个模型单进程单线程，四组并行、同种子固定同核。在线合计包含初始化、选样和更新，备料项加上共同候选池生成与验证文档切分分摊时间。原始数据完整性哈希、校准、输出文件、留出评分和诊断分别核算。预处理从已生成的字节流起算。</p></details>
+<details><summary>重复文档、最长文档与敏感性</summary>
+<p>全部原始切分的 SHA-256、文本字节和文档数与清单一致。训练集与测试集有两篇全文重复，均已从候选池排除，另跳过训练池内 91 篇重复文档。测试集未参与预测评分。首组与复核使用验证集的两个互斥文档子集，分别 297 篇和 308 篇。每个训练池只从一篇文档取一个片段，24 个池共 786,432 篇不同训练文档。</p>
+<p>首组最长文档占约 30% 字节。去掉每组最长文档后，等时间改善量仍为 −0.0501、−0.0485 bpb。按文档等权改为 −0.0435、−0.0452。若成对移除含任一已选 64 字节后缀的验证文档，等时间改善量仍为 −0.0533、−0.0483。精确匹配不能排除改写或近似重复。</p>
+<p>固定字节时，按文档等权的改善量是 +0.0017、+0.0038，说明小幅差异对权重方式敏感。等时间结论在以上检查中方向一致。</p></details>
+<details><summary>协议、代码与复现入口</summary>
+<div class="nav"><a href="PLAN.md">主协议</a><a href="DIAGNOSTIC.md">事后诊断</a><a href="README.md">复现说明</a><a href="src/learner.hpp">整数学习器</a><a href="tests/check_scores.py">独立评分</a><a href="tests/verify.py">验证脚本</a></div>
+<div class="nav"><a href="results/summary.json">汇总与重采样区间</a><a href="results/corpus.json">语料审计</a><a href="results/pools.json">切分与哈希</a><a href="results/initial.json">首组逐篇分数</a><a href="results/confirm.json">复核逐篇分数</a><a href="results/diagnostic.json">同量对照</a></div></details>
+</section>
+</main>
+<footer><a href="../../index.html#a05">返回研究主树</a><a href="../a03-boolean/report.html">上一期 · 找回隐藏接线</a><span>BI-GPT　/　02　·　FINEWEB</span></footer>
+<script type="application/json" id="results">{"initial":{"n":16,"split":"even","eval_bytes":1323538,"docs":297,"longest":393860,"retries":0,"overrun":0.003813759184099874,"shared_pool_ms":137.3544175,"arms":{"cpu-random":{"bpb":3.3963791196970194,"macro":3.517573503280386,"mean_bytes":221856.0,"train_ms":141.1238839375,"select_ms":0.0570666875,"export_ms":0.24736475,"score_ms":703.0540625,"mean_nodes":17878.25,"bytes_on_disk":286052.0,"with_pool_ms":279.1901377708333,"hit":0.8625566592156779,"pool_disagree":0.0,"selected_disagree":0.0},"cpu-low":{"bpb":3.4425462547527053,"macro":3.5721570291007145,"mean_bytes":176768,"train_ms":141.1977029375,"select_ms":31.6334395,"export_ms":0.23300975,"score_ms":666.4091875,"mean_nodes":14573.625,"bytes_on_disk":233178.0,"with_pool_ms":279.2639567708333,"hit":0.8604271928252154,"pool_disagree":10.935055555555556,"selected_disagree":6.863944444444445},"bytes-high":{"bpb":3.3714745712001455,"macro":3.4802489897897746,"mean_bytes":262144,"train_ms":230.960103625,"select_ms":54.45011,"export_ms":0.22704925,"score_ms":738.033875,"mean_nodes":21044.625,"bytes_on_disk":336714.0,"with_pool_ms":369.02635745833334,"hit":0.8637747249228961,"pool_disagree":10.683401925223214,"selected_disagree":14.8822021484375},"bytes-low":{"bpb":3.3615842920613654,"macro":3.491102181285443,"mean_bytes":262144,"train_ms":226.6736500625,"select_ms":53.3722938125,"export_ms":0.225031375,"score_ms":728.651625,"mean_nodes":20174.5,"bytes_on_disk":322792.0,"with_pool_ms":364.7399038958333,"hit":0.8643588246049604,"pool_disagree":10.773197719029017,"selected_disagree":6.656005859375},"cpu-high":{"bpb":3.449695189271753,"macro":3.561028867511685,"mean_bytes":177312.0,"train_ms":141.210483875,"select_ms":31.7359580625,"export_ms":0.215402,"score_ms":669.1499375,"mean_nodes":15137.25,"bytes_on_disk":242196.0,"with_pool_ms":279.2767377083333,"hit":0.8599362560802939,"pool_disagree":10.857046989152092,"selected_disagree":14.996098073942882},"bytes-random":{"bpb":3.3621372735462387,"macro":3.481981100165887,"mean_bytes":262144,"train_ms":173.6793868125,"select_ms":0.0735576875,"export_ms":0.254484,"score_ms":736.1145625,"mean_nodes":20540.875,"bytes_on_disk":328654.0,"with_pool_ms":311.7456406458333,"hit":0.8642215918148931,"pool_disagree":0.0,"selected_disagree":0.0}},"contrasts":{"bytes-high":{"mean":-0.009337297653906425,"wins":2,"per_seed":[0.008695101888850105,-0.020402775174452555,-0.010496093333263453,-0.018666091974636506,-0.009518412720819252,-0.00981145352518379,-0.006875851751539372,-0.009725339557485366,0.00018184094337422277,-0.000444727835293674,-0.006671487768454796,-0.013610087204515271,-0.0030035780130594296,-0.010810062710679406,-0.010464431585414031,-0.027773312139930225],"median":-0.009768396541334578,"ci":[-0.015474612205613887,-0.0015559720051747032],"macro":0.0017321103761124992,"without_longest":-0.005770778646926963,"without_overlap":-0.00933094709315437},"bytes-low":{"mean":0.0005529814848736061,"wins":9,"per_seed":[0.01264021717212668,-0.004731900769449857,0.0022480938678018842,-0.003703649181385134,-0.0005523566680646582,0.0011387554952818704,-0.00035759126791182016,0.006235743452204609,-0.010622990625620086,0.002785470220973384,0.0012750294506289688,0.0012492099428422548,0.008062816076115774,-0.010212336073430469,0.006617974268671856,-0.0032247816028075594],"median":0.0011939827190620626,"ci":[-0.006893445359664763,0.006282107168431483],"macro":-0.009121081119556387,"without_longest":-0.003901209435204667,"without_overlap":0.0006231570295145524},"cpu-high":{"mean":-0.05331606957473391,"wins":0,"per_seed":[-0.04083230244754435,-0.06196317360499189,-0.0534102769758997,-0.0524177895054362,-0.046947275668018595,-0.058022099420136114,-0.05966245646432566,-0.047279756318528224,-0.05423302464559191,-0.017316467592536973,-0.07131354385639217,-0.05334308277388235,-0.04755863866012161,-0.06301908080869685,-0.0571219805503373,-0.06861616390330272],"median":-0.0538216508107458,"ci":[-0.0603121943514874,-0.044651944229194364],"macro":-0.04345536423129947,"without_longest":-0.0501171600016341,"without_overlap":-0.05332912012551435},"cpu-low":{"mean":-0.04616713505568614,"wins":0,"per_seed":[-0.023880279995684154,-0.05252374954877051,-0.04375044539894438,-0.043647783711514454,-0.034844487057160534,-0.047753891788712775,-0.03994941845891248,-0.04282604466733933,-0.054538490471327736,-0.026636872803033212,-0.10039047440489007,-0.04637260897322915,-0.03260904010311352,-0.049216340296063296,-0.04329212201083999,-0.056442111201442685],"median":-0.043699114555229415,"ci":[-0.057559942679748795,-0.037822088275083855],"macro":-0.05458352582032912,"without_longest":-0.0499576298770473,"without_overlap":-0.04610833385440224}},"matched":3.441827789489932,"quantity_penalty":0.04544866979291262,"composition_penalty":0.00786739978182105,"refs":{"random":[4.606697199397966,3.6834987000978043,3.1314623183722263,2.731854522881518],"high":[4.612783059439684,3.684012496836922,3.127954413563068,2.7251851414601336]},"documents_with_overlap":8},"confirm":{"n":8,"split":"odd","eval_bytes":949292,"docs":308,"longest":68993,"retries":0,"overrun":0.0034884348189045955,"shared_pool_ms":139.241850625,"arms":{"bytes-high":{"bpb":3.3998416394532,"macro":3.443517113035189,"mean_bytes":262144,"train_ms":232.018758875,"select_ms":54.07505525,"export_ms":0.18332825,"score_ms":525.007375,"mean_nodes":21118.5,"bytes_on_disk":337896.0,"with_pool_ms":371.9724458333333,"hit":0.8623679377630908,"pool_disagree":10.661516462053571,"selected_disagree":14.864188058035714},"cpu-low":{"bpb":3.4840665707179896,"macro":3.5331155525220086,"mean_bytes":178688,"train_ms":139.477636375,"select_ms":31.6088845,"export_ms":0.172255875,"score_ms":469.905375,"mean_nodes":14683,"bytes_on_disk":234928,"with_pool_ms":279.4313233333333,"hit":0.8584437303011087,"pool_disagree":10.88688322368421,"selected_disagree":6.821875},"bytes-low":{"bpb":3.4034469405966186,"macro":3.453833769441691,"mean_bytes":262144,"train_ms":224.38752125,"select_ms":53.322631,"export_ms":0.19037525,"score_ms":513.0495,"mean_nodes":20155,"bytes_on_disk":322480,"with_pool_ms":364.34120820833334,"hit":0.8624852126637537,"pool_disagree":10.731419154575892,"selected_disagree":6.632184709821429},"cpu-high":{"bpb":3.4861052792500966,"macro":3.5296339664884258,"mean_bytes":176384,"train_ms":139.465138125,"select_ms":31.431367875,"export_ms":0.155964875,"score_ms":477.104875,"mean_nodes":15131.75,"bytes_on_disk":242108.0,"with_pool_ms":279.41882508333333,"hit":0.8581923752122634,"pool_disagree":10.821092357397504,"selected_disagree":14.933377896613191},"cpu-random":{"bpb":3.4378336287354854,"macro":3.4844094458163037,"mean_bytes":220160,"train_ms":139.270220125,"select_ms":0.056521,"export_ms":0.175813125,"score_ms":497.567625,"mean_nodes":17804.75,"bytes_on_disk":284876.0,"with_pool_ms":279.2239070833333,"hit":0.8605844375334459,"pool_disagree":0.0,"selected_disagree":0.0},"bytes-random":{"bpb":3.3995446641530545,"macro":3.4473135972135753,"mean_bytes":262144,"train_ms":173.00574025,"select_ms":0.068956875,"export_ms":0.1640375,"score_ms":516.599875,"mean_nodes":20534,"bytes_on_disk":328544,"with_pool_ms":312.9594272083333,"hit":0.8625674450011166,"pool_disagree":0.0,"selected_disagree":0.0}},"contrasts":{"bytes-high":{"mean":-0.0002969753001459914,"wins":3,"per_seed":[-0.003100336760010071,-0.0011073022425384165,0.005420023762576279,0.004851004578576044,-0.004803024866684675,0.003947095340542202,-0.002333729612629229,-0.005249532601000064],"median":-0.0017205159275838228,"ci":[-0.0052648301885601,0.00519358452882868],"macro":0.0037964841783862187,"without_longest":-0.0005523247271423527,"without_overlap":-0.0003019510376647207},"bytes-low":{"mean":-0.003902276443564307,"wins":1,"per_seed":[-0.002307394899553896,-0.006547556395879417,-0.001819718481464889,-0.0035031592844987822,-0.008445811224187538,0.011050846555148002,-0.008902582824885347,-0.010742834993192592],"median":-0.0050253578401891,"ci":[-0.009257118191501587,0.0017999524814990302],"macro":-0.006520172228116741,"without_longest":-0.0032787759416606902,"without_overlap":-0.003913190250828829},"cpu-high":{"mean":-0.04827165051461098,"wins":0,"per_seed":[-0.03865771109417468,-0.05191567322241749,-0.051377432697339194,-0.03917752062644533,-0.048571539480180934,-0.046609399300984955,-0.04824681327390102,-0.06161711442144422],"median":-0.04840917637704098,"ci":[-0.05448772064833281,-0.041648190622830046],"macro":-0.04522452067212213,"without_longest":-0.048533810090437716,"without_overlap":-0.04827628835163755},"cpu-low":{"mean":-0.04623294198250426,"wins":0,"per_seed":[-0.036371287672272726,-0.05314050011641664,-0.05261184731148313,-0.027510627180739433,-0.04636912068141611,-0.04152833885754125,-0.05794033819252601,-0.054391475847638725],"median":-0.04949048399644962,"ci":[-0.05321731061627937,-0.03841368708311276],"macro":-0.04870610670570444,"without_longest":-0.045451607856327916,"without_overlap":-0.046241146717103374}},"matched":3.483411970004969,"quantity_penalty":0.04557834126948368,"composition_penalty":0.002693309245127562,"refs":{"random":[4.630558781114382,3.699530030743441,3.1567044848000636,2.751773990281758],"high":[4.635673180994213,3.700409698299278,3.1532821574135914,2.7456810749746032]},"documents_with_overlap":2},"bootstrap_repeats":10000}</script>
+<script>
+const el=id=>document.getElementById(id);
+const source=JSON.parse(el('results').textContent);
+const sets=[source.initial,source.confirm];
+const names=['首组','独立复核'];
+const num=x=>x.toFixed(4);
+const diff=x=>(x>0?'+':'')+num(x);
+let mode='cpu';
+function plot(){
+  const svg=el('plot'), w=svg.clientWidth, h=svg.clientHeight;
+  const left=46,step=(w-left-8)/25;
+  const y=v=>29+(.03-v)*(h-56)/.11;
+  let html='';
+  for(const v of [.02,.01,0,-.02,-.04,-.06,-.08]){
+    const label=v===.01?'':v.toFixed(2);
+    html+='<path stroke="'+(v===.01?'#006957':v===0?'#576f6d':'#dce5e0')+'" stroke-dasharray="'+(v===.01?'5 4':'')+'" d="M'+left+' '+y(v)+'H'+(w-8)+'"/><text x="0" y="'+(y(v)+4)+'">'+label+'</text>';
+  }
+  sets.forEach((s,i)=>{
+    const data=s.contrasts[mode+'-high'].per_seed,offset=i?17:0;
+    const start=left+offset*step;
+    html+='<text text-anchor="middle" x="'+(start+data.length*step/2)+'" y="14">'+(i?'复核 8':'首组 16')+'</text>';
+    data.forEach((v,j)=>{
+      const x=start+(j+.5)*step,c=v>0?'#006957':'#a53f21';
+      html+='<rect fill="'+c+'" x="'+(x-step*.33)+'" width="'+step*.66+'" y="'+Math.min(y(0),y(v))+'" height="'+Math.abs(y(v)-y(0))+'"><title>种子 '+((i?700:600)+j)+'　'+diff(v)+' bpb</title></rect>';
+      if(Math.abs(v)<.002)html+='<circle r="2.5" cx="'+x+'" cy="'+y(v)+'" fill="'+c+'"/>';
+      if(w>720)html+='<text x="'+x+'" y="'+(h-6)+'" text-anchor="middle">'+((i?700:600)+j)+'</text>';
+    });
+  });
+  svg.innerHTML=html;
+}
+function render(m){
+  mode=m;
+  for(const key of ['cpu','bytes'])el(key).setAttribute('aria-pressed',String(key===m));
+  el('explain').textContent=m==='cpu'?'固定每组 CPU 时间。筛选也要占用训练预算。':'固定每次训练 262,144 个目标字节。高分歧组多花约三分之一的在线 CPU 时间。';
+  el('pair').innerHTML=sets.map((s,i)=>{
+    const v=s.contrasts[mode+'-high'];
+    return '<div><div class="label">'+names[i]+' · '+s.docs+' 篇</div><div class="reading rust">'+diff(v.mean)+' bpb</div><div class="small">95% 区间　'+v.ci.map(diff).join(' 至 ')+'</div><div class="metrics"><div><span>随机 bpb</span><b>'+num(s.arms[mode+'-random'].bpb)+'</b></div><div><span>高分歧 bpb</span><b>'+num(s.arms[mode+'-high'].bpb)+'</b></div><div><span>高分歧胜出</span><b>'+v.wins+' / '+s.n+'</b></div></div></div>'
+  }).join('');
+  plot();
+}
+el('strip').innerHTML='<i></i>'.repeat(24);
+el('breakdown').innerHTML=sets.map((s,i)=>{
+  const a=s.arms['cpu-high'], r=s.arms['cpu-random'], pct=100*s.quantity_penalty/(a.bpb-r.bpb);
+  return '<div class="box"><div class="label">'+names[i]+' · 训练量差异对应的损失份额</div><div class="reading positive">'+pct.toFixed(1)+'%</div><div class="band" aria-hidden="true"><i style="width:'+pct+'%"></i><i style="flex:1"></i></div><p class="small">少训练的差距 '+num(s.quantity_penalty)+'　·　选样差距 '+num(s.composition_penalty)+' bpb</p><p>高分歧组用 '+a.select_ms.toFixed(1)+' ms 筛选，平均学习 '+(a.mean_bytes/1024).toFixed(1)+' KiB。随机组学习 '+(r.mean_bytes/1024).toFixed(1)+' KiB。</p></div>'
+}).join('');
+const row=arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+for(let i=0;i<5;i++){
+ el('tables').innerHTML+=row([['字节频率','上一字节','前两字节','前三字节','二值决策树'][i],...sets.flatMap(s=>['random','high'].map(a=>num(i<4?s.refs[a][i]:s.arms['bytes-'+a].bpb)))]);
+}
+sets.forEach((s,i)=>{for(const c of ['cpu','bytes'])for(const a of ['random','high','low']){
+ const v=s.arms[c+'-'+a];el('costs').innerHTML+=row([names[i]+' · '+(c==='cpu'?'等时':'等量')+' · '+({random:'随机',high:'高',low:'低'})[a],v.mean_bytes,...[v.select_ms,v.train_ms,v.with_pool_ms,v.score_ms].map(x=>x.toFixed(2)),num(v.bpb)]);
+}});
+for(const m of ['bytes','cpu'])el(m).onclick=()=>render(m);
+new ResizeObserver(plot).observe(el('plot'));
+render(mode);
+</script>
+</body></html>

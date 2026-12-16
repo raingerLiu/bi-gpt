@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a03"
-finding = "A03 已在受控进位任务中从最终输出学习规则和接线。语言任务及四项联合验收仍未完成。"
-next = "在相同数据与 CPU 预算下检验高分歧选样是否改善真实文本的预测。"
+focus = "a06"
+finding = "A05 已在 FineWeb 上完成 24 次配对。等 CPU 时间时随机训练全部胜出。尚无模型同时满足四项要求。"
+next = "转向 A06，固定训练数据与冻结模型体积上限，检验字节级布尔特征能否缩小预测损失差距。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -15,7 +15,7 @@ title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
 finding = "数据从原始字节进入。误差分配和参数更新也必须能用位运算与整数实现。"
-next = "检查合成任务中的样本选择方法能否迁移到有歧义的字节序列。"
+next = "在同样的模型空间上限下，比较逐位与成组位运算的预测效果、训练成本和生成耗时。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -25,8 +25,28 @@ title = "可学习布尔网络"
 brief = "反向分配误差，选择要翻转的参数"
 status = "研究中"
 finding = "隐藏八位加法接线的 96 次试验中，主动选样恢复 96 次，随机选样 43 次。仅搜索低四列，依赖正确的高四列、重复规则与无噪声标签。"
-next = "在固定 FineWeb 片段池中比较分歧选样和随机选样。统一训练字节数，另按总 CPU 时间配对，记录未见文档的 bpb。"
+next = "真实文本迁移记录在 A05。保留可询问、无噪声合成任务的主动选样方法。"
 links = { "阶段报告 01" = "projects/a03-boolean/report.html", "选样试验" = "projects/a03-boolean/QUERY.md", "独立复核" = "projects/a03-boolean/tests/replay_queries.py" }
+
+[a05]
+parent = "a03"
+dir = "projects/a05-active-text"
+title = "真实文本分歧选样"
+brief = "FineWeb · 24 次配对"
+status = "暂停"
+finding = "等 CPU 下高分歧组 0/24 胜出，筛选使目标训练量少约 20%。相同训练量也没有稳定收益。"
+next = "保留随机基准。只有找到廉价且更有效的分歧信号时才重启这条路线。"
+links = { "阶段报告 02" = "projects/a05-active-text/report.html", "试验约定" = "projects/a05-active-text/PLAN.md", "复核数据" = "projects/a05-active-text/results/summary.json" }
+
+[a06]
+parent = "learn"
+dir = "projects/a06-byte-gates"
+title = "有限容量下的字节特征"
+brief = "成组位测试与单比特对照"
+status = "研究中"
+finding = "A05 相同训练量下，短上下文计数表领先逐位决策树约 0.64 bpb。两者体积尚未匹配。"
+next = "固定随机样本和 256 KiB 冻结模型上限，比较逐位测试、字节集合谓词和同预算的上下文表。"
+links = { "上阶段报告" = "projects/a05-active-text/report.html" }
 
 [a01]
 parent = "learn"
