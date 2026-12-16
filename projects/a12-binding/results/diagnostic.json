@@ -1,0 +1,1653 @@
+{
+ "trials": [
+  {
+   "seed": 810,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 346,
+      "both": 173
+     },
+     "span": {
+      "correct": 346,
+      "both": 173
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 346,
+      "both": 173
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 285,
+      "both": 123
+     },
+     "span": {
+      "correct": 285,
+      "both": 123
+     },
+     "base": {
+      "correct": 1,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 74,
+      "both": 21
+     },
+     "force": {
+      "correct": 243,
+      "both": 100
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 0,
+      "both": 0
+     },
+     "span": {
+      "correct": 0,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 0,
+      "both": 0
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 318,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 384,
+      "both": 0
+     },
+     "force": {
+      "correct": 764,
+      "both": 380
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 2,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 811,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 760,
+      "both": 376
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 448,
+      "both": 129
+     },
+     "span": {
+      "correct": 448,
+      "both": 129
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 36,
+      "both": 7
+     },
+     "force": {
+      "correct": 354,
+      "both": 80
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 192,
+      "both": 96
+     },
+     "span": {
+      "correct": 192,
+      "both": 96
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 188,
+      "both": 92
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 225,
+      "both": 7
+     },
+     "bridge": {
+      "correct": 400,
+      "both": 16
+     },
+     "force": {
+      "correct": 758,
+      "both": 374
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 192,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 812,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 523,
+      "both": 237
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 414,
+      "both": 160
+     },
+     "span": {
+      "correct": 414,
+      "both": 160
+     },
+     "base": {
+      "correct": 4,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 93,
+      "both": 33
+     },
+     "force": {
+      "correct": 375,
+      "both": 133
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 572,
+      "both": 284
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 576,
+      "both": 192
+     },
+     "span": {
+      "correct": 576,
+      "both": 192
+     },
+     "base": {
+      "correct": 145,
+      "both": 15
+     },
+     "bridge": {
+      "correct": 391,
+      "both": 11
+     },
+     "force": {
+      "correct": 542,
+      "both": 158
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 192,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 813,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 575,
+      "both": 287
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 333,
+      "both": 96
+     },
+     "span": {
+      "correct": 333,
+      "both": 96
+     },
+     "base": {
+      "correct": 9,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 47,
+      "both": 7
+     },
+     "force": {
+      "correct": 101,
+      "both": 5
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 412,
+      "both": 154
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 256,
+      "both": 10
+     },
+     "bridge": {
+      "correct": 272,
+      "both": 16
+     },
+     "force": {
+      "correct": 764,
+      "both": 380
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 192,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 814,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 414,
+      "both": 160
+     },
+     "span": {
+      "correct": 414,
+      "both": 160
+     },
+     "base": {
+      "correct": 6,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 90,
+      "both": 31
+     },
+     "force": {
+      "correct": 414,
+      "both": 160
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 384,
+      "both": 192
+     },
+     "span": {
+      "correct": 384,
+      "both": 192
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 384,
+      "both": 192
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 245,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 256,
+      "both": 0
+     },
+     "force": {
+      "correct": 768,
+      "both": 384
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 188,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 815,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 730,
+      "both": 365
+     },
+     "span": {
+      "correct": 730,
+      "both": 365
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 507,
+      "both": 187
+     },
+     "span": {
+      "correct": 507,
+      "both": 187
+     },
+     "base": {
+      "correct": 3,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 96,
+      "both": 32
+     },
+     "force": {
+      "correct": 257,
+      "both": 98
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 154,
+      "both": 77
+     },
+     "span": {
+      "correct": 154,
+      "both": 77
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 68,
+      "both": 13
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 258,
+      "both": 16
+     },
+     "bridge": {
+      "correct": 272,
+      "both": 16
+     },
+     "force": {
+      "correct": 768,
+      "both": 384
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 192,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 900,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 767,
+      "both": 383
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 529,
+      "both": 193
+     },
+     "span": {
+      "correct": 529,
+      "both": 193
+     },
+     "base": {
+      "correct": 6,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 112,
+      "both": 36
+     },
+     "force": {
+      "correct": 506,
+      "both": 179
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 384,
+      "both": 192
+     },
+     "span": {
+      "correct": 384,
+      "both": 192
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 380,
+      "both": 188
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 146,
+      "both": 16
+     },
+     "bridge": {
+      "correct": 146,
+      "both": 16
+     },
+     "force": {
+      "correct": 766,
+      "both": 382
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 190,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 901,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 384,
+      "both": 192
+     },
+     "span": {
+      "correct": 384,
+      "both": 192
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 192,
+      "both": 96
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 307,
+      "both": 129
+     },
+     "span": {
+      "correct": 307,
+      "both": 129
+     },
+     "base": {
+      "correct": 9,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 60,
+      "both": 15
+     },
+     "force": {
+      "correct": 212,
+      "both": 97
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 384,
+      "both": 192
+     },
+     "span": {
+      "correct": 384,
+      "both": 192
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 6,
+      "both": 0
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 256,
+      "both": 16
+     },
+     "bridge": {
+      "correct": 272,
+      "both": 16
+     },
+     "force": {
+      "correct": 768,
+      "both": 384
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 3,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 902,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 730,
+      "both": 365
+     },
+     "span": {
+      "correct": 730,
+      "both": 365
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 707,
+      "both": 342
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 669,
+      "both": 315
+     },
+     "span": {
+      "correct": 669,
+      "both": 315
+     },
+     "base": {
+      "correct": 5,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 98,
+      "both": 32
+     },
+     "force": {
+      "correct": 293,
+      "both": 91
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 154,
+      "both": 77
+     },
+     "span": {
+      "correct": 154,
+      "both": 77
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 154,
+      "both": 77
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 244,
+      "both": 4
+     },
+     "bridge": {
+      "correct": 381,
+      "both": 16
+     },
+     "force": {
+      "correct": 704,
+      "both": 336
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 186,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 903,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 192,
+      "both": 96
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 333,
+      "both": 96
+     },
+     "span": {
+      "correct": 333,
+      "both": 96
+     },
+     "base": {
+      "correct": 2,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 40,
+      "both": 6
+     },
+     "force": {
+      "correct": 127,
+      "both": 29
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 346,
+      "both": 173
+     },
+     "span": {
+      "correct": 346,
+      "both": 173
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 341,
+      "both": 168
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 384,
+      "both": 0
+     },
+     "span": {
+      "correct": 384,
+      "both": 0
+     },
+     "base": {
+      "correct": 146,
+      "both": 16
+     },
+     "bridge": {
+      "correct": 139,
+      "both": 9
+     },
+     "force": {
+      "correct": 382,
+      "both": 0
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 384,
+      "both": 0
+     },
+     "span": {
+      "correct": 384,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 194,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 904,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 154,
+      "both": 77
+     },
+     "span": {
+      "correct": 154,
+      "both": 77
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 97,
+      "both": 28
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 93,
+      "both": 27
+     },
+     "span": {
+      "correct": 93,
+      "both": 27
+     },
+     "base": {
+      "correct": 14,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 23,
+      "both": 1
+     },
+     "force": {
+      "correct": 65,
+      "both": 11
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 154,
+      "both": 77
+     },
+     "span": {
+      "correct": 154,
+      "both": 77
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 88,
+      "both": 22
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 0,
+      "both": 0
+     },
+     "span": {
+      "correct": 0,
+      "both": 0
+     },
+     "base": {
+      "correct": 202,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 106,
+      "both": 0
+     },
+     "force": {
+      "correct": 0,
+      "both": 0
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 88,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  },
+  {
+   "seed": 905,
+   "tests": {
+    "digits": {
+     "aligned": {
+      "correct": 384,
+      "both": 192
+     },
+     "span": {
+      "correct": 384,
+      "both": 192
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 384,
+      "both": 192
+     }
+    },
+    "letters": {
+     "aligned": {
+      "correct": 226,
+      "both": 65
+     },
+     "span": {
+      "correct": 226,
+      "both": 65
+     },
+     "base": {
+      "correct": 3,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 31,
+      "both": 4
+     },
+     "force": {
+      "correct": 85,
+      "both": 6
+     }
+    },
+    "punctuation": {
+     "aligned": {
+      "correct": 384,
+      "both": 192
+     },
+     "span": {
+      "correct": 384,
+      "both": 192
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 384,
+      "both": 192
+     }
+    },
+    "direct_field": {
+     "aligned": {
+      "correct": 768,
+      "both": 384
+     },
+     "span": {
+      "correct": 768,
+      "both": 384
+     },
+     "base": {
+      "correct": 240,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 253,
+      "both": 0
+     },
+     "force": {
+      "correct": 768,
+      "both": 384
+     }
+    },
+    "indirect_field": {
+     "aligned": {
+      "correct": 192,
+      "both": 0
+     },
+     "span": {
+      "correct": 192,
+      "both": 0
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 192,
+      "both": 0
+     }
+    },
+    "no_scores": {
+     "aligned": {
+      "correct": 576,
+      "both": 288
+     },
+     "span": {
+      "correct": 576,
+      "both": 288
+     },
+     "base": {
+      "correct": 0,
+      "both": 0
+     },
+     "bridge": {
+      "correct": 0,
+      "both": 0
+     },
+     "force": {
+      "correct": 576,
+      "both": 288
+     }
+    }
+   }
+  }
+ ],
+ "sources": {
+  "projects/a12-binding/diagnose.py": "de6d6c43326be5ce33f60dd66c9c4bc0c5dd7841a491dd1f892de9949c7230db",
+  "projects/a12-binding/results/recall.json": "08278b9f76d3febdcffe339e6e1978d7d27899acf4a71b80767b6b00c65f3ccb"
+ },
+ "cpu_ns": 10692900392
+}

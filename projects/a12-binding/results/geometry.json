@@ -1,0 +1,45 @@
+{
+ "data": {
+  "original": {
+   "n": 384,
+   "key_visible": 384,
+   "suffix_to_value": 384,
+   "shift_to_value": 384,
+   "within_24": 384,
+   "anchor_bytes": 10368
+  },
+  "prefix": {
+   "n": 384,
+   "key_visible": 384,
+   "suffix_to_value": 384,
+   "shift_to_value": 384,
+   "within_24": 384,
+   "anchor_bytes": 3456
+  },
+  "suffix": {
+   "n": 384,
+   "key_visible": 384,
+   "suffix_to_value": 0,
+   "shift_to_value": 0,
+   "within_24": 384,
+   "anchor_bytes": 9600
+  },
+  "same_gap": {
+   "n": 384,
+   "key_visible": 384,
+   "suffix_to_value": 0,
+   "shift_to_value": 384,
+   "within_24": 384,
+   "anchor_bytes": 9216
+  },
+  "rewrite": {
+   "n": 384,
+   "key_visible": 384,
+   "suffix_to_value": 0,
+   "shift_to_value": 0,
+   "within_24": 384,
+   "anchor_bytes": 3456
+  }
+ },
+ "cpu_ns": 10244462
+}

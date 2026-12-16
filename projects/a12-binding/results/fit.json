@@ -1,0 +1,299 @@
+{
+ "sources": {
+  "projects/a12-binding/train.py": "1563d5cf49dc72c0e7a2baf561814c734691bedfb0d05755cad759e67645656a",
+  "projects/a12-binding/src/learn.cpp": "94fca9caac4481bf64067bd9397c5892e84c26579aa7b9fe5f2f75004df0530e",
+  "projects/a12-binding/src/bridge.hpp": "9275c9c0caa17e22703a58353046136d44dc8fcc43d13b3d8b0bb18fc3fbdbde",
+  "projects/a12-binding/PLAN.md": "bd351ac875ad9d39248c8aaab55d88778f103b57d50dfedb9082e19d437973bb",
+  "projects/a12-binding/tests/geometry.py": "a170e35f2b483df5d60143e290fc42fcce7188c271c649e6a7aa133f766211aa",
+  "projects/a12-binding/results/geometry.json": "520f1a767db4bfd3a674ba52142c9d7d0fe642c849492b88b7840c552ad8340b",
+  "projects/a12-binding/results/data.json": "53f331327222a2bc69bd8e691ae67208d5d4a08a32c00dae162d73f520be18d6",
+  "projects/a12-binding/tests/cases.py": "d66d537cdcd0f3a4a212ea5faea0818cab7a68dbaf841042e24e0515a1be48b0",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a11-document-memory/results/fit.json": "5c737e6108212a06027b8fe14f7d221bd04186ced401426b68e0ae4f1e90f7dd",
+  "projects/a11-document-memory/results/data.json": "b5d9fd4e208404075722f1fa64131298e2ded9197b4d0b1080547a6605f22f4c",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a09-reliability/results/fit.json": "87461fbefcaefe33a7112d4aa397d25bb9a0078a18ce7e07672c1a4011c7164e"
+ },
+ "trials": [
+  {
+   "seed": 810,
+   "core": 1,
+   "sha": "16b3ca3a0dfd1f54a3c4de50a188d4528b1b7199213b05e685bda5170401ae11",
+   "ns": [
+    992389,
+    901983973,
+    53004
+   ],
+   "peak": 19024,
+   "rows": [
+    549831,
+    498745
+   ],
+   "matched": [
+    517510,
+    465419
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 811,
+   "core": 5,
+   "sha": "8b8efdf3de843906a4c3c6d815c2cca86806b7b738345565a828e118fef01510",
+   "ns": [
+    894986,
+    880162696,
+    61927
+   ],
+   "peak": 19024,
+   "rows": [
+    524251,
+    524325
+   ],
+   "matched": [
+    488018,
+    489589
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 812,
+   "core": 9,
+   "sha": "87f79c89c6a9111f91200b13db8233e1e3f0a626d096a11eae1065c5110f8fee",
+   "ns": [
+    933739,
+    907170884,
+    49462
+   ],
+   "peak": 19024,
+   "rows": [
+    558081,
+    490495
+   ],
+   "matched": [
+    524841,
+    457054
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 813,
+   "core": 1,
+   "sha": "e9d8bab09255aba0255b3ba08f8450defbd8ad6230ca0ef1ea4d12d315e5e624",
+   "ns": [
+    820512,
+    878965367,
+    59526
+   ],
+   "peak": 19024,
+   "rows": [
+    509231,
+    539345
+   ],
+   "matched": [
+    473997,
+    505560
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 814,
+   "core": 5,
+   "sha": "028183d3193b84747e53571de07d71f8f333f7330ce4f7fb0e5965a9d604c8c2",
+   "ns": [
+    835259,
+    847006586,
+    72761
+   ],
+   "peak": 19024,
+   "rows": [
+    465245,
+    583331
+   ],
+   "matched": [
+    432330,
+    549149
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 815,
+   "core": 9,
+   "sha": "8bd93f21d4bb55969a7bcc26349cbb5b1b357fcf65791a1332c5205002a55fe3",
+   "ns": [
+    828311,
+    883935547,
+    53467
+   ],
+   "peak": 19024,
+   "rows": [
+    524815,
+    523761
+   ],
+   "matched": [
+    490693,
+    489959
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 900,
+   "core": 1,
+   "sha": "12e80f7e1e7544d6839d929161732672c67ea468899d042bba8dff4be6118208",
+   "ns": [
+    817365,
+    950352319,
+    56788
+   ],
+   "peak": 19024,
+   "rows": [
+    617090,
+    431486
+   ],
+   "matched": [
+    584063,
+    400933
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 901,
+   "core": 5,
+   "sha": "f8928a568517a04ea453b3d0d8d7003d298dbcb51c98a967cbec5744b01f8472",
+   "ns": [
+    822673,
+    851566032,
+    72385
+   ],
+   "peak": 19024,
+   "rows": [
+    480545,
+    568031
+   ],
+   "matched": [
+    446561,
+    535067
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 902,
+   "core": 9,
+   "sha": "13a739325ee8672dd99d4804c37505a09fe5a10abe488d34c31919feb2360154",
+   "ns": [
+    803188,
+    899483648,
+    61561
+   ],
+   "peak": 19024,
+   "rows": [
+    546511,
+    502065
+   ],
+   "matched": [
+    513969,
+    468622
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 903,
+   "core": 1,
+   "sha": "5e38c7537583a8d16b05f2485de4f8ae0b206330a3983b65de8e22e9e098a581",
+   "ns": [
+    850450,
+    852155426,
+    67527
+   ],
+   "peak": 19024,
+   "rows": [
+    456610,
+    591966
+   ],
+   "matched": [
+    426360,
+    560113
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 904,
+   "core": 5,
+   "sha": "519a7afcce32bbb90659be367d3ced8d04abdf5707a77d999247fec2b9422f4a",
+   "ns": [
+    894859,
+    866246223,
+    76034
+   ],
+   "peak": 19024,
+   "rows": [
+    503361,
+    545215
+   ],
+   "matched": [
+    466954,
+    509666
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  },
+  {
+   "seed": 905,
+   "core": 9,
+   "sha": "47b0bc9b8ad5bed81de24569b7b9f42ebe6a5acaa1f0ba2eec03c32e3f6b6de2",
+   "ns": [
+    817645,
+    863547101,
+    68945
+   ],
+   "peak": 19024,
+   "rows": [
+    494006,
+    554570
+   ],
+   "matched": [
+    458586,
+    519546
+   ],
+   "state": 114832,
+   "weights": 3328,
+   "scratch": 60,
+   "total": 657868
+  }
+ ],
+ "cpu_ns": 11383308631,
+ "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+}

@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a12"
-finding = "A11 文档记忆把完整 dev 从 2.186 降至 2.008 bpb，新留出从 2.316 降至 2.100。原句复述 370/384 对全对，改写为零。总目标尚未达成。"
-next = "保留 A11，验证非连续线索能否在改写后帮助定位答案。"
+focus = "a13"
+finding = "A12 新留出比 A11 少用 0.00397 bpb，未到门槛。改写后给出两个选项时有条件偏好，直接生成仍为零。保留 A11，联合目标未达成。"
+next = "检验模型能否自己提出、选择和连续输出候选，不依赖外部选项。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -14,8 +14,8 @@ parent = "root"
 title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
-finding = "A11 以同一篇文档中已经出现的字节为候选。学习读取强度比固定强度在新留出少用 0.093 bpb。"
-next = "分开测能否找到相关线索、对准答案位置和正确生成。"
+finding = "A12 能用句子中间的线索定位文档片段，但换训练池后不稳定。强制复制严重损害真实文本预测。"
+next = "以训练文档的整数预测误差为信号，检验何时应保留 A11 或选取候选片段。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -103,10 +103,20 @@ parent = "learn"
 dir = "projects/a12-binding"
 title = "非连续线索与答案定位"
 brief = "换一种问法后，还能找到相同事实吗"
+status = "有对照"
+finding = "种子 900 改写查询时定位 768/768，正常生成 0/768。给两个选项时有 620/768 份前文将两个编号都选对。定位率在十二个训练池平均 71.3%。"
+next = "保留 A11。A13 区分给定答案选项和自行提出连续片段。"
+links = { "阶段报告 09" = "projects/a12-binding/report.html", "试验约定" = "projects/a12-binding/PLAN.md", "二选一复查" = "projects/a12-binding/results/rank.json" }
+
+[a13]
+parent = "learn"
+dir = "projects/a13-span-readout"
+title = "从候选概率到连续输出"
+brief = "不给出选项，模型能否自己找到并生成答案"
 status = "研究中"
-finding = "A11 复述原句时能取回文档中数千字节前的标签。保留物品编号但改写问句后，768 次没有一次答对。"
-next = "把寻找编号、定位答案和生成分开检验。先测改变线索与答案间隔的影响。"
-links = { "阶段报告 08" = "projects/a11-document-memory/report.html", "反事实诊断" = "projects/a11-document-memory/results/recall.json" }
+finding = "A12 在四字节候选全部给出时优于只看首字节，直接生成没有复现该优势。"
+next = "从文档中提出候选，比较不同读取方式下的整数码长，分开检验覆盖、选择和生成。"
+links = { "阶段报告 09" = "projects/a12-binding/report.html", "基线 A11" = "projects/a11-document-memory/report.html" }
 
 [a01]
 parent = "learn"
@@ -123,8 +133,8 @@ parent = "root"
 title = "单线程生成"
 brief = "≥ 1,000× · ≤ 4.71 µs/字节"
 status = "未达标"
-finding = "A11 种子 900 单线程生成一千万合法 UTF-8 字节，含记忆读写 0.3957 µs/字节，单树 0.3070。质量仍未达标。"
-next = "测多位置检索增加的读写和预测成本。"
+finding = "A12 种子 900 单核生成一千万合法 UTF-8 字节为 0.5519 µs/字节，同轮 A11 为 0.3956。质量仍未达标。"
+next = "将候选提出与前瞻计算计入生成开销。"
 links = { "速度测法" = "docs/BENCHMARK.md" }
 
 [a00]
@@ -151,8 +161,8 @@ parent = "cost"
 title = "完整交付核算"
 brief = "训练与生成一千万字节合计"
 status = "待验证"
-finding = "A11 种子 900 训练和生成千万字节共用 8.50 核秒，单树对照 8.10 核秒，完整预处理未核。"
-next = "分列模型、检索空间以及训练和生成开销。"
+finding = "A12 种子 900 训练和生成千万字节共用 11.05 核秒，A11 同轮 8.54 核秒，完整预处理未核。"
+next = "量化每个额外候选的状态和计算成本。"
 links = { "核算规则" = "docs/BENCHMARK.md" }
 
 [quality]

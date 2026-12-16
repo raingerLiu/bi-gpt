@@ -1,0 +1,19 @@
+{
+ "sources": {
+  "projects/a12-binding/score.py": "cba2a6ec71f47c49ce0a118cde2754d9a9def98c125619c40473b2f0a2e52bf0",
+  "projects/a12-binding/src/score.cpp": "7aeb5b2a132de0c240cb9eab7e0738992b2433afac2a44d7a99613ab11e44cef",
+  "projects/a08-scale/tests/overlap.cpp": "16585d76e2998c786d7ac8290afad4b298bf703ef664a37e3f2d0130de375487",
+  "projects/a12-binding/results/fit.json": "1d6deff9a3fe429a5ba5497430d035872c205aadfd6d300e84aff7f2f4c4187d"
+ },
+ "arms": [
+  "single",
+  "base",
+  "random",
+  "jump",
+  "replace",
+  "bridge",
+  "force"
+ ],
+ "sha": "d2a773d120fb6c9316c3b96f5a4ad73518eccd5075e445c05eae58bf5e51f62e",
+ "cpu_ns": 55416986239
+}
