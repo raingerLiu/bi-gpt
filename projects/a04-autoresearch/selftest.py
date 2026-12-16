@@ -379,6 +379,9 @@ def main():
     check("S11b 对照 + 大 artifact 才算", acc.falsification_ok("x_ctrl_y", {"x_ctrl_y": 1}, None, [4096], p))
     check("S11c 形态通过也算", acc.falsification_ok("bpb_dev_measured", {"bpb_dev_measured": 1}, True, [], p))
 
+    check("S11d 识别提示指定的 ctrl_ 前缀", acc.falsification_ok("ctrl_gain", {"ctrl_gain": 1}, None, [2048], p))
+    check("S11e ctrl_ 前缀仍需完整证据", not acc.falsification_ok("ctrl_gain", {"ctrl_gain": 1}, None, [2047], p))
+
     # ---- S12 停滞：瞬时失败不计入
     tail = [{"progress": False, "new_falsification": False, "fail_class": "real"} for _ in range(8)]
     check("S12a 连续 8 轮无进展无证伪 → 停滞", acc.stalled(tail, 8))
@@ -447,6 +450,11 @@ def main():
                                  "ctrl_us_per_byte_probe_measured": 12.3}, ckpt=False)
     out = rl.gate(sd, wt, pre, bres, "N1")
     check("S13j 诊断用 ctrl_ 计时键不要求 nonzero_frac", out[0], out[1])
+    sd = mkgate("ctrl_evidence", {"protocol_id": p["protocol_id"], "item": "explore",
+                "n_samples": 1, "ctrl_gain": 1}, ckpt=False, artifacts=("metrics.json", "batches.jsonl"))
+    (sd / "batches.jsonl").write_text('{"gain":1}\n' * 200)
+    out = rl.gate(sd, wt, pre, bres, "N1")
+    check("S13l 证据只统计原始记录", out[0] and out[6] == [2200], out[6])
     sd = mkgate("wl_timing", {"protocol_id": p["protocol_id"], "item": "2", "n_samples": 10368,
                               "us_per_byte_measured": 1.0, "candidate_dir": "projects/c1"})
     out = rl.gate(sd, wt, pre, bres, "N1")

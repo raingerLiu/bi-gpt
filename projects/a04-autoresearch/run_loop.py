@@ -541,7 +541,10 @@ def gate(sd, wt, pre, bres, nonce):
         p = sd / a
         if not p.exists():
             reasons.append("artifact missing: " + str(a))
-        else:
+        elif p.is_symlink() or not p.is_file() or not p.resolve().is_relative_to(sd.resolve()):
+            reasons.append("artifact outside round or not a file: " + str(a))
+        elif p.name not in {"metrics.json", "report.json", "direction.json", "node.json",
+                            "A.jsonl", "B.jsonl", "A.final.txt", "B.final.txt"}:
             art_sizes.append(p.stat().st_size)
     ok = len(reasons) == 0
     return ok, reasons, rep, met, form_ok, form_info, art_sizes, struct_fail
@@ -579,15 +582,17 @@ def finish_round(r, sd, wt, d, ares, bres, pre, nonce):
                 else:
                     ok = False
                     reasons.append("commit failed: " + c.stderr[-200:])
+    evidence_ok = None
     if ok:
         items = acc.progress_items(met, PROTOCOL, form_ok)
         progress = bool(acc.update_best(best, items, r, PROTOCOL))
         pr = d.get("predict") or {}
         op = pr.get("op")
         metric = pr.get("metric")
-        if (pr.get("kind") == "falsification" and metric in met and op in ("<=", ">=")
-                and len(best.get("_falsified", [])) < int(PROTOCOL.get("max_falsified", 12))
-                and acc.falsification_ok(metric, met, form_ok, art_sizes, PROTOCOL)):
+        if pr.get("kind") == "falsification":
+            evidence_ok = acc.falsification_ok(metric, met, form_ok, art_sizes, PROTOCOL)
+        if (evidence_ok and op in ("<=", ">=")
+                and len(best.get("_falsified", [])) < int(PROTOCOL.get("max_falsified", 12))):
             v, opv = met[metric], pr.get("value")
             confirmed = (v <= opv) if op == "<=" else (v >= opv)  # 证伪型预测成立 = 假设被杀死
             label = "%s|%s" % (met.get("item") or d.get("item") or "?", metric)
@@ -597,7 +602,7 @@ def finish_round(r, sd, wt, d, ares, bres, pre, nonce):
         if not DRY:
             save_best(best)
     (sd / "verdict.json").write_text(json.dumps({"ok": ok, "reasons": reasons, "tag": tag, "form": form_info,
-                                                 "form_ok": form_ok}, ensure_ascii=False, indent=1), encoding="utf-8")
+                                                 "form_ok": form_ok, "falsification_evidence_ok": evidence_ok}, ensure_ascii=False, indent=1), encoding="utf-8")
     if ok and met:
         with open(RESULTS, "a", encoding="utf-8") as fh:
             for k, v in met.items():
@@ -613,7 +618,8 @@ def finish_round(r, sd, wt, d, ares, bres, pre, nonce):
                    "item": met.get("item"), "direction": d.get("direction"), "predict": d.get("predict"),
                    "verdict": "pass" if ok else ("non_delivery" if struct_fail else "fail"),
                    "fail_class": fail_class, "reasons": reasons[:12], "tag": tag, "progress": progress,
-                   "new_falsification": new_fals, "form_ok": form_ok, "form": form_info,
+                   "new_falsification": new_fals, "falsification_evidence_ok": evidence_ok,
+                   "form_ok": form_ok, "form": form_info,
                    "claimed": acc.claimed_keys(met, PROTOCOL), "metrics": dict(list(numeric.items())[:40]),
                    "predict_unmatched": predict_unmatched,
                    "tokens_a": ares.get("usage"), "tokens_b": bres.get("usage"),

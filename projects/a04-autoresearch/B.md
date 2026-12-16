@@ -35,5 +35,6 @@
   改写集不掉分（canonical 与 rewrite 的差 ≤0.10）、答案不是硬编码（扰动 ckpt 后答案要变）。
   声明 float_ops_train_measured 时必须在 metrics.json 里给 train_script（实验副本 相对路径），
   该脚本同样要通过"无浮点"静态扫描。
+- 当 predict.kind 为 falsification 且使用 ctrl_ 对照指标时，把原始逐例输出保存在本轮 state 目录下，并将相对路径加入 artifacts。至少一份原始文件须达到 2048 字节，代码仓库中的结果副本和 metrics.json 摘要不能替代原始记录。若实际证据不足，照实记录，不要填充文件。
 - 最后写 report.json：{"did":"≤200字","claims":[{"statement":"≤80字","ref":"metrics.<key>"}],"artifacts":["相对 state 目录的文件"],"blockers":["..."],"notes":"..."}
 - 做不完就如实写 blockers，不要编造数字；不要把题库答案写进训练数据。

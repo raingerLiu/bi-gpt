@@ -106,13 +106,13 @@ def update_best(best, items, round_id, protocol=None):
 def falsification_ok(metric, metrics, form_ok, artifact_sizes, protocol):
     """证伪型预测成立需要证据，二者之一：
       (a) 本轮形态判据通过（有唯一 checkpoint 且通过反绕行判据）；
-      (b) 对照实验（指标名含 _ctrl_）且至少有一个 >=2 KB 的原始输出 artifact。
+      (b) 对照实验（指标名以 ctrl_ 开头或含 _ctrl_）且至少有一个 >=2 KB 的原始输出 artifact。
     另：已证伪标签总数有上限（protocol.max_falsified）。"""
     if metric not in (metrics or {}):
         return False
     if form_ok is True:
         return True
-    if "_ctrl_" not in str(metric):
+    if not str(metric).startswith("ctrl_") and "_ctrl_" not in str(metric):
         return False
     return any(int(s) >= 2048 for s in (artifact_sizes or []))
 
