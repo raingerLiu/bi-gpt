@@ -1,0 +1,248 @@
+{
+ "seed": 900,
+ "sources": {
+  "projects/a11-document-memory/tests/prompts.py": "f569b8777799fda732daaccbc3c7c120016c325666d83168f74f628a8c1b6bf3",
+  "projects/a11-document-memory/src/recall.cpp": "c8048b3a3c53782443896b1730a7a57ca34a61a56674d3f9d4c91faad4861302",
+  "projects/a14-memory-scale/recall.py": "7bea3f7ead3e8ea82b9bb4ec580f78d76aa514a3977574b38546ca277fed5e3c",
+  "projects/a14-memory-scale/results/fit.json": "3a8894ccc8b243bc4675468150d41525b9e276ba6101a357c497a13d627190b3",
+  "projects/a11-document-memory/results/recall.json": "c8ee1c01eafefa8b32912c1e8d0361cdbe6f5a5980271a841601bb0f044615f8"
+ },
+ "audit": {
+  "bands": [
+   {
+    "band": 0,
+    "delay_max": 128,
+    "delay_min": 66,
+    "pairs": 128,
+    "target_first": 64
+   },
+   {
+    "band": 1,
+    "delay_max": 2042,
+    "delay_min": 515,
+    "pairs": 128,
+    "target_first": 64
+   },
+   {
+    "band": 2,
+    "delay_max": 7459,
+    "delay_min": 4109,
+    "pairs": 128,
+    "target_first": 64
+   }
+  ],
+  "distinct_keys": 768,
+  "pairs": 384,
+  "query_bytes": 27,
+  "sha256": "de06af84ed3ecc638ba58fe2a084d15cd7e3d454bd92d5b02d02c9f796b88163",
+  "unchanged_suffix_bytes_minimum": 32
+ },
+ "sha": "cf3e15e3d1ba9bfa13d2cc5e2ec3e174af1dee2976e1edf16593f1549daf482a",
+ "counts": {
+  "query": [
+   {
+    "band": 0,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 256,
+     "both": 128,
+     "changed": 128
+    },
+    "read": {
+     "correct": 256,
+     "both": 128,
+     "changed": 128
+    },
+    "located": 256
+   },
+   {
+    "band": 1,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 253,
+     "both": 125,
+     "changed": 128
+    },
+    "located": 256
+   },
+   {
+    "band": 2,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 244,
+     "both": 116,
+     "changed": 128
+    },
+    "located": 256
+   },
+   {
+    "band": null,
+    "pairs": 384,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 256,
+     "both": 128,
+     "changed": 128
+    },
+    "read": {
+     "correct": 753,
+     "both": 369,
+     "changed": 384
+    },
+    "located": 768
+   }
+  ],
+  "paraphrase": [
+   {
+    "band": 0,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "located": 0
+   },
+   {
+    "band": 1,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "located": 0
+   },
+   {
+    "band": 2,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "located": 0
+   },
+   {
+    "band": null,
+    "pairs": 384,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "located": 0
+   }
+  ]
+ },
+ "cpu_ns": 430843304
+}

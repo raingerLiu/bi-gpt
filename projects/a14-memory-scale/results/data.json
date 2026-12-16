@@ -1,0 +1,159 @@
+{
+ "script": "8cdac56b72d020e3b634bcfb499e3fd96096a73ac976f1bbb58861f2d6896cf8",
+ "plan": "8e399f1ff054a5e8ec5e75a56b91e2557af06a2395e7da2bd0148d0719a32795",
+ "audit": "88068e4053e49b56c2f45a05680c1c1a43309a23164a3018baef055e53c213ee",
+ "old": "aee39c143afa15af3d58bda5031e5dbf4e45fea994b4dd900c4929a75d2fb9b0",
+ "groups": {
+  "dev": {
+   "sha": "0a1fa2b40938885c906aaf3501ecaf5659ae98b0fc94fccc4943ee1b69bcb1c0",
+   "docs": 605,
+   "size": 2272830
+  },
+  "hold": {
+   "sha": "ba7d447ca941e28cadede3e1d2a7a4f215390f7efa9608e918ce6d671cb29306",
+   "docs": 1024,
+   "size": 3156902
+  }
+ },
+ "pools": {
+  "900": {
+   "source_range": [
+    0,
+    32769
+   ],
+   "levels": {
+    "8": {
+     "new_docs": 2735,
+     "base": "659e92b8e9c02c17f31dd8586a8998948178820be82c83874eeb9086083a963c",
+     "all": "f3c88b271bf1f16687c1fc555eb063fe441820508e94b1e03c808e3299c906d5"
+    },
+    "32": {
+     "new_docs": 8133,
+     "base": "62ba7e939cacef7587a5c59a58ac2b91615cdb283e01c9a610a0cc6e21c71133",
+     "all": "231b14e8da25e58dbe8d1bc710f872d0623cab381137beff0ddee9dfa61ee00f"
+    },
+    "64": {
+     "new_docs": 10515,
+     "base": "72e7217b76029c3f183ca37693886640dcb184a974d26b1984b928932cf1e7e2",
+     "all": "32b691877ed82519db7fc2ffef18fb9db362362e608163009adf8042e18dcab4"
+    }
+   },
+   "cal": "609da35a7494a520cae147c111ac01dc0ed83a0cb99e3886192a7051b1237c6d",
+   "cpu_ns": 1296193740
+  },
+  "901": {
+   "source_range": [
+    32770,
+    65537
+   ],
+   "levels": {
+    "8": {
+     "new_docs": 2816,
+     "base": "a3c59849d3f9286152517838cf9d08b20c8e054634ca3d6264a00b34f6073494",
+     "all": "6f4ad439862a7c9d082574a543b0efedd3f589e317acebbee685df0a9d581525"
+    },
+    "32": {
+     "new_docs": 8145,
+     "base": "d23a2dea5011ef3436643fa0d2ffb2c976616aa7d5a2f2ea766c9715ff218f54",
+     "all": "c86861aa9491e20fbff1ac7cf826faa235679a5d81168c06cb26466443421c13"
+    },
+    "64": {
+     "new_docs": 10752,
+     "base": "bfd38e0ba3e54fcf528fded1d24bf20c17b964f38fd92b96024d2e9fa8a3725c",
+     "all": "7e9779d399cc1b976b871b5a7b871a6506ce93754bfb8049c7df7d59b5a8afab"
+    }
+   },
+   "cal": "66e7a65d9fae791507eb03f1bc7ab81d2a5e4b65a1291b5f489cefeecf52e830",
+   "cpu_ns": 872964987
+  },
+  "902": {
+   "source_range": [
+    65538,
+    98305
+   ],
+   "levels": {
+    "8": {
+     "new_docs": 2891,
+     "base": "eddebb1e059088a2f7473b6434fea1c8a14e786446acb691a734172580f74eed",
+     "all": "d2aa21510808a5a79ccf5e1f29c6b9bd48c292391fdd88803b38e68bb7d41cba"
+    },
+    "32": {
+     "new_docs": 8152,
+     "base": "576c68c09b08e964722b1ce00323843ca8cb1465369f8775ec36068514aac1ae",
+     "all": "9b1d0798f366917e59b6c29767075de9ee8a9513978cbd9829f047980f8e6bb7"
+    },
+    "64": {
+     "new_docs": 10839,
+     "base": "70bb22a23c96d50243a68ad5d178aaba39447b3d37d035219b1c40e3849eb513",
+     "all": "01717f944b8ffb4999598f94987794a6eac1b57b98161fe068415ce47f416c01"
+    }
+   },
+   "cal": "e62e9e913e028a436bb5c9d590b92e11118b99e97b9d18586162a12c19e04609",
+   "cpu_ns": 1289747599
+  },
+  "903": {
+   "source_range": [
+    98306,
+    131074
+   ],
+   "levels": {
+    "8": {
+     "new_docs": 2834,
+     "base": "09312264942b6eadc8cc693c7577726c495a036c781a2ccc1a3d06a9ddddeddc",
+     "all": "4e3c7b6d6ea84be7cc73ae6aad88c2d64e77f4edd872c4808048dc9c9dd907a9"
+    },
+    "32": {
+     "new_docs": 7981,
+     "base": "1d0441d54c80f6104626b3f5d2eb11f1e8acb05ba605dd37ed631d282159b222",
+     "all": "581d8c2fd3c991052479005f358742f20fd4654ab4501f8430607683e3ec0f42"
+    },
+    "64": {
+     "new_docs": 10670,
+     "base": "f79d8015fa77ee6e0a9cd7478ecbd076fb447350126235416736ec015af0bfe5",
+     "all": "94824a84f0bf3b6ae4808a5035fe92cecf9b7e78b9dfeece1f546d92964236ea"
+    }
+   },
+   "cal": "881e8cca060451f7ac5ded5f667ee6c7698a4f06c7f84e124d60133f03fc5a5b",
+   "cpu_ns": 1270968557
+  }
+ },
+ "verified": [
+  [
+   900,
+   "base"
+  ],
+  [
+   900,
+   "cal"
+  ],
+  [
+   901,
+   "base"
+  ],
+  [
+   901,
+   "cal"
+  ],
+  [
+   902,
+   "base"
+  ],
+  [
+   902,
+   "cal"
+  ],
+  [
+   903,
+   "base"
+  ],
+  [
+   903,
+   "cal"
+  ]
+ ],
+ "range": [
+  996241,
+  997264
+ ],
+ "cpu_ns": 9479295873
+}

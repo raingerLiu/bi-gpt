@@ -1,0 +1,11 @@
+{
+ "seed": 900,
+ "docs": 66,
+ "bytes": 849811,
+ "keys": 296722,
+ "sources": {
+  "projects/a14-memory-scale/tests/labels.py": "de74bc99a7078335d315dffce6fbf289cbc1a075cc33f259bf6cbefa3800278a",
+  "projects/a14-memory-scale/results/labels.json": "f347f091a55b389b7ac1321dc597645cfbdcade7b70f3b48c3946ebd5cbb8e06"
+ },
+ "cpu_ns": 9730778372
+}

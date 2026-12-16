@@ -106,9 +106,9 @@ const nodes = {
     "title": "在 CPU 上训练和运行全二进制语言模型",
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
-    "focus": "a14",
-    "finding": "A13 自行提取片段后，改写单值题 96/384 对全对。双属性同时正确 0/192 组，真实文本六次均未胜过 A11。四项目标尚未联合达成。",
-    "next": "以 A11 为主基线，测增加训练数据与树容量后，文档记忆还能提供多少额外收益。",
+    "focus": "a15",
+    "finding": "A14 扩容后新留出从 2.0794 降至 1.8751 bpb。四池均胜过等资源单树。常识和改写仍为零，四项未联合达标。",
+    "next": "保留 A14 文档记忆，固定总空间，检验更长的训练前文是否能减少续写歧义。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -119,8 +119,8 @@ const nodes = {
     "title": "全程二进制学习",
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
-    "finding": "A13 在同一编号有两个属性时，挑选单一线索就可能丢失另一个位置。放宽读取条件仍未解决。",
-    "next": "暂停继续调节片段门槛，优先定位 A11 在真实语料上的主要损失。",
+    "finding": "A14 最大档关闭记忆后多用 0.1427 bpb。七字节前文在训练中出现过的位置贡献剩余损失的 85%。",
+    "next": "比较更长键、相同空间七字节键与打乱后续值，先用旧开发集区分覆盖率与信息量。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -269,12 +269,26 @@ const nodes = {
     "dir": "projects/a14-memory-scale",
     "title": "文档记忆与训练规模",
     "brief": "更强的局部模型还需要多少文档记忆",
-    "status": "研究中",
-    "finding": "A11 用 9 MiB 训练时完整 dev 为 2.008 bpb。增加局部树容量和训练量后的记忆增益尚未测量。",
-    "next": "分开改变训练量和局部容量，比较保留或关闭记忆，按重复程度与未见前文分解损失。",
+    "status": "有对照",
+    "finding": "65 MiB 训练，8 MiB 树加记忆新留出 1.8751 bpb，比原档低 0.2042，比近似同空间的纯树低 0.1413。每项四个训练池均改善。",
+    "next": "作为新文本基线。固定小树时训练量最后翻倍仅改善 0.0050 bpb，暂停单独加数据。",
     "links": {
-      "A11 主基线": "projects/a11-document-memory/report.html",
-      "阶段报告 10": "projects/a13-span-readout/report.html"
+      "阶段报告 11": "projects/a14-memory-scale/report.html",
+      "事前判据": "projects/a14-memory-scale/PLAN.md",
+      "统计与复核": "projects/a14-memory-scale/results/summary.json"
+    }
+  },
+  "a15": {
+    "parent": "learn",
+    "dir": "projects/a15-long-context",
+    "title": "更长前文的训练记忆",
+    "brief": "让同一短前文能根据更早字节给出不同续写",
+    "status": "研究中",
+    "finding": "A14 保持 64 MiB 建树量，将树从 8 MiB 减到 4 MiB 损失 0.0105 bpb。这是另用这 4 MiB 空间要补回的代价。",
+    "next": "先在旧 dev 比较 4 MiB 树加长期记录和 8 MiB 原树。保持文档记忆，复核短键和打乱值对照。",
+    "links": {
+      "阶段报告 11": "projects/a14-memory-scale/report.html",
+      "A14 对照": "projects/a14-memory-scale/results/summary.json"
     }
   },
   "a01": {
@@ -294,8 +308,8 @@ const nodes = {
     "title": "单线程生成",
     "brief": "≥ 1,000× · ≤ 4.71 µs/字节",
     "status": "未达标",
-    "finding": "A13 种子 900 生成耗时 0.4760 µs/字节，同轮 A11 为 0.3973。仍未联合满足质量要求。",
-    "next": "对增加容量后的完整记忆模型测同一档采样。",
+    "finding": "A14 单核生成一千万字节，三次中位 0.9020 µs/字节。等资源纯树为 0.7971。质量仍未达标。",
+    "next": "计入长前文索引读取，复测自回馈生成与重复退化。",
     "links": {
       "速度测法": "docs/BENCHMARK.md"
     }
@@ -329,8 +343,8 @@ const nodes = {
     "title": "完整交付核算",
     "brief": "训练与生成一千万字节合计",
     "status": "待验证",
-    "finding": "A13 训练加千万字节生成约 10.46 核秒，A11 同轮 8.65 核秒，完整预处理未核。",
-    "next": "逐档核算局部树扩大带来的训练和生成开销。",
+    "finding": "A14 种子 900 训练 50.63 核秒，千万字节生成 9.02 核秒，合计 59.65。双方完整预处理未核。",
+    "next": "对 A15 单列索引构建、校准及生成开销。",
     "links": {
       "核算规则": "docs/BENCHMARK.md"
     }
@@ -340,8 +354,8 @@ const nodes = {
     "title": "语言能力与泛化",
     "brief": "对齐 GPT-2 small · 常识与新问法",
     "status": "未达标",
-    "finding": "A11 完整 dev 约 2.008 bpb，历史 GPT-2 参照 1.07。A13 未能同时读出同一键的两个属性，常识题仅有词内误中。",
-    "next": "保留未见文档和问答两条独立检查。",
+    "finding": "A14 完整 dev 1.8077 bpb，历史 GPT-2 参照 1.07。常识 0/55，改写 0/53，存在训练重合与答案覆盖不足。",
+    "next": "继续分开评估文本和问答。正式问答验收需排除训练重合并复查答案覆盖。",
     "links": {
       "问答误中复核": "projects/a10-byte-features/results/qa-audit.json",
       "测法与题库": "docs/BENCHMARK.md",

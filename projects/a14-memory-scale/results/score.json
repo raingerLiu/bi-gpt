@@ -1,0 +1,10 @@
+{
+ "sources": {
+  "projects/a14-memory-scale/src/score.cpp": "67c3d5cce355b0d0e642d8e24dff541d124613021637539ffc5021d95a87a9f5",
+  "projects/a14-memory-scale/score.py": "d07c27fc3e48119b9bdbd0a76e8c8780f8e623e2da8d4550d6753860efa237b5",
+  "projects/a14-memory-scale/results/fit.json": "3a8894ccc8b243bc4675468150d41525b9e276ba6101a357c497a13d627190b3",
+  "projects/a14-memory-scale/results/labels.json": "f347f091a55b389b7ac1321dc597645cfbdcade7b70f3b48c3946ebd5cbb8e06"
+ },
+ "sha": "2081d95684e51732af5906c1c57fecebe5bc866e27d5079bc76347cbbd7d22aa",
+ "cpu_ns": 185505638336
+}
