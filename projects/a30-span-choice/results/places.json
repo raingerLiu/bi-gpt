@@ -1,0 +1,1605 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a27-question-path/lib27.py": "81424919836fe66605b09097eff8f1530d2ee763156e347ad86bcc7220a74fd7",
+  "projects/a27-question-path/PLAN.md": "f9e7cc1c329258b89d50bcf773a7c6e990d4564cd15b9cec89bb52e91b56324f",
+  "projects/a26-separated-memory/lab.py": "6e4912b549e245af7a01bb82194b7d9337e9e8bf19c19e0fbdbd9ca744e9cd46",
+  "projects/a26-separated-memory/PLAN.md": "8190625563578bf2f3213b91949ba7f046936840ee0233bb6791a3e3913e5942",
+  "projects/a25-causal-memory/stats.py": "1c6c051c5bf9eec2b3ed8f5c490fa9d7cd50fd7b449ac14244a99e864389bdb6",
+  "projects/a25-causal-memory/gates.py": "c59e4386cf946f83d55c62e1daa032cee9afe650e9e5f7585c64324b022d0832",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a25-causal-memory/src/multi.hpp": "5a0b076656a29f8ab06fbcc1e83c2847f8192c35023d2bf58787d488bdc06dd3",
+  "projects/a26-separated-memory/src/separate.hpp": "a9c75a928d3bf44618a98d495005bc7a8c6551cceac54107d42045d2a5f287ac",
+  "projects/a26-separated-memory/src/calibrate.cpp": "4b35e7f56fef6d7a9cbd1f1157da79c98878298bc7d6fe79f74bb8e51599ee2b",
+  "projects/a25-causal-memory/results/data.json": "d80002bc7737bad03af20cb84fecc33e9388db55f97bf874da9bf056fb072682",
+  "projects/a26-separated-memory/full.py": "fd9059e88c735e648ca71906da5a15fd5988ca6310434cbd9259a2548e1eca33",
+  "projects/a11-document-memory/src/learn.cpp": "365eacbed6b8cc57685ee91e21f10e6c49768ce8032744415237c6696db2679b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/src/learn.cpp": "04ddeeda4ff3cac58ad1d6a4eff46d13c877339920d1f650cd47fcd9629fc1df",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a17-distant-cues/src/cue.hpp": "485e0a4bcbede87577beaca22e6a4dbb866fa8c6985e354c5cbd49e438325c79",
+  "projects/a17-distant-cues/src/train.cpp": "20bc524242858d8564cc76e078fae2ef7e890127ee645ca6aa676c63e1833054",
+  "projects/a18-packed-cues/src/pack.hpp": "3070c4bf79261fa0d480d7fc9da40a7d4bef7b2846c206a73cca2b9c1b067997",
+  "projects/a18-packed-cues/src/pack.cpp": "e8cd4b1344999afcaa1f2ab89627d8d87ff066822bab1a932306fff120a13d28",
+  "projects/a18-packed-cues/src/generate.cpp": "8a80562e3181140a1ac49c00a0a59312c381cac05cb3be04e173a39731670299",
+  "projects/a06-byte-gates/src/utf8.hpp": "c8229697ceb66f2f91d11e67a8c3f82a0b049b0f1b4e6fb24664db23e6e70df2",
+  "projects/a25-causal-memory/results/base_tree.json": "6b52ad722a95f58424742560ec4548aa7b7c95a07b8a8cc8d3a600e4dc8477b0",
+  "projects/a26-separated-memory/results/small.json": "d5270bd0df941916fae065a1951eb4e1f71b186a08e0ae2d393257dfaea433c8",
+  "projects/a28-word-cue/kit28.py": "217bc71b4bb0789890c4faf501d071009d5b74d7195b4c8e28550a8555aafc52",
+  "projects/a28-word-cue/PLAN.md": "c26c6c26e6a98663ce0ea6b6432efa67de28d5b960e41a39750c7d026267a7bd",
+  "projects/a26-separated-memory/results/full.json": "da41e6d92e17def5f4bd0140ec4835444491fb8f93c4bfea3e7fd5e60a64f884",
+  "projects/a29-free-prefix/kit29.py": "360dea268fc7e00f253a15415b32667dfe2c17f4db26ed95b70e7dd7308d5865",
+  "projects/a29-free-prefix/PLAN.md": "ee1fa94ee62013d6cb1982339a0855df634105069ab5875d3764d0a5897b3c6f",
+  "projects/a28-word-cue/train.py": "89bf1965ccb067083c4556889754f7695a4f7234f9e8ceadf84c4c5162271cbf",
+  "projects/a28-word-cue/src/link.hpp": "5345c8268907a6d3a895e7f2621cf008c9869dad64bd9f81b1eb3db368a8343f",
+  "projects/a28-word-cue/results/train.json": "fb8a2ec5edd8a7d559a3076af1ce94fe675013b4c426fe21413d1b792be8aae2",
+  "projects/a30-span-choice/lab30.py": "c9a1698e0254671ae56f037c9d799832e1798316c3e1bd5985a246382d3b5b2f",
+  "projects/a30-span-choice/PLAN.md": "7cda282a0e153ecee6748aa9c4b77f4e4ba95e77ba6af5ec2e1226905fa71da8",
+  "projects/a29-free-prefix/src/beam.hpp": "2ffff221509ef1938902464144548c9dd1210addc28a32ad8837e8727f67e613",
+  "projects/a30-span-choice/check_places.py": "177d79585bc88186a3116c51f181f7ac87c67bb83e7ed0f8ccfa90820ee26745",
+  "projects/a30-span-choice/results/eval.json": "f6391286b7b7a7036b66fcf125d4fdf7291bed18a0cf7b4587a1b341cfa38c37",
+  "projects/a30-span-choice/results/memory.json": "afdbb1a84ed22599c4733506ff60051f3ed6da134ee0ebe2a9e9ffdf33dcb4a6",
+  "projects/a26-separated-memory/results/qa.json": "6d3009611019837ac2afc6a15fc1736cf6b1f9068503d8b74dc1ad74c79baacb",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471",
+  "shared/datasets/diag/diag-qa.jsonl": "2f3fec0eda8ebec0af46370b8bc9ca045bd07c8407f9fc6995496e710851a516"
+ },
+ "cases": [
+  {
+   "city": "Paris",
+   "country": "France",
+   "continent": "Europe",
+   "x": {
+    "id": "d0005",
+    "output": "France",
+    "correct": true,
+    "state": 1,
+    "flag": "014672616e",
+    "prefix": "The ",
+    "cue": "paris",
+    "support": 14,
+    "coverage": {
+     "overlap": false,
+     "substring": 644,
+     "bounded": 576
+    }
+   },
+   "y": {
+    "id": "d0007",
+    "output": "France",
+    "correct": false,
+    "state": 1,
+    "flag": "014672616e",
+    "prefix": "You ",
+    "cue": "paris",
+    "support": 14,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Berlin",
+   "country": "Germany",
+   "continent": "Europe",
+   "x": {
+    "id": "d0013",
+    "output": "Germany",
+    "correct": true,
+    "state": 1,
+    "flag": "014765726d",
+    "prefix": "The ",
+    "cue": "berlin",
+    "support": 6,
+    "coverage": {
+     "overlap": false,
+     "substring": 654,
+     "bounded": 652
+    }
+   },
+   "y": {
+    "id": "d0015",
+    "output": "Germany",
+    "correct": false,
+    "state": 1,
+    "flag": "014765726d",
+    "prefix": "The ",
+    "cue": "berlin",
+    "support": 6,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Rome",
+   "country": "Italy",
+   "continent": "Europe",
+   "x": {
+    "id": "d0021",
+    "output": "was",
+    "correct": false,
+    "state": 1,
+    "flag": "0177617320",
+    "prefix": "The ",
+    "cue": "rome",
+    "support": 13,
+    "coverage": {
+     "overlap": false,
+     "substring": 398,
+     "bounded": 394
+    }
+   },
+   "y": {
+    "id": "d0023",
+    "output": "was",
+    "correct": false,
+    "state": 1,
+    "flag": "0177617320",
+    "prefix": "The ",
+    "cue": "rome",
+    "support": 13,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "continent": "Europe",
+   "x": {
+    "id": "d0029",
+    "output": "Spain",
+    "correct": true,
+    "state": 1,
+    "flag": "0153706169",
+    "prefix": "The ",
+    "cue": "madrid",
+    "support": 5,
+    "coverage": {
+     "overlap": false,
+     "substring": 294,
+     "bounded": 290
+    }
+   },
+   "y": {
+    "id": "d0031",
+    "output": "Spain",
+    "correct": false,
+    "state": 1,
+    "flag": "0153706169",
+    "prefix": "The ",
+    "cue": "madrid",
+    "support": 5,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Lisbon",
+   "country": "Portugal",
+   "continent": "Europe",
+   "x": {
+    "id": "d0037",
+    "output": "Portugal",
+    "correct": true,
+    "state": 1,
+    "flag": "01506f7274",
+    "prefix": "The ",
+    "cue": "lisbon",
+    "support": 4,
+    "coverage": {
+     "overlap": false,
+     "substring": 111,
+     "bounded": 110
+    }
+   },
+   "y": {
+    "id": "d0039",
+    "output": "Portugal",
+    "correct": false,
+    "state": 1,
+    "flag": "01506f7274",
+    "prefix": "The ",
+    "cue": "lisbon",
+    "support": 4,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "London",
+   "country": "United Kingdom",
+   "continent": "Europe",
+   "x": {
+    "id": "d0045",
+    "output": "the",
+    "correct": false,
+    "state": 1,
+    "flag": "0174686520",
+    "prefix": "The ",
+    "cue": "london",
+    "support": 175,
+    "coverage": {
+     "overlap": false,
+     "substring": 146,
+     "bounded": 143
+    }
+   },
+   "y": {
+    "id": "d0047",
+    "output": "the",
+    "correct": false,
+    "state": 1,
+    "flag": "0174686520",
+    "prefix": "The ",
+    "cue": "london",
+    "support": 175,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Dublin",
+   "country": "Ireland",
+   "continent": "Europe",
+   "x": {
+    "id": "d0053",
+    "output": "Ireland",
+    "correct": true,
+    "state": 1,
+    "flag": "014972656c",
+    "prefix": "The ",
+    "cue": "dublin",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 417,
+     "bounded": 404
+    }
+   },
+   "y": {
+    "id": "d0055",
+    "output": "Ireland",
+    "correct": false,
+    "state": 1,
+    "flag": "014972656c",
+    "prefix": "The ",
+    "cue": "dublin",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "continent": "Europe",
+   "x": {
+    "id": "d0061",
+    "output": "The",
+    "correct": false,
+    "state": 1,
+    "flag": "0154686520",
+    "prefix": "The ",
+    "cue": "amsterdam",
+    "support": 18,
+    "coverage": {
+     "overlap": false,
+     "substring": 186,
+     "bounded": 186
+    }
+   },
+   "y": {
+    "id": "d0063",
+    "output": "The",
+    "correct": false,
+    "state": 1,
+    "flag": "0154686520",
+    "prefix": "The ",
+    "cue": "amsterdam",
+    "support": 18,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Brussels",
+   "country": "Belgium",
+   "continent": "Europe",
+   "x": {
+    "id": "d0069",
+    "output": "sprouts",
+    "correct": false,
+    "state": 1,
+    "flag": "017370726f",
+    "prefix": "The ",
+    "cue": "brussels",
+    "support": 4,
+    "coverage": {
+     "overlap": false,
+     "substring": 127,
+     "bounded": 126
+    }
+   },
+   "y": {
+    "id": "d0071",
+    "output": "sprouts",
+    "correct": false,
+    "state": 1,
+    "flag": "017370726f",
+    "prefix": "The ",
+    "cue": "brussels",
+    "support": 4,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Bern",
+   "country": "Switzerland",
+   "continent": "Europe",
+   "x": {
+    "id": "d0077",
+    "output": "with",
+    "correct": false,
+    "state": 1,
+    "flag": "0177697468",
+    "prefix": "The ",
+    "cue": "bern",
+    "support": 4,
+    "coverage": {
+     "overlap": false,
+     "substring": 141,
+     "bounded": 141
+    }
+   },
+   "y": {
+    "id": "d0079",
+    "output": "with",
+    "correct": false,
+    "state": 1,
+    "flag": "0177697468",
+    "prefix": "The ",
+    "cue": "bern",
+    "support": 4,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Vienna",
+   "country": "Austria",
+   "continent": "Europe",
+   "x": {
+    "id": "d0085",
+    "output": "Austria",
+    "correct": true,
+    "state": 1,
+    "flag": "0141757374",
+    "prefix": "The ",
+    "cue": "vienna",
+    "support": 4,
+    "coverage": {
+     "overlap": false,
+     "substring": 127,
+     "bounded": 75
+    }
+   },
+   "y": {
+    "id": "d0087",
+    "output": "Austria",
+    "correct": false,
+    "state": 1,
+    "flag": "0141757374",
+    "prefix": "The ",
+    "cue": "vienna",
+    "support": 4,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Stockholm",
+   "country": "Sweden",
+   "continent": "Europe",
+   "x": {
+    "id": "d0093",
+    "output": "Sweden",
+    "correct": true,
+    "state": 1,
+    "flag": "0153776564",
+    "prefix": "The ",
+    "cue": "stockholm",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 171,
+     "bounded": 155
+    }
+   },
+   "y": {
+    "id": "d0095",
+    "output": "Sweden",
+    "correct": false,
+    "state": 1,
+    "flag": "0153776564",
+    "prefix": "The ",
+    "cue": "stockholm",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Copenhagen",
+   "country": "Denmark",
+   "continent": "Europe",
+   "x": {
+    "id": "d0102",
+    "output": "DENMARK",
+    "correct": true,
+    "state": 1,
+    "flag": "0144454e4d",
+    "prefix": "The ",
+    "cue": "copenhagen",
+    "support": 4,
+    "coverage": {
+     "overlap": false,
+     "substring": 115,
+     "bounded": 115
+    }
+   },
+   "y": {
+    "id": "d0104",
+    "output": "DENMARK",
+    "correct": false,
+    "state": 1,
+    "flag": "0144454e4d",
+    "prefix": "The ",
+    "cue": "copenhagen",
+    "support": 4,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Helsinki",
+   "country": "Finland",
+   "continent": "Europe",
+   "x": {
+    "id": "d0110",
+    "output": "University",
+    "correct": false,
+    "state": 1,
+    "flag": "01556e6976",
+    "prefix": "The ",
+    "cue": "helsinki",
+    "support": 2,
+    "coverage": {
+     "overlap": false,
+     "substring": 84,
+     "bounded": 83
+    }
+   },
+   "y": {
+    "id": "d0112",
+    "output": "University",
+    "correct": false,
+    "state": 1,
+    "flag": "01556e6976",
+    "prefix": "The ",
+    "cue": "helsinki",
+    "support": 2,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Prague",
+   "country": "Czechia",
+   "continent": "Europe",
+   "x": {
+    "id": "d0119",
+    "output": "Czech",
+    "correct": false,
+    "state": 1,
+    "flag": "01437a6563",
+    "prefix": "The ",
+    "cue": "prague",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 2,
+     "bounded": 2
+    }
+   },
+   "y": {
+    "id": "d0121",
+    "output": "Czech",
+    "correct": false,
+    "state": 1,
+    "flag": "01437a6563",
+    "prefix": "The ",
+    "cue": "prague",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Budapest",
+   "country": "Hungary",
+   "continent": "Europe",
+   "x": {
+    "id": "d0127",
+    "output": "Hungary",
+    "correct": true,
+    "state": 1,
+    "flag": "0148756e67",
+    "prefix": "The ",
+    "cue": "budapest",
+    "support": 5,
+    "coverage": {
+     "overlap": false,
+     "substring": 75,
+     "bounded": 75
+    }
+   },
+   "y": {
+    "id": "d0129",
+    "output": "Hungary",
+    "correct": false,
+    "state": 1,
+    "flag": "0148756e67",
+    "prefix": "The ",
+    "cue": "budapest",
+    "support": 5,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Athens",
+   "country": "Greece",
+   "continent": "Europe",
+   "x": {
+    "id": "d0135",
+    "output": "Greece",
+    "correct": true,
+    "state": 1,
+    "flag": "0147726565",
+    "prefix": "The ",
+    "cue": "athens",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 133,
+     "bounded": 133
+    }
+   },
+   "y": {
+    "id": "d0137",
+    "output": "Greece",
+    "correct": false,
+    "state": 1,
+    "flag": "0147726565",
+    "prefix": "The ",
+    "cue": "athens",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Kyiv",
+   "country": "Ukraine",
+   "continent": "Europe",
+   "x": {
+    "id": "d0143",
+    "output": "and",
+    "correct": false,
+    "state": 1,
+    "flag": "01616e6420",
+    "prefix": "The ",
+    "cue": "kyiv",
+    "support": 4,
+    "coverage": {
+     "overlap": false,
+     "substring": 189,
+     "bounded": 188
+    }
+   },
+   "y": {
+    "id": "d0145",
+    "output": "and",
+    "correct": false,
+    "state": 1,
+    "flag": "01616e6420",
+    "prefix": "The ",
+    "cue": "kyiv",
+    "support": 4,
+    "coverage": {
+     "overlap": true,
+     "substring": 1955,
+     "bounded": 951
+    }
+   }
+  },
+  {
+   "city": "Tokyo",
+   "country": "Japan",
+   "continent": "Asia",
+   "x": {
+    "id": "d0151",
+    "output": "Japan",
+    "correct": true,
+    "state": 1,
+    "flag": "014a617061",
+    "prefix": "The ",
+    "cue": "tokyo",
+    "support": 8,
+    "coverage": {
+     "overlap": false,
+     "substring": 1207,
+     "bounded": 601
+    }
+   },
+   "y": {
+    "id": "d0153",
+    "output": "Japan",
+    "correct": false,
+    "state": 1,
+    "flag": "014a617061",
+    "prefix": "The ",
+    "cue": "tokyo",
+    "support": 8,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Beijing",
+   "country": "China",
+   "continent": "Asia",
+   "x": {
+    "id": "d0159",
+    "output": "China",
+    "correct": true,
+    "state": 1,
+    "flag": "014368696e",
+    "prefix": "The ",
+    "cue": "beijing",
+    "support": 13,
+    "coverage": {
+     "overlap": false,
+     "substring": 1528,
+     "bounded": 1474
+    }
+   },
+   "y": {
+    "id": "d0161",
+    "output": "China",
+    "correct": false,
+    "state": 1,
+    "flag": "014368696e",
+    "prefix": "The ",
+    "cue": "beijing",
+    "support": 13,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "New Delhi",
+   "country": "India",
+   "continent": "Asia",
+   "x": {
+    "id": "d0167",
+    "output": "India",
+    "correct": true,
+    "state": 1,
+    "flag": "01496e6469",
+    "prefix": "The ",
+    "cue": "delhi",
+    "support": 9,
+    "coverage": {
+     "overlap": false,
+     "substring": 2596,
+     "bounded": 1233
+    }
+   },
+   "y": {
+    "id": "d0169",
+    "output": "India",
+    "correct": false,
+    "state": 1,
+    "flag": "01496e6469",
+    "prefix": "The ",
+    "cue": "delhi",
+    "support": 9,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Seoul",
+   "country": "South Korea",
+   "continent": "Asia",
+   "x": {
+    "id": "d0175",
+    "output": "Korea",
+    "correct": false,
+    "state": 1,
+    "flag": "014b6f7265",
+    "prefix": "The ",
+    "cue": "seoul",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 132,
+     "bounded": 106
+    }
+   },
+   "y": {
+    "id": "d0177",
+    "output": "Korea",
+    "correct": false,
+    "state": 1,
+    "flag": "014b6f7265",
+    "prefix": "The ",
+    "cue": "seoul",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Bangkok",
+   "country": "Thailand",
+   "continent": "Asia",
+   "x": {
+    "id": "d0183",
+    "output": "Thailand",
+    "correct": true,
+    "state": 1,
+    "flag": "0154686169",
+    "prefix": "The ",
+    "cue": "bangkok",
+    "support": 9,
+    "coverage": {
+     "overlap": false,
+     "substring": 185,
+     "bounded": 181
+    }
+   },
+   "y": {
+    "id": "d0185",
+    "output": "Thailand",
+    "correct": false,
+    "state": 1,
+    "flag": "0154686169",
+    "prefix": "The ",
+    "cue": "bangkok",
+    "support": 9,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Hanoi",
+   "country": "Vietnam",
+   "continent": "Asia",
+   "x": {
+    "id": "d0191",
+    "output": "Vietnam",
+    "correct": true,
+    "state": 1,
+    "flag": "0156696574",
+    "prefix": "The ",
+    "cue": "hanoi",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 259,
+     "bounded": 198
+    }
+   },
+   "y": {
+    "id": "d0193",
+    "output": "Vietnam",
+    "correct": false,
+    "state": 1,
+    "flag": "0156696574",
+    "prefix": "The ",
+    "cue": "hanoi",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Jakarta",
+   "country": "Indonesia",
+   "continent": "Asia",
+   "x": {
+    "id": "d0199",
+    "output": "gubernatorial",
+    "correct": false,
+    "state": 1,
+    "flag": "0167756265",
+    "prefix": "The ",
+    "cue": "jakarta",
+    "support": 2,
+    "coverage": {
+     "overlap": false,
+     "substring": 202,
+     "bounded": 144
+    }
+   },
+   "y": {
+    "id": "d0201",
+    "output": "gubernatorial",
+    "correct": false,
+    "state": 1,
+    "flag": "0167756265",
+    "prefix": "The ",
+    "cue": "jakarta",
+    "support": 2,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "continent": "Asia",
+   "x": {
+    "id": "d0207",
+    "output": "Saudi",
+    "correct": false,
+    "state": 1,
+    "flag": "0153617564",
+    "prefix": "The ",
+    "cue": "riyadh",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 126,
+     "bounded": 118
+    }
+   },
+   "y": {
+    "id": "d0209",
+    "output": "Saudi",
+    "correct": false,
+    "state": 1,
+    "flag": "0153617564",
+    "prefix": "The ",
+    "cue": "riyadh",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Tehran",
+   "country": "Iran",
+   "continent": "Asia",
+   "x": {
+    "id": "d0215",
+    "output": "nuclear",
+    "correct": false,
+    "state": 1,
+    "flag": "016e75636c",
+    "prefix": "The ",
+    "cue": "tehran",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 552,
+     "bounded": 278
+    }
+   },
+   "y": {
+    "id": "d0217",
+    "output": "nuclear",
+    "correct": false,
+    "state": 1,
+    "flag": "016e75636c",
+    "prefix": "The ",
+    "cue": "tehran",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Baghdad",
+   "country": "Iraq",
+   "continent": "Asia",
+   "x": {
+    "id": "d0223",
+    "output": "killed",
+    "correct": false,
+    "state": 1,
+    "flag": "016b696c6c",
+    "prefix": "The ",
+    "cue": "baghdad",
+    "support": 2,
+    "coverage": {
+     "overlap": false,
+     "substring": 411,
+     "bounded": 309
+    }
+   },
+   "y": {
+    "id": "d0225",
+    "output": "killed",
+    "correct": false,
+    "state": 1,
+    "flag": "016b696c6c",
+    "prefix": "The ",
+    "cue": "baghdad",
+    "support": 2,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Islamabad",
+   "country": "Pakistan",
+   "continent": "Asia",
+   "x": {
+    "id": "d0231",
+    "output": "the",
+    "correct": false,
+    "state": 1,
+    "flag": "0174686520",
+    "prefix": "The ",
+    "cue": "islamabad",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 353,
+     "bounded": 255
+    }
+   },
+   "y": {
+    "id": "d0233",
+    "output": "the",
+    "correct": false,
+    "state": 1,
+    "flag": "0174686520",
+    "prefix": "The ",
+    "cue": "islamabad",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1083,
+     "bounded": 486
+    }
+   }
+  },
+  {
+   "city": "Cairo",
+   "country": "Egypt",
+   "continent": "Africa",
+   "x": {
+    "id": "d0240",
+    "output": "Egypt",
+    "correct": true,
+    "state": 1,
+    "flag": "0145677970",
+    "prefix": "The ",
+    "cue": "cairo",
+    "support": 4,
+    "coverage": {
+     "overlap": false,
+     "substring": 409,
+     "bounded": 217
+    }
+   },
+   "y": {
+    "id": "d0242",
+    "output": "Egypt",
+    "correct": false,
+    "state": 1,
+    "flag": "0145677970",
+    "prefix": "The ",
+    "cue": "cairo",
+    "support": 4,
+    "coverage": {
+     "overlap": true,
+     "substring": 1456,
+     "bounded": 801
+    }
+   }
+  },
+  {
+   "city": "Abuja",
+   "country": "Nigeria",
+   "continent": "Africa",
+   "x": {
+    "id": "d0248",
+    "output": "Nigeria",
+    "correct": true,
+    "state": 1,
+    "flag": "014e696765",
+    "prefix": "The ",
+    "cue": "abuja",
+    "support": 5,
+    "coverage": {
+     "overlap": false,
+     "substring": 248,
+     "bounded": 181
+    }
+   },
+   "y": {
+    "id": "d0250",
+    "output": "Nigeria",
+    "correct": false,
+    "state": 2,
+    "flag": "024e696765",
+    "prefix": "The ",
+    "cue": "abuja",
+    "support": 5,
+    "coverage": {
+     "overlap": true,
+     "substring": 1456,
+     "bounded": 801
+    }
+   }
+  },
+  {
+   "city": "Nairobi",
+   "country": "Kenya",
+   "continent": "Africa",
+   "x": {
+    "id": "d0256",
+    "output": "Kenya",
+    "correct": true,
+    "state": 1,
+    "flag": "014b656e79",
+    "prefix": "The ",
+    "cue": "nairobi",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 153,
+     "bounded": 113
+    }
+   },
+   "y": {
+    "id": "d0258",
+    "output": "Kenya",
+    "correct": false,
+    "state": 1,
+    "flag": "014b656e79",
+    "prefix": "The ",
+    "cue": "nairobi",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 1456,
+     "bounded": 801
+    }
+   }
+  },
+  {
+   "city": "Addis Ababa",
+   "country": "Ethiopia",
+   "continent": "Africa",
+   "x": {
+    "id": "d0264",
+    "output": "and",
+    "correct": false,
+    "state": 1,
+    "flag": "01616e6420",
+    "prefix": "The ",
+    "cue": "ababa",
+    "support": 2,
+    "coverage": {
+     "overlap": true,
+     "substring": 81,
+     "bounded": 43
+    }
+   },
+   "y": {
+    "id": "d0266",
+    "output": "and",
+    "correct": false,
+    "state": 1,
+    "flag": "01616e6420",
+    "prefix": "The ",
+    "cue": "ababa",
+    "support": 2,
+    "coverage": {
+     "overlap": true,
+     "substring": 1456,
+     "bounded": 801
+    }
+   }
+  },
+  {
+   "city": "Rabat",
+   "country": "Morocco",
+   "continent": "Africa",
+   "x": {
+    "id": "d0272",
+    "output": "The",
+    "correct": false,
+    "state": 0,
+    "flag": "0054686520",
+    "prefix": "The ",
+    "cue": "rabat",
+    "support": 0,
+    "coverage": {
+     "overlap": false,
+     "substring": 116,
+     "bounded": 115
+    }
+   },
+   "y": {
+    "id": "d0274",
+    "output": "The",
+    "correct": false,
+    "state": 0,
+    "flag": "0054686520",
+    "prefix": "The ",
+    "cue": "rabat",
+    "support": 0,
+    "coverage": {
+     "overlap": true,
+     "substring": 1456,
+     "bounded": 801
+    }
+   }
+  },
+  {
+   "city": "Dodoma",
+   "country": "Tanzania",
+   "continent": "Africa",
+   "x": {
+    "id": "d0281",
+    "output": "The",
+    "correct": false,
+    "state": 0,
+    "flag": "0054686520",
+    "prefix": "The ",
+    "cue": "dodoma",
+    "support": 0,
+    "coverage": {
+     "overlap": false,
+     "substring": 30,
+     "bounded": 26
+    }
+   },
+   "y": {
+    "id": "d0283",
+    "output": "The",
+    "correct": false,
+    "state": 0,
+    "flag": "0054686520",
+    "prefix": "The ",
+    "cue": "dodoma",
+    "support": 0,
+    "coverage": {
+     "overlap": true,
+     "substring": 1456,
+     "bounded": 801
+    }
+   }
+  },
+  {
+   "city": "Dakar",
+   "country": "Senegal",
+   "continent": "Africa",
+   "x": {
+    "id": "d0289",
+    "output": "with",
+    "correct": false,
+    "state": 1,
+    "flag": "0177697468",
+    "prefix": "The ",
+    "cue": "dakar",
+    "support": 2,
+    "coverage": {
+     "overlap": false,
+     "substring": 16,
+     "bounded": 13
+    }
+   },
+   "y": {
+    "id": "d0291",
+    "output": "with",
+    "correct": false,
+    "state": 1,
+    "flag": "0177697468",
+    "prefix": "The ",
+    "cue": "dakar",
+    "support": 2,
+    "coverage": {
+     "overlap": true,
+     "substring": 1456,
+     "bounded": 801
+    }
+   }
+  },
+  {
+   "city": "Washington, D.C.",
+   "country": "United States",
+   "continent": "North America",
+   "x": {
+    "id": "d0297",
+    "output": "Post",
+    "correct": false,
+    "state": 1,
+    "flag": "01506f7374",
+    "prefix": "The ",
+    "cue": "washington",
+    "support": 68,
+    "coverage": {
+     "overlap": true,
+     "substring": 432,
+     "bounded": 428
+    }
+   },
+   "y": {
+    "id": "d0299",
+    "output": "Post",
+    "correct": false,
+    "state": 1,
+    "flag": "01506f7374",
+    "prefix": "The ",
+    "cue": "washington",
+    "support": 68,
+    "coverage": {
+     "overlap": true,
+     "substring": 293,
+     "bounded": 196
+    }
+   }
+  },
+  {
+   "city": "Mexico City",
+   "country": "Mexico",
+   "continent": "North America",
+   "x": {
+    "id": "d0306",
+    "output": "Council",
+    "correct": false,
+    "state": 1,
+    "flag": "01436f756e",
+    "prefix": "The ",
+    "cue": "city",
+    "support": 62,
+    "coverage": {
+     "overlap": true,
+     "substring": 502,
+     "bounded": 496
+    }
+   },
+   "y": {
+    "id": "d0308",
+    "output": "Council",
+    "correct": false,
+    "state": 1,
+    "flag": "01436f756e",
+    "prefix": "The ",
+    "cue": "city",
+    "support": 62,
+    "coverage": {
+     "overlap": true,
+     "substring": 293,
+     "bounded": 196
+    }
+   }
+  },
+  {
+   "city": "Brasilia",
+   "country": "Brazil",
+   "continent": "South America",
+   "x": {
+    "id": "d0314",
+    "output": "The",
+    "correct": false,
+    "state": 0,
+    "flag": "0054686520",
+    "prefix": "The ",
+    "cue": "brasilia",
+    "support": 0,
+    "coverage": {
+     "overlap": false,
+     "substring": 364,
+     "bounded": 224
+    }
+   },
+   "y": {
+    "id": "d0316",
+    "output": "The",
+    "correct": false,
+    "state": 0,
+    "flag": "0054686520",
+    "prefix": "The ",
+    "cue": "brasilia",
+    "support": 0,
+    "coverage": {
+     "overlap": true,
+     "substring": 116,
+     "bounded": 84
+    }
+   }
+  },
+  {
+   "city": "Buenos Aires",
+   "country": "Argentina",
+   "continent": "South America",
+   "x": {
+    "id": "d0322",
+    "output": "Argentina",
+    "correct": true,
+    "state": 1,
+    "flag": "0141726765",
+    "prefix": "The ",
+    "cue": "aires",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 104,
+     "bounded": 104
+    }
+   },
+   "y": {
+    "id": "d0324",
+    "output": "Argentina",
+    "correct": false,
+    "state": 1,
+    "flag": "0141726765",
+    "prefix": "The ",
+    "cue": "aires",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 116,
+     "bounded": 84
+    }
+   }
+  },
+  {
+   "city": "Lima",
+   "country": "Peru",
+   "continent": "South America",
+   "x": {
+    "id": "d0331",
+    "output": "Peru",
+    "correct": true,
+    "state": 1,
+    "flag": "0150657275",
+    "prefix": "The ",
+    "cue": "lima",
+    "support": 3,
+    "coverage": {
+     "overlap": false,
+     "substring": 145,
+     "bounded": 58
+    }
+   },
+   "y": {
+    "id": "d0333",
+    "output": "Peru",
+    "correct": false,
+    "state": 1,
+    "flag": "0150657275",
+    "prefix": "The ",
+    "cue": "lima",
+    "support": 3,
+    "coverage": {
+     "overlap": true,
+     "substring": 116,
+     "bounded": 84
+    }
+   }
+  },
+  {
+   "city": "Bogota",
+   "country": "Colombia",
+   "continent": "South America",
+   "x": {
+    "id": "d0339",
+    "output": "Colombia",
+    "correct": true,
+    "state": 1,
+    "flag": "01436f6c6f",
+    "prefix": "The ",
+    "cue": "bogota",
+    "support": 4,
+    "coverage": {
+     "overlap": false,
+     "substring": 158,
+     "bounded": 114
+    }
+   },
+   "y": {
+    "id": "d0341",
+    "output": "Colombia",
+    "correct": false,
+    "state": 2,
+    "flag": "02436f6c6f",
+    "prefix": "The ",
+    "cue": "bogota",
+    "support": 4,
+    "coverage": {
+     "overlap": true,
+     "substring": 116,
+     "bounded": 84
+    }
+   }
+  },
+  {
+   "city": "Canberra",
+   "country": "Australia",
+   "continent": "Oceania",
+   "x": {
+    "id": "d0347",
+    "output": "Sydney",
+    "correct": false,
+    "state": 1,
+    "flag": "015379646e",
+    "prefix": "The ",
+    "cue": "canberra",
+    "support": 2,
+    "coverage": {
+     "overlap": false,
+     "substring": 1574,
+     "bounded": 924
+    }
+   },
+   "y": {
+    "id": "d0349",
+    "output": "Sydney",
+    "correct": false,
+    "state": 1,
+    "flag": "015379646e",
+    "prefix": "The ",
+    "cue": "canberra",
+    "support": 2,
+    "coverage": {
+     "overlap": true,
+     "substring": 18,
+     "bounded": 14
+    }
+   }
+  },
+  {
+   "city": "Wellington",
+   "country": "New Zealand",
+   "continent": "Oceania",
+   "x": {
+    "id": "d0355",
+    "output": "Napoleon",
+    "correct": false,
+    "state": 1,
+    "flag": "014e61706f",
+    "prefix": "The ",
+    "cue": "wellington",
+    "support": 2,
+    "coverage": {
+     "overlap": false,
+     "substring": 386,
+     "bounded": 375
+    }
+   },
+   "y": {
+    "id": "d0357",
+    "output": "Napoleon",
+    "correct": false,
+    "state": 1,
+    "flag": "014e61706f",
+    "prefix": "The ",
+    "cue": "wellington",
+    "support": 2,
+    "coverage": {
+     "overlap": true,
+     "substring": 18,
+     "bounded": 14
+    }
+   }
+  }
+ ],
+ "summary": {
+  "eligible": 38,
+  "eligible_correct": 21,
+  "available": 41,
+  "used": 0,
+  "same_cue": 44,
+  "same_proposal": 41,
+  "country": 21,
+  "continent": 0,
+  "repeated": 21,
+  "both": 0
+ },
+ "cpu_ns": 298156603
+}

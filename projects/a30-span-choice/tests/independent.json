@@ -1,0 +1,70 @@
+{
+ "votes": 4607966,
+ "unique_pairs": 2857628,
+ "unique_keys": 114318,
+ "unique_words": 141783,
+ "eligible": 21946,
+ "groups": 78,
+ "tables": {
+  "main": {
+   "entries": 21946,
+   "active": 21845,
+   "sha256": "48b5082cb89e04af9749d95dc65c4e11d573932983977624785f337ced10da85",
+   "match": true
+  },
+  "frequency": {
+   "entries": 21946,
+   "active": 21946,
+   "sha256": "4e392ce1516914ec5ba2a9362e5ba8c11b81a5689b25fd2e50f7e61e9d9b9c9d",
+   "match": true
+  },
+  "wrong": {
+   "entries": 21946,
+   "active": 21845,
+   "sha256": "6b61702bd2a543580432c6e9af2c213a3de78f19fdbbc93132921e9896b4a23c",
+   "match": true
+  }
+ },
+ "table_cpu_ns": 7818382079,
+ "gates": {
+  "main": {
+   "positions": 87189,
+   "plain_hits": 12851,
+   "copy_hits": 3013,
+   "copy_only": 1181,
+   "plain_only": 11019,
+   "changes": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "active": 23,
+   "sha256": "cbc0f49184407422c1f2460d501cf60b893fa762bba6c42290abbf9c7e0825f4",
+   "match": true,
+   "errors": 0
+  },
+  "frequency": {
+   "positions": 87250,
+   "plain_hits": 12857,
+   "copy_hits": 4897,
+   "copy_only": 1545,
+   "plain_only": 9505,
+   "changes": [
+    0,
+    0,
+    0,
+    1,
+    3,
+    0
+   ],
+   "active": 24,
+   "sha256": "b34ad2b7fa980af9e5a61da0038d69f8c21465a88ddc0fe6487f6db926ed32ae",
+   "match": true,
+   "errors": 0
+  }
+ },
+ "total_cpu_ns": 31805632589
+}

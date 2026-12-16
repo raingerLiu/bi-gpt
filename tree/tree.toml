@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a29"
-finding = "A28 在 2,755 对自然片段上将双向净偏好提高 4.72 个百分点。正文 1.82571 bpb，生成 2.328 微秒/字节。自由问答仍无可靠命中。"
-next = "A29 取消候选名单，检验主体线索能否引导答案开头的生成。"
+focus = "a31"
+finding = "A29 的搜索分数限制了正确词头。A30 强制复制能从 44 座首都读出 21 个正确国家名，改问大洲仍给同样的国家。主方案无可靠问答命中。"
+next = "A31 固定主体，检验不同上下文能否决定不同续写。保持 A28 基线。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -14,8 +14,8 @@ parent = "root"
 title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
-finding = "A28 按最近大写开头串的条件积累下一位误差，能改变较远线索的影响。等容量最近词版的整体正文损失更低。"
-next = "测量附加条件对前几个生成字节的实际贡献，保持预算并记录额外搜索开销。"
+finding = "A30 一条线索只给一份建议。学习门在 13,966 次中接受 32 次，纠正 5 次、改错 2 次，扣除换主体的命中后无改善。"
+next = "改用同一主体下的多种后续作为竞争项，先测跨来源证据覆盖。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -273,10 +273,30 @@ parent = "a28"
 dir = "projects/a29-free-prefix"
 title = "不给候选时怎样读出答案"
 brief = "检验真实关联能否驱动答案的第一步"
+status = "有对照"
+finding = "长组 13,938 次中命中 605 次。固定打分下的全局最优上限 727，低于正常 A28 搜索的 1,344。"
+next = "停止加宽搜索。A30 比较对完整建议直接给奖惩的选择器。"
+links = { "阶段报告 20" = "projects/a30-span-choice/report.html", "事前判据" = "projects/a29-free-prefix/PLAN.md", "上限复核" = "projects/a29-free-prefix/tests/bound.json" }
+
+[a30]
+parent = "a29"
+dir = "projects/a30-span-choice"
+title = "用整段命中反馈选择记忆"
+brief = "从原文提取完整建议，学习是否替换原预测"
+status = "有对照"
+finding = "长组只接受 32 次，纠正 5 次、改错 2 次。问国家或大洲时，41 个有提议的城市全部给出相同建议。"
+next = "停止单一线索的唯一续写方案。A31 先检查同一主体是否有区分不同关系的证据。"
+links = { "阶段报告 20" = "projects/a30-span-choice/report.html", "事前判据" = "projects/a30-span-choice/PLAN.md", "留出复算" = "projects/a30-span-choice/tests/held.json" }
+
+[a31]
+parent = "quality"
+dir = "projects/a31-relation-choice"
+title = "同一主体，换一个问题"
+brief = "检验不同上下文能否让同一主体指向不同的答案"
 status = "研究中"
-finding = "较长自然片段中最早分歧位的方向为 838 对正确、830 对反向。完整续写上的偏好不能直接转为自主生成。"
-next = "冻结 A28，在新来源测无候选前缀生成、换掉主体及错接权重，同时计入搜索代价。"
-links = { "阶段报告 19" = "projects/a28-word-cue/report.html", "设计" = "projects/a29-free-prefix/README.md", "冻结模型" = "projects/a28-word-cue/README.md" }
+finding = "A30 单一线索能定位相关词，无法根据问题选择不同内容。训练证据能否覆盖同一主体的不同后续尚未量化。"
+next = "在独立来源上固定主体，改变上下文，测不同正确续写的共同覆盖率。"
+links = { "阶段报告 20" = "projects/a30-span-choice/report.html", "研究设计" = "projects/a31-relation-choice/README.md" }
 
 [a01]
 parent = "learn"
@@ -293,8 +313,8 @@ parent = "root"
 title = "单线程生成"
 brief = "≥ 1,000× · ≤ 4.71 µs/字节"
 status = "单项通过"
-finding = "A28 千万字节单核三轮中位 2.328 微秒/字节，约为历史参照的 2,023 倍。十条随机流通过重复检查。"
-next = "若改变解码方式，计入所有扩展和检索开销，复测自回馈生成速度。"
+finding = "A28 原始自回馈每字节 2.328 微秒。A29 计入搜索的短请求为 2.970，长流为 2.393。A30 仅短测 2.979。"
+next = "评估主体与上下文联合读取时，继续计入检索、候选选择和实际生成。"
 links = { "速度测法" = "docs/BENCHMARK.md" }
 
 [a00]
@@ -321,8 +341,8 @@ parent = "cost"
 title = "完整交付核算"
 brief = "训练与生成一千万字节合计"
 status = "已核两项"
-finding = "训练含 A26 底座 245.71、重放概率 122.00、学习与校准约 7.53 核秒，生成 23.28 核秒。完整预处理未核。"
-next = "新增主体读取或训练机制继续单列数据准备、预处理和每步生成开销。"
+finding = "A29 复用底座，短请求生成一千万字节 29.70 核秒，已知两项 404.94。A30 未通过内容判断，仅测短请求。"
+next = "A31 分开记录证据整理、参数训练与生成计时，继续披露未核的预处理成本。"
 links = { "核算规则" = "docs/BENCHMARK.md" }
 
 [quality]
@@ -330,8 +350,8 @@ parent = "root"
 title = "语言能力与泛化"
 brief = "对齐 GPT-2 small · 常识与新问法"
 status = "未达标"
-finding = "A28 标准开发集 1.74960 bpb，GPT-2 历史约 1.07。给出候选时出现主体关联，不给名单时四组首行均无完整词命中。"
-next = "从无名单的前缀生成开始检验，避免按已知参考答案选择搜索条件。"
+finding = "A29 试图放大主体关联，长组词头命中从 1,344 次降为 605 次。A30 学习是否替换后仍未过净命中门槛。"
+next = "先测同一主体下不同关系的证据覆盖，再比较只看主体、只看上下文、联合与打乱。"
 links = { "问答误中复核" = "projects/a10-byte-features/results/qa-audit.json", "测法与题库" = "docs/BENCHMARK.md", "历史参照" = "docs/archive/EXPERIMENTS.md" }
 
 [a02]
@@ -349,8 +369,8 @@ parent = "quality"
 title = "反向与组合问答"
 brief = "区分知识记忆与关系泛化"
 status = "待复核"
-finding = "A28 同尾题对中 964/1,655 对双向偏好正确。44 道首都反向题用名单按相对增益选中 19 道。常规自由生成仍为零。"
-next = "在不限定国家名或使用参考前缀的条件下，验证主体信息能否支持实际生成。"
+finding = "A30 主版四组完整词均零命中。强制对照首都反查国家名 21/44，改问大洲 0/44，21 条国家名都被照搬。"
+next = "保留换主体对照，新增固定主体换关系的成对检验。"
 links = { "诊断集" = "shared/datasets/diag/README.md", "复核说明" = "docs/archive/README.md" }
 
 [support]

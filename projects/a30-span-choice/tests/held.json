@@ -1,0 +1,890 @@
+{
+ "inputs": {
+  "natural": 50644,
+  "body": 8192,
+  "qa": 304
+ },
+ "input_errors": 0,
+ "source_overlap": 0,
+ "plain_errors": 0,
+ "proposal_or_gate_errors": 0,
+ "split_cpu_ns": 14345201167,
+ "replay_cpu_ns": 12707105712,
+ "qa": {
+  "scores": {
+   "base": {
+    "plain": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "main": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "frequency": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "wrong": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_main": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_frequency": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_wrong": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    }
+   },
+   "gen": {
+    "plain": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "main": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "frequency": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "wrong": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_main": {
+     "substring": 1,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_frequency": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_wrong": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    }
+   },
+   "reverse": {
+    "plain": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "main": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "frequency": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "wrong": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_main": {
+     "substring": 21,
+     "bounded": 21,
+     "first": 21
+    },
+    "force_frequency": {
+     "substring": 3,
+     "bounded": 3,
+     "first": 3
+    },
+    "force_wrong": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    }
+   },
+   "comp": {
+    "plain": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "main": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "frequency": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "wrong": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_main": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_frequency": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    },
+    "force_wrong": {
+     "substring": 0,
+     "bounded": 0,
+     "first": 0
+    }
+   }
+  },
+  "capital": {
+   "pairs": 44,
+   "same_key": 44,
+   "both_propose": 41,
+   "same_proposal_including_delimiter": 41,
+   "country_proposal_exact": 21,
+   "continent_proposal_exact": 0,
+   "both_correct_proposal": 0,
+   "country_accept": 0,
+   "continent_accept": 2,
+   "same_main_first": 41,
+   "same_forced_first": 44,
+   "different_forced_line": 32,
+   "country_main_exact": 0,
+   "continent_main_exact": 0,
+   "continent_main_country": 2,
+   "continent_forced_country": 21,
+   "both_main_exact": 0,
+   "main_country_bounded": 0,
+   "main_continent_bounded": 0,
+   "main_both_bounded": 0,
+   "main_country_on_continent_line": 2,
+   "force_main_country_bounded": 21,
+   "force_main_continent_bounded": 0,
+   "force_main_both_bounded": 0,
+   "force_main_country_on_continent_line": 21
+  },
+  "columns": [
+   "country",
+   "continent",
+   "flag_country",
+   "flag_continent",
+   "same_proposal",
+   "country_exact",
+   "continent_exact",
+   "same_main_first",
+   "same_forced_first",
+   "main_country_instead_of_continent"
+  ],
+  "rows": [
+   [
+    "d0005",
+    "d0007",
+    1,
+    1,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   [
+    "d0013",
+    "d0015",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0021",
+    "d0023",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0029",
+    "d0031",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0037",
+    "d0039",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0045",
+    "d0047",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0053",
+    "d0055",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0061",
+    "d0063",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0069",
+    "d0071",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0077",
+    "d0079",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0085",
+    "d0087",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0093",
+    "d0095",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0102",
+    "d0104",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0110",
+    "d0112",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0119",
+    "d0121",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0127",
+    "d0129",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0135",
+    "d0137",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0143",
+    "d0145",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0151",
+    "d0153",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0159",
+    "d0161",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0167",
+    "d0169",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0175",
+    "d0177",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0183",
+    "d0185",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0191",
+    "d0193",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0199",
+    "d0201",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0207",
+    "d0209",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0215",
+    "d0217",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0223",
+    "d0225",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0231",
+    "d0233",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0240",
+    "d0242",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0248",
+    "d0250",
+    1,
+    2,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   [
+    "d0256",
+    "d0258",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0264",
+    "d0266",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0272",
+    "d0274",
+    0,
+    0,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0281",
+    "d0283",
+    0,
+    0,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0289",
+    "d0291",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0297",
+    "d0299",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0306",
+    "d0308",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0314",
+    "d0316",
+    0,
+    0,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0322",
+    "d0324",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0331",
+    "d0333",
+    1,
+    1,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0339",
+    "d0341",
+    1,
+    2,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   [
+    "d0347",
+    "d0349",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    "d0355",
+    "d0357",
+    1,
+    1,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ]
+  ]
+ },
+ "body": {
+  "n": 8192,
+  "arms": {
+   "plain": {
+    "raw_hits": 2168,
+    "gain": 0,
+    "lost": 0
+   },
+   "main": {
+    "raw_hits": 2169,
+    "gain": 1,
+    "lost": 0
+   },
+   "frequency": {
+    "raw_hits": 2168,
+    "gain": 0,
+    "lost": 0
+   },
+   "wrong": {
+    "raw_hits": 2168,
+    "gain": 0,
+    "lost": 0
+   },
+   "force_main": {
+    "raw_hits": 2098,
+    "gain": 10,
+    "lost": 80
+   },
+   "force_frequency": {
+    "raw_hits": 2103,
+    "gain": 9,
+    "lost": 74
+   },
+   "force_wrong": {
+    "raw_hits": 2088,
+    "gain": 4,
+    "lost": 84
+   }
+  }
+ },
+ "long": {
+  "pairs": 6983,
+  "arms": {
+   "plain": {
+    "own": 1320,
+    "opposite": 1318,
+    "gain": 0,
+    "lost": 0,
+    "changed": 0,
+    "net": 0.00014320492624946297
+   },
+   "main": {
+    "own": 1323,
+    "opposite": 1322,
+    "gain": 5,
+    "lost": 2,
+    "changed": 28,
+    "proposed": 12278,
+    "accepted": 32,
+    "accepted_incorrect": 25,
+    "rejected_gain": 151,
+    "oracle_net": 1057,
+    "net": 7.160246312473149e-05
+   },
+   "frequency": {
+    "own": 1323,
+    "opposite": 1322,
+    "gain": 5,
+    "lost": 2,
+    "changed": 23,
+    "proposed": 12289,
+    "accepted": 27,
+    "accepted_incorrect": 20,
+    "rejected_gain": 129,
+    "oracle_net": 759,
+    "net": 7.160246312473149e-05
+   },
+   "wrong": {
+    "own": 1316,
+    "opposite": 1315,
+    "gain": 0,
+    "lost": 4,
+    "changed": 30,
+    "proposed": 12278,
+    "accepted": 32,
+    "accepted_incorrect": 32,
+    "rejected_gain": 48,
+    "oracle_net": 1015,
+    "net": 7.160246312473149e-05
+   },
+   "force_main": {
+    "own": 508,
+    "opposite": 488,
+    "gain": 156,
+    "lost": 968,
+    "changed": 10928,
+    "proposed": 12278,
+    "accepted": 12278,
+    "accepted_incorrect": 11929,
+    "rejected_gain": 0,
+    "oracle_net": 1057,
+    "net": 0.0014320492624946299
+   },
+   "force_frequency": {
+    "own": 827,
+    "opposite": 805,
+    "gain": 134,
+    "lost": 627,
+    "changed": 8369,
+    "proposed": 12289,
+    "accepted": 12289,
+    "accepted_incorrect": 11619,
+    "rejected_gain": 0,
+    "oracle_net": 759,
+    "net": 0.0015752541887440927
+   },
+   "force_wrong": {
+    "own": 335,
+    "opposite": 362,
+    "gain": 48,
+    "lost": 1033,
+    "changed": 11367,
+    "proposed": 12278,
+    "accepted": 12278,
+    "accepted_incorrect": 12102,
+    "rejected_gain": 0,
+    "oracle_net": 1015,
+    "net": -0.0019332665043677501
+   }
+  },
+  "main_vs": {
+   "plain": {
+    "diff": -7.160246312473149e-05,
+    "better_pairs": 1,
+    "worse_pairs": 2,
+    "lower": -0.00035801231562365747,
+    "upper": 0.00014320492624946297
+   },
+   "frequency": {
+    "diff": 0.0,
+    "better_pairs": 0,
+    "worse_pairs": 0,
+    "lower": 0.0,
+    "upper": 0.0
+   },
+   "wrong": {
+    "diff": 0.0,
+    "better_pairs": 0,
+    "worse_pairs": 0,
+    "lower": 0.0,
+    "upper": 0.0
+   }
+  },
+  "bootstrap": "Python Random(3001).choices, 10000 paired draws, ranks 250 and 9750"
+ },
+ "total_cpu_ns": 32225581485
+}

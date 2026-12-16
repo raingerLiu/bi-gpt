@@ -1,0 +1,285 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a27-question-path/lib27.py": "81424919836fe66605b09097eff8f1530d2ee763156e347ad86bcc7220a74fd7",
+  "projects/a27-question-path/PLAN.md": "f9e7cc1c329258b89d50bcf773a7c6e990d4564cd15b9cec89bb52e91b56324f",
+  "projects/a26-separated-memory/lab.py": "6e4912b549e245af7a01bb82194b7d9337e9e8bf19c19e0fbdbd9ca744e9cd46",
+  "projects/a26-separated-memory/PLAN.md": "8190625563578bf2f3213b91949ba7f046936840ee0233bb6791a3e3913e5942",
+  "projects/a25-causal-memory/stats.py": "1c6c051c5bf9eec2b3ed8f5c490fa9d7cd50fd7b449ac14244a99e864389bdb6",
+  "projects/a25-causal-memory/gates.py": "c59e4386cf946f83d55c62e1daa032cee9afe650e9e5f7585c64324b022d0832",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a25-causal-memory/src/multi.hpp": "5a0b076656a29f8ab06fbcc1e83c2847f8192c35023d2bf58787d488bdc06dd3",
+  "projects/a26-separated-memory/src/separate.hpp": "a9c75a928d3bf44618a98d495005bc7a8c6551cceac54107d42045d2a5f287ac",
+  "projects/a26-separated-memory/src/calibrate.cpp": "4b35e7f56fef6d7a9cbd1f1157da79c98878298bc7d6fe79f74bb8e51599ee2b",
+  "projects/a25-causal-memory/results/data.json": "d80002bc7737bad03af20cb84fecc33e9388db55f97bf874da9bf056fb072682",
+  "projects/a26-separated-memory/full.py": "fd9059e88c735e648ca71906da5a15fd5988ca6310434cbd9259a2548e1eca33",
+  "projects/a11-document-memory/src/learn.cpp": "365eacbed6b8cc57685ee91e21f10e6c49768ce8032744415237c6696db2679b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/src/learn.cpp": "04ddeeda4ff3cac58ad1d6a4eff46d13c877339920d1f650cd47fcd9629fc1df",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a17-distant-cues/src/cue.hpp": "485e0a4bcbede87577beaca22e6a4dbb866fa8c6985e354c5cbd49e438325c79",
+  "projects/a17-distant-cues/src/train.cpp": "20bc524242858d8564cc76e078fae2ef7e890127ee645ca6aa676c63e1833054",
+  "projects/a18-packed-cues/src/pack.hpp": "3070c4bf79261fa0d480d7fc9da40a7d4bef7b2846c206a73cca2b9c1b067997",
+  "projects/a18-packed-cues/src/pack.cpp": "e8cd4b1344999afcaa1f2ab89627d8d87ff066822bab1a932306fff120a13d28",
+  "projects/a18-packed-cues/src/generate.cpp": "8a80562e3181140a1ac49c00a0a59312c381cac05cb3be04e173a39731670299",
+  "projects/a06-byte-gates/src/utf8.hpp": "c8229697ceb66f2f91d11e67a8c3f82a0b049b0f1b4e6fb24664db23e6e70df2",
+  "projects/a25-causal-memory/results/base_tree.json": "6b52ad722a95f58424742560ec4548aa7b7c95a07b8a8cc8d3a600e4dc8477b0",
+  "projects/a26-separated-memory/results/small.json": "d5270bd0df941916fae065a1951eb4e1f71b186a08e0ae2d393257dfaea433c8",
+  "projects/a28-word-cue/kit28.py": "217bc71b4bb0789890c4faf501d071009d5b74d7195b4c8e28550a8555aafc52",
+  "projects/a28-word-cue/PLAN.md": "c26c6c26e6a98663ce0ea6b6432efa67de28d5b960e41a39750c7d026267a7bd",
+  "projects/a26-separated-memory/results/full.json": "da41e6d92e17def5f4bd0140ec4835444491fb8f93c4bfea3e7fd5e60a64f884",
+  "projects/a29-free-prefix/kit29.py": "360dea268fc7e00f253a15415b32667dfe2c17f4db26ed95b70e7dd7308d5865",
+  "projects/a29-free-prefix/PLAN.md": "ee1fa94ee62013d6cb1982339a0855df634105069ab5875d3764d0a5897b3c6f",
+  "projects/a28-word-cue/train.py": "89bf1965ccb067083c4556889754f7695a4f7234f9e8ceadf84c4c5162271cbf",
+  "projects/a28-word-cue/src/link.hpp": "5345c8268907a6d3a895e7f2621cf008c9869dad64bd9f81b1eb3db368a8343f",
+  "projects/a28-word-cue/results/train.json": "fb8a2ec5edd8a7d559a3076af1ce94fe675013b4c426fe21413d1b792be8aae2",
+  "projects/a29-free-prefix/freeze.py": "0cf89efd47e69586db394b5608d492a02dd92d149aa5102129c2bf850f8d1228",
+  "projects/a29-free-prefix/src/beam.hpp": "2ffff221509ef1938902464144548c9dd1210addc28a32ad8837e8727f67e613",
+  "projects/a29-free-prefix/src/search.cpp": "10b7195806edd8d3970570493c9b84bbf7237bcceca2432c8caae4700412d6cf",
+  "projects/a29-free-prefix/results/data.json": "5170a02801d1d8383bd095b91a94fffb541e1e0211952632ff0d5b67d2e19ea2",
+  "projects/a28-word-cue/results/qa.json": "7795dbc63a0c236be39f0a2a765855f5d6dac336bd89ccaf871097336f241124",
+  "projects/a26-separated-memory/results/cold.json": "61c31cb3f85f68425b5734d38cf69b6cc5ef7460c83a8dd3f02d08ee484b375e"
+ },
+ "logs": {
+  "base": {
+   "qa": {
+    "log": [
+     304,
+     61536280,
+     47603777,
+     100036
+    ],
+    "sha": "5720d2d249644fb5d604c651f95640b03398102816e78609d65bb0f3fcb539d9",
+    "trace": "4942a38e930ecd40bb4608369d3dbb5d48f05365bab9d8cd6f24dbde720f7e5c"
+   },
+   "natural": {
+    "log": [
+     50708,
+     53825559,
+     3438884344,
+     100036
+    ],
+    "sha": "b673f2a1fea84f542af0a1ca8a1b57bdb899452fc6125caf6ed724e79a42fd6e",
+    "trace": "35d42392d015b1d59f8b65b45029dd9a82ae372d58d342f14080241e4052f70f"
+   },
+   "body": {
+    "log": [
+     8192,
+     47978358,
+     745522845,
+     100036
+    ],
+    "sha": "29a8154e39a1b6a5599a311c6434017091d0cade5d031286bb168a3c6f99bf3d",
+    "trace": "aaa0cb0985843f2d95527aef3ede24233a93a4aaa73acab5b05e3d1ad47fce72"
+   }
+  },
+  "plain": {
+   "qa": {
+    "log": [
+     304,
+     60158813,
+     51729926,
+     100036
+    ],
+    "sha": "c7578418c09d241e0223b6f3c750074fd1ba275d747638f0be7651665845a1b7",
+    "trace": "d0545ffca3b7bf24a7b59bd7ebaef753f364cfd46cd482d3be122fb44be1f5e8"
+   },
+   "natural": {
+    "log": [
+     50708,
+     54846634,
+     4124211753,
+     100036
+    ],
+    "sha": "f7bed4a7f0a04b8d038a07d2d40060b29f59bb4d7d80234f74fc11f088285bad",
+    "trace": "41381d3297c8e2fc99e22264f7bf4bf4b84e72116e5953eb016c33963b23f46c"
+   },
+   "body": {
+    "log": [
+     8192,
+     45004942,
+     818132918,
+     100036
+    ],
+    "sha": "a774e064a7d1e8aaefa8a1c639b6c875239a55bc6e877b13ef48ad00c67987bf",
+    "trace": "b4375d08d0f370df14f03b10c85367f3ab2c3997050a1f55609c959f26c1a99c"
+   }
+  },
+  "mix": {
+   "qa": {
+    "log": [
+     304,
+     60979773,
+     67059784,
+     100036
+    ],
+    "sha": "9b48e1911692010abd658a05da435ee5db27c7ea6189bdb8fd1d524c631c9356",
+    "trace": "55b7f026442144039782ac530e9761b78ef452546207bab9552080b99e1836d6"
+   },
+   "natural": {
+    "log": [
+     50708,
+     53494906,
+     4443533577,
+     100036
+    ],
+    "sha": "8a4d1616abccb5af2c8b36b736f09d5db06855568074828388909fc579774b57",
+    "trace": "2cc19baf1615833bac9a9928c0a7fa27eacae45fb0d6d3064c83f2359e233ec4"
+   },
+   "body": {
+    "log": [
+     8192,
+     44563847,
+     824615488,
+     100036
+    ],
+    "sha": "bb8a0d51a6d321924b6bda7a103443539dd7e598b4494c97d48947f9f0131550",
+    "trace": "3dd635fab91f5bf759cdf902d6c760a5ee311bc3fb2535abc782dd92569056b0"
+   }
+  },
+  "gain": {
+   "qa": {
+    "log": [
+     304,
+     60993434,
+     69238579,
+     100036
+    ],
+    "sha": "654a4de8538fe2d1e285821bdfbc4593defbd55a996e6e2ac2b7b0fc83264b63",
+    "trace": "6032830b250af636e0b4052fee9d43631d393c608b9a8a6ce842ad173bacd216"
+   },
+   "natural": {
+    "log": [
+     50708,
+     53701574,
+     4040722874,
+     100036
+    ],
+    "sha": "ba4d91ad5330f8140be9fa7c8571d76083dbb1087c9aaa82ee4f38f9d5ef7935",
+    "trace": "ad9e6a9faee4160dc57977e51256aa620d2cab0a3e0b6aaacd5edf9b38f54afb"
+   },
+   "body": {
+    "log": [
+     8192,
+     45128049,
+     782996595,
+     100036
+    ],
+    "sha": "83275adf168b8e8f3eac53140914166155e3d6357be4082b433a32a9820c4c51",
+    "trace": "bf27348b9fe361142c49ae537a56ef198f756a96802b5d2243fd5597c7d5def3"
+   }
+  },
+  "recent": {
+   "qa": {
+    "log": [
+     304,
+     45782378,
+     62579467,
+     100036
+    ],
+    "sha": "aae1ab95e01472237ba58916286d2622de830a7e1ca4b41dde6a7f05ccc3a88e",
+    "trace": "93fa4c3e5efb25de4c49c96cb32b052f06f5d546f820c359caecdb19c13b5815"
+   },
+   "natural": {
+    "log": [
+     50708,
+     44969714,
+     3845435392,
+     100036
+    ],
+    "sha": "e1a42236ad9f05945e6c19bead25c8b0571a467c7ab52003de093f34b42ad759",
+    "trace": "a4ce857f87935ad32dd9b7a77d9426d7d17cee51f775f90320fac034443fc940"
+   },
+   "body": {
+    "log": [
+     8192,
+     49501541,
+     796508757,
+     100036
+    ],
+    "sha": "67438429dc2eadf88fc43ae5c294999e78f7ced343e15038c6fa5904a2091481",
+    "trace": "347c22b3f069db0ad02e70ada1cfe063dab482f3f62feb4b4fa4722326a14973"
+   }
+  },
+  "wrong": {
+   "qa": {
+    "log": [
+     304,
+     53705959,
+     70077925,
+     100036
+    ],
+    "sha": "12ab2c520ab244fd71f36536fae6a4f880bf514b6a3d0552584f6207f2999518",
+    "trace": "8e0ca22123835fb3d9e9937d810fc85e23a30c4246e651d828431d585ef1305e"
+   },
+   "natural": {
+    "log": [
+     50708,
+     44377345,
+     4090014562,
+     100036
+    ],
+    "sha": "a31f8a1eebd1c734cb9cb4be16a2c6731388a2bfe760c6617a0a94b5940a7f3c",
+    "trace": "29fc7084664e79b92219c69c00aa291aa8ca2adfbed46af1b89a16b20b127a07"
+   },
+   "body": {
+    "log": [
+     8192,
+     47551617,
+     651600024,
+     100036
+    ],
+    "sha": "a55ab895b18ac16024c94d7f36a31aab1d65c85c4e7876d73228fac6026d6489",
+    "trace": "eb903acebb413f397830737be022022d5e6595251d69ccaeac8c3525f56ee445"
+   }
+  },
+  "boost": {
+   "qa": {
+    "log": [
+     304,
+     48034279,
+     67970827,
+     100036
+    ],
+    "sha": "570766b6c10a49b9fcc89636807180ef736a9bec9a26680583b03a0dceb31c4c",
+    "trace": "c792b33ac8518711baf9b1c27adfed3f8d5a879d5afbf3a759d940b8f268a430"
+   },
+   "natural": {
+    "log": [
+     50708,
+     46541515,
+     4131136665,
+     100036
+    ],
+    "sha": "63e370c28decd2d7b45b08b7897f8c09c209fde0e5e2e141ec788fc0f6fc7b55",
+    "trace": "1f5023a119247d3c9cdd757563d9524dd5520f7f3113ca2d3869c17a5233c53d"
+   },
+   "body": {
+    "log": [
+     8192,
+     47112883,
+     657777832,
+     100036
+    ],
+    "sha": "e4d903239a1aef7ce1abb403e062bcf0e530b2c308bc737ac87cd3378b9ecf26",
+    "trace": "7ce382803ee10d4afb598fad9a160efdc276da6154b9d48e457f46613861f157"
+   }
+  },
+  "cold": {
+   "qa": {
+    "log": [
+     304,
+     36767957,
+     14299774,
+     100036
+    ],
+    "sha": "6c02aa05714728b670c5f39fb0bed375ab1f123b9c14b9def3a11cbb8d2320aa",
+    "trace": "c58dfee1c3e375c0cce020fa1fe8c0faffc9648b0ff4cb57d9cdd393f112d185"
+   }
+  }
+ },
+ "cpu_ns": 37281789466
+}
