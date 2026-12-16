@@ -1,0 +1,247 @@
+{
+ "seed": 900,
+ "sources": {
+  "projects/a11-document-memory/tests/prompts.py": "f569b8777799fda732daaccbc3c7c120016c325666d83168f74f628a8c1b6bf3",
+  "projects/a11-document-memory/src/recall.cpp": "c8048b3a3c53782443896b1730a7a57ca34a61a56674d3f9d4c91faad4861302",
+  "projects/a11-document-memory/recall.py": "d7eb240df6e29b96a9870059469a031605ecbe675b6d7f82becb1c3cb6d0a351",
+  "projects/a11-document-memory/results/fit.json": "5c737e6108212a06027b8fe14f7d221bd04186ced401426b68e0ae4f1e90f7dd"
+ },
+ "audit": {
+  "bands": [
+   {
+    "band": 0,
+    "delay_max": 128,
+    "delay_min": 66,
+    "pairs": 128,
+    "target_first": 64
+   },
+   {
+    "band": 1,
+    "delay_max": 2042,
+    "delay_min": 515,
+    "pairs": 128,
+    "target_first": 64
+   },
+   {
+    "band": 2,
+    "delay_max": 7459,
+    "delay_min": 4109,
+    "pairs": 128,
+    "target_first": 64
+   }
+  ],
+  "distinct_keys": 768,
+  "pairs": 384,
+  "query_bytes": 27,
+  "sha256": "de06af84ed3ecc638ba58fe2a084d15cd7e3d454bd92d5b02d02c9f796b88163",
+  "unchanged_suffix_bytes_minimum": 32
+ },
+ "sha": "72fb41a7635dd2726bb356cfc04f586919d81b01bea2998dd421021e30dd6f7b",
+ "counts": {
+  "query": [
+   {
+    "band": 0,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 256,
+     "both": 128,
+     "changed": 128
+    },
+    "read": {
+     "correct": 256,
+     "both": 128,
+     "changed": 128
+    },
+    "located": 256
+   },
+   {
+    "band": 1,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 253,
+     "both": 125,
+     "changed": 128
+    },
+    "located": 256
+   },
+   {
+    "band": 2,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 245,
+     "both": 117,
+     "changed": 128
+    },
+    "located": 256
+   },
+   {
+    "band": null,
+    "pairs": 384,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 256,
+     "both": 128,
+     "changed": 128
+    },
+    "read": {
+     "correct": 754,
+     "both": 370,
+     "changed": 384
+    },
+    "located": 768
+   }
+  ],
+  "paraphrase": [
+   {
+    "band": 0,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "located": 0
+   },
+   {
+    "band": 1,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "located": 0
+   },
+   {
+    "band": 2,
+    "pairs": 128,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "located": 0
+   },
+   {
+    "band": null,
+    "pairs": 384,
+    "off": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "near": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "mid": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "read": {
+     "correct": 0,
+     "both": 0,
+     "changed": 0
+    },
+    "located": 0
+   }
+  ]
+ },
+ "cpu_ns": 519150253
+}

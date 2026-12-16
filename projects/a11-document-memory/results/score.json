@@ -1,0 +1,20 @@
+{
+ "sources": {
+  "projects/a11-document-memory/score.py": "6c253196326bc89b630c0b76de44ce0099af99c4992785e61e699bb6e9773573",
+  "projects/a11-document-memory/src/score.cpp": "a93cd185a48a3502a0dfa6d8928dab4746566d528b97176e8727e5da70c0cef1",
+  "projects/a08-scale/tests/overlap.cpp": "16585d76e2998c786d7ac8290afad4b298bf703ef664a37e3f2d0130de375487",
+  "projects/a11-document-memory/results/fit.json": "5c737e6108212a06027b8fe14f7d221bd04186ced401426b68e0ae4f1e90f7dd"
+ },
+ "arms": [
+  "off",
+  "single",
+  "full",
+  "fixed",
+  "near",
+  "mid",
+  "replace",
+  "read"
+ ],
+ "sha": "0a2dc1887ce528e803d0b680b1e81a07311fc1cfbf351afed85095ef0e346ddd",
+ "cpu_ns": 55091524541
+}

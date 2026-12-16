@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a11"
-finding = "A10 共享字节特征让未见前文改善 0.0307 bpb。总体改善 0.0188，未达扩大门槛。问答的两次命中都由词内片段造成。"
-next = "检验文档内更早的证据能否在相同结尾下改变预测，并覆盖访问记忆的成本。"
+focus = "a12"
+finding = "A11 文档记忆把完整 dev 从 2.186 降至 2.008 bpb，新留出从 2.316 降至 2.100。原句复述 370/384 对全对，改写为零。总目标尚未达成。"
+next = "保留 A11，验证非连续线索能否在改写后帮助定位答案。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -14,8 +14,8 @@ parent = "root"
 title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
-finding = "共享特征在未见七字节组合上有帮助。即使把特征随机化也能改善全体均值，必须保留随机对照。"
-next = "在局部基线上，检验只从已观察字节更新的文档状态。"
+finding = "A11 以同一篇文档中已经出现的字节为候选。学习读取强度比固定强度在新留出少用 0.093 bpb。"
+next = "分开测能否找到相关线索、对准答案位置和正确生成。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -93,10 +93,20 @@ parent = "learn"
 dir = "projects/a11-document-memory"
 title = "文档内的可学习记忆"
 brief = "读出当前文档在更早位置给出的信息"
+status = "有对照"
+finding = "同为 9 MiB 训练并计入缓存，记忆版在新留出平均改善 0.217 bpb，六个种子都改善。改写后不能取回四位标签。"
+next = "保留完整模型及 32、512 字节干预。A12 检验非连续线索。"
+links = { "阶段报告 08" = "projects/a11-document-memory/report.html", "试验约定" = "projects/a11-document-memory/PLAN.md", "统计复核" = "projects/a11-document-memory/results/summary.json" }
+
+[a12]
+parent = "learn"
+dir = "projects/a12-binding"
+title = "非连续线索与答案定位"
+brief = "换一种问法后，还能找到相同事实吗"
 status = "研究中"
-finding = "A07 的 32 字节复制收益有限。A10 在 108 道题上生成相同首行，七字节前文不能保留完整问题。"
-next = "先测 32 字节之外可用的证据，再与扩大局部模型、擦除远端和扰动远端比较。"
-links = { "阶段报告 07" = "projects/a10-byte-features/report.html", "前置检验 A07" = "projects/a07-context/report.html" }
+finding = "A11 复述原句时能取回文档中数千字节前的标签。保留物品编号但改写问句后，768 次没有一次答对。"
+next = "把寻找编号、定位答案和生成分开检验。先测改变线索与答案间隔的影响。"
+links = { "阶段报告 08" = "projects/a11-document-memory/report.html", "反事实诊断" = "projects/a11-document-memory/results/recall.json" }
 
 [a01]
 parent = "learn"
@@ -113,8 +123,8 @@ parent = "root"
 title = "单线程生成"
 brief = "≥ 1,000× · ≤ 4.71 µs/字节"
 status = "未达标"
-finding = "A10 种子 900 同为 644 KiB，原位树 0.3075 µs/字节，共享特征树 0.4351 µs/字节。质量仍未达标。"
-next = "把记忆读取和写入都算入自回归采样。"
+finding = "A11 种子 900 单线程生成一千万合法 UTF-8 字节，含记忆读写 0.3957 µs/字节，单树 0.3070。质量仍未达标。"
+next = "测多位置检索增加的读写和预测成本。"
 links = { "速度测法" = "docs/BENCHMARK.md" }
 
 [a00]
@@ -141,8 +151,8 @@ parent = "cost"
 title = "完整交付核算"
 brief = "训练与生成一千万字节合计"
 status = "待验证"
-finding = "A10 种子 900 训练和生成千万合法字节共用 8.18 核秒（原位）、9.68 核秒（共享特征）。预处理未核。"
-next = "记录运行时状态实际体积，区分增加固定权重与使用动态记忆的成本。"
+finding = "A11 种子 900 训练和生成千万字节共用 8.50 核秒，单树对照 8.10 核秒，完整预处理未核。"
+next = "分列模型、检索空间以及训练和生成开销。"
 links = { "核算规则" = "docs/BENCHMARK.md" }
 
 [quality]
@@ -150,8 +160,8 @@ parent = "root"
 title = "语言能力与泛化"
 brief = "对齐 GPT-2 small · 常识与新问法"
 status = "未达标"
-finding = "A10 共享树在最大容量下完整 dev 平均 2.127 bpb，历史参照 1.07。644 KiB 版的问答两次片段命中均为误中。"
-next = "检查文档内事实改变是否影响答案。报告原评分、词边界和题目无关对照。"
+finding = "A11 完整 dev 均值 2.008 bpb，历史 GPT-2 参照 1.07。能复述原句，换问法失败。常识题仅一处词内误中。"
+next = "隔离问法变化和答案位置变化，评估非连续读取。"
 links = { "问答误中复核" = "projects/a10-byte-features/results/qa-audit.json", "测法与题库" = "docs/BENCHMARK.md", "历史参照" = "docs/archive/EXPERIMENTS.md" }
 
 [a02]

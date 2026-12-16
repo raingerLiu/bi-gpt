@@ -1,0 +1,87 @@
+{
+ "sources": {
+  "projects/a11-document-memory/spans.py": "fac0975ba1771f9329c592cd390c23f71f39409fc743dda274cb1e02bf716ba6",
+  "projects/a11-document-memory/tests/spans.cpp": "050a1022c78698cae92fc4f4bf9c29b662aad8d99801484554c7cfc57dd86026",
+  "projects/a11-document-memory/results/score.json": "5d34bddcb587d2ad21aabb0500b5e842835cbd08c8061dff88eb14b1a43b06a1"
+ },
+ "sha": "80b12ac9a12a633978cbe4fdd92b39bb6873e2c979d408de4a8fecad1032170f",
+ "groups": {
+  "dev": {
+   "bins": [
+    {
+     "n": 691223,
+     "hits": 0,
+     "contribution": -0.012191487743851922,
+     "gain": -0.040087177493889764
+    },
+    {
+     "n": 1175972,
+     "hits": 558441,
+     "contribution": 0.054931670698505526,
+     "gain": 0.10616779065631181
+    },
+    {
+     "n": 273065,
+     "hits": 193706,
+     "contribution": 0.0660334464280071,
+     "gain": 0.5496229763791309
+    },
+    {
+     "n": 107021,
+     "hits": 86206,
+     "contribution": 0.050341224871389145,
+     "gain": 1.069108363073036
+    },
+    {
+     "n": 25549,
+     "hits": 22960,
+     "contribution": 0.018676572257564417,
+     "gain": 1.6614612597033203
+    }
+   ],
+   "docs": 605,
+   "wins": 533,
+   "trimmed": 544,
+   "trim_gain": 0.15108743947767803
+  },
+  "hold": {
+   "bins": [
+    {
+     "n": 1112428,
+     "hits": 0,
+     "contribution": -0.012266980207989532,
+     "gain": -0.036654929300149
+    },
+    {
+     "n": 1658886,
+     "hits": 789938,
+     "contribution": 0.0767968932977734,
+     "gain": 0.1538840978754481
+    },
+    {
+     "n": 376268,
+     "hits": 265339,
+     "contribution": 0.08081266786317814,
+     "gain": 0.7139187571675568
+    },
+    {
+     "n": 138536,
+     "hits": 110980,
+     "contribution": 0.05039619264388865,
+     "gain": 1.2092099626419814
+    },
+    {
+     "n": 37925,
+     "hits": 34562,
+     "contribution": 0.020934705018099273,
+     "gain": 1.8348809406058737
+    }
+   ],
+   "docs": 1024,
+   "wins": 905,
+   "trimmed": 921,
+   "trim_gain": 0.18901462412473014
+  }
+ },
+ "cpu_ns": 21639546656
+}
