@@ -1,0 +1,47 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a26-separated-memory/lab.py": "6e4912b549e245af7a01bb82194b7d9337e9e8bf19c19e0fbdbd9ca744e9cd46",
+  "projects/a26-separated-memory/PLAN.md": "8190625563578bf2f3213b91949ba7f046936840ee0233bb6791a3e3913e5942",
+  "projects/a25-causal-memory/stats.py": "1c6c051c5bf9eec2b3ed8f5c490fa9d7cd50fd7b449ac14244a99e864389bdb6",
+  "projects/a25-causal-memory/gates.py": "c59e4386cf946f83d55c62e1daa032cee9afe650e9e5f7585c64324b022d0832",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a25-causal-memory/src/multi.hpp": "5a0b076656a29f8ab06fbcc1e83c2847f8192c35023d2bf58787d488bdc06dd3",
+  "projects/a26-separated-memory/src/separate.hpp": "a9c75a928d3bf44618a98d495005bc7a8c6551cceac54107d42045d2a5f287ac",
+  "projects/a26-separated-memory/src/calibrate.cpp": "4b35e7f56fef6d7a9cbd1f1157da79c98878298bc7d6fe79f74bb8e51599ee2b",
+  "projects/a25-causal-memory/results/data.json": "d80002bc7737bad03af20cb84fecc33e9388db55f97bf874da9bf056fb072682",
+  "projects/a25-causal-memory/results/diagnose.json": "6250652a845933961e3cd35a023a24f3c312f152cfdee087bf8afb1c6b5827c4",
+  "projects/a25-causal-memory/results/small_tree.json": "af7e9b3834cbc51913a7e439a124e7a4a9fd2483718d683046e5a5cb29e3fa07",
+  "projects/a21-clean-evidence/results/final-map.gz": "8994af75877b9e327b78a9457796a04b1d13758f89c0196cf5f48b34d3cc22c2"
+ },
+ "logs": {
+  "one": [
+   2142860,
+   1051237,
+   954144,
+   273759905,
+   1232260,
+   32,
+   52
+  ],
+  "many": [
+   2142860,
+   2005381,
+   456309,
+   352982785,
+   1232260,
+   32,
+   52
+  ]
+ },
+ "sha": "2afc7791443cc80d8f55abc17c21c3b5f0e4281bc7a3103165ccea935e74610c",
+ "files": {
+  "extra": "4f584ab72389dcf8de8c40c4322b2d5f894848dc64be2787aba51017ff6e46d0",
+  "one.gate": "bcee276751d1784427c9abe84fd2e2c7afdaa3f9b7b179c3bb93533a973a04ac",
+  "many.gate": "48178d8f205ca3f31a145e2e11fb3a0598df1e982f1ea89f3d8e55c70705cba8"
+ },
+ "cpu_ns": 3889012555
+}

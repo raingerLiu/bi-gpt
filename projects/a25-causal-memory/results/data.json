@@ -1,0 +1,52 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a25-causal-memory/split.py": "9b8a492e33407116eb8862ec62fcdc192abb25573348a2917fc4d4e18ce3d8bd",
+  "projects/a25-causal-memory/SPLIT.md": "6607f47135cf844c4bca234978c3f7ad6e3b9ae8b26ad5f9ae00f5a352eb610c",
+  "projects/a21-clean-evidence/results/final-map.gz": "8994af75877b9e327b78a9457796a04b1d13758f89c0196cf5f48b34d3cc22c2"
+ },
+ "train": "3867ba4a7ada5c911c65365aa138ae7a2d7d10f6b466d74c9df8de683ea8058e",
+ "files": {
+  "base": "dfae010747e8b9450ab89735bd43879f0c4b7f44d82eb3fbdc94ac48ddbd7680",
+  "cal": "3b3fc8b661a24c0fbb50554cccde9241e28cfd7cfe94621dbe83528d9d5a3156",
+  "dev": "c7292413e7b8f48d4b82dcd5d5b8846de8d50877905b8d889f01e10d75f8bdc3",
+  "pilot": "0a052e252d7e9e76fb4ce69a3aa593ba7859ca6f23276e12467e3bd1845a1b86",
+  "pool1": "c41b3da2279b4e50ec896c6539bc12b928861afe7e00fbc6900eeeb5311ec215",
+  "pool2": "46eb487ee57af649dda63ae51aadf04c4cd8d61b34ff6905be8c7627b885e7c7",
+  "small": "8ce89d7855bb91f3b981a2d43f55c65f52cbd8e6cda9a519c2ec4633062816f1"
+ },
+ "sha": "68291007d045596b786048b24b15ea4790b08484b09a0720783735b70efbfecb",
+ "stats": {
+  "base": {
+   "n": 67108864,
+   "sources": 22520,
+   "segments": 24663
+  },
+  "cal": {
+   "n": 1048576,
+   "sources": 355,
+   "segments": 397
+  },
+  "dev": {
+   "n": 3082633,
+   "sources": 1024,
+   "segments": 1134
+  },
+  "pilot": {
+   "n": 3106934,
+   "sources": 1024,
+   "segments": 1111
+  },
+  "pool1": {
+   "n": 2956680,
+   "sources": 1024,
+   "segments": 1101
+  },
+  "pool2": {
+   "n": 2956469,
+   "sources": 1024,
+   "segments": 1105
+  }
+ },
+ "cpu_ns": 1480302664
+}

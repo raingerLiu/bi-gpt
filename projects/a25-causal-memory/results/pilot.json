@@ -1,0 +1,112 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a25-causal-memory/pilot.py": "aedc7d4d8fff356428601f9c2a8450ebb991d7f959fc472065bd7f98329dceee",
+  "projects/a25-causal-memory/src/pilot.cpp": "21d39e20eb7ef215ac5ed108006e9595e7b0b33737165a663909d3a0c8fe29c0",
+  "projects/a25-causal-memory/stats.py": "1c6c051c5bf9eec2b3ed8f5c490fa9d7cd50fd7b449ac14244a99e864389bdb6",
+  "projects/a25-causal-memory/PLAN.md": "1a02655b5178548ee14458e3ade58463328a0480247d174d3e681ce51567e043",
+  "projects/a25-causal-memory/results/gates.json": "faef31dd63b702f617f6203ddb528bf4734670f97e7bc2c0933634e27f14d2ce",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a25-causal-memory/src/multi.hpp": "5a0b076656a29f8ab06fbcc1e83c2847f8192c35023d2bf58787d488bdc06dd3"
+ },
+ "arms": [
+  "local",
+  "single",
+  "multi",
+  "reverse"
+ ],
+ "sha": "94af91ad3e35b8134f61278da36c9a5a241942d1061b55964dea5a21d1598aa9",
+ "stats": {
+  "dev": {
+   "groups": {
+    "none": {
+     "bytes": 1142213,
+     "local": 2.23779969030295,
+     "single": 2.23779969030295,
+     "multi": 2.23779969030295,
+     "reverse": 2.23779969030295
+    },
+    "same": {
+     "bytes": 931168,
+     "local": 1.8308312880153603,
+     "single": 1.4130650651934176,
+     "multi": 1.4323930379216103,
+     "reverse": 1.8305989680094474
+    },
+    "conflict": {
+     "bytes": 1009252,
+     "local": 2.7059626033607893,
+     "single": 2.505852970479826,
+     "multi": 2.4983209224979195,
+     "reverse": 2.706015951887792
+    },
+    "all": {
+     "bytes": 3082633,
+     "local": 2.268143361803294,
+     "single": 2.0764333576032996,
+     "multi": 2.0798057523124758,
+     "reverse": 2.268090651393819
+    }
+   },
+   "sources": 1024,
+   "wins": 328,
+   "losses": 694,
+   "delta": -0.003372394709176095,
+   "ci": [
+    -0.003926482151410627,
+    -0.002812160676777996
+   ],
+   "seed": 2501,
+   "fallback_bits": 1318490,
+   "changed_bits": 5612176
+  },
+  "pilot": {
+   "groups": {
+    "none": {
+     "bytes": 1137954,
+     "local": 2.268034956844129,
+     "single": 2.268034956844129,
+     "multi": 2.268034956844129,
+     "reverse": 2.268034956844129
+    },
+    "same": {
+     "bytes": 947081,
+     "local": 1.8623632442039664,
+     "single": 1.4067924659069995,
+     "multi": 1.4278539409696789,
+     "reverse": 1.862284986190937
+    },
+    "conflict": {
+     "bytes": 1021899,
+     "local": 2.718756619002271,
+     "single": 2.4971778033942327,
+     "multi": 2.4879791003696243,
+     "reverse": 2.718831959291341
+    },
+    "all": {
+     "bytes": 3106934,
+     "local": 2.2926212675152877,
+     "single": 2.0808711632738364,
+     "multi": 2.084265756606586,
+     "reverse": 2.2926221923784555
+    }
+   },
+   "sources": 1024,
+   "wins": 319,
+   "losses": 705,
+   "delta": -0.003394593332749354,
+   "ci": [
+    -0.00413643048039722,
+    -0.0026225047222412146
+   ],
+   "seed": 2501,
+   "fallback_bits": 1331641,
+   "changed_bits": 5686058
+  }
+ },
+ "passed": false,
+ "cpu_ns": 6629893318
+}

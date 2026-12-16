@@ -106,9 +106,9 @@ const nodes = {
     "title": "在 CPU 上训练和运行全二进制语言模型",
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
-    "focus": "a25",
-    "finding": "真实网页问句中，学习模型的首词在后文出现 42/3,458 次，静态规则 52 次，双方命中里仅三例获得一致核心答案判读。四项尚未联合达标。",
-    "next": "A25 以真实续写训练记忆选择，按原始来源留出，对照多条与单条历史证据。",
+    "focus": "a27",
+    "finding": "A26 在 2,048 个留出来源上达到 1.81313 bpb，生成主测 3.252 微秒/字节。常识与改写没有可靠命中，四项尚未联合达标。",
+    "next": "A27 追踪问题主体信息从输入到预测的路径，确定先改读取位置还是学习机制。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -119,8 +119,8 @@ const nodes = {
     "title": "全程二进制学习",
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
-    "finding": "A24 的三组整数参数均独立重训一致。额外问题特征对后续词命中的作用不确定，放弃把后文共现词当作答案监督。",
-    "next": "用真实位误差学习在互相冲突的历史续写中分配概率。",
+    "finding": "A25 共用一张动作表损害历史一致的位置。A26 分开训练三张表，完整模型相对等容量单条减少 0.00347 bpb。",
+    "next": "保留分组多票，检查问题变化能否传到下一位概率。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -423,13 +423,41 @@ const nodes = {
     "dir": "projects/a25-causal-memory",
     "title": "让真实下一位决定记忆权重",
     "brief": "多条历史续写互相冲突时，能否学会分配概率",
-    "status": "研究中",
-    "finding": "A11 只使用最长匹配的一个字节和一致性标志。A24 显示给主题相关但答非所问的词加分会误导训练。",
-    "next": "在 A21 流上比较单一最长匹配、等存储多候选和打乱续写，检查每字节损失与成本。",
+    "status": "有对照",
+    "finding": "共用一表的多票使冲突处节省 0.00920 bpb，一致处却多花 0.02106，整体多用 0.00339。独立重建两个门完全一致。",
+    "next": "停用共用一表的多票。A26 分开学习不同情况，另设等容量单条对照。",
     "links": {
-      "阶段报告 17": "projects/a24-answer-readout/report.html",
-      "研究设计": "projects/a25-causal-memory/README.md",
-      "原记忆": "projects/a11-document-memory/README.md"
+      "阶段报告 18": "projects/a26-separated-memory/report.html",
+      "事前判据": "projects/a25-causal-memory/PLAN.md",
+      "独立复算": "projects/a25-causal-memory/tests/independent.json"
+    }
+  },
+  "a26": {
+    "parent": "a25",
+    "dir": "projects/a26-separated-memory",
+    "title": "分开学习记忆冲突和候选失效",
+    "brief": "分开训练后，多条历史能否胜过同样容量的单条读出",
+    "status": "有对照",
+    "finding": "两组共 5,913,149 字节上由 1.82147 降至 1.81313 bpb。等容量分组单条为 1.81660。主测生成 3.252 微秒/字节，问答仍未通过。",
+    "next": "保留为文本基线，A27 检查主体线索。",
+    "links": {
+      "阶段报告 18": "projects/a26-separated-memory/report.html",
+      "事前判据": "projects/a26-separated-memory/PLAN.md",
+      "独立复算": "projects/a26-separated-memory/tests/complete.json"
+    }
+  },
+  "a27": {
+    "parent": "quality",
+    "dir": "projects/a27-question-path",
+    "title": "问题中的主体能走到答案吗",
+    "brief": "定位同尾问题在预测时丢失差异的环节",
+    "status": "研究中",
+    "finding": "A26 在 1,655 对同尾反向和组合题中，1,585 对的两个答案交换问题后损失均不变。没有一对在两个方向上均偏向正确主体。",
+    "next": "固定权重和强制续写，逐位核对记忆候选、近远端特征地址、量化参数和输出概率。",
+    "links": {
+      "阶段报告 18": "projects/a26-separated-memory/report.html",
+      "研究设计": "projects/a27-question-path/README.md",
+      "文本基线": "projects/a26-separated-memory/README.md"
     }
   },
   "a01": {
@@ -448,9 +476,9 @@ const nodes = {
     "parent": "root",
     "title": "单线程生成",
     "brief": "≥ 1,000× · ≤ 4.71 µs/字节",
-    "status": "未达标",
-    "finding": "A18 种子 900 单核中位 2.4299 µs/字节，近端版 1.3539。十条随机流重复检查通过，语言能力未达标。",
-    "next": "A24 取回并复制五词均值 262 微秒，未测生成。A25 按每个生成字节计入在线索引与记忆读取开销。",
+    "status": "单项通过",
+    "finding": "A26 千万字节三轮中位 3.252 微秒/字节，额外串行交错复测 2.267。十条随机流通过重复检查。",
+    "next": "后续同一冻结模型继续在 CPU 23 测生成，每字节包含全部记忆读写。",
     "links": {
       "速度测法": "docs/BENCHMARK.md"
     }
@@ -472,8 +500,8 @@ const nodes = {
     "parent": "root",
     "title": "总成本",
     "brief": "降低 10,000 倍 · ≤ 36,900 核·秒",
-    "status": "未达标",
-    "finding": "按本机训练吞吐和 100 亿 token 假设估算参照成本。对照预处理成本未核实，尚无候选完整交付记录。",
+    "status": "已知项通过",
+    "finding": "A26 同一版本已核 278.23 核秒。相对 GPT-2 训练外推与生成实测，已知项约低 133 万倍。双方预处理未核。",
     "next": "以同一候选的固定数据、训练脚本和权重为单位，分别记录预处理、训练和推理。",
     "links": {
       "成本口径": "docs/BENCHMARK.md"
@@ -483,9 +511,9 @@ const nodes = {
     "parent": "cost",
     "title": "完整交付核算",
     "brief": "训练与生成一千万字节合计",
-    "status": "待验证",
-    "finding": "A18 底座、两组修正和打包共 188.51 核秒，生成千万字节 24.30 核秒，已核合计 212.81。双方完整预处理未核。",
-    "next": "A24 单独的隔离库处理 22.61 核秒，建索引含读写 19.17 核秒。A25 从隔离流重训，按同权重记录生成与训练。",
+    "status": "已核两项",
+    "finding": "A26 建树、校准、长表及残差打包共 245.71 核秒，主测生成千万字节 32.52，已知两项合计 278.23。双方完整预处理未核。",
+    "next": "新增主体读取或训练机制继续单列数据准备、预处理和每步生成开销。",
     "links": {
       "核算规则": "docs/BENCHMARK.md"
     }
@@ -495,8 +523,8 @@ const nodes = {
     "title": "语言能力与泛化",
     "brief": "对齐 GPT-2 small · 常识与新问法",
     "status": "未达标",
-    "finding": "A23 前五有直接证据 29/105。A24 另用 3,458 个自然问句，模型首词命中后文 42 题，双审仅三例明确回答核心问题。正式问答未重测。",
-    "next": "评估真实续写和问答中的远程信息利用，保留历史静态表与零知识模型对照。",
+    "finding": "A26 标准开发集 1.75163 bpb，GPT-2 历史约 1.07。原题唯一子串命中来自 because 中的 au。反向和组合 1,655 对没有一对双向均正确。",
+    "next": "A27 对比主体变化对每层读出与误差的影响，区分特征缺失和参数未学到。",
     "links": {
       "问答误中复核": "projects/a10-byte-features/results/qa-audit.json",
       "测法与题库": "docs/BENCHMARK.md",
@@ -521,8 +549,8 @@ const nodes = {
     "title": "反向与组合问答",
     "brief": "区分知识记忆与关系泛化",
     "status": "待复核",
-    "finding": "A18 反向 1/64，组合 0/132。唯一反向命中 Greece 在 44 道同模板题中出现 42 次。1,655 对同结尾题无一对使两个正确答案都更偏好原问题。",
-    "next": "A21 最终流仍有 1,818 和 2,432 个片段与两类扩展问题重合。只作诊断，继续保留常量对照。",
+    "finding": "A26 反向 0/64，组合 0/132。1,655 个同尾题对中有 1,585 对交换问题后两个答案均打平，0 对双向正确。",
+    "next": "A27 对照各步特征地址、量化权重和预测概率。",
     "links": {
       "诊断集": "shared/datasets/diag/README.md",
       "复核说明": "docs/archive/README.md"

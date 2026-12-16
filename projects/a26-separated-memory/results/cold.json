@@ -1,0 +1,96 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a26-separated-memory/lab.py": "6e4912b549e245af7a01bb82194b7d9337e9e8bf19c19e0fbdbd9ca744e9cd46",
+  "projects/a26-separated-memory/PLAN.md": "8190625563578bf2f3213b91949ba7f046936840ee0233bb6791a3e3913e5942",
+  "projects/a25-causal-memory/stats.py": "1c6c051c5bf9eec2b3ed8f5c490fa9d7cd50fd7b449ac14244a99e864389bdb6",
+  "projects/a25-causal-memory/gates.py": "c59e4386cf946f83d55c62e1daa032cee9afe650e9e5f7585c64324b022d0832",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a25-causal-memory/src/multi.hpp": "5a0b076656a29f8ab06fbcc1e83c2847f8192c35023d2bf58787d488bdc06dd3",
+  "projects/a26-separated-memory/src/separate.hpp": "a9c75a928d3bf44618a98d495005bc7a8c6551cceac54107d42045d2a5f287ac",
+  "projects/a26-separated-memory/src/calibrate.cpp": "4b35e7f56fef6d7a9cbd1f1157da79c98878298bc7d6fe79f74bb8e51599ee2b",
+  "projects/a25-causal-memory/results/data.json": "d80002bc7737bad03af20cb84fecc33e9388db55f97bf874da9bf056fb072682",
+  "projects/a26-separated-memory/full.py": "fd9059e88c735e648ca71906da5a15fd5988ca6310434cbd9259a2548e1eca33",
+  "projects/a11-document-memory/src/learn.cpp": "365eacbed6b8cc57685ee91e21f10e6c49768ce8032744415237c6696db2679b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/src/learn.cpp": "04ddeeda4ff3cac58ad1d6a4eff46d13c877339920d1f650cd47fcd9629fc1df",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a17-distant-cues/src/cue.hpp": "485e0a4bcbede87577beaca22e6a4dbb866fa8c6985e354c5cbd49e438325c79",
+  "projects/a17-distant-cues/src/train.cpp": "20bc524242858d8564cc76e078fae2ef7e890127ee645ca6aa676c63e1833054",
+  "projects/a18-packed-cues/src/pack.hpp": "3070c4bf79261fa0d480d7fc9da40a7d4bef7b2846c206a73cca2b9c1b067997",
+  "projects/a18-packed-cues/src/pack.cpp": "e8cd4b1344999afcaa1f2ab89627d8d87ff066822bab1a932306fff120a13d28",
+  "projects/a18-packed-cues/src/generate.cpp": "8a80562e3181140a1ac49c00a0a59312c381cac05cb3be04e173a39731670299",
+  "projects/a06-byte-gates/src/utf8.hpp": "c8229697ceb66f2f91d11e67a8c3f82a0b049b0f1b4e6fb24664db23e6e70df2",
+  "projects/a25-causal-memory/results/base_tree.json": "6b52ad722a95f58424742560ec4548aa7b7c95a07b8a8cc8d3a600e4dc8477b0",
+  "projects/a26-separated-memory/results/small.json": "d5270bd0df941916fae065a1951eb4e1f71b186a08e0ae2d393257dfaea433c8",
+  "projects/a18-packed-cues/results/negative.json": "c6cbc62902871e787153aac55d949f24bba5fcc52b3819bf727444827e2fa0cd",
+  "projects/a26-separated-memory/cold.py": "cfb6ca4a1661d2f64ac75befb2982aed98fdd4d125936c90962197d501298693",
+  "projects/a25-causal-memory/tree25.py": "9c610cf083f545369ee0e4d019565edeb5b095b36fce45d0ef4b663359c48e91",
+  "projects/a08-scale/src/fit.cpp": "a6af5440247cc1138a18ab889c52821a67214dd461630030a0cc6e85ec94a2bb"
+ },
+ "logs": {
+  "tree": [
+   8192,
+   38904150,
+   16704839566,
+   146345,
+   4264224
+  ],
+  "policy": [
+   2874430,
+   715225,
+   232581,
+   127110515,
+   32200,
+   32,
+   52
+  ],
+  "learn": [
+   46796647,
+   520160,
+   14991,
+   3173651098,
+   40705980,
+   1657404,
+   6393,
+   1054008,
+   32
+  ],
+  "train": [
+   106392880,
+   91259850320,
+   79151240,
+   1749332920,
+   6283109,
+   353576,
+   147458,
+   52,
+   3,
+   0,
+   0,
+   0,
+   8086463,
+   0,
+   0,
+   0,
+   0,
+   3060187
+  ],
+  "pack": [
+   132096788,
+   32,
+   16,
+   40
+  ]
+ },
+ "files": {
+  "cold/tree.8192": "74e8df573e5cbc4beda8ef611d837cd58545493e112a7b7f07feaec6047b152f",
+  "cold/policy.bin": "7e36bec0af80ff78cd2cba3643b862a6c0e3ec56e52acabe92b246dcd6ad4816",
+  "cold/long.bin": "3b7579240d6eff22847463264ddc3d2b6cdce3e4ee39e14514b202e4c41bc6a0",
+  "cold/out.pack": "22ecbdffa7510abcf0728af98c272d1fccf441f2f8315bce0a43bbace5cf5634"
+ },
+ "cpu_ns": 116114500237
+}

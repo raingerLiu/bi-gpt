@@ -1,0 +1,23 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a25-causal-memory/tree25.py": "9c610cf083f545369ee0e4d019565edeb5b095b36fce45d0ef4b663359c48e91",
+  "projects/a25-causal-memory/results/data.json": "d80002bc7737bad03af20cb84fecc33e9388db55f97bf874da9bf056fb072682",
+  "projects/a08-scale/src/fit.cpp": "a6af5440247cc1138a18ab889c52821a67214dd461630030a0cc6e85ec94a2bb",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad"
+ },
+ "files": {
+  "tree.512": "0b64dcee4d90b0ca022f277fee7f9b3f823747e095565f1ecd50df7b6fe88691"
+ },
+ "log": [
+  512,
+  2949381,
+  4356643385,
+  452253,
+  539580
+ ],
+ "size": 524288,
+ "cumulative_ns": 5082284843
+}

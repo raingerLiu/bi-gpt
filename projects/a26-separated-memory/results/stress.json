@@ -1,0 +1,126 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a26-separated-memory/lab.py": "6e4912b549e245af7a01bb82194b7d9337e9e8bf19c19e0fbdbd9ca744e9cd46",
+  "projects/a26-separated-memory/PLAN.md": "8190625563578bf2f3213b91949ba7f046936840ee0233bb6791a3e3913e5942",
+  "projects/a25-causal-memory/stats.py": "1c6c051c5bf9eec2b3ed8f5c490fa9d7cd50fd7b449ac14244a99e864389bdb6",
+  "projects/a25-causal-memory/gates.py": "c59e4386cf946f83d55c62e1daa032cee9afe650e9e5f7585c64324b022d0832",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a25-causal-memory/src/multi.hpp": "5a0b076656a29f8ab06fbcc1e83c2847f8192c35023d2bf58787d488bdc06dd3",
+  "projects/a26-separated-memory/src/separate.hpp": "a9c75a928d3bf44618a98d495005bc7a8c6551cceac54107d42045d2a5f287ac",
+  "projects/a26-separated-memory/src/calibrate.cpp": "4b35e7f56fef6d7a9cbd1f1157da79c98878298bc7d6fe79f74bb8e51599ee2b",
+  "projects/a25-causal-memory/results/data.json": "d80002bc7737bad03af20cb84fecc33e9388db55f97bf874da9bf056fb072682",
+  "projects/a26-separated-memory/full.py": "fd9059e88c735e648ca71906da5a15fd5988ca6310434cbd9259a2548e1eca33",
+  "projects/a11-document-memory/src/learn.cpp": "365eacbed6b8cc57685ee91e21f10e6c49768ce8032744415237c6696db2679b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/src/learn.cpp": "04ddeeda4ff3cac58ad1d6a4eff46d13c877339920d1f650cd47fcd9629fc1df",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a17-distant-cues/src/cue.hpp": "485e0a4bcbede87577beaca22e6a4dbb866fa8c6985e354c5cbd49e438325c79",
+  "projects/a17-distant-cues/src/train.cpp": "20bc524242858d8564cc76e078fae2ef7e890127ee645ca6aa676c63e1833054",
+  "projects/a18-packed-cues/src/pack.hpp": "3070c4bf79261fa0d480d7fc9da40a7d4bef7b2846c206a73cca2b9c1b067997",
+  "projects/a18-packed-cues/src/pack.cpp": "e8cd4b1344999afcaa1f2ab89627d8d87ff066822bab1a932306fff120a13d28",
+  "projects/a18-packed-cues/src/generate.cpp": "8a80562e3181140a1ac49c00a0a59312c381cac05cb3be04e173a39731670299",
+  "projects/a06-byte-gates/src/utf8.hpp": "c8229697ceb66f2f91d11e67a8c3f82a0b049b0f1b4e6fb24664db23e6e70df2",
+  "projects/a25-causal-memory/results/base_tree.json": "6b52ad722a95f58424742560ec4548aa7b7c95a07b8a8cc8d3a600e4dc8477b0",
+  "projects/a26-separated-memory/results/small.json": "d5270bd0df941916fae065a1951eb4e1f71b186a08e0ae2d393257dfaea433c8",
+  "projects/a26-separated-memory/bench.py": "d546045bb38df4235a5a11259257b34db0c477879f01e67046ce7eaed0fe124d",
+  "projects/a26-separated-memory/stress.py": "1943cc3d3478788eb90297632a12b015df4d27a5c3869da07d370ff16a711065",
+  "projects/a26-separated-memory/results/full.json": "da41e6d92e17def5f4bd0140ec4835444491fb8f93c4bfea3e7fd5e60a64f884"
+ },
+ "rows": [
+  {
+   "seed": 150001,
+   "core": 5,
+   "ns": 34406684796,
+   "forced": 60,
+   "sha": "c5bf97f16b897d31f97a30f1d39e36cdd098d97439bc3e0a3f8f1bf983daa6f5",
+   "unique_min": 29037,
+   "longest": 98,
+   "ok": true
+  },
+  {
+   "seed": 150002,
+   "core": 9,
+   "ns": 34216473052,
+   "forced": 44,
+   "sha": "d1b12c225e992a3fb6eddba4e64c46ceca8d64038d89ba0700e1986ce481ed46",
+   "unique_min": 29183,
+   "longest": 75,
+   "ok": true
+  },
+  {
+   "seed": 150003,
+   "core": 15,
+   "ns": 34147245880,
+   "forced": 54,
+   "sha": "0d2395af6d68f4bfe9667486d50fc8f71c7dd5a5a966d33dc66ddb3a9e552d4f",
+   "unique_min": 29245,
+   "longest": 70,
+   "ok": true
+  },
+  {
+   "seed": 150004,
+   "core": 5,
+   "ns": 34767509776,
+   "forced": 61,
+   "sha": "f6a2d85754228afecf87bd22eaa8d9581fca8b10c8ff944489466da0b75ad1d5",
+   "unique_min": 29195,
+   "longest": 64,
+   "ok": true
+  },
+  {
+   "seed": 160001,
+   "core": 9,
+   "ns": 34668841010,
+   "forced": 61,
+   "sha": "00dcf175644977f09ebf17265c2ee86627c3f8a710e8f42bc8d904417a14e44d",
+   "unique_min": 29101,
+   "longest": 72,
+   "ok": true
+  },
+  {
+   "seed": 160002,
+   "core": 15,
+   "ns": 34929203911,
+   "forced": 47,
+   "sha": "9823c4d9f404e937f18172474990187b5f96d2461128463708a251360db5083c",
+   "unique_min": 29028,
+   "longest": 94,
+   "ok": true
+  },
+  {
+   "seed": 160003,
+   "core": 5,
+   "ns": 31971153900,
+   "forced": 41,
+   "sha": "7db835c5b9ca38ac9cec8401a2122c99e174faa7838b6c24fee93930b32a6d19",
+   "unique_min": 29148,
+   "longest": 79,
+   "ok": true
+  },
+  {
+   "seed": 160004,
+   "core": 9,
+   "ns": 31606212628,
+   "forced": 41,
+   "sha": "7c8e794217024f0cd579dca13f71f024ed7c4f1f3d17c8d02a7b3a51bc9e29bf",
+   "unique_min": 28860,
+   "longest": 75,
+   "ok": true
+  },
+  {
+   "seed": 160005,
+   "core": 15,
+   "ns": 31636084739,
+   "forced": 79,
+   "sha": "9d7e300229d8e6b921ee4300d3c9e1feb6bd3226225ee44e93570bd4a79b2d19",
+   "unique_min": 29177,
+   "longest": 85,
+   "ok": true
+  }
+ ],
+ "cpu_ns": 311005043095
+}
