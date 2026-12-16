@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a09"
-finding = "同为 512 KiB，七字节树把完整 dev 的平均损失从 2.551 降至 2.220 bpb。训练中见过的七字节历史贡献约 97% 净改善。问答仍为 0/108。"
-next = "检验模型能否在陌生前文上减少预测错误，并保持总体优势。"
+focus = "a10"
+finding = "A09 新留出上，同数据同体积的单树 2.278 bpb，双树 2.295。合并预测改善了部分陌生前文，六组整体均未胜出。问答仍为 0/108。"
+next = "转到单树内共享字节特征，检查能否同时改善总体和未见前文。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -14,8 +14,8 @@ parent = "root"
 title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
-finding = "A08 的条件位树从原始历史位学习。允许查询第 4 到 7 个字节，在两个开发组都通过事前检验。"
-next = "学习何时降低远端预测的权重，对照固定混合与等容量单树。"
+finding = "A09 的按位混合比校准后的最优固定比例少用 0.0083 bpb，但未胜过相同总预算的单树。"
+next = "同一组学习出的二进制划分在不同位置和节点间复用，与随机划分、原始位比较。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -73,10 +73,20 @@ parent = "learn"
 dir = "projects/a09-reliability"
 title = "何时信任更早的历史"
 brief = "让模型学会减少陌生前文带来的误差"
+status = "有对照"
+finding = "644 KiB 双树在前文仅匹配 3–4 字节时比单树少用 0.137 bpb，整体反而多用 0.0166，且生成更慢。四项通过三项。"
+next = "暂停扩大双树，保留按训练历史分层的错误分析。A10 先试单树内的共享特征。"
+links = { "阶段报告 06" = "projects/a09-reliability/report.html", "试验约定" = "projects/a09-reliability/PLAN.md", "独立复核" = "projects/a09-reliability/results/summary.json" }
+
+[a10]
+parent = "learn"
+dir = "projects/a10-byte-features"
+title = "跨节点共享字节特征"
+brief = "少量二进制划分能否让不同位置共享证据"
 status = "研究中"
-finding = "A08 中，最长只匹配到 3 至 4 字节历史时，七字节树在两个开发组分别多用 0.209 和 0.280 bpb，六个种子都更差。"
-next = "用独立训练文档学习按位选择可信预测的门，检查能否超过固定混合与等体积单树。"
-links = { "阶段报告 05" = "projects/a08-scale/report.html", "反例分解" = "projects/a08-scale/results/summary.json" }
+finding = "A06 在每个节点重新学习字节集合时过拟合，A09 另建一棵短树的开销也超过收益。"
+next = "从训练文档学习共享特征位，在相同总容量下与原始位、额外随机划分做对照。"
+links = { "阶段报告 06" = "projects/a09-reliability/report.html", "早期反例" = "projects/a06-byte-gates/report.html" }
 
 [a01]
 parent = "learn"
@@ -93,8 +103,8 @@ parent = "root"
 title = "单线程生成"
 brief = "≥ 1,000× · ≤ 4.71 µs/字节"
 status = "未达标"
-finding = "A08 种子 810 七字节树在 512 KiB 和 2 MiB 上限下单核生成一千万合法 UTF-8 字节，分别为 0.281 与 0.413 µs/字节。质量仍未达标。"
-next = "测两路预测及条件选择的完整自回归开销。"
+finding = "种子 900 上，A09 的 644 KiB 单树、双树自回归生成一千万合法 UTF-8 字节分别为 0.308 和 0.523 µs/字节。仍未满足质量约束。"
+next = "核算使用共享字节特征的完整生成开销。"
 links = { "速度测法" = "docs/BENCHMARK.md" }
 
 [a00]
@@ -121,8 +131,8 @@ parent = "cost"
 title = "完整交付核算"
 brief = "训练与生成一千万字节合计"
 status = "待验证"
-finding = "A08 种子 810 七字节 512 KiB 树训练加一千万字节采样为 7.10 核秒，预处理未核。质量尚未达标。"
-next = "核算额外校准数据、训练多棵树和双路读取的实际代价。"
+finding = "A09 种子 900 的 644 KiB 单树与双树完成训练和千万字节生成分别耗时 8.11、14.81 核秒，预处理未核。"
+next = "核算学习特征表与扩展候选搜索的成本。"
 links = { "核算规则" = "docs/BENCHMARK.md" }
 
 [quality]

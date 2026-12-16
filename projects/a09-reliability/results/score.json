@@ -1,0 +1,28 @@
+{
+ "sources": {
+  "projects/a09-reliability/score.py": "39a5744068550bdd6c93936cdd3cbc9de66283277422d40086524a0eb7dab98e",
+  "projects/a09-reliability/src/score.cpp": "0a7c601315c68dd39451ddcf316ceb0a5c5f793569acaef9b7a092dd78ffa697",
+  "projects/a08-scale/tests/overlap.cpp": "16585d76e2998c786d7ac8290afad4b298bf703ef664a37e3f2d0130de375487",
+  "projects/a09-reliability/results/gates.json": "45a456991eabe22527ff3a7555554e9c16559bd2181026be2cfb926a87258121"
+ },
+ "arms": [
+  "short",
+  "wide",
+  "half",
+  "fixed",
+  "first",
+  "second",
+  "gate",
+  "single",
+  "full"
+ ],
+ "bins": [
+  "low",
+  "risk",
+  "mid",
+  "seen",
+  "start"
+ ],
+ "docs": "2640ab9d3ec3555240dc6f78d4b34c9fab9768419355b50977314a74ddba43dc",
+ "cpu_ns": 57226178381
+}

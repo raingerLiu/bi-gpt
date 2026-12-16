@@ -1,0 +1,544 @@
+{
+ "sources": {
+  "projects/a09-reliability/train.py": "2966468e106491cc8c5496985d37bbe164dccf97396d52391b79351c986879da",
+  "projects/a09-reliability/results/data.json": "aee39c143afa15af3d58bda5031e5dbf4e45fea994b4dd900c4929a75d2fb9b0",
+  "projects/a08-scale/results/fit.json": "940f519b934d68c4b6e84464777ffad2b041033eaa7afa75035fbf186e96dd58",
+  "projects/a09-reliability/PLAN.md": "69f3a5c0eef0f660b62d6f1fc913b8e9f63bcb74fc934f22479b16dfbebcb3f6",
+  "projects/a08-scale/src/fit.cpp": "a6af5440247cc1138a18ab889c52821a67214dd461630030a0cc6e85ec94a2bb",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524"
+ },
+ "trials": [
+  {
+   "seed": 810,
+   "core": 1,
+   "short": {
+    "sha": "daa777b6fadeeb4ce4626cedf47177ff7e6b3c0df58f473d4e6f592645bc9a81",
+    "size": 131072,
+    "ns": [
+     3521962,
+     2638462905,
+     95775
+    ],
+    "peak": 537252
+   },
+   "wide": {
+    "sha": "e7f15244b04fc5e21aa4b0e1b000fc6647b2c1176285041b94051d04e2af9242",
+    "size": 524288,
+    "ns": [
+     3212887,
+     4398307710,
+     346198
+    ],
+    "peak": 539404
+   },
+   "single": {
+    "sha": "2d7aa32bb2dd91b2b7da626079b4f8e8d149574c9bbfdb9448be05bd2e667d84",
+    "size": 659456,
+    "ns": [
+     3212887,
+     4586870347,
+     206023
+    ],
+    "peak": 539776
+   },
+   "full": {
+    "sha": "f25209e3d9e2a1c0b504f833377bcd267ef0b56c8a99ab0987f7afa8a41ed822",
+    "size": 659456,
+    "ns": [
+     3423777,
+     5214004191,
+     240132
+    ],
+    "peak": 606484
+   }
+  },
+  {
+   "seed": 811,
+   "core": 5,
+   "short": {
+    "sha": "66ef458562507f6172e2f3f03a8f4af337e6ce9eacbe09a45bad25ac46ad89a8",
+    "size": 131072,
+    "ns": [
+     3397956,
+     2608345092,
+     121540
+    ],
+    "peak": 537252
+   },
+   "wide": {
+    "sha": "7900931c16cc428712bf75012f0d5e75435eb8202e2acfd2a6f4e860eac2b87f",
+    "size": 524288,
+    "ns": [
+     2851167,
+     4374534578,
+     351640
+    ],
+    "peak": 539580
+   },
+   "single": {
+    "sha": "e49d57fb616bb33eb1f0a097ddee2280f9b6bfa09ef0ca41860867282b2c1287",
+    "size": 659456,
+    "ns": [
+     2851167,
+     4560155961,
+     199828
+    ],
+    "peak": 539760
+   },
+   "full": {
+    "sha": "e5d0b2dce1929465530bcc6d38281605c366752c0f58fd39718711c350b526a2",
+    "size": 659456,
+    "ns": [
+     3726137,
+     5088183006,
+     277766
+    ],
+    "peak": 606484
+   }
+  },
+  {
+   "seed": 812,
+   "core": 9,
+   "short": {
+    "sha": "5903899068c47b713b607bd1609470c12ecff9eac5ba49d36b779ff209e87aa2",
+    "size": 131072,
+    "ns": [
+     3543984,
+     2617927584,
+     127121
+    ],
+    "peak": 537312
+   },
+   "wide": {
+    "sha": "d7e7fbfe99629761efe0a780f04c0f5123f3e782bfe73ce8427b0c2f841c44d5",
+    "size": 524288,
+    "ns": [
+     2841743,
+     4322939325,
+     365910
+    ],
+    "peak": 539576
+   },
+   "single": {
+    "sha": "d3fb85aa3676eeed7943da4472b8f394eafcdff8fb260337ba8e4ee17ee1825b",
+    "size": 659456,
+    "ns": [
+     2841743,
+     4520298551,
+     513708
+    ],
+    "peak": 539760
+   },
+   "full": {
+    "sha": "b292483db9f62d232fd549eba3456c52c0894ca356c0c00dcbc59917db6c8f05",
+    "size": 659456,
+    "ns": [
+     3261091,
+     5098343923,
+     419540
+    ],
+    "peak": 606496
+   }
+  },
+  {
+   "seed": 813,
+   "core": 1,
+   "short": {
+    "sha": "86fb52d2306c801b39cd327c0e5cc999a53bfff1849b840b5330ce4d6a37eeea",
+    "size": 131072,
+    "ns": [
+     4977019,
+     2411083539,
+     155122
+    ],
+    "peak": 537316
+   },
+   "wide": {
+    "sha": "3196e4f9f76b9f52a038bb40db07e551d389c100b3b798006279b097cbd3ec73",
+    "size": 524288,
+    "ns": [
+     2955969,
+     4348216133,
+     359242
+    ],
+    "peak": 539576
+   },
+   "single": {
+    "sha": "054c478f72f2f17c3c52e224110570f622f7622a878fcc7f0191e78c1d09cf0b",
+    "size": 659456,
+    "ns": [
+     2955969,
+     4569891571,
+     240087
+    ],
+    "peak": 539752
+   },
+   "full": {
+    "sha": "40f689d60ec21e03b3ddcf0327382bbfe0483800d5ee13f7cd5ca3b40cdfc41a",
+    "size": 659456,
+    "ns": [
+     3882431,
+     5159460363,
+     495459
+    ],
+    "peak": 606500
+   }
+  },
+  {
+   "seed": 814,
+   "core": 5,
+   "short": {
+    "sha": "b30270428f64f7d38d0b12371fce9c147677391a4775d51156084248824803c5",
+    "size": 131072,
+    "ns": [
+     2747289,
+     2462594408,
+     138135
+    ],
+    "peak": 537320
+   },
+   "wide": {
+    "sha": "81ac3ffd8f9e4cd159a273adc82c72c0fbc944a56ff68de53e8269cdcdfdb21f",
+    "size": 524288,
+    "ns": [
+     2942753,
+     4413757257,
+     261204
+    ],
+    "peak": 539604
+   },
+   "single": {
+    "sha": "e9d34ab44b581d50b39330dfbb320af67b17db7520678123e5c3ae691995dd5f",
+    "size": 659456,
+    "ns": [
+     2942753,
+     4597137710,
+     190888
+    ],
+    "peak": 539788
+   },
+   "full": {
+    "sha": "a20c62dd242e6c5c7d59b9c75db60abfb81951d4ec9b1f267757f7bfd4c867c4",
+    "size": 659456,
+    "ns": [
+     4935580,
+     5269481514,
+     210807
+    ],
+    "peak": 606448
+   }
+  },
+  {
+   "seed": 815,
+   "core": 9,
+   "short": {
+    "sha": "715098fc757e101270c22145b7a12885abf71c24826e69d43da07d1398622f23",
+    "size": 131072,
+    "ns": [
+     2978062,
+     2478620940,
+     158463
+    ],
+    "peak": 537260
+   },
+   "wide": {
+    "sha": "1bfa000a990ed3606af4a445193811163b6ee21f6471b2e5a00fcc29ffbcd9c4",
+    "size": 524288,
+    "ns": [
+     3192656,
+     4364967896,
+     302873
+    ],
+    "peak": 539560
+   },
+   "single": {
+    "sha": "e07e2e9c4d990708fdc615112b2a5e3adfb4c7bebadfa033da418b6f60489449",
+    "size": 659456,
+    "ns": [
+     3192656,
+     4571003830,
+     318226
+    ],
+    "peak": 539740
+   },
+   "full": {
+    "sha": "fae0a0ecbb54baf5c66747b73aaac279404ef16cafb4f272f22400e8893471e8",
+    "size": 659456,
+    "ns": [
+     3594273,
+     5104709709,
+     220757
+    ],
+    "peak": 606496
+   }
+  },
+  {
+   "seed": 900,
+   "core": 1,
+   "short": {
+    "sha": "91f74f352de8dab57e53edc6a4906b8befc64390dd4bae0279d52694b34dc747",
+    "size": 131072,
+    "ns": [
+     3048356,
+     2431681762,
+     163337
+    ],
+    "peak": 537252
+   },
+   "wide": {
+    "sha": "34a7c54d8c9948b91e63bf81d0c56493100ace679120bd4cf5bab20b95ee2324",
+    "size": 524288,
+    "ns": [
+     3797265,
+     4402013365,
+     294204
+    ],
+    "peak": 539516
+   },
+   "single": {
+    "sha": "e495b8d6663eb064ddc97a631baf167a81fb64d75aea21c9fad73012baa757fa",
+    "size": 659456,
+    "ns": [
+     3797265,
+     4596968893,
+     270616
+    ],
+    "peak": 539884
+   },
+   "full": {
+    "sha": "cfddc04827f43542d8ada0edc05351e447a193fce77f265f59e326c12b9c477c",
+    "size": 659456,
+    "ns": [
+     3439257,
+     5109474934,
+     192523
+    ],
+    "peak": 606536
+   }
+  },
+  {
+   "seed": 901,
+   "core": 5,
+   "short": {
+    "sha": "04fc4573b62569de10f941550fadddbbe1116bd02797f7e0d9f4e6703da778bb",
+    "size": 131072,
+    "ns": [
+     2931502,
+     2443575872,
+     105659
+    ],
+    "peak": 537316
+   },
+   "wide": {
+    "sha": "8a7e333d65c4c85db0dab6f35677073cedec0539928aebe1d2862d59bac06d80",
+    "size": 524288,
+    "ns": [
+     3350824,
+     4329177521,
+     315821
+    ],
+    "peak": 539400
+   },
+   "single": {
+    "sha": "f3e1a4e47423fd58810be705abc44bf960032dd9c0bdfd88355a7af20d2bcb28",
+    "size": 659456,
+    "ns": [
+     3350824,
+     4505714344,
+     332769
+    ],
+    "peak": 539772
+   },
+   "full": {
+    "sha": "573c4f37fbf271638c26e12a3978283f87eb901280c29aa6787293b9eecaee24",
+    "size": 659456,
+    "ns": [
+     3233045,
+     5133761329,
+     214525
+    ],
+    "peak": 606500
+   }
+  },
+  {
+   "seed": 902,
+   "core": 9,
+   "short": {
+    "sha": "51ebdc5beeee177e542dd294db53fa33719d552a0f0dafcf17057f875474a9a5",
+    "size": 131072,
+    "ns": [
+     3015888,
+     2522676998,
+     144098
+    ],
+    "peak": 537316
+   },
+   "wide": {
+    "sha": "00f9caebfaac76494a6ee4bc289fa239e071e8e093d74b6cfdc3a9471d52566a",
+    "size": 524288,
+    "ns": [
+     2939328,
+     4415151214,
+     277645
+    ],
+    "peak": 539572
+   },
+   "single": {
+    "sha": "4fea258a9c7438b81932f5bee3c3aea6d4b49a703363ed56ca9ba43b9ac582c1",
+    "size": 659456,
+    "ns": [
+     2939328,
+     4610840241,
+     209803
+    ],
+    "peak": 539752
+   },
+   "full": {
+    "sha": "bc121fd709c3fdf9d20ae9fbee7fcbf6f60401083e145f7de6d70c2a6ae00393",
+    "size": 659456,
+    "ns": [
+     3378191,
+     5107668507,
+     467230
+    ],
+    "peak": 606428
+   }
+  },
+  {
+   "seed": 903,
+   "core": 1,
+   "short": {
+    "sha": "c8e1b4bde1fe0b6cb5fd6ae431058435ca6584b695f8653a8cd15fd0618aedc1",
+    "size": 131072,
+    "ns": [
+     3112502,
+     2427521053,
+     138597
+    ],
+    "peak": 537316
+   },
+   "wide": {
+    "sha": "2b3bb5bcb1cbf0dfd30683dbba31a1e8c4226a00e5a0d21d13fda174ce5ba8b1",
+    "size": 524288,
+    "ns": [
+     3062940,
+     4417087626,
+     278345
+    ],
+    "peak": 539576
+   },
+   "single": {
+    "sha": "e8403821bbd4863ae34ef8a860959e1f8aa85d4ae2a6c5ce9367bfbf767c23b2",
+    "size": 659456,
+    "ns": [
+     3062940,
+     4610758640,
+     221193
+    ],
+    "peak": 539756
+   },
+   "full": {
+    "sha": "633f8e50e3b265e1ed68d4cc908afecb321ad6cc52997baa4c013e0cd10a99e6",
+    "size": 659456,
+    "ns": [
+     3671498,
+     5109375341,
+     203468
+    ],
+    "peak": 606448
+   }
+  },
+  {
+   "seed": 904,
+   "core": 5,
+   "short": {
+    "sha": "63420f1fc47285378a2ef24e3f36e33cd96399d54a1c7f8461c51a50e975386c",
+    "size": 131072,
+    "ns": [
+     2974971,
+     2476366919,
+     96784
+    ],
+    "peak": 537252
+   },
+   "wide": {
+    "sha": "5f18986f9854d83df45af7fd9e6a4c539811d3b2006a09654c1ad68e887771a8",
+    "size": 524288,
+    "ns": [
+     3192631,
+     4380823109,
+     275202
+    ],
+    "peak": 539516
+   },
+   "single": {
+    "sha": "1dd4259ea50e40aa314d7a031f29e2fcd3cbd6f89647f3c3dfb2b6145b7fa7f6",
+    "size": 659456,
+    "ns": [
+     3192631,
+     4568637739,
+     190124
+    ],
+    "peak": 539888
+   },
+   "full": {
+    "sha": "40b4149d06051b9f87db94a04f7e7feab8e16b58ca422402b050d1a2221ae72c",
+    "size": 659456,
+    "ns": [
+     3268717,
+     5111515151,
+     224318
+    ],
+    "peak": 606496
+   }
+  },
+  {
+   "seed": 905,
+   "core": 9,
+   "short": {
+    "sha": "f16fe5f130aef772ba7e3f47df96a717534dc910c5ffc824f4ff941faee2ff91",
+    "size": 131072,
+    "ns": [
+     2882677,
+     2479434727,
+     193017
+    ],
+    "peak": 537316
+   },
+   "wide": {
+    "sha": "3375baede208f27a7bf2d54497eb20794032fe390b8e2ae71e314a169d1dc0f7",
+    "size": 524288,
+    "ns": [
+     2888469,
+     4367529003,
+     306807
+    ],
+    "peak": 539572
+   },
+   "single": {
+    "sha": "9d777c472d0b266fbb60464a177b8c71ad600a22810561c2cfcfbe47867af891",
+    "size": 659456,
+    "ns": [
+     2888469,
+     4550986374,
+     319269
+    ],
+    "peak": 539752
+   },
+   "full": {
+    "sha": "94b9771092bddeb6b379c545d53f30232ced9044c0e14eac0e3617a85fd6a474",
+    "size": 659456,
+    "ns": [
+     3645203,
+     5148233152,
+     203682
+    ],
+    "peak": 606516
+   }
+  }
+ ],
+ "cpu_ns": 148029149303,
+ "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+}
