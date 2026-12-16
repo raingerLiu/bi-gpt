@@ -1,0 +1,99 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a24-answer-readout/LEARN.md": "33474c1baf5acf1a53fb009b99cb61b13b1f66004c30da66c301dc1967cf2952",
+  "projects/a24-answer-readout/model.py": "d5954950417dc2e8a4afa739cedef9ab6f710267824c36f16ed37c5064e195ff",
+  "projects/a24-answer-readout/src/read.cpp": "7965a2bc1c7e69ec7f2a4cc391215a6c95186797724968f47b1bc777a4b2811e",
+  "projects/a24-answer-readout/common.py": "4937b165449fe10a75336d2db140a9121a8a49afffea7fdbd7a68debeb086d92",
+  "projects/a24-answer-readout/results/targets.json": "7f89fa4446c348420046f435a8c73860eec2bf6e705d2ac1575bf9200ec39633",
+  "projects/a24-answer-readout/results/train_frozen.json": "d9a7ef670b853f354b1a96e2faf85ab3ccf8fed71ade4b56270818cccef444fa",
+  "projects/a24-answer-readout/results/held_frozen.json": "ae8d80b2859f7acf6c23f238aa9a872590582fdc30a41c7eb0f57d8c160e927e",
+  "projects/a22-question-retrieval/src/index.hpp": "0b3800325480ddaa48ca35df863158178560d1bcc8f58d776a7ef8f408258dd7"
+ },
+ "files": {
+  "full.bin": "f187e1b53e9cf60b8ac139d3cb1169d623afc61fd6a9a747f9499ad36d5c8ffa",
+  "blind.bin": "8b1dec2ded1372b852226f575bdfe139e1c778c6e48152194322d6986b42d66a",
+  "shuffle.bin": "97ac2691697e3b2293e5dbda77277abd12a3630435f87c1353e71a62c2d3237d",
+  "full.out": "d319b29dd41bd667ae1d1ee38a3b8fde060293bd7f79571fee384904d139e740",
+  "blind.out": "403c93328e869af15a8031fe4ed1f70ed0082ece7424740be5b251ec20ee484b",
+  "shuffle.out": "09a182544a8e408ee5873da0b74e3de333b59e3a0868537f88cdf2a340ea1239",
+  "static.out": "de65fdecc0a5377eea3858174fa92d35120abc2f1557ec56f72c54a034f00437",
+  "wrong.out": "31f87e59a33401e471bdcf958bd2e1ea6df9069cde0a3699d7c1acfaeaec843b"
+ },
+ "train": {
+  "full": [
+   3130,
+   12356,
+   891974955,
+   174709566,
+   1747984
+  ],
+  "blind": [
+   3130,
+   12433,
+   732577507,
+   129489937,
+   1747884
+  ],
+  "shuffle": [
+   1096,
+   4368,
+   695232537,
+   56692744,
+   1712276
+  ]
+ },
+ "pred": {
+  "full": {
+   "log": [
+    692167622,
+    154842187,
+    1684228
+   ],
+   "mean": 41854,
+   "median": 40189,
+   "p95": 52177
+  },
+  "blind": {
+   "log": [
+    662088986,
+    101200149,
+    1684236
+   ],
+   "mean": 26594,
+   "median": 25565,
+   "p95": 33736
+  },
+  "shuffle": {
+   "log": [
+    658995623,
+    151868071,
+    1684228
+   ],
+   "mean": 41009,
+   "median": 39299,
+   "p95": 50315
+  },
+  "static": {
+   "log": [
+    662505994,
+    149236798,
+    1684252
+   ],
+   "mean": 40375,
+   "median": 39012,
+   "p95": 49699
+  },
+  "wrong": {
+   "log": [
+    669317251,
+    147426799,
+    1684228
+   ],
+   "mean": 39773,
+   "median": 38380,
+   "p95": 48194
+  }
+ },
+ "cpu_ns": 8834172847
+}

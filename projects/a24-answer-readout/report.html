@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么选对了词，仍然没答对问题？ · bi-gpt 研究报告 17</title>
+<style>
+:root{--bg:#f6f7f2;--ink:#102f31;--dim:#486365;--green:#006957;--rust:#a53f21;--paper:#fff;--edge:#cbdad4;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--green);text-underline-offset:4px}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #d77c33;outline-offset:3px}
+main,header,footer{width:min(1120px,92%);margin:auto}
+header,footer,.brand,.row,.options,.links,.stats{display:flex;align-items:center;gap:10px 16px;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:19px 0;font-size:14px;border-bottom:1px solid var(--edge)}
+.brand{font-size:16px;font-weight:600;text-decoration:none;gap:12px}.brand b{font:700 20px var(--mono);letter-spacing:-1px}.brand svg{width:31px}
+.label,.kicker{font:600 13px/1.65 var(--mono);letter-spacing:.035em;color:var(--dim)}
+.kicker,strong{color:var(--green)}h1,h2,h3,p{margin:0}p+p{margin-top:10px}
+h1{font-size:clamp(31px,3.6vw,49px);line-height:1.3;letter-spacing:-.045em;margin:12px 0 20px;text-wrap:balance}
+h2{font-size:clamp(23px,2.2vw,30px);line-height:1.4;letter-spacing:-.025em;margin:5px 0 13px}h3{font-size:18px;line-height:1.6;margin-bottom:9px}
+.hero{padding:40px 0 32px;display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:center}.lead{font-size:17px;color:#334f4f}
+.card{background:#103c39;color:#fff;padding:24px 26px;border-radius:15px}.card .label,.card b{color:#c0f2d9}.card .line{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #ffffff30;gap:6px;padding:11px 0;font-size:14px}
+.card b{font-size:25px;letter-spacing:-.03em}.card p{line-height:1.6;font-size:14px;margin-top:12px;color:#d3ebe3}
+.decision{background:#e2efe8;border-left:4px solid var(--green);padding:16px 22px;font-size:15px}.decision b{font-size:17px}.decision p{margin-top:4px}
+section{margin-top:40px}
+.panel,.tablebox{border:1px solid var(--edge);border-radius:14px;background:white;min-width:0}
+.panel{padding:22px 24px}.small,.note{color:var(--dim);font-size:14px}.note{margin:11px 0 0}
+.two{display:grid;grid-template-columns:1.06fr 1fr;gap:18px;margin-top:15px}
+.prompt{background:#f3f6f3;color:#40575b;font:15px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:13px 16px;border-radius:8px;margin:10px 0}
+mark{background:#b5efd4;color:#154033;padding:3px 5px;border-radius:4px}
+label{font-weight:600;font-size:14px}select,button{color:var(--ink);font:600 14px/1.45 system-ui,sans-serif;border-radius:7px;cursor:pointer}
+select{border:1px solid var(--edge);background:#fff;padding:10px;max-width:100%;width:100%;margin-top:7px}
+.options{justify-content:flex-start;padding:4px;gap:4px;background:#e8eeeb;border-radius:10px}button{padding:10px 16px;border:none;background:none}
+button[aria-pressed=true]{background:var(--green);color:white}
+.diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.diagram div{background:#e1f0e9;border-radius:8px;text-align:center;padding:10px 2px}.diagram b{display:block;font:650 25px var(--mono);color:var(--green)}.diagram span{font-size:12px;color:var(--dim)}
+.toolrow{margin:14px 0 15px}.stat{font-size:28px;font-weight:700;color:var(--green);letter-spacing:-.03em}.negative{color:var(--rust)}
+.chart{padding:8px 0 12px}.barrow{display:grid;grid-template-columns:126px 1fr 70px;align-items:center;gap:14px;margin:11px 0;font-size:14px}.barrow b{font:600 16px var(--mono);text-align:right}
+.bar{position:relative;height:19px;background:#edf2ef;border-radius:3px}.bar div{background:#79ac9d;height:100%;border-radius:3px}
+.barrow:nth-child(1) .bar div{background:var(--green)}.barrow:nth-child(2) .bar div{background:#bc7253}
+.tablebox{overflow:auto;margin:14px 0 9px}table{font-size:14px;width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}th,td{padding:11px 14px;border-bottom:1px solid #e1ebe7}
+th{background:#edf3f0}tr:last-child td{border:0}th:first-child,td:first-child{text-align:left}td strong{font-weight:650}
+.rule{border-top:1px solid var(--edge);padding-top:30px}
+details{border-top:1px solid var(--edge);padding:15px 0}details p{font-size:15px;margin-top:9px}summary{cursor:pointer;font-weight:640}
+.links{justify-content:flex-start;font-size:14px;margin-top:12px}.stats{margin-top:11px}footer{border-top:1px solid var(--edge);border-bottom:0;padding-bottom:40px;margin-top:15px}
+@media(max-width:850px){body{font-size:15px}.hero,.two{grid-template-columns:1fr;gap:15px}.hero{padding:25px 0 20px}h1 br{display:none}.lead{font-size:15px}.panel,.card{padding:17px}.decision{padding:14px 17px}section{margin-top:32px}.barrow{grid-template-columns:90px 1fr 55px;gap:6px;font-size:13px}.barrow b{font-size:14px}.brand{gap:8px;font-size:15px}button{padding:11px 10px}.options{gap:2px}.stat{font-size:24px}.card b{font-size:22px}}
+@media print{.hero,.two{display:block}.card,.decision,.bar{print-color-adjust:exact}.card,.panel{break-inside:avoid;margin-top:12px}.options{display:none}.tablebox{overflow:visible}th,td{padding:5px}body{font-size:11pt}}
+.share{display:flex;overflow:hidden;border-radius:6px;background:#e6ece8;height:19px;margin:7px 0 16px}
+.share div{background:var(--green)}.share.alt div{background:#67a496}
+.split{display:grid;grid-template-columns:105px minmax(50px,1fr) 79px;gap:10px;align-items:center;font-size:14px;margin:13px 0}
+.track{position:relative;background:#f2f5f2;height:16px;border-radius:3px}
+.track:before{position:absolute;content:"";height:22px;top:-3px;width:1px;background:#71827c;left:50%}
+.track i{display:block;height:100%;position:absolute;background:#007966;border-radius:2px}
+.track i.red{background:var(--rust)}
+.split b{text-align:right;font:600 15px var(--mono)}
+.small b{color:var(--ink)}
+.card .main{font-size:clamp(38px,4vw,52px);font-weight:680;line-height:1.45;color:#c0f2d9;letter-spacing:-.04em}
+.hero{grid-template-columns:1.4fr 1fr}
+.hero>div,.two>div{min-width:0}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.split{grid-template-columns:74px 1fr 57px;gap:7px;font-size:13px}.split b{font-size:13px}}
+.card{container-type:inline-size}.card .main{font-size:clamp(30px,12cqi,49px);white-space:nowrap}.hero h1{font-size:clamp(28px,3.4vw,47px)}.hero h1 br{display:inline}
+.boxline{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}.panel .prompt{font-size:14px;line-height:1.6}.hint{color:var(--rust)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.steps div{background:#e5f0ea;padding:15px 18px;border-radius:10px}.steps b{display:block;font-size:33px;line-height:1.35;color:var(--green)}.steps div:last-child{background:#103c39;color:white}.steps div:last-child b{color:#a9efd5}
+.axis{margin:14px 0 8px}.chooser{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap}.chooser label{flex:1 1 320px}.chooser select{display:block}
+#groups{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:18px 0}
+#groups button{font:600 15px var(--mono);padding:13px 0;border:2px solid transparent;border-radius:6px}.yes{background:#c8e8da;color:#10583d}.weak{background:#f9e5cb;color:#813813}.no{background:#e0e6e5;color:#3d5252}
+#groups button[aria-pressed=true]{border-color:#133833;box-shadow:0 0 0 2px white inset;background:#103c39;color:white}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}.legend span{border-radius:5px;padding:3px 9px}
+.meta{font-size:14px;color:var(--dim);margin-top:6px}#verification{font-size:15px}#evidence{white-space:normal}.answer{padding:10px 13px;background:#eff3ef;border-radius:9px;margin:10px 0 14px;overflow-wrap:anywhere}.answer b{font:600 17px var(--mono);color:#006957}.panel h3{margin-top:3px}.barrow{grid-template-columns:115px 1fr 58px}.barrow b{font-size:14px}
+.bar div{background:#33947e}.current{background:#e3f3ea;font-weight:650}.barrow .bar div.low{background:#c16c45}
+@media(max-width:850px){.boxline{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr;gap:8px}.steps div{padding:10px 12px;font-size:14px}.steps b{font-size:26px}#groups{grid-template-columns:repeat(8,1fr);gap:4px}#groups button{font-size:13px;padding:11px 0}}
+@media(max-width:430px){.hero h1{font-size:7.3vw}.card b{font-size:20px}#groups{grid-template-columns:repeat(7,1fr)}.barrow{grid-template-columns:91px 1fr 47px}.chooser label{min-width:0}.panel select{font-size:13px}}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:14px}.duel div{padding:12px 15px;border-radius:9px;background:#ecf3ee}.duel div:first-child{background:#fff0e9}.duel b{display:block;font-size:22px}.axis{padding:9px 0}.marker{height:14px;background:#e8efe9;border-radius:3px;position:relative;margin:4px 0}.marker i{height:100%;display:block;background:#007966;border-radius:3px}.marker em{position:absolute;top:-3px;height:20px;width:2px;background:#b34423}.axis .row{font-size:14px}.statline{font-size:19px;margin:8px 0}.hintline{display:block;color:#8d411d;font-size:14px}.note code{overflow-wrap:anywhere}.hero h1{font-size:clamp(27px,3vw,44px)}@media(max-width:430px){.duel{grid-template-columns:1fr}.hero h1{font-size:7vw}.axis .row{gap:0 6px}}
+</style>
+</head>
+<body>
+<header><a href="../../index.html#a24" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#006957"/><path d="M16 8v7H7v8m9-8h9v8m-9-8v8" fill="none" stroke="#fff" stroke-width="1.8"/><path fill="#a4f4ce" d="M13 5h6v6h-6zM4 20h6v6H4zm9 0h6v6h-6zm9 0h6v6h-6z"/></svg><b>bi-gpt</b> / A24 答案选择</a><span class="label">研究报告 17　·　2026-12-16</span></header>
+<main>
+<div class="hero"><div>
+<div class="kicker">真实网页　/　3,458 道留出问题　·　整数训练</div>
+<h1>模型学会了找相关词，<br>却常常答非所问</h1>
+<p class="lead">网页上有人问一场球赛在哪个频道播出。下一句写出了球队和频道。模型选中球队名，训练规则却会把这个选择当成成功。</p></div>
+<div class="card"><div class="label">首个候选词出现在后续句中的题数</div>
+<div class="main">42 对 52</div>
+<div class="line"><span>完整学习模型</span><b>42 题</b></div>
+<div class="line"><span>不训练的静态规则</span><b>52 题</b></div>
+<p>复核这些命中后，两种方法都只有相同的 3 个词被两次判读认定能回答核心问题。未评其余输出，不能推算整组问答准确率。</p></div></div>
+<div class="decision"><b>停止把后续句中的低频新词当作答案标签。</b><p>保留按来源隔离的实验和整数训练代码。下一步让网络预测真实的下一位，用预测误差决定哪些历史续写值得信任。本阶段无需你决策。</p></div>
+
+<section><div class="kicker">01　/　问题出在奖励哪一种行为</div>
+<h2>命中的词究竟回答了什么？</h2>
+<p>以下是网页内容的中文转述。静态规则与学习模型可能命中同一词；核查时将同题同词合并。可以逐项检查两次判读的理由。</p>
+<div class="boxline">
+<div class="panel"><h3>第 622 题 · 两者都算命中</h3>
+<div class="prompt">问　这场比赛在哪个频道播出？<br>后文　阿拉巴马和佐治亚的决赛将在 ESPN 播出。</div>
+<div class="duel"><div>两种方法都选了<b>Georgia</b></div><div>问题所需<b>ESPN</b></div></div>
+<p class="note">训练标签只检查候选是否出现在后文。这个例子中，选中队名也会得到肯定。</p></div>
+<div class="panel"><h3>第 1,056 题 · 词确实能回答问题</h3>
+<div class="prompt">问　有何着装要求？<br>后文　要求穿着整洁的休闲装。</div>
+<div class="duel"><div>两种方法都选了<b>Casual</b></div><div>问题所需<b>休闲风格</b></div></div>
+<p class="note">单词给出了核心风格，未覆盖整洁要求。另外两例涉及网站托管和可以咨询的人员类别。</p></div></div>
+<div class="panel" style="margin-top:15px">
+<div class="chooser"><label>65 条命中记录 · 按打乱后的审阅顺序<select id="example"></select></label></div>
+<div id="verdict" class="statline" aria-live="polite"></div><div class="small" id="why"></div>
+<p class="note">两次模型辅助审阅隐藏方法名，给出问题、后续句和选中词。首轮已知汇总，第二轮做过独立验算。65 条中有 1 条对是否直接回答有分歧。此处只作事后语义核查，未进行人类评测或正式常识验收。题序从 1 开始，本地原文不随报告分发。</p></div></section>
+
+<section class="rule"><div class="kicker">02　/　有可恢复的词，学习却输给简单规则</div>
+<h2>完整模型的净命中率低了 0.37 个百分点</h2>
+<p>同一问题从其他网页取回最多八段。静态方法先选被更多来源提到的词。学习方法用 28 个整数特征比较正例和竞争词，差距不足就分别加分和减分。所有方法共享候选，保留没有合格候选的题。</p>
+<div class="panel" style="margin-top:16px">
+<div class="chooser"><label>样本范围<select id="sample"><option value="all">全部留出题</option><option value="clean">剔除跨组四词重合</option></select></label>
+<label>近重复排除<select id="threshold"><option value="4">重合四个连续词</option><option value="3">重合三个连续词</option></select></label>
+<label>预测范围<select id="top"><option value="1">第一个词</option><option value="5">前五个词</option></select></label></div>
+<div class="row toolrow"><b id="n"></b><div class="legend"><span class="yes">绿色　实际命中</span><span class="weak">竖线　九次错配平均</span></div></div>
+<div id="bars" aria-live="polite"></div>
+<div class="tablebox"><table><thead><tr><th>方案</th><th>实际命中</th><th>错配平均</th><th>净命中率</th></tr></thead><tbody id="records"></tbody></table></div>
+<p class="small" id="possible"></p><p class="note">净命中率为实际题数减去错配平均题数，再除以该组总题数。每题的九份错配来自同疑问词、后续句长度相近的别题。上图以当前方案中最高实际题数为满格。去问题版只去掉读取器中的问题特征，检索和筛词仍使用原题。</p>
+</div>
+<div class="tablebox"><table><thead><tr><th>完整模型减对照 · 首词</th><th>净差（百分点）</th><th>配对 95% 区间</th></tr></thead><tbody id="paired"></tbody></table></div>
+<p>要保留学习方案，完整模型必须分别比静态和打乱监督高至少 0.5 个百分点，且区间下端大于零。只通过了打乱监督这项。去掉问题特征、打乱读取时的问题，差异区间都包含零。无法确认额外的问题特征有效。</p>
+<p class="note">每来源一题，按题重采样 10,000 次。区间只反映固定检索库与错配集合下的波动。剔除跨组四词重合后，完整与静态均为 23/1,713。证据支持停用这套训练目标，无法证明静态方案普遍更强。</p>
+</section>
+
+<section class="rule"><div class="kicker">03　/　为什么值得做这次实验</div><h2>其他来源确有信息，但大部分问题缺少可用信号</h2>
+<p>上一阶段能找回直接证据，却常选错词。为避免继续针对历史题库调规则，这次只从 FineWeb 训练区找自然问句。将后续句隐藏，用问题检索其他来源，看看能否找回后文新出现的词。</p>
+<div class="steps"><div><b>79,826</b>问句与后续句初筛</div><div><b>27,966</b>去重后独立来源</div><div><b>20,997</b>用于训练的题</div><div><b>3,130</b>有合格正例的训练题</div></div>
+<p>另有 3,511 题只用于选抽样量。每个锚点最多抽取 128 个位置时，606 题找到新词，九次错配平均 190.2 题。差距足够大，按计划启动训练。最终留出组有 488/3,458 题能找回合格词，余下 2,970 题即使排序完美也无法按此规则命中。</p>
+<details><summary>检索与去重的实际范围</summary><p>从 466,612 个原始来源中，凡含初筛候选问答的 44,664 个来源全部退出检索库，剩下 421,948 个来源。只选问题和后续句均为 ASCII 且各至少四个词的样本。三组没有相同原始来源、相同规范化整句或共享连续五词。短句可以嵌入长句，其中 187 条留出样本涉及跨组四词短句嵌入；剔除任何跨组四词重合的条件更严格。</p>
+<p>不同来源仍可能转载。独立全库复查发现留出题中有 192 条问题、117 条后续句、4 条连续问答在库里完整重现。主判分排除与该问题或被评后续句重合四个连续词的片段。只影响命中，禁止凭后文替换输出。同词在另一合格片段中出现仍可计入。未排除所有语义近重复。</p></details>
+<details><summary>低频、位置与误差更新怎样计算</summary><p>检索选两个低频问题特征，比较附近 192 字节中的特征覆盖、稀有程度与距离。可行性组每锚点 32、128、512 个位置，成功分别为 519、606、596。低频新词取 3–32 字节连续字母数字串，排除与问题同词干者。索引桶非空且不超过总位置数右移 12 位。判分忽略大小写，复制时保留原词形。</p>
+<p>特征包括词频、出现段数、位置、首字节类型、疑问词和附近的问题特征。将离散组合映射到 18 位地址。最强正例与最强负例的分差小于 8 时，给前者的特征加一，后者减一。训练四遍，累加各步整数权重。完整模型执行 12,356 次更新，262,144 个地址仅 694 个非零。错配监督只有 1,096 道有正例，训练量也较少。</p></details>
+</section>
+<section class="rule"><div class="kicker">04　/　同一份权重的实测成本</div>
+<h2>从问题到五个候选词，平均 262 微秒</h2>
+<p>检索和读取合并进同一进程，三次重新加载，CPU 23 单线程。10,374 次请求的候选、次序、整数分数和原始词形全部与分步输出相同。中位 259 微秒，P95 为 342 微秒。</p>
+<div class="tablebox"><table><thead><tr><th>留出组</th><th>每题平均微秒</th><th>加载 CPU 秒</th><th>批次 CPU 秒</th><th>峰值 MiB</th></tr></thead><tbody id="latency"></tbody></table></div>
+<p>逐题计时从取得问题字节后开始，包含检索、读取、排序与复制，不含加载、输出写盘和外部评分，无额外预热。若每 64 个生成字节调用一次，平均摊销约 4.10 微秒/字节，只剩约 0.61 微秒给生成。这个假设仅用于预算判断。A23 的 12.36 毫秒来自不同任务和语料，不能直接算作加速比。</p>
+<details open><summary>本轮记账和独立复核</summary>
+<div class="tablebox"><table><thead><tr><th>单次实验环节</th><th>核秒</th><th>范围</th></tr></thead><tbody>
+<tr><td>构造隔离库和分组</td><td>22.61</td><td>从已有 A21 流开始</td></tr>
+<tr><td>读库、建索引、写出</td><td>19.17</td><td>5.31 + 8.99 + 4.88（分项取整）</td></tr>
+<tr><td>训练问题检索</td><td>5.61</td><td>含加载，不含编译</td></tr>
+<tr><td>构造标签</td><td>3.30</td><td>含错配对照与核验</td></tr>
+<tr><td>完整读取器训练</td><td>1.07</td><td>加载 0.89，学习约 0.17</td></tr>
+</tbody></table></div>
+<p>库约 1.03 GiB，索引约 582 MiB，单份读取权重 2 MiB。已有 A21 流重建另需约 7.92 核秒。上述环节含实验专用数据准备，未核从原始网页开始的交付成本。</p>
+<p>本轮 results 下步骤合计 99.11 核秒，包含表内实验、对照和评估，不重复相加。另计初筛约 14.19、两次来源复核约 113.64、独立重评分约 2.2 核秒。零散调试、一次计时程序编译失败与模型审阅未完整计量。独立重训用时 8.69 核秒，已含于 99.11 中。三份整数权重逐字节相同，每种方案抽核 204 题的排序和分数。另一路实现核验全部 86,425 个输出与原文字节，重算命中及错配统计。</p></details>
+<details><summary>四项联合验收仍未完成</summary><p>本轮读取器和更新使用整数，尚未完成全路径浮点审计。没有自回馈生成，bpb、生成速度、千万字节推理和交付倍数均未测。没有重跑历史常识题、改写、反向与组合题，正式 test 未打开。错配监督不能替代零知识模型。历史静态问答表完整词界命中为 53/55 和 50/53，与本轮静态排序用途不同。</p>
+<div class="tablebox"><table><thead><tr><th>历史参照</th><th>微秒 / 字节</th><th>训练核秒</th><th>预处理</th><th>千万字节核秒</th><th>已知合计</th><th>参照 ÷ 合计</th></tr></thead>
+<tbody><tr><td>GPT-2 small</td><td>4,710</td><td>约 3.69 亿</td><td>未核</td><td>47,100</td><td>约 3.69 亿</td><td>1</td></tr>
+<tr><td>A18 历史生成</td><td>2.4299</td><td>188.51</td><td>未核</td><td>24.30</td><td>212.81</td><td>约 173 万</td></tr>
+<tr><td>A24 读取器</td><td>未测</td><td>仅组件</td><td>未核</td><td>未测</td><td>未测</td><td>未测</td></tr></tbody></table></div>
+<p>GPT-2 的训练按 100 亿 token 外推，约 47.2 token/s，按每 token 4.507 字节换算。A18 为字节模型，历史权重有题面重合，原题和改写均未命中。其生成速度不能与 A24 的结果合并验收。</p></details>
+</section>
+<section class="rule"><div class="kicker">05　/　A25 下一步</div>
+<h2>用真实下一位，训练模型在冲突的记忆间做选择</h2>
+<p>一段前文在文档里出现过多次，后续字节却可能不同。旧模型只拿走最长匹配的一条。新实验保留多个可能的续写，每预测一位，按已经出现的高位筛掉不相容的候选，再用真实下一位更新各类证据的权重。</p>
+<p>先在隔离流上与局部模型、单一最长匹配和打乱续写比较，按全部位置计算每字节损失，单列有冲突的位置和生成成本。能否回答常识问题仍需同一模型另测。</p>
+<div class="links"><a href="../a25-causal-memory/README.md">A25 设计</a><a href="README.md">复现与限制</a><a href="SPLIT.md">来源隔离</a><a href="PLAN.md">选型判据</a><a href="LEARN.md">学习判据</a><a href="results/scores.json">主结果</a><a href="tests/rescore.json">独立复算</a><a href="../../docs/BENCHMARK.md">验收方法</a></div>
+</section></main>
+<footer><a href="../../index.html#a24">返回研究主树</a><a href="../a23-agreement/report.html">上一阶段 · 证据检索</a></footer>
+<script type="application/json" id="data">{"n":3458,"clean":1713,"scores":{"full":[[42,50,328],[121,273,816],[41,47,322],[113,257,760]],"blind":[[40,65,295],[110,285,705],[39,62,289],[100,266,634]],"shuffle":[[11,74,25],[50,300,150],[9,73,8],[43,287,100]],"static":[[52,26,442],[131,136,1043],[51,25,434],[124,128,988]],"wrong":[[37,53,280],[107,280,683],[36,53,271],[96,267,597]],"any":[[488,1703,2689],[488,1703,2689],[450,1619,2431],[450,1619,2431]]},"cleanscores":{"full":[[23,24,183],[63,107,460],[22,24,174],[58,105,417]],"blind":[[22,22,176],[51,109,350],[21,21,168],[46,107,307]],"shuffle":[[4,31,5],[24,118,98],[3,31,-4],[22,115,83]],"static":[[23,9,198],[64,50,526],[23,9,198],[60,49,491]],"wrong":[[19,20,151],[53,112,365],[19,20,151],[47,110,313]],"any":[[247,721,1502],[247,721,1502],[229,687,1374],[229,687,1374]]},"diff":{"blind":[33,-58,127],"shuffle":[303,174,438],"static":[-114,-218,-14],"wrong":[48,-42,138]},"review":[[1198,["static"],"N","N","问保障对象，词为保险","保险只说明保障类型，没有受益人"],[3450,["full","static"],"N","N","问地点，词重复主题","重复优惠主题，未给获取地点"],[1055,["full","static"],"Y","Y","着装要求的核心风格","休闲装给出所要求的核心着装风格"],[3387,["full"],"N","N","疑似发言人姓名，未指奖项获得者","取到发言者的名字而非所选球员"],[3076,["static"],"N","N","出版背景，未答时机","作品世界名称不能解释时机"],[853,["full","static"],"N","N","协会缩写，未指会长","组织缩写不是会长姓名"],[2919,["full","static"],"P","P","提到信托，未说明后果","指出涉及信托，没说明财产是否可取"],[180,["full","static"],"Y","Y","原句明示主要服务","托管就是主要服务"],[3339,["static"],"N","N","类别，未指从谁开始","格斗类别没有指明起点"],[1119,["full"],"N","N","物品，未给价格","重述商品，没有价格"],[307,["static"],"P","P","影响金额的因素","房屋净值是决定因素，未说明可提金额与其关系"],[2446,["static"],"N","N","动作，未给检测对象","治疗这个动作没有指明检测对象"],[2460,["full","static"],"P","P","病名只给出一部分","癌症是部分信息，缺少具体癌种"],[1922,["full"],"N","N","组织，未指时间","主办机构名称没有时间"],[2114,["full"],"N","N","物品，未指缺点","重述地板主题，没说缺点"],[572,["full","static"],"N","N","主题，未给区别","下注与原题同义，未说明实时特点"],[621,["full","static"],"N","N","球队，未指频道","对阵队名不是频道"],[3055,["full","static"],"P","P","症状，未明确对象","疼痛是受益群体的一项症状，未明确人群"],[1980,["static"],"N","N","企业名称只取通用词","搬运是通用业务词，无公司身份"],[3093,["full","static"],"N","N","物品，未给原因","门票是交易对象，未解释原因"],[1682,["static"],"P","Y","提到必要步骤的宾语","存款是领取奖励所要求的操作"],[349,["full"],"N","N","未给地点或环节","提问动作无法定位问题"],[1401,["full"],"N","P","仅修饰语","指出实体属性，缺少实体书和唱片仍有受众这一含义"],[338,["full"],"N","N","用途，未给品种","食谱未给出苹果品种"],[787,["full","static"],"N","N","题目中的对象","重述睫毛，未提出其他方法"],[2236,["static"],"P","P","替代物，未给原因","给出替代植物类别，缺少圆形这个关键条件"],[1946,["full"],"N","N","下一句已经转题","后文转向马种且词本身无方法"],[1649,["full","static"],"N","N","主题，未给方法","移动端只是开发范围"],[3327,["static"],"N","N","话题，未给原因","搜索引擎片语的一部分，未解释为何用线下目录"],[1709,["static"],"N","N","职业，未给姓名","职业不能辨认具体人物"],[218,["static"],"P","P","建议开头，未给具体做法","指明避免某事，缺具体行为"],[2938,["static"],"N","N","动词，未解释原因","给予只是题中礼物含义的复述"],[1871,["full"],"N","N","背景名词","车辆是应用对象，未说明到期处理方式"],[1381,["static"],"N","N","修饰语，未给定义","性别不是按摩定义"],[3184,["full","static"],"N","N","未给拒绝原因","支付过程没有解释拒付原因"],[3065,["full","static"],"N","N","场景，未给名称","场所类别未说明别名"],[1382,["static"],"N","N","对象，未说明条件","牙齿是治疗部位，不是必要条件"],[2524,["full","static"],"N","N","作品名称，未解释原因","作品名未解释落后原因"],[3284,["full","static"],"Y","Y","原句明确推荐的咨询人员类别","经纪人明确给出可咨询的职业"],[3276,["full","static"],"N","N","行业，未给设计师","领域名称不能辨认参展设计师"],[1510,["full","static"],"P","P","给出职务，问题缺少上下文","说明职务，题意开放且缺城市与事件"],[1463,["full","static"],"N","N","主题缩写，未答安全性","物质缩写没有安全性判断"],[2902,["full","static"],"N","P","身体部位，未给检查定义","检查对象的一部分，无法说明检查是什么"],[974,["static"],"P","P","上位类别，未说明具体含义","给出紫外线大类，缺少杀菌特性"],[356,["full","static"],"N","N","对象，未给做法","植物是对象，缺施肥方法和时间"],[2442,["static"],"N","N","主题，未说明学到了什么","指称疫情，没有教训"],[1301,["full","static"],"N","N","机构，未说明经过","媒体名称未解释事件经过"],[83,["static"],"P","P","用途，未说明具体流程","说明售卖活动，缺少网站挂牌交易方式"],[2898,["static"],"N","N","代词，未指感受","代词没有说明感受"],[2860,["full","static"],"N","N","另一人物，未给原因","另一个角色，未解释手指数"],[154,["static"],"N","N","品牌，问句缺前文","品牌未给行动步骤且问题所指不明"],[3314,["full","static"],"P","P","对象，未给具体方法","说明美白对象，没说用途和做法"],[3367,["full"],"N","N","写作载体，未给立场","只给写作文体，没有立场或解决方案"],[1511,["full","static"],"N","N","对象，未答方法","车票是对象，未给预订方法"],[505,["full"],"N","N","修饰语","指问题重要性，未回答机制"],[236,["full"],"N","N","程度，未涉及处理方法","过量修饰尿酸，没说如何处理"],[1299,["full","static"],"N","N","相关病名的一部分，未指治疗","另一病名的一部分，没有治疗办法"],[308,["full","static"],"N","N","难度，未指方法","后文转到垃圾处理，没有规避方法"],[2402,["static"],"N","N","话题，未给区别","法律是泛称，后文截断无差异"],[3128,["static"],"N","N","活动，未给姓名","复述跑步活动，没有运动员姓名"],[2630,["full","static"],"N","N","操作，未指人员","编辑重复操作，没有权限主体"],[911,["full","static"],"N","N","媒体名称的一部分，未给观点","媒体名称的一部分，无专家看法"],[915,["static"],"N","N","后续句招聘内容","招聘职位里的词，没有方式"],[3327,["full"],"N","N","话题，未给原因","优化是业务内容，不是使用目录的原因"],[3019,["static"],"P","P","动作开头，缺少关键信息","给出创建动作，未交代所创建的项目"]],"logs":[{"log":[838270337,925201129,1686524],"mean":263869,"median":260262},{"log":[686302316,924389969,1686576],"mean":263714,"median":259780},{"log":[662755397,909798899,1686576],"mean":259657,"median":256841}]}</script>
+<script>
+const $=id=>document.getElementById(id),d=JSON.parse($('data').textContent);
+const names={full:'完整模型',static:'静态规则',blind:'去问题特征',wrong:'读取错配',shuffle:'打乱监督'};
+const codes={Y:'核心答案',N:'未回答',P:'信息不足'};
+const tr=(...cells)=>{let row=document.createElement('tr');for(let c of cells)row.insertCell().textContent=c;return row};
+const fmt=v=>v.toFixed(2)+'%';
+for(let [i,[id,arms]] of d.review.entries())$('example').add(new Option('第 '+(id+1)+' 题 · '+arms.map(x=>names[x]).join('、'),i));
+function review(){
+ let [id,arms,a,b,ra,rb]=d.review[+$('example').value];
+ $('verdict').textContent='初审 · '+codes[a]+'　复审 · '+codes[b];
+ $('why').textContent='初审认为“'+ra+'”。复审认为“'+rb+'”。';
+}
+$('example').value='16';$('example').onchange=review;review();
+function draw(){
+ const clean=$('sample').value==='clean',table=clean?d.cleanscores:d.scores,n=clean?d.clean:d.n;
+ const col=($('threshold').value==='3'?2:0)+($('top').value==='5'?1:0);
+ $('n').textContent=n.toLocaleString('en-US')+' 道题';
+ const max=Math.max(...Object.keys(names).map(m=>table[m][col][0]));
+ $('records').replaceChildren();$('bars').replaceChildren();
+ for(const m of ['static','full','blind','wrong','shuffle']){
+   const [correct,wrong,net]=table[m][col];
+   const div=document.createElement('div');div.className='axis';
+   div.innerHTML='<div class="row"><span>'+names[m]+'</span><b>'+correct+' 题</b></div><div class="marker"><i style="width:'+100*correct/max+'%"></i><em style="left:'+100*wrong/(9*max)+'%"></em></div>';
+   $('bars').append(div);
+   let row=tr(names[m],correct,(wrong/9).toFixed(1),fmt(100*net/(9*n)));
+   if(m==='full')row.className='current';
+   $('records').append(row);
+ }
+ $('possible').textContent='取全部候选时，'+table.any[col][0]+' 道题至少有一个可命中的词。其余 '+(n-table.any[col][0])+' 道题缺少合格词。';
+}
+for(let k of ['sample','threshold','top'])$(k).onchange=draw;
+draw();
+for(let m of ['static','blind','wrong','shuffle']){
+ let [delta,a,b]=d.diff[m].map(x=>(100*x/(9*d.n)).toFixed(3));
+ $('paired').append(tr(names[m],delta,'['+a+', '+b+']'));
+}
+d.logs.forEach((row,i)=>$('latency').append(tr('第 '+(i+1)+' 轮',(row.mean/1000).toFixed(2),(row.log[0]/1e9).toFixed(3),(row.log[1]/1e9).toFixed(3),(row.log[2]/1024).toFixed(1))));
+</script>
+</body></html>

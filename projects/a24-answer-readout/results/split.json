@@ -1,0 +1,47 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a24-answer-readout/SPLIT.md": "ca7a83b298da0c3986b9c9ee06dde23acc8e6e67651a2ce414d9656e635aea9c",
+  "projects/a24-answer-readout/split.py": "11bb4abb163fd6f2f650532b633fb71a3b340c22d2bf3661a3d8e48e77d71492",
+  "projects/a24-answer-readout/common.py": "4937b165449fe10a75336d2db140a9121a8a49afffea7fdbd7a68debeb086d92",
+  "projects/a21-clean-evidence/results/final-map.gz": "8994af75877b9e327b78a9457796a04b1d13758f89c0196cf5f48b34d3cc22c2",
+  "projects/a22-question-retrieval/src/index.hpp": "0b3800325480ddaa48ca35df863158178560d1bcc8f58d776a7ef8f408258dd7",
+  "projects/a22-question-retrieval/src/build.cpp": "7b4360c0669f37c55fccef08fe14cd69c44b1cec09e585a1a033e7e99acd949e"
+ },
+ "files": {
+  "library": "d791c6e930b35b2f925d90d3e3283c16e59e1c03f13a29c1e49a79f3014234f2",
+  "library.map": "457d6ec996023c7804c431d0edd4be0e88814b1b7d6dbc410dd0bcde3d82362d",
+  "index": "7a4442ef37f9339b80a94f21ccb2b87e65db5986599e07a748292960be229d67",
+  "pilot.q": "0be2fb6d937533977c95865a45f21837f86847f7c8a6e2c45f74cc7271b6da9c",
+  "pilot.r": "ea6ce96b3fe3dbaf6dd45dfa94fa38bb4d9eb2b3746967e01e292985109559d1",
+  "pilot.map": "b6fd693078ef00b3ce29c842905473465817fe1880db2b4a0c9b614458060afd",
+  "train.q": "bbbd3ddca32edcdac0c6cbd2a06249dfe0a74a625c96c0059617b0608b2a3f94",
+  "train.r": "7f045b687a8890f3e2d672f4c5544c739434bbf74dd9592f0b1eb3fcb6123c88",
+  "train.map": "6f19c9713cb21a795a14c7c69b857c97122942fdc87a514dc20a76fc2bef5292",
+  "held.q": "89577af0fecab10de70f356318f87612778a5ff4c128e0ea95198e2893ed192b",
+  "held.r": "475c13916d61359c37dbe3130ddda648b83345a7f6dffce21010dd1f855c6e28",
+  "held.map": "3f5dc460e0b9a9d32f40afff5507acb7b7b0f9bf347419aaf1fa3f5f97a8a473"
+ },
+ "train": "3867ba4a7ada5c911c65365aa138ae7a2d7d10f6b466d74c9df8de683ea8058e",
+ "raw": 79826,
+ "eligible": 57098,
+ "removed_sources": 44664,
+ "library_sources": 421948,
+ "groups": {
+  "pilot": 3511,
+  "train": 20997,
+  "held": 3458
+ },
+ "prepare_ns": 22613232500,
+ "index_log": [
+  1106124169,
+  456639,
+  147823735,
+  5306145914,
+  8993011230,
+  4875036746,
+  1696056
+ ],
+ "index_bytes": 609898736,
+ "cpu_ns": 43759243739
+}

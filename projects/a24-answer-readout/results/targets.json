@@ -1,0 +1,17 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a24-answer-readout/targets.py": "5b8663c630f0429d36a9c7dda0ebaaa83d4cb636650f0c1e4a80594f7dcc748b",
+  "projects/a24-answer-readout/signal24.py": "190234bf3495fcd29715f7c3ed954d446410ae6f2fa35758e84d25f96e861d84",
+  "projects/a24-answer-readout/LEARN.md": "33474c1baf5acf1a53fb009b99cb61b13b1f66004c30da66c301dc1967cf2952",
+  "projects/a24-answer-readout/results/train_frozen.json": "d9a7ef670b853f354b1a96e2faf85ab3ccf8fed71ade4b56270818cccef444fa"
+ },
+ "files": {
+  "targets": "58dc8daec753712eacd86cbe11dec4ee121356714c3f31b7b74e3f8394177176"
+ },
+ "counts": [
+  3130,
+  1096
+ ],
+ "cpu_ns": 3301786667
+}

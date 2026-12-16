@@ -1,0 +1,29 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a24-answer-readout/PLAN.md": "2c209a552aef5b6b12cbc4eb0eb9ad0cdcbdb95a52d1142a00f9df1b2de45de9",
+  "projects/a24-answer-readout/freeze.py": "77972877d81151bdd2220a73d4567e4871bdc54e3d4878102dcfb421092f5c98",
+  "projects/a24-answer-readout/src/windows.cpp": "de217c6d89e4c2972c2dc9a3d6a54cd99409fe3e8de218266db3a17a03b5f5c4",
+  "projects/a24-answer-readout/common.py": "4937b165449fe10a75336d2db140a9121a8a49afffea7fdbd7a68debeb086d92",
+  "projects/a22-question-retrieval/src/index.hpp": "0b3800325480ddaa48ca35df863158178560d1bcc8f58d776a7ef8f408258dd7",
+  "projects/a24-answer-readout/results/split.json": "5cbbbb0bcc70a82d62b23121cf1b344189ea3d9ff8bb7ed652273592c320f8ae",
+  "projects/a24-answer-readout/results/signal.json": "86a414d7670e45d9acc5c6db0c6dfbaa1f62d78b8052d09633e3bc85b6351a27",
+  "projects/a24-answer-readout/LEARN.md": "33474c1baf5acf1a53fb009b99cb61b13b1f66004c30da66c301dc1967cf2952"
+ },
+ "files": {
+  "held7.win": "f415010d48509b3d8738cc082ba12c5707d7460a8fc67aeecb4baa7431427e40"
+ },
+ "logs": {
+  "7": {
+   "log": [
+    705339594,
+    739631185,
+    1684356
+   ],
+   "mean": 211779,
+   "median": 209951,
+   "p95": 280229
+  }
+ },
+ "cpu_ns": 3183954093
+}

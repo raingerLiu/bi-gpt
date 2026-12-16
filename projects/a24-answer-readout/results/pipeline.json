@@ -1,0 +1,45 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a24-answer-readout/timing.py": "0cef82434f105c543989e70016ed9f0cfdd28ab37974d75020ca596a50369afe",
+  "projects/a24-answer-readout/src/windows.cpp": "de217c6d89e4c2972c2dc9a3d6a54cd99409fe3e8de218266db3a17a03b5f5c4",
+  "projects/a24-answer-readout/src/read.cpp": "7965a2bc1c7e69ec7f2a4cc391215a6c95186797724968f47b1bc777a4b2811e",
+  "projects/a24-answer-readout/src/pipeline.cpp": "1d829b52ee47110edc5b42f8fe366032b0005efba512d946653f7d882b52544a",
+  "projects/a24-answer-readout/results/model.json": "8c065f00c5755000826706a1da6adb7b1678a4fdc3b41d094a3d57e4c5276af6",
+  "projects/a24-answer-readout/results/held_frozen.json": "ae8d80b2859f7acf6c23f238aa9a872590582fdc30a41c7eb0f57d8c160e927e"
+ },
+ "runs": [
+  {
+   "log": [
+    838270337,
+    925201129,
+    1686524
+   ],
+   "mean": 263869,
+   "median": 260262
+  },
+  {
+   "log": [
+    686302316,
+    924389969,
+    1686576
+   ],
+   "mean": 263714,
+   "median": 259780
+  },
+  {
+   "log": [
+    662755397,
+    909798899,
+    1686576
+   ],
+   "mean": 259657,
+   "median": 256841
+  }
+ ],
+ "queries": 10374,
+ "mean": 262413,
+ "median": 259182,
+ "p95": 342301,
+ "cpu_ns": 7117634140
+}

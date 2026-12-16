@@ -1,0 +1,37 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a24-answer-readout/tests/retrain.py": "639551eb17cbeb5cdaed3bed8086cbb41bf368a6acffe4436635b86944962d9c",
+  "projects/a24-answer-readout/results/model.json": "8c065f00c5755000826706a1da6adb7b1678a4fdc3b41d094a3d57e4c5276af6",
+  "projects/a24-answer-readout/targets.py": "5b8663c630f0429d36a9c7dda0ebaaa83d4cb636650f0c1e4a80594f7dcc748b",
+  "projects/a24-answer-readout/signal24.py": "190234bf3495fcd29715f7c3ed954d446410ae6f2fa35758e84d25f96e861d84"
+ },
+ "train": {
+  "full": [
+   3130,
+   12356,
+   262144,
+   694
+  ],
+  "blind": [
+   3130,
+   12433,
+   262144,
+   360
+  ],
+  "shuffle": [
+   1096,
+   4368,
+   262144,
+   490
+  ]
+ },
+ "checks": {
+  "full": 204,
+  "blind": 204,
+  "shuffle": 204,
+  "static": 204,
+  "wrong": 204
+ },
+ "cpu_ns": 8686959398
+}
