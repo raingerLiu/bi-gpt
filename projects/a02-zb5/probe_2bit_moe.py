@@ -15,7 +15,7 @@ import torch.nn.functional as F
 
 torch.set_num_threads(24); np.random.seed(0); torch.manual_seed(0)
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
-TRAIN=os.path.join(ROOT,"data","fw","train.bin"); DEV=os.path.join(ROOT,"data","fw","dev100.bin")
+TRAIN=os.path.join(os.environ.get("LOOP_DATA", os.path.join(ROOT, "data")), "processed", "fineweb","train.bin"); DEV=os.path.join(os.environ.get("LOOP_DATA", os.path.join(ROOT, "data")), "processed", "fineweb","dev100.bin")
 
 def qt_weight(w,mode,group):
     if mode=="float": return w
@@ -90,7 +90,7 @@ def eval_bpb(model,data,ctx):
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--steps",type=int,default=1500); ap.add_argument("--data-mb",type=int,default=4)
     ap.add_argument("--experts",nargs="+",type=int,default=[8]); ap.add_argument("--group",type=int,default=8)
-    ap.add_argument("--out",default=os.path.join(ROOT,"shared","results","2bit-moe-probe.json")); a=ap.parse_args()
+    ap.add_argument("--out",default=os.path.join(ROOT,"projects", "a02-zb5", "results","2bit-moe-probe.json")); a=ap.parse_args()
     raw=np.memmap(TRAIN,dtype=np.uint8,mode="r")[:a.data_mb*1024*1024]; dev=np.memmap(DEV,dtype=np.uint8,mode="r")
     res={"_note":"STE probe: 2-bit weights + binary acts, float LN/softmax/backward; fixed hash routing","steps":a.steps,"group":a.group}
     for K in a.experts:

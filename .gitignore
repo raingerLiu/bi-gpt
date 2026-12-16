@@ -1,8 +1,9 @@
-# Local corpora, benchmark outputs and build products (never in git)
-/data/
+# Local corpora, private A04 state, builds and Python environments
+/data
 /tmp/
-/build/
+/.runtime/
 /.venv/
+/build/
 *.bgq
 *.o
 *.out
@@ -12,4 +13,6 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
-/.runtime/
+/projects/a04-autoresearch/.selftest-tmp/
+/projects/a04-autoresearch/.selftest-probe
+/projects/a04-autoresearch/.pi-agent/

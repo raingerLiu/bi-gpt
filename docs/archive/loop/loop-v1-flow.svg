@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1470" viewBox="0 0 1200 1470" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3C4043"/></marker>
+<marker id="arrB" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#E8710A"/></marker>
+<marker id="arrG" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#188038"/></marker>
+<marker id="arrP" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#7B1FA2"/></marker>
+<marker id="arrR" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#D93025"/></marker>
+<marker id="arrY" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#F9AB00"/></marker>
+</defs><rect x="0" y="0" width="1200" height="1470" fill="#FFFFFF"/>
+<text x="40" y="48" font-size="26" font-weight="700" fill="#202124" text-anchor="start">薄闭环 v1 · 一轮流程（简要版）</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#5F6368" text-anchor="start">只朝原始四项验收推进：表、混合体、格式门、浮点训练都不算交付。</text>
+<rect x="110" y="110" width="600" height="74" rx="10" fill="#F1F3F4" stroke="#3C4043" stroke-width="2"/>
+<text x="124" y="135" font-size="15" font-weight="700" fill="#202124">① 开工检查</text>
+<text x="124" y="156" font-size="12" fill="#3C4043">有 HALT / 待人答复吗？预算够吗？上一轮结清了吗？</text>
+<rect x="110" y="210" width="600" height="74" rx="10" fill="#F3E8FD" stroke="#7B1FA2" stroke-width="2"/>
+<text x="124" y="235" font-size="15" font-weight="700" fill="#202124">② A 读态势，给出一个方向</text>
+<text x="124" y="256" font-size="12" fill="#3C4043">想改变什么 · 怎么知道成了（假设 + 预测）· 对应四项中的哪一项（可写探索）</text>
+<rect x="770" y="210" width="400" height="74" rx="10" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="784" y="235" font-size="14" font-weight="700" fill="#202124">方向不设限</text>
+<text x="784" y="256" font-size="12" fill="#3C4043">不查菜单 · 不查黑名单 · 不需人批</text>
+<text x="784" y="275" font-size="12" fill="#3C4043">预测只用于校准，不作门槛</text>
+<rect x="110" y="310" width="600" height="74" rx="10" fill="#F1F3F4" stroke="#3C4043" stroke-width="2"/>
+<text x="124" y="335" font-size="15" font-weight="700" fill="#202124">③ 定协议 + 预注册</text>
+<text x="124" y="356" font-size="12" fill="#3C4043">评测口径固定（protocol_id）· 预测与阈值写死并记 sha</text>
+<rect x="110" y="410" width="600" height="74" rx="10" fill="#FEF3E0" stroke="#E8710A" stroke-width="2"/>
+<text x="124" y="435" font-size="15" font-weight="700" fill="#202124">④ B 在隔离工作区做这一件事（≤30 分钟）</text>
+<text x="124" y="456" font-size="12" fill="#3C4043">输入：基线 tag · 脚本/数据 sha · 指标与阈值 · 写域</text>
+<rect x="110" y="510" width="600" height="74" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="2"/>
+<text x="124" y="535" font-size="15" font-weight="700" fill="#202124">⑤ gate 常规裁决</text>
+<text x="124" y="556" font-size="12" fill="#3C4043">写域 · 保护文件 · 原始输出复算 · 协议一致</text>
+<rect x="770" y="510" width="400" height="74" rx="10" fill="#FFF8E1" stroke="#F9AB00" stroke-width="2"/>
+<text x="784" y="535" font-size="14" font-weight="700" fill="#202124">失败分类</text>
+<text x="784" y="556" font-size="12" fill="#3C4043">环境 / 服务问题 → 退避重试，不算失败</text>
+<text x="784" y="575" font-size="12" fill="#3C4043">真失败 → 记账</text>
+<rect x="110" y="610" width="600" height="74" rx="10" fill="#FFF8E1" stroke="#F9AB00" stroke-width="2"/>
+<text x="124" y="635" font-size="15" font-weight="700" fill="#202124">⑥ 这轮产出 checkpoint 或报了 QA 指标吗？</text>
+<text x="124" y="656" font-size="12" fill="#3C4043">否 → 照常记账（信息）；满足进展条件才计入</text>
+<rect x="770" y="610" width="400" height="118" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="2"/>
+<text x="784" y="635" font-size="14" font-weight="700" fill="#202124">⑦ 形态与反绕行判据（脚本跑，不问方向）</text>
+<text x="784" y="656" font-size="12" fill="#3C4043">形态：唯一 ckpt · 单前向 · param_bits 在区间内</text>
+<text x="784" y="675" font-size="12" fill="#3C4043">零浮点：哨兵下重跑 200 步训练 + 1000 字节推理</text>
+<text x="784" y="694" font-size="12" fill="#3C4043">报 QA 者：改写集准确率不跌 · 无 gate_fire 指标</text>
+<text x="784" y="713" font-size="12" fill="#3C4043">不过 → 只进 KNOWLEDGE，不计进展、不重置停滞</text>
+<rect x="110" y="770" width="600" height="74" rx="10" fill="#F1F3F4" stroke="#3C4043" stroke-width="2"/>
+<text x="124" y="795" font-size="15" font-weight="700" fill="#202124">⑧ 通过 → 提交并打 tag</text>
+<text x="124" y="816" font-size="12" fill="#3C4043">产物必须能在 tag 里找到；失败 → 保留现场、删工作区</text>
+<rect x="110" y="870" width="600" height="74" rx="10" fill="#F1F3F4" stroke="#3C4043" stroke-width="2"/>
+<text x="124" y="895" font-size="15" font-weight="700" fill="#202124">⑨ 记账</text>
+<text x="124" y="916" font-size="12" fill="#3C4043">进展是否更新 · 预测是否命中 · 失败类别</text>
+<text x="124" y="935" font-size="12" fill="#3C4043">新被证伪的假设（gate 复算确认，同标签只计一次）</text>
+<rect x="110" y="970" width="600" height="74" rx="10" fill="#FFF8E1" stroke="#F9AB00" stroke-width="2"/>
+<text x="124" y="995" font-size="15" font-weight="700" fill="#202124">⑩ 要不要停？</text>
+<text x="124" y="1016" font-size="12" fill="#3C4043">停滞 4 轮 · 硬停 5 类 · 每 12 轮写 KNOWLEDGE（不停）</text>
+<rect x="770" y="970" width="400" height="84" rx="10" fill="#FCE8E6" stroke="#D93025" stroke-width="2"/>
+<text x="784" y="995" font-size="14" font-weight="700" fill="#202124">写 NEEDS_HUMAN → 空转等人</text>
+<text x="784" y="1016" font-size="12" fill="#3C4043">每 10 分钟查一次 ACK；不烧算力</text>
+<rect x="110" y="1090" width="600" height="74" rx="10" fill="#F1F3F4" stroke="#3C4043" stroke-width="2"/>
+<text x="124" y="1115" font-size="15" font-weight="700" fill="#202124">睡 60 秒 → 下一轮</text>
+<path d="M410,184 L410,210" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M410,284 L410,310" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M410,384 L410,410" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M410,484 L410,510" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M410,584 L410,610" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M410,684 L410,710" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M410,844 L410,870" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M410,944 L410,970" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M410,1044 L410,1070" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M710,247 L770,247" fill="none" stroke="#F9AB00" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M710,547 L770,547" fill="none" stroke="#F9AB00" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M710,647 L770,647" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#arrG)"/>
+<text x="722" y="640" font-size="13" font-weight="700" fill="#188038" text-anchor="start">是</text>
+<path d="M710,1007 L770,1007" fill="none" stroke="#D93025" stroke-width="2" marker-end="url(#arrR)"/>
+<text x="722" y="1000" font-size="13" font-weight="700" fill="#D93025" text-anchor="start">是</text>
+<path d="M110,1127 L60,1127 L60,147 L110,147" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<text x="52" y="640" font-size="12" font-weight="400" fill="#3C4043" text-anchor="end">下一轮</text>
+<rect x="60" y="1190" width="1100" height="230" rx="10" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="74" y="1215" font-size="15" font-weight="700" fill="#202124">三条原则（方向不限 · 进展从严 · 卡住找人）</text>
+<rect x="80" y="1236" width="340" height="168" rx="8" fill="#FFFFFF" stroke="#5F6368" stroke-width="2"/>
+<text x="94" y="1261" font-size="14" font-weight="700" fill="#202124">方向不限</text>
+<text x="94" y="1282" font-size="12" fill="#3C4043">A 自由给方向，B 自由实现</text>
+<text x="94" y="1301" font-size="12" fill="#3C4043">不设菜单 · 配额 · 黑名单</text>
+<text x="94" y="1320" font-size="12" fill="#3C4043">不需人批</text>
+<rect x="440" y="1236" width="340" height="168" rx="8" fill="#FFFFFF" stroke="#5F6368" stroke-width="2"/>
+<text x="454" y="1261" font-size="14" font-weight="700" fill="#202124">进展从严（唯一硬约束）</text>
+<text x="454" y="1282" font-size="12" fill="#3C4043">同一 checkpoint · 协议一致 · _measured</text>
+<text x="454" y="1301" font-size="12" fill="#3C4043">产出 ckpt 或报 QA 者须过形态判据</text>
+<text x="454" y="1320" font-size="12" fill="#3C4043">交付候选再过改写集不变性</text>
+<rect x="800" y="1236" width="340" height="168" rx="8" fill="#FFFFFF" stroke="#5F6368" stroke-width="2"/>
+<text x="814" y="1261" font-size="14" font-weight="700" fill="#202124">卡住找人</text>
+<text x="814" y="1282" font-size="12" fill="#3C4043">连续 4 轮既无进展也无新被证伪的假设</text>
+<text x="814" y="1301" font-size="12" fill="#3C4043">→ 空转等人（不烧算力）</text>
+<text x="814" y="1320" font-size="12" fill="#3C4043">硬停 5 类：口径 / 预算 / 外部资源 / 绕行 / 停滞</text>
+</svg>

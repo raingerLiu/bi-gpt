@@ -16,8 +16,8 @@ import torch.nn.functional as F
 
 torch.set_num_threads(24); np.random.seed(0); torch.manual_seed(0)
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-TRAIN = os.path.join(ROOT, "data", "fw", "train.bin")
-DEV = os.path.join(ROOT, "data", "fw", "dev100.bin")
+TRAIN = os.path.join(os.environ.get("LOOP_DATA", os.path.join(ROOT, "data")), "processed", "fineweb", "train.bin")
+DEV = os.path.join(os.environ.get("LOOP_DATA", os.path.join(ROOT, "data")), "processed", "fineweb", "dev100.bin")
 
 class Block(nn.Module):
     def __init__(self, d=64, heads=4, mlp=256):
@@ -118,7 +118,7 @@ def main():
     ap.add_argument("--steps",type=int,default=1500)
     ap.add_argument("--experts",nargs="+",type=int,default=[0,8,16])
     ap.add_argument("--data-mb",type=int,default=4)
-    ap.add_argument("--out",default=os.path.join(ROOT,"shared","results","moe-hash-probe.json"))
+    ap.add_argument("--out",default=os.path.join(ROOT,"projects", "a02-zb5", "results","moe-hash-probe.json"))
     a=ap.parse_args()
     raw=np.memmap(TRAIN,dtype=np.uint8,mode="r")[:a.data_mb*1024*1024]
     dev=np.memmap(DEV,dtype=np.uint8,mode="r")

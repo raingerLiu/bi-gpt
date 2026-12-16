@@ -1,52 +1,62 @@
 # bi-gpt
 
-**只用二进制位运算和二进制表示，在本机 CPU（i7-14700F，无 GPU）上训练和推理语言模型：生成速度 ≥1000× GPT-2 small，总成本 ≥10000× 更低，并能回答基本常识问题、对未见表述有泛化能力。** 验收见 [GOAL.md](docs/GOAL.md)，测法与题库见 [BENCHMARK.md](docs/BENCHMARK.md)，实验见 [EXPERIMENTS.md](docs/EXPERIMENTS.md)。
+**[打开研究主树](index.html)** · [主树数据](tree/tree.toml) · [验收目标](docs/GOAL.md) · [基准测法](docs/BENCHMARK.md) · [历史归档](docs/archive/README.md)
 
-## 四项验收（2026-12-09 重定）
+在本机 CPU 上训练和运行全二进制语言模型。同一个模型须接近 GPT-2 small 的语言能力，能回答常识与未见问法，单线程生成快至少 1,000 倍，总成本降至万分之一。尚未联合达标。
 
-| # | 维度 | GPT-2 small 本机参照 | 目标 | 状态 |
-|---|---|---|---:|---|
-| 1 | 计算与表示 | 浮点稠密矩阵乘、子词 | 只允许位运算与二进制/定点；训练+推理+数据均无浮点 | 未开始 |
-| 2 | 生成速度 | 4.71 ms/字节 | ≤ 4.71 µs/字节 | 未达标 |
-| 3 | 总成本 | ≈358 天等价整机 | ≤ 51 分钟等价整机 | 未达标 |
-| 4 | 常识与泛化 | base 21.8% / gen 15.1% | 固定 55 题达标 + 未见表述（53 条）仍能答对 | 未达标 |
+用浏览器直接打开根目录的 `index.html`，无需服务器或网络。选择节点查看证据、下一步和研究目录。链接后加节点 ID 可以定位研究，例如 [A03 可学习布尔网络](index.html#a03)。
 
-演进过程与调研取舍见 [EVOLUTION.md](docs/EVOLUTION.md)。两项本机参照已定：GPT-2 常识问答基线 [base 12/55、gen 8/53](shared/qa/)；位切片矩阵乘单线程 **2.5×10¹¹ 位乘加/秒**（[bitops-result](shared/bench/bitops-results.txt)），说明 1000× 速度在硬件上可达（约每 token 4.5×10⁷ 次位乘加），瓶颈在“位运算可训练”。
+## 只维护一棵树
 
-## 目录
+`tree/tree.toml` 决定节点归属、顺序、状态、证据入口和当前关注点。根节点拆成四项模型约束和一条支撑研究分支。每项研究有一个主归属，可以继续长出子研究。一个研究目录只登记一次，跨分支复用通过 links 引用。实验细节、失败样例和复现命令放在节点目录，主树只保留简短结论。
 
-```
-docs/GOAL.md            目标、位运算判定、演进与原始设想存档
-docs/BENCHMARK.md       参照值、速度/总成本测法、常识题库规范
-docs/EXPERIMENTS.md     历史结论、GPT-2 基线、位运算速度上限、下一步
-docs/EVOLUTION.md       演进路径：三次转向、四轮对抗、调研取舍（为什么是现在这个状态）
-docs/PROGRESS-2026-12-09.md 夜间进展：口径修正、S1/S4 探针、内核探针、诊断题库
-docs/PR-5-PROPOSAL.md   PR-5 重定提案（官方 sanity floor + 诊断集 reverse/comp；待签字）
-docs/stage-2026-12-09.html 当前阶段全景（综合结构树 + 路线图 + 夜间实测）
-docs/research-2026-12-10.html 深入调研总结（外部证据 × 本机实测 × 可实现性判断）
-docs/SURVEY.md          相关研究排序（DLGN/BitState/纯二进制 LM/布尔训练算法/内核）
-docs/CHALLENGE.md       四轮对抗 R1–R4 的裁决与最终方案 ZB-5、预注册 PR-1…6、证伪链 S1–S5
-docs/archive/           早期需求原文 + 2026-12-09 HTML 快照（只读）
-projects/a00-bitspec/   位运算网络（已实测位切片矩阵乘速度）
-projects/a01-bit-bep/   位运算训练（BEP 类，待做）
-projects/a02-zb5/       ZB-5 质量/二值化探针（S1/S4 预失败，见进展报告）
-tools/gen_stage_html.mjs 当前阶段全景页的生成脚本
-shared/qa/              常识题库（base 55 / gen 53）、诊断集 434、判分/静态表基线、GPT-2 原始回答
-shared/bench/           位运算/位切片内核与真实前向探针、GPT-2 问答基线脚本
-shared/results/         可复现实验读数（JSON/TXT，对应文档中的数字）
-data/                   本地数据（不入库）：FineWeb 字节流、GPT-2 权重；退役的 ng8k/tok8k 已清理
-tmp/                    临时构建产物（gitignore；可随时清空）
-```
+| 路径 | 维护内容 |
+|---|---|
+| `tree/tree.toml` → `index.html` | 主树和生成的离线视图。两者一起保存。 |
+| `projects/<id>-<name>/` | 一个稳定 ID 对应一个独立研究目录，以 README.md 为入口。改变父节点无需搬动代码。 |
+| `docs/` · `docs/archive/` | 当前验收规范、历史资料。旧阶段页和流程图只归档。 |
+| [shared/](shared/README.md) | 公共位运算、基准、数据集、评分与参考模型。专用实验和结果放回各项目。 |
+| [A04](projects/a04-autoresearch/README.md) | 自动实验调度、独立验证与记账。读取主树当前关注点，结论由人复核后更新。 |
+| `tree/build.py` · `tree/template.html` | 校验、生成脚本和离线页面模板。 |
+| `data/raw/fineweb/` · `data/processed/fineweb/` · `data/models/gpt2/` | 本地原始数据、按文档划分的字节流和外部对照权重。 |
+| `.runtime/a04/` · `.runtime/archive/` | 自动实验的私有状态与历史调试材料。旧标签仍使用 loop/rNNNN。 |
+| `tmp/` · `.venv/` · `.runtime/python/` | 可清理的临时输出、Python 依赖和本地解释器。 |
 
-## 复现基线
+## 本地验证
+
+从仓库根目录运行。主树只需要 Python 3.11+ 标准库。全项目检查使用本机 Python 3.12 环境、NumPy、PyTorch、C 编译器、AVX2 和准备好的 FineWeb 切分。GPT-2 推理另需 transformers 及本地权重。
 
 ```bash
-# GPT-2 常识问答基线
-./.venv/bin/python shared/bench/qa_gpt2.py --bank shared/qa/base-qa.jsonl --threads 8
-./.venv/bin/python shared/bench/qa_gpt2.py --bank shared/qa/gen-qa.jsonl  --threads 8
-
-# 位运算速度上限（单线程位切片矩阵乘）
-mkdir -p tmp && cc -O3 -march=native shared/bench/bitops.c -o tmp/bitops && taskset -c 23 tmp/bitops bench 4096 4096
+python3 tree/build.py --check
+.venv/bin/python shared/benchmark/smoke.py
+.venv/bin/python projects/a04-autoresearch/run_loop.py --status
 ```
 
-依赖：`gcc`、Python 3.12。仓库根目录的 `.venv` 链接到本地 `.runtime/python`（gitignore；torch 2.9.1 CPU 仅用于 GPT-2 参照与探针）。若清理运行时，按 `uv python install 3.12` 重建并重链 `.venv/bin/python`。
+离线回归在临时副本运行 A00 数值比对、A01 单步规则、A02 短训练和公共评分，再执行 A03 穷举及 A04 自检、演练。短训练只验证流程。A04 演练写入独立的 `.runtime/a04/state-dry/`，不调用模型服务。
+
+## 新增或更新研究
+
+1. 已有节点直接更新 finding、next 和 status。需要单独验证的新假设，创建 `projects/<id>-<name>/README.md`，写清问题、对照、判据、复现方法和证据边界。
+2. 在 `tree/tree.toml` 增加同 ID 的表。parent 可以指向任意已有节点。把 root.focus 改为下一项关注的 ID 即可改变默认选中项和 A04 下一轮的研究对象。保留负结果，暂停的方向标明原因。
+3. 用 Python 3.11 或以上生成页面并验证。只用标准库，不需要模型权重。
+
+```bash
+python3 tree/build.py
+python3 tree/build.py --check
+```
+
+例子，假设未来把共享路径单独拆出。创建对应目录后再登记，ID 以仓库中未使用的编号为准。
+
+```toml
+[a05]
+parent = "a03"
+dir = "projects/a05-shared-paths"
+title = "共享路径的误差传播"
+brief = "处理多个分支汇合后的影响抵消"
+status = "待验证"
+finding = "同一位进入 XOR 的两个输入时，分别计算的影响会抵消。"
+next = "穷举共享子图，对照完整重算的结果。"
+links = { "树形对照" = "projects/a03-boolean/check.py" }
+```
+
+仅拆分验收问题时可以省略 dir，使用 links 指向测法或证据。校验器检查父链、孤立目录、研究入口、文件链接和生成页同步情况。

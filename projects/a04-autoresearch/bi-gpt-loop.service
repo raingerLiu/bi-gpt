@@ -1,0 +1,15 @@
+[Unit]
+Description=bi-gpt A04 automated research
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/bi-gpt
+ExecStart=%h/bi-gpt/.venv/bin/python projects/a04-autoresearch/run_loop.py
+Restart=on-failure
+RestartSec=30
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+UMask=0077
+
+[Install]
+WantedBy=default.target

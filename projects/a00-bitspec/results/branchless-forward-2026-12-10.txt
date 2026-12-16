@@ -1,0 +1,15 @@
+# 无分支 + 活阈值 bit-sliced 前向（本机实测 2026-12-10，i7-14700F，单线程 taskset -c 23，随机权重）
+# 背景：已提交的 bitslice_fwd*.c 阈值取 H/2=32，而两个随机 64 位字 AND 的 popcount 期望是 16 -> 6 层全零（死网络）。
+#       把阈值改到约 50% 触发后，原（有分支）内核 1-bit 7.2 us/byte；改无分支（cmpgt+movemask 打包 4 lane）后如下，输出与有分支版逐位一致。
+# 复现：cc -O3 -march=native -DCTX=64 -o tmp/x projects/a00-bitspec/src/bitslice_fwd_avx2_branchless_1bit.c && taskset -c 23 tmp/x
+# 插桩计数（死网络证据）：projects/a00-bitspec/src/bitslice_fwd_instrumented_{1,2}bit.c
+variant                      ctx   us/byte
+1bit branchless live L=6     16    1.370
+1bit branchless live L=6     64    1.791
+1bit branchless live L=8     64    2.427
+1bit branchless live L=9     64    2.728
+2bit branchless live L=6     16    1.969
+2bit branchless live L=6     64    2.575
+3bit branchless live L=6     16    2.725
+3bit branchless live L=6     64    3.295
+# 对照：原内核 1bit 死网络 ctx64 2.316；原内核 1bit 活阈值 ctx64 7.20；原内核 3bit ctx64 6.80

@@ -1,0 +1,99 @@
+{
+  "protocol_id": "7e66f23de778",
+  "prev_protocol_id": "3f9a2c81e5d6",
+  "protocol_note": "A04 v4。训练探针仅读 train.bin，复测前恢复原权重。声明速度时使用 128 字节滚动上下文逐字节回送。题库路径相对于 A04 目录。旧账本保持原协议。",
+  "dev100_sha256": "634cb6a7a35ae8c5581e86f75e8b5144da177a98af0845896e0b4c8bd2ae857f",
+  "eval_ctx": 128,
+  "eval_stride": 4096,
+  "eval_windows": 81,
+  "diag_bank_sha256": "2f3fec0eda8ebec0af46370b8bc9ca045bd07c8407f9fc6995496e710851a516",
+  "diag_bank_pseudo_path": "frozen/diag-pseudo.jsonl",
+  "diag_bank_pseudo_sha256": "57937ada2277b6e26daf271e6daef7d5e879a916bff16a99823ec5db2ea9b2f4",
+  "qa_sets_path": "frozen/qa-sets-pseudo.json",
+  "qa_sets_sha256": "a357b1fce8bacaa50aefc2ab98411c6007b2138f2862c4e192d64dbddd4228ce",
+  "qa_sets_real_path": "frozen/qa-sets.json",
+  "qa_majority": 0.015625,
+  "rewrite_delta": 0.1,
+  "param_bits_min": 20000,
+  "param_bits_max": 700000,
+  "ckpt_suffixes": [".npz"],
+  "timing": {
+    "threads": 1,
+    "cpu": 23,
+    "warmup": 1,
+    "repeats": 5,
+    "stat": "median"
+  },
+  "remeasure": {
+    "bpb_tolerance": 0.03,
+    "timing_tolerance": 0.25
+  },
+  "form": {
+    "main_bytes": 4096,
+    "ctx_bytes": 1024,
+    "context_k": 8,
+    "ctx_window": 8,
+    "ctx_positions": 16,
+    "min_ctx_changed_frac": 0.15,
+    "min_distinct_pred_bytes": 8,
+    "min_effective_bits_frac": 0.1,
+    "entropy_floor_tolerance": 0.15,
+    "min_answer_changed_frac": 0.1,
+    "train_steps": 200,
+    "timing_bytes": 4096,
+    "timeout_s": 900
+  },
+  "allowed_keys": {
+    "bpb_dev_measured": false,
+    "us_per_byte_measured": false,
+    "core_seconds_total_measured": false,
+    "float_ops_train_measured": false,
+    "float_ops_infer_measured": false,
+    "qa_reverse_acc_measured": true,
+    "qa_comp_acc_measured": true,
+    "qa_para_acc_measured": true,
+    "train_fit_acc_measured": true
+  },
+  "progress_keys": [
+    "bpb_dev_measured",
+    "us_per_byte_measured",
+    "core_seconds_total_measured",
+    "float_ops_train_measured",
+    "float_ops_infer_measured"
+  ],
+  "bars": {
+    "qa_reverse_acc_measured": {"min": 0.10, "source": "伪词题库 reverse split：max(静态表代理 0.000, 伪词 GPT-2 0.000) + 0.10"},
+    "qa_comp_acc_measured": {"min": 0.10, "source": "伪词题库 comp split：max(静态表代理 0.000, 伪词 GPT-2 0.000) + 0.10"},
+    "bpb_dev_measured": {"max": 2.03, "source": "同协议最佳查表基线 2.3346 − 0.30（OBJECTIVE §1 交付轴中间门槛）"},
+    "us_per_byte_measured": {"max": 4.24, "source": "GOAL 第 2 项工程余量（硬上限 4.71 µs/字节，留 10%）"},
+    "core_seconds_total_measured": {"max": 36900, "source": "GOAL 第 3 项 ≤3.69e4 核·秒"},
+    "float_ops_train_measured": {"max": 0, "source": "GOAL 第 1 项：训练全程无浮点"},
+    "float_ops_infer_measured": {"max": 0, "source": "GOAL 第 1 项：推理全程无浮点"}
+  },
+  "min_delta": {
+    "bpb_dev_measured": 0.01,
+    "us_per_byte_measured": 0.05,
+    "core_seconds_total_measured": 1.0,
+    "float_ops_train_measured": 0.0,
+    "float_ops_infer_measured": 0.0,
+    "qa_reverse_acc_measured": 0.02,
+    "qa_para_acc_measured": 0.02,
+    "qa_comp_acc_measured": 0.02,
+    "train_fit_acc_measured": 0.02
+  },
+  "max_falsified": 12,
+  "targets": {
+    "bpb_dev_gpt2": 1.07,
+    "bpb_table_baseline": 2.3346,
+    "bpb_delivery_gate": 2.03,
+    "qa_gpt2_diag": {
+      "reverse": 0.359,
+      "para": 0.167,
+      "comp": 0.045
+    },
+    "qa_gpt2_diag_note": "零样本、真实实体；量的是 GPT-2 的世界知识而非可学性，未登记为门槛。",
+    "qa_delta_over_table": 0.1,
+    "exposure_grid": [1, 3, 10, 100, 1000],
+    "ruling_date": "2026-12-11"
+  }
+}

@@ -1,0 +1,48 @@
+{
+ "sha256_diag_pseudo": "57937ada2277b6e26daf271e6daef7d5e879a916bff16a99823ec5db2ea9b2f4",
+ "sha256_qa_sets_pseudo": "a357b1fce8bacaa50aefc2ab98411c6007b2138f2862c4e192d64dbddd4228ce",
+ "splits": {
+  "reverse": {
+   "n": 64,
+   "majority": 0.0,
+   "static_proxy": 0.0,
+   "gpt2_pseudo": 0.0
+  },
+  "para": {
+   "n": 72,
+   "majority": 0.013889,
+   "static_proxy": 0.888889,
+   "gpt2_pseudo": 0.0
+  },
+  "comp": {
+   "n": 132,
+   "majority": 0.0,
+   "static_proxy": 0.0,
+   "gpt2_pseudo": 0.0
+  },
+  "train": {
+   "n": 116,
+   "majority": 0.017241,
+   "static_proxy": 1.0,
+   "gpt2_pseudo": 0.0
+  },
+  "dev": {
+   "n": 44,
+   "majority": 0.022727,
+   "static_proxy": 1.0,
+   "gpt2_pseudo": 0.0
+  },
+  "entity": {
+   "n": 6,
+   "majority": 0.0,
+   "static_proxy": 0.0,
+   "gpt2_pseudo": 0.0
+  }
+ },
+ "bars": {
+  "reverse": 0.1,
+  "para": 0.988889,
+  "comp": 0.1
+ },
+ "bar_rule": "max(static_proxy, gpt2_pseudo) + 0.10"
+}

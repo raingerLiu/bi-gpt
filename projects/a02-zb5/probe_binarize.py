@@ -22,8 +22,8 @@ torch.manual_seed(0)
 np.random.seed(0)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-TRAIN = os.path.join(ROOT, "data", "fw", "train.bin")
-DEV = os.path.join(ROOT, "data", "fw", "dev100.bin")
+TRAIN = os.path.join(os.environ.get("LOOP_DATA", os.path.join(ROOT, "data")), "processed", "fineweb", "train.bin")
+DEV = os.path.join(os.environ.get("LOOP_DATA", os.path.join(ROOT, "data")), "processed", "fineweb", "dev100.bin")
 
 class Block(nn.Module):
     def __init__(self, d=64, heads=4, mlp=256):
@@ -139,10 +139,11 @@ def eval_quant(model, data, ctx, wmode, amode, group=None, limit=None):
     return sum(losses)/len(losses)/math.log(2)
 
 def main():
+    os.makedirs(os.path.join(ROOT, "tmp"), exist_ok=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=1500)
     ap.add_argument("--data-mb", type=int, default=4)
-    ap.add_argument("--out", default=os.path.join(ROOT, "shared", "results", "s1-binarize-probe.json"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "projects", "a02-zb5", "results", "s1-binarize-probe.json"))
     ap.add_argument("--resume", default="")
     a = ap.parse_args()
     os.makedirs(os.path.dirname(a.out), exist_ok=True)

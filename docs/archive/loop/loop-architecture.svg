@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1140" viewBox="0 0 1500 1140" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3C4043"/></marker>
+<marker id="arrB" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#E8710A"/></marker>
+<marker id="arrG" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#188038"/></marker>
+<marker id="arrP" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#7B1FA2"/></marker>
+<marker id="arrR" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#D93025"/></marker>
+<marker id="arrT" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#00796B"/></marker>
+</defs>
+<rect x="0" y="0" width="1500" height="1140" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="26" font-weight="700" fill="#202124" text-anchor="start">bi-gpt 核心闭环 · 架构图（方案 v4）</text>
+<text x="40" y="80" font-size="15" font-weight="400" fill="#5F6368" text-anchor="start">机器先说话：gate → A → B → gate　｜　相信在方向层，证据锁在机器层　｜　三层写域：frozen（人）/ submission（B）/ gate（脚本）</text>
+<rect x="40" y="110" width="300" height="80" rx="10" fill="#FEF7E0" stroke="#B06000" stroke-width="2"/>
+<text x="54" y="134" font-size="15" font-weight="700" fill="#202124">人（唯一授权者）</text>
+<text x="54" y="154" font-size="13" fill="#3C4043">写 lock / frozen；放 HALT、</text>
+<text x="54" y="173" font-size="13" fill="#3C4043">DELIVERED；ACK 检查点</text>
+<rect x="380" y="110" width="520" height="80" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2"/>
+<text x="394" y="134" font-size="15" font-weight="700" fill="#202124">loop/lock/*（frozen）</text>
+<text x="394" y="154" font-size="13" fill="#3C4043">ACCEPTANCE：四项阈值 · 地板 F · 容差 · Δ 公式</text>
+<text x="394" y="173" font-size="13" fill="#3C4043">family 注册表 · kill 模板 · 偏差定级表 · BUDGET</text>
+<rect x="940" y="110" width="520" height="80" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2"/>
+<text x="954" y="134" font-size="15" font-weight="700" fill="#202124">loop/frozen/*（frozen）</text>
+<text x="954" y="154" font-size="13" fill="#3C4043">run_family.sh · eval · sanity · reducer · Δ · held-out</text>
+<text x="954" y="173" font-size="13" fill="#3C4043">verify_delivery.sh · sandbox entry + UDS bridge</text>
+<path d="M340,150 L380,150" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<text x="346" y="140" font-size="12" fill="#3C4043" text-anchor="start">签</text>
+<path d="M900,150 L940,150" fill="none" stroke="#3C4043" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="240" width="960" height="170" rx="10" fill="#F1F3F4" stroke="#3C4043" stroke-width="2"/>
+<text x="54" y="264" font-size="15" font-weight="700" fill="#202124">orchestrator（Python · flock 单实例 · 唯一写 verdict / ledger）</text>
+<rect x="60" y="292" width="210" height="50" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="74" y="316" font-size="13" font-weight="700" fill="#202124">gate-0 冻结自检</text>
+<rect x="285" y="292" width="235" height="50" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="299" y="316" font-size="13" font-weight="700" fill="#202124">prereg 生成 + 提交（blob sha）</text>
+<rect x="535" y="292" width="265" height="50" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="549" y="316" font-size="13" font-weight="700" fill="#202124">SandboxLauncher（bwrap+relay）</text>
+<rect x="815" y="292" width="175" height="50" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="829" y="316" font-size="13" font-weight="700" fill="#202124">长实验启动器</text>
+<rect x="60" y="350" width="215" height="50" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="74" y="374" font-size="13" font-weight="700" fill="#202124">ledger（哈希链）· reconcile</text>
+<rect x="290" y="350" width="235" height="50" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="304" y="374" font-size="13" font-weight="700" fill="#202124">熔断 · 预算 · 停滞 · 检查点</text>
+<rect x="540" y="350" width="215" height="50" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="554" y="374" font-size="13" font-weight="700" fill="#202124">轮型判定（探索 / 确认）</text>
+<rect x="770" y="350" width="220" height="50" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="2"/>
+<text x="784" y="374" font-size="13" font-weight="700" fill="#202124">A / B 调度 · 提交 · 打 tag</text>
+<rect x="1040" y="240" width="420" height="110" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="2"/>
+<text x="1054" y="264" font-size="15" font-weight="700" fill="#202124">loop/verdict/rNNNN.json（仅 gate）</text>
+<text x="1054" y="284" font-size="13" fill="#3C4043">status: pass / reject / deferred / aborted</text>
+<text x="1054" y="303" font-size="13" fill="#3C4043">含 prev_hash；先写它再 append ledger</text>
+<rect x="1040" y="370" width="420" height="110" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="2"/>
+<text x="1054" y="394" font-size="15" font-weight="700" fill="#202124">loop/ledger.jsonl（哈希链）</text>
+<text x="1054" y="414" font-size="13" fill="#3C4043">每轮一行：prereg blob sha · lock sha · metrics sha</text>
+<text x="1054" y="433" font-size="13" fill="#3C4043">verdict · tokens · 墙钟 · 核·秒 · git sha</text>
+<rect x="1040" y="500" width="420" height="110" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="2"/>
+<text x="1054" y="524" font-size="15" font-weight="700" fill="#202124">loop/FRONTIER.* · lessons/auto.jsonl</text>
+<text x="1054" y="544" font-size="13" fill="#3C4043">配置 × 指标表（A 的唯一宏观输入）</text>
+<text x="1054" y="563" font-size="13" fill="#3C4043">经验只进 auto，晋升由人</text>
+<rect x="1040" y="630" width="420" height="110" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="2"/>
+<text x="1054" y="654" font-size="15" font-weight="700" fill="#202124">.runtime/gate/rNNNN/（仅 gate）</text>
+<text x="1054" y="674" font-size="13" fill="#3C4043">封存 raw（sha256）· 复算输出 · 宿主 relay 日志</text>
+<text x="1054" y="693" font-size="13" fill="#3C4043">永不进 B 的可写清单</text>
+<rect x="40" y="450" width="400" height="300" rx="10" fill="#F3E8FD" stroke="#7B1FA2" stroke-width="2"/>
+<text x="54" y="474" font-size="15" font-weight="700" fill="#202124">A 相信者 · MiniMax-M4</text>
+<text x="54" y="496" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">pi --mode json --print --no-session</text>
+<text x="54" y="520" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">工具：read, grep, find, ls（无 bash / write）</text>
+<text x="54" y="544" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">输入：OBJECTIVE · FRONTIER · verdict · ledger 尾部</text>
+<text x="54" y="568" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">　　　（只有数值与枚举 code，不含 B 的叙述）</text>
+<text x="54" y="592" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">输出：direction JSON</text>
+<text x="54" y="616" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">　round_type · family_id · budget_tier</text>
+<text x="54" y="640" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">　falsifier{metric_key, direction, value∈枚举}</text>
+<text x="54" y="664" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">　kill_criteria_id（枚举）</text>
+<text x="54" y="688" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">禁止：阈值 · 判定词 · 引用 B · 预算数</text>
+<rect x="480" y="450" width="520" height="300" rx="10" fill="#FEF3E0" stroke="#E8710A" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="494" y="474" font-size="15" font-weight="700" fill="#202124">B 执行者 · deepseek-flash（bwrap 沙箱内）</text>
+<text x="494" y="496" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">pi + guard.ts + submit_report(nonce)</text>
+<text x="494" y="520" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">工具：read bash edit write grep find ls</text>
+<text x="494" y="544" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">可写 submission：worktree 的 projects/** shared/bench/** build/**</text>
+<text x="494" y="568" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">可写 runs：loop/runs/rNNNN/{metrics.json, raw/, exp/, bridge/}</text>
+<text x="494" y="592" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">只读：loop/lock · loop/frozen · 仓其余部分</text>
+<text x="494" y="616" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">网络：--unshare-net，仅经 UDS 桥 → 宿主 relay → 网关</text>
+<text x="494" y="640" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">不可写：loop/verdict · ledger · .runtime/gate</text>
+<text x="494" y="664" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">长实验：沙箱外 setsid·nice·taskset，pid 判存活</text>
+<rect x="1040" y="770" width="420" height="250" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="2"/>
+<text x="1054" y="794" font-size="15" font-weight="700" fill="#202124">gate-1（纯脚本 · 唯一裁判）</text>
+<text x="1054" y="816" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">G0 冻结自检　G1 预注册 blob sha　G2 结构化引用</text>
+<text x="1054" y="838" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">G3 复算（frozen eval；计时类 gate 亲测）</text>
+<text x="1054" y="860" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">G4 sanity 四探针 + reducer 直算 nonzero_frac</text>
+<text x="1054" y="882" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">G5 基线（周重跑 · interleaved 中位数）</text>
+<text x="1054" y="904" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">G6 偏差定级（闭集表 · 未声明 = major）</text>
+<text x="1054" y="926" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">G7 写域　G8 健康　G9 信息增益 / 停滞</text>
+<text x="1054" y="948" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">G10 硬约束 C：≤4.24 µs/字节 · ≤3.69e4 核·秒</text>
+<text x="1054" y="970" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">　　　　　　· 训练与推理零浮点插桩</text>
+<text x="1054" y="992" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">→ verdict；Δ = max(Δ_F, Δ_C)</text>
+<rect x="40" y="830" width="960" height="80" rx="10" fill="#E4F7F5" stroke="#00796B" stroke-width="2"/>
+<text x="54" y="854" font-size="15" font-weight="700" fill="#202124">公司网关 127.0.0.1:18787（OpenAI 兼容）</text>
+<text x="54" y="874" font-size="13" fill="#3C4043">MiniMax-M4 · deepseek-flash（= DeepSeek V4.1 Flash）　｜　用量以宿主 relay 日志为准</text>
+<path d="M640,190 L640,240" fill="none" stroke="#1A73E8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="650" y="222" font-size="12" fill="#1A73E8" text-anchor="start">读；每轮比对 tree sha</text>
+<path d="M1100,190 L1100,215 L970,215 L970,240" fill="none" stroke="#1A73E8" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1000,300 L1040,300" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#arrG)"/>
+<path d="M240,410 L240,450" fill="none" stroke="#7B1FA2" stroke-width="2" marker-end="url(#arrP)"/>
+<text x="150" y="434" font-size="12" fill="#3C4043" text-anchor="start">prompt</text>
+<path d="M340,450 L340,410" fill="none" stroke="#7B1FA2" stroke-width="2" marker-end="url(#arrP)"/>
+<text x="350" y="434" font-size="12" fill="#3C4043" text-anchor="start">direction JSON</text>
+<path d="M700,410 L700,450" fill="none" stroke="#E8710A" stroke-width="2" marker-end="url(#arrB)"/>
+<text x="710" y="434" font-size="12" fill="#3C4043" text-anchor="start">prereg + nonce + worktree</text>
+<path d="M860,450 L860,410" fill="none" stroke="#E8710A" stroke-width="2" marker-end="url(#arrB)"/>
+<text x="870" y="434" font-size="12" fill="#3C4043" text-anchor="start">report + runs</text>
+<path d="M1000,700 L1020,700 L1020,820 L1040,820" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#arrG)"/>
+<text x="900" y="792" font-size="12" fill="#3C4043" text-anchor="start">封存 raw</text>
+<path d="M1250,770 L1250,740" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#arrG)"/>
+<path d="M240,750 L240,830" fill="none" stroke="#00796B" stroke-width="2" marker-end="url(#arrT)"/>
+<text x="150" y="800" font-size="12" fill="#3C4043" text-anchor="start">A 直连（只读工具）</text>
+<path d="M740,750 L740,830" fill="none" stroke="#00796B" stroke-width="2" marker-end="url(#arrT)"/>
+<text x="750" y="800" font-size="12" fill="#3C4043" text-anchor="start">B 经宿主 relay（UDS → TCP）</text>
+<text x="40" y="1064" font-size="14" font-weight="700" fill="#202124" text-anchor="start">写域图例：</text>
+<rect x="130" y="1047" width="22" height="22" rx="4" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2"/>
+<text x="160" y="1064" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">frozen（人写 · B 只读）</text>
+<rect x="358" y="1047" width="22" height="22" rx="4" fill="#FEF3E0" stroke="#E8710A" stroke-width="2"/>
+<text x="388" y="1064" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">submission（B 写 · 仅本轮 worktree）</text>
+<rect x="586" y="1047" width="22" height="22" rx="4" fill="#E6F4EA" stroke="#188038" stroke-width="2"/>
+<text x="616" y="1064" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">gate（仅脚本可写）</text>
+<rect x="814" y="1047" width="22" height="22" rx="4" fill="#F3E8FD" stroke="#7B1FA2" stroke-width="2"/>
+<text x="844" y="1064" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">A（只读）</text>
+<rect x="1042" y="1047" width="22" height="22" rx="4" fill="#F1F3F4" stroke="#3C4043" stroke-width="2"/>
+<text x="1072" y="1064" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">编排</text>
+<rect x="1270" y="1047" width="22" height="22" rx="4" fill="#E4F7F5" stroke="#00796B" stroke-width="2"/>
+<text x="1300" y="1064" font-size="13" font-weight="400" fill="#3C4043" text-anchor="start">外部服务</text>
+<text x="40" y="1104" font-size="13" font-weight="400" fill="#5F6368" text-anchor="start">硬规则：A 看不到未经 gate 复核的结论；B 不能自己宣布成功；报告里 gate 使用的数值一律由 orchestrator 注入；扩展加载以同轮 nonce 证明。</text>
+<text x="40" y="1128" font-size="13" font-weight="400" fill="#5F6368" text-anchor="start">交付：verify_delivery.sh（训练重跑 + 浮点插桩 + 核·秒 + sanity）在同一 checkpoint 上跑四项 → 只有人能写 loop/DELIVERED。</text>
+</svg>

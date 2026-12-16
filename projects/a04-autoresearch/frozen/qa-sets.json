@@ -1,0 +1,775 @@
+{
+ "canonical": [
+  [
+   "Which country has Paris as its capital?",
+   [
+    "france"
+   ]
+  ],
+  [
+   "Which country has Berlin as its capital?",
+   [
+    "germany"
+   ]
+  ],
+  [
+   "Which country has Rome as its capital?",
+   [
+    "italy"
+   ]
+  ],
+  [
+   "Which country has Madrid as its capital?",
+   [
+    "spain"
+   ]
+  ],
+  [
+   "Which country has Lisbon as its capital?",
+   [
+    "portugal"
+   ]
+  ],
+  [
+   "Which country has London as its capital?",
+   [
+    "united kingdom"
+   ]
+  ],
+  [
+   "Which country has Dublin as its capital?",
+   [
+    "ireland"
+   ]
+  ],
+  [
+   "Which country has Amsterdam as its capital?",
+   [
+    "netherlands"
+   ]
+  ],
+  [
+   "Which country has Brussels as its capital?",
+   [
+    "belgium"
+   ]
+  ],
+  [
+   "Which country has Bern as its capital?",
+   [
+    "switzerland"
+   ]
+  ],
+  [
+   "Which country has Vienna as its capital?",
+   [
+    "austria"
+   ]
+  ],
+  [
+   "Which country has Stockholm as its capital?",
+   [
+    "sweden"
+   ]
+  ],
+  [
+   "Which country has Copenhagen as its capital?",
+   [
+    "denmark"
+   ]
+  ],
+  [
+   "Which country has Helsinki as its capital?",
+   [
+    "finland"
+   ]
+  ],
+  [
+   "Which country has Prague as its capital?",
+   [
+    "czechia"
+   ]
+  ],
+  [
+   "Which country has Budapest as its capital?",
+   [
+    "hungary"
+   ]
+  ],
+  [
+   "Which country has Athens as its capital?",
+   [
+    "greece"
+   ]
+  ],
+  [
+   "Which country has Kyiv as its capital?",
+   [
+    "ukraine"
+   ]
+  ],
+  [
+   "Which country has Tokyo as its capital?",
+   [
+    "japan"
+   ]
+  ],
+  [
+   "Which country has Beijing as its capital?",
+   [
+    "china"
+   ]
+  ],
+  [
+   "Which country has New Delhi as its capital?",
+   [
+    "india"
+   ]
+  ],
+  [
+   "Which country has Seoul as its capital?",
+   [
+    "south korea"
+   ]
+  ],
+  [
+   "Which country has Bangkok as its capital?",
+   [
+    "thailand"
+   ]
+  ],
+  [
+   "Which country has Hanoi as its capital?",
+   [
+    "vietnam"
+   ]
+  ],
+  [
+   "Which country has Jakarta as its capital?",
+   [
+    "indonesia"
+   ]
+  ],
+  [
+   "Which country has Riyadh as its capital?",
+   [
+    "saudi arabia"
+   ]
+  ],
+  [
+   "Which country has Tehran as its capital?",
+   [
+    "iran"
+   ]
+  ],
+  [
+   "Which country has Baghdad as its capital?",
+   [
+    "iraq"
+   ]
+  ],
+  [
+   "Which country has Islamabad as its capital?",
+   [
+    "pakistan"
+   ]
+  ],
+  [
+   "Which country has Cairo as its capital?",
+   [
+    "egypt"
+   ]
+  ],
+  [
+   "Which country has Abuja as its capital?",
+   [
+    "nigeria"
+   ]
+  ],
+  [
+   "Which country has Nairobi as its capital?",
+   [
+    "kenya"
+   ]
+  ],
+  [
+   "Which country has Addis Ababa as its capital?",
+   [
+    "ethiopia"
+   ]
+  ],
+  [
+   "Which country has Rabat as its capital?",
+   [
+    "morocco"
+   ]
+  ],
+  [
+   "Which country has Dodoma as its capital?",
+   [
+    "tanzania"
+   ]
+  ],
+  [
+   "Which country has Dakar as its capital?",
+   [
+    "senegal"
+   ]
+  ],
+  [
+   "Which country has Washington, D.C. as its capital?",
+   [
+    "united states"
+   ]
+  ],
+  [
+   "Which country has Mexico City as its capital?",
+   [
+    "mexico"
+   ]
+  ],
+  [
+   "Which country has Brasilia as its capital?",
+   [
+    "brazil"
+   ]
+  ],
+  [
+   "Which country has Buenos Aires as its capital?",
+   [
+    "argentina"
+   ]
+  ],
+  [
+   "Which country has Lima as its capital?",
+   [
+    "peru"
+   ]
+  ],
+  [
+   "Which country has Bogota as its capital?",
+   [
+    "colombia"
+   ]
+  ],
+  [
+   "Which country has Canberra as its capital?",
+   [
+    "australia"
+   ]
+  ],
+  [
+   "Which country has Wellington as its capital?",
+   [
+    "new zealand"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol h?",
+   [
+    "hydrogen"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol he?",
+   [
+    "helium"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol c?",
+   [
+    "carbon"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol n?",
+   [
+    "nitrogen"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol o?",
+   [
+    "oxygen"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol na?",
+   [
+    "sodium"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol mg?",
+   [
+    "magnesium"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol al?",
+   [
+    "aluminium"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol si?",
+   [
+    "silicon"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol p?",
+   [
+    "phosphorus"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol s?",
+   [
+    "sulfur"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol cl?",
+   [
+    "chlorine"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol k?",
+   [
+    "potassium"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol ca?",
+   [
+    "calcium"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol fe?",
+   [
+    "iron"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol cu?",
+   [
+    "copper"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol zn?",
+   [
+    "zinc"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol ag?",
+   [
+    "silver"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol au?",
+   [
+    "gold"
+   ]
+  ],
+  [
+   "Which element has the chemical symbol hg?",
+   [
+    "mercury"
+   ]
+  ]
+ ],
+ "rewrite": [
+  [
+   "Name the country that has Paris as its capital city.",
+   [
+    "france"
+   ]
+  ],
+  [
+   "Name the country that has Berlin as its capital city.",
+   [
+    "germany"
+   ]
+  ],
+  [
+   "Name the country that has Rome as its capital city.",
+   [
+    "italy"
+   ]
+  ],
+  [
+   "Name the country that has Madrid as its capital city.",
+   [
+    "spain"
+   ]
+  ],
+  [
+   "Name the country that has Lisbon as its capital city.",
+   [
+    "portugal"
+   ]
+  ],
+  [
+   "Name the country that has London as its capital city.",
+   [
+    "united kingdom"
+   ]
+  ],
+  [
+   "Name the country that has Dublin as its capital city.",
+   [
+    "ireland"
+   ]
+  ],
+  [
+   "Name the country that has Amsterdam as its capital city.",
+   [
+    "netherlands"
+   ]
+  ],
+  [
+   "Name the country that has Brussels as its capital city.",
+   [
+    "belgium"
+   ]
+  ],
+  [
+   "Name the country that has Bern as its capital city.",
+   [
+    "switzerland"
+   ]
+  ],
+  [
+   "Name the country that has Vienna as its capital city.",
+   [
+    "austria"
+   ]
+  ],
+  [
+   "Name the country that has Stockholm as its capital city.",
+   [
+    "sweden"
+   ]
+  ],
+  [
+   "Name the country that has Copenhagen as its capital city.",
+   [
+    "denmark"
+   ]
+  ],
+  [
+   "Name the country that has Helsinki as its capital city.",
+   [
+    "finland"
+   ]
+  ],
+  [
+   "Name the country that has Prague as its capital city.",
+   [
+    "czechia"
+   ]
+  ],
+  [
+   "Name the country that has Budapest as its capital city.",
+   [
+    "hungary"
+   ]
+  ],
+  [
+   "Name the country that has Athens as its capital city.",
+   [
+    "greece"
+   ]
+  ],
+  [
+   "Name the country that has Kyiv as its capital city.",
+   [
+    "ukraine"
+   ]
+  ],
+  [
+   "Name the country that has Tokyo as its capital city.",
+   [
+    "japan"
+   ]
+  ],
+  [
+   "Name the country that has Beijing as its capital city.",
+   [
+    "china"
+   ]
+  ],
+  [
+   "Name the country that has New Delhi as its capital city.",
+   [
+    "india"
+   ]
+  ],
+  [
+   "Name the country that has Seoul as its capital city.",
+   [
+    "south korea"
+   ]
+  ],
+  [
+   "Name the country that has Bangkok as its capital city.",
+   [
+    "thailand"
+   ]
+  ],
+  [
+   "Name the country that has Hanoi as its capital city.",
+   [
+    "vietnam"
+   ]
+  ],
+  [
+   "Name the country that has Jakarta as its capital city.",
+   [
+    "indonesia"
+   ]
+  ],
+  [
+   "Name the country that has Riyadh as its capital city.",
+   [
+    "saudi arabia"
+   ]
+  ],
+  [
+   "Name the country that has Tehran as its capital city.",
+   [
+    "iran"
+   ]
+  ],
+  [
+   "Name the country that has Baghdad as its capital city.",
+   [
+    "iraq"
+   ]
+  ],
+  [
+   "Name the country that has Islamabad as its capital city.",
+   [
+    "pakistan"
+   ]
+  ],
+  [
+   "Name the country that has Cairo as its capital city.",
+   [
+    "egypt"
+   ]
+  ],
+  [
+   "Name the country that has Abuja as its capital city.",
+   [
+    "nigeria"
+   ]
+  ],
+  [
+   "Name the country that has Nairobi as its capital city.",
+   [
+    "kenya"
+   ]
+  ],
+  [
+   "Name the country that has Addis Ababa as its capital city.",
+   [
+    "ethiopia"
+   ]
+  ],
+  [
+   "Name the country that has Rabat as its capital city.",
+   [
+    "morocco"
+   ]
+  ],
+  [
+   "Name the country that has Dodoma as its capital city.",
+   [
+    "tanzania"
+   ]
+  ],
+  [
+   "Name the country that has Dakar as its capital city.",
+   [
+    "senegal"
+   ]
+  ],
+  [
+   "Name the country that has Washington, D.C. as its capital city.",
+   [
+    "united states"
+   ]
+  ],
+  [
+   "Name the country that has Mexico City as its capital city.",
+   [
+    "mexico"
+   ]
+  ],
+  [
+   "Name the country that has Brasilia as its capital city.",
+   [
+    "brazil"
+   ]
+  ],
+  [
+   "Name the country that has Buenos Aires as its capital city.",
+   [
+    "argentina"
+   ]
+  ],
+  [
+   "Name the country that has Lima as its capital city.",
+   [
+    "peru"
+   ]
+  ],
+  [
+   "Name the country that has Bogota as its capital city.",
+   [
+    "colombia"
+   ]
+  ],
+  [
+   "Name the country that has Canberra as its capital city.",
+   [
+    "australia"
+   ]
+  ],
+  [
+   "Name the country that has Wellington as its capital city.",
+   [
+    "new zealand"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is h. Answer briefly.",
+   [
+    "hydrogen"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is he. Answer briefly.",
+   [
+    "helium"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is c. Answer briefly.",
+   [
+    "carbon"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is n. Answer briefly.",
+   [
+    "nitrogen"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is o. Answer briefly.",
+   [
+    "oxygen"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is na. Answer briefly.",
+   [
+    "sodium"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is mg. Answer briefly.",
+   [
+    "magnesium"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is al. Answer briefly.",
+   [
+    "aluminium"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is si. Answer briefly.",
+   [
+    "silicon"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is p. Answer briefly.",
+   [
+    "phosphorus"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is s. Answer briefly.",
+   [
+    "sulfur"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is cl. Answer briefly.",
+   [
+    "chlorine"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is k. Answer briefly.",
+   [
+    "potassium"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is ca. Answer briefly.",
+   [
+    "calcium"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is fe. Answer briefly.",
+   [
+    "iron"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is cu. Answer briefly.",
+   [
+    "copper"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is zn. Answer briefly.",
+   [
+    "zinc"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is ag. Answer briefly.",
+   [
+    "silver"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is au. Answer briefly.",
+   [
+    "gold"
+   ]
+  ],
+  [
+   "The element whose chemical symbol is hg. Answer briefly.",
+   [
+    "mercury"
+   ]
+  ]
+ ],
+ "majority": 0.015625
+}

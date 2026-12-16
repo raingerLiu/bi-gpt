@@ -1,7 +1,0 @@
-# 位切片矩阵乘实测（单线程，taskset -c 23，i7-14700F）
-# 指令：cc -O3 -march=native shared/bench/bitops.c -o tmp/bitops && taskset -c 23 tmp/bitops bench N B
-bsmm N=256 B=256  215200470989.7 bit-macs/s  215200471.0 Kmac/s  (sink 5955469)
-bsmm N=1024 B=1024  268449335917.6 bit-macs/s  268449335.9 Kmac/s  (sink 26533034)
-bsmm N=4096 B=256  254689908977.2 bit-macs/s  254689909.0 Kmac/s  (sink 106801687)
-bsmm N=4096 B=4096  261095527585.2 bit-macs/s  261095527.6 Kmac/s  (sink 105179102)
-bsmm N=16384 B=4096  211791522320.4 bit-macs/s  211791522.3 Kmac/s  (sink 426246221)

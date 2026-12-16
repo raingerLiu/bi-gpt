@@ -85,8 +85,8 @@ def main():
          "task_xor_random_hidden_output_only":round(acc2,4),
          "task_xor_two_layer_delta":round(acc3,4),
          "_note":"integer-only compute; random hidden for task 2 is fixed, output trained; task 3 naive integer delta, expected unreliable"}
-    os.makedirs(os.path.join(ROOT,"shared","results"),exist_ok=True)
-    json.dump(res,open(os.path.join(ROOT,"shared","results","int-train-probe.json"),"w"),indent=1)
+    os.makedirs(os.path.join(ROOT,"projects", "a02-zb5", "results"),exist_ok=True)
+    json.dump(res,open(os.path.join(ROOT,"projects", "a02-zb5", "results","int-train-probe.json"),"w"),indent=1)
     print(json.dumps(res,indent=1))
 
 if __name__=="__main__": main()

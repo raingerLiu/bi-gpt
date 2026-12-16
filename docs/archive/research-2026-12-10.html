@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>bi-gpt · 深入调研总结 · 2026-12-10</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#070c17;color:#cbd5e1;font:15px/1.7 "Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#7dd3fc;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#0b1322;border:1px solid rgba(148,163,184,.18);border-radius:5px;padding:1px 5px;font-size:12.5px;color:#bae6fd}
+.hero{padding:52px 0 30px;background:radial-gradient(900px 320px at 15% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(700px 280px at 85% 0%,rgba(251,191,36,.10),transparent 60%);border-bottom:1px solid rgba(148,163,184,.14)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:#38bdf8;text-transform:uppercase}
+h1{margin:10px 0 8px;font-size:34px;line-height:1.25;color:#f1f5f9}
+.lead{max-width:980px;margin:0;color:#94a3b8;font-size:14.5px}
+.verdict{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{font-size:12.5px;padding:7px 13px;border-radius:999px;border:1px solid}
+.chip.ok{color:#a7f3d0;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+.chip.warn{color:#fde68a;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.chip.bad{color:#fecaca;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+main{padding:8px 0 10px}section{margin:38px 0}
+h2{font-size:21px;margin:0 0 6px;color:#e2e8f0}
+h2 .n{color:#38bdf8;font-size:13px;font-weight:600;margin-right:8px;letter-spacing:.08em}
+.sub{color:#64748b;font-size:13px;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:#0f172a;border:1px solid rgba(148,163,184,.20);border-radius:12px;padding:16px}
+.card h3{margin:0 0 8px;font-size:15px;color:#e2e8f0}
+.card p{margin:0;color:#94a3b8;font-size:13px}
+.card .big{display:block;font-size:24px;font-weight:700;margin:2px 0 6px;color:#f8fafc}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.col{background:#0c1424;border:1px solid rgba(148,163,184,.16);border-radius:12px;padding:12px}
+.col h3{margin:0 0 10px;font-size:13px;color:#e2e8f0;display:flex;justify-content:space-between;align-items:center}
+.col h3 span{font-size:10.5px;color:#64748b;font-weight:400}
+.node{border-left:3px solid #38bdf8;background:#0f172a;border-radius:8px;padding:8px 10px;margin:8px 0}
+.node .t{font-size:12.5px;font-weight:700;color:#e2e8f0}
+.node .d{font-size:11.5px;color:#94a3b8;margin-top:2px}
+.node.ok{border-color:#34d399}.node.warn{border-color:#fbbf24}.node.bad{border-color:#f87171}.node.info{border-color:#a78bfa}
+.tag{font-size:10px;padding:2px 7px;border-radius:999px;font-weight:600;white-space:nowrap}
+.tag.ok{color:#6ee7b7;background:rgba(52,211,153,.10)}
+.tag.warn{color:#fcd34d;background:rgba(251,191,36,.10)}
+.tag.bad{color:#fca5a5;background:rgba(248,113,113,.10)}
+.tag.info{color:#c4b5fd;background:rgba(167,139,250,.10)}
+.table-wrap{overflow-x:auto;border:1px solid rgba(148,163,184,.16);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:780px}
+th,td{padding:11px 12px;border-bottom:1px solid rgba(148,163,184,.12);vertical-align:top;text-align:left}
+tr:last-child td{border-bottom:0}
+th{font-size:11.5px;color:#94a3b8;font-weight:600;background:rgba(15,23,42,.65);letter-spacing:.02em}
+td strong{color:#f1f5f9}
+.note{font-size:12px;color:#64748b;margin:10px 2px 0}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.phase .card h3{color:#7dd3fc;font-size:13.5px}
+.phase .card p{font-size:12.5px}
+ul{margin:8px 0 0 18px;padding:0}li{margin:5px 0;color:#94a3b8;font-size:13px}li strong{color:#e2e8f0}
+footer{border-top:1px solid rgba(148,163,184,.14);margin-top:44px;padding:22px 0 36px;color:#64748b;font-size:12px}
+@media(max-width:1000px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.map{grid-template-columns:1fr}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">2026-12-10 · 外部文献 + 本机实测</div>
+<h1>bi-gpt · 深入调研总结</h1>
+<p class="lead">把“全位运算 + 1000× 速度 + 10000× 成本 + 常识泛化”拆成四个可独立判断的可行性问题，并对照外部研究与我们的实测。结论不是“可行/不可行”，而是：哪一段已过关、哪一段是硬墙、哪一段还没被验证。</p>
+<div class="verdict">
+<span class="chip ok">推理速度：已过关（1-bit 2.34 µs）</span>
+<span class="chip warn">整数训练：外部 int8/1B 可行；低位未验证</span>
+<span class="chip bad">1-bit 质量桥接：差 24 倍，基本证伪</span>
+<span class="chip bad">官方 QA 验收：静态表就能 54/55</span>
+</div></div></header>
+<main class="wrap">
+<section id="summary"><h2><span class="n">01</span>一页结论</h2>
+<p class="sub">如果只看三句话：速度不是瓶颈；表示精度和训练可行性才是；现有 QA 验收不可用。</p>
+<div class="cards">
+<div class="card"><h3>已经能确认的</h3><span class="big">速度通过</span><p>真实 bit-sliced 前向：1-bit 2.34 µs @ctx64；2-bit 3.70 µs @ctx16；都在 4.24 µs 工程余量内。H=128 已否决（7.8/12.6 µs）。</p></div>
+<div class="card"><h3>已经证伪/高风险的</h3><span class="big">1-bit 质量</span><p>post-hoc 二值化 +2.02 bpb；从零 STE 1-bit +0.69、2-bit +0.58、2-bit+MoE +0.44；PR-2 的 0.024 差约 24 倍。外部低比特研究也提示 2-bit 附近存在能力 cliff。</p></div>
+<div class="card"><h3>外部证据改变了什么</h3><span class="big">int8 整数训练可行</span><p>ZeroFloat（2026）用全整数 int8 训练到 1B，char-level 与 AdamW 基本持平；说明“训练无浮点”在 int8 上是现实的，但它不证明 1/2-bit 质量。</p></div>
+<div class="card"><h3>需求层必须改什么</h3><span class="big">先定判据</span><p>官方 55/53 被手写静态表打到 54/55、51/53；PR-5 的“+3 vs 静态表”=57/55，不可能。PR-2 的 0.024 也低于可测下限。两项都需要重新定界。</p></div>
+</div></section><section id="map"><h2><span class="n">02</span>研究地图：五个层面，各自离目标多远</h2>
+<p class="sub">每个节点标注“对本项目意味着什么”，而不是论文本身的好坏。</p>
+<div class="map">
+<div class="col"><h3>训练 <span>no-float</span></h3>
+<div class="node ok"><div class="t">ZeroFloat（int8，1B）<span class="tag ok">强证据</span></div><div class="d">全整数前向/反向/更新；0.8M–1B 与 AdamW 持平；说明 int8 无浮点训练现实。</div></div>
+<div class="node warn"><div class="t">BEP 二值反向<span class="tag warn">仅小任务</span></div><div class="d">唯一“反向全位运算”公开算法；只覆盖 MLP/RNN，超参多、无收敛证明。</div></div>
+<div class="node bad"><div class="t">整数隐层信用分配<span class="tag bad">卡点</span></div><div class="d">我们的原型：单层/固定特征 100%，两层整数 delta 仅 50%。</div></div>
+</div>
+<div class="col"><h3>表示/架构 <span>1–2 bit</span></h3>
+<div class="node warn"><div class="t">DLGN / Boolean Attention<span class="tag warn">架构参考</span></div><div class="d">纯门 LM 字符级 PPL 4.73 &lt; 4.86；但训练是浮点松弛/蒸馏，不能直接满足第 1 项。</div></div>
+<div class="node warn"><div class="t">BitState<span class="tag warn">思路参考</span></div><div class="d">严格 1-bit 参数、整数前向；但 STE 训练、子词、无每字节数据。</div></div>
+<div class="node warn"><div class="t">纯二进制 char LM / BLT<span class="tag warn">规模不可比</span></div><div class="d">位运算推理或字节级可行；训练/规模与 0.2M 位预算不匹配。</div></div>
+</div>
+<div class="col"><h3>容量 <span>知识</span></h3>
+<div class="node ok"><div class="t">hash-MoE<span class="tag ok">有增益</span></div><div class="d">固定哈希路由、无路由参数；我们 K=8/16 降 bpb 0.25/0.31（同算力）。</div></div>
+<div class="node warn"><div class="t">稀疏增益随规模递减<span class="tag warn">外部警告</span></div><div class="d">稀疏专家 scaling 研究显示增益随规模下降；小规模增益不能直接外推。</div></div>
+<div class="node warn"><div class="t">PKM / n-gram 记忆<span class="tag warn">未整数化</span></div><div class="d">大容量低算力，但软路由/softmax 或查表泛化弱；需要整数版本。</div></div>
+</div>
+<div class="col"><h3>内核 <span>CPU</span></h3>
+<div class="node ok"><div class="t">位切片 popcount<span class="tag ok">已实测</span></div><div class="d">2.15e11 位乘加/秒；AVX2 4 行块真实前向 2.34 µs。</div></div>
+<div class="node warn"><div class="t">2-bit 位串 GEMV<span class="tag warn">收益有限</span></div><div class="d">AArch64 宣称 3.16×；我们 x86 实测 2-bit 3.04 µs vs 1-bit 1.92 µs（1.6× 成本）。</div></div>
+<div class="node bad"><div class="t">T-MAC LUT / ternary 存储<span class="tag bad">否决/有限</span></div><div class="d">二值激活下 LUT 慢 3.6×；ternary CPU 存储仅约 1.1× 吞吐。</div></div>
+</div>
+<div class="col"><h3>评测 <span>QA</span></h3>
+<div class="node bad"><div class="t">官方 55/53<span class="tag bad">饱和</span></div><div class="d">静态表 54/55、51/53；GPT-2 仅 12/55、8/53。不能区分查表与学会。</div></div>
+<div class="node ok"><div class="t">诊断 reverse/comp<span class="tag ok">有判别力</span></div><div class="d">train-derived 静态代理 reverse 1.6%、comp 0%；GPT-2 35.9%/4.5%。</div></div>
+<div class="node warn"><div class="t">课程后仍不够<span class="tag warn">未达标</span></div><div class="d">float MoE：forward 50%、comp 19.3%、reverse 1.1%；2-bit 直接崩。</div></div>
+</div>
+</div></section>
+
+<section id="external"><h2><span class="n">03</span>外部证据：五个必须知道的事实</h2>
+<p class="sub">外部数字来自公开摘要/预印本；引用时需复核原文，二手结论不要当验收依据。</p>
+<div class="table-wrap"><table>
+<thead><tr><th style="width:24%">工作</th><th style="width:38%">关键事实</th><th>对本项目的含义</th></tr></thead>
+<tbody>
+<tr><td><strong>ZeroFloat</strong><br><span class="tag ok">2026 预印本</span></td><td>全整数训练（前向、反向、更新）；int8 权重 + 每张量 2 的幂 scale；char-level 0.8M–1B 与 AdamW 基本持平（bits/char 差 −0.061…+0.020）；1B 单种子；峰值内存 11.2 vs 20.2 GB。</td><td><strong>训练无浮点在 int8 上不是空想</strong>；但它不是 1/2-bit，也没有验证 byte-level QA。下一步可借它的整数优化器，但必须另做低位量化/QAT。</td></tr>
+<tr><td><strong>低位“悬崖”研究</strong><br><span class="tag warn">2026 预印本</span></td><td>均匀极端量化（ternary plane K=2）在 reasoning 上出现 cliff：OLMoE-1B-7B 从 0.36 掉到 0.02，K=3 恢复 0.36；作者称这是“低位律”，不是 ternary 特有。</td><td><strong>1-bit/2-bit 可能是能力悬崖以下</strong>；我们的 2-bit QA 崩、S4 +0.44–0.69 与这个方向一致。应把 3-bit/ternary 作为候选，而不是只测 1/2-bit。</td></tr>
+<tr><td><strong>BEP</strong><br><span class="tag warn">ICLR 2026</span></td><td>反向全位运算的公开算法；但只覆盖二值 MLP/RNN，超参多（margin、稀疏掩码），无形式收敛分析，没有 LM 规模结果。</td><td>BEP 是“整数隐层”的备选，不是捷径；我们的两层整数 delta 50% 与“隐层信用分配未解”一致。</td></tr>
+<tr><td><strong>DLGN / Boolean Attention</strong><br><span class="tag info">架构参考</span></td><td>纯逻辑门 LM 可训；HBA 蒸馏版字符级 PPL 4.73 vs Transformer 4.86；DLGN flat 11.83；训练依赖浮点松弛/蒸馏。</td><td>纯门架构可行，<strong>但训练不满足“无浮点”</strong>；只能作为架构上限/对照，不能直接复现为交付。</td></tr>
+<tr><td><strong>hash-MoE / 稀疏缩放</strong><br><span class="tag warn">外部证据</span></td><td>固定哈希路由不劣于学习式 MoE，且无路由参数/平衡损失；但稀疏专家 scaling 研究显示<strong>增益随规模递减</strong>（该结果有 130B token 限制）。</td><td>我们小规模 K=8/16 的 bpb 增益是真的，但<strong>不能保证在目标规模仍成立</strong>；先把 MoE 当作“待验证容量杠杆”。</td></tr>
+<tr><td><strong>BitState</strong><br><span class="tag warn">思路参考</span></td><td>严格 1-bit 参数、二进制码本/离散状态，前向从 token 到打分全用位/整数；但训练是 STE、子词、无每字节延迟。</td><td>1-bit 表示在语言模型上可跑；但训练不满足“无浮点”，速度与数据形态也不匹配我们的验收。</td></tr>
+<tr><td><strong>2-bit GEMV / T-MAC / ternary CPU</strong><br><span class="tag warn">内核证据</span></td><td>2-bit 位串 GEMV 免解包；T-MAC 用查表免乘；三元存储 CPU 约 1.1× 吞吐。外部收益依赖位宽/激活形态。</td><td>我们 x86 实测 2-bit 比 1-bit 慢 1.6×、LUT 慢 3.6×；<strong>位宽升容量不是免费的</strong>，必须按本机实测选型。</td></tr>
+<tr><td><strong>PKM / 知识容量</strong><br><span class="tag warn">容量边界</span></td><td>Product-Key Memory 可用近零算力增加容量，但依赖软 key/softmax；知识容量约 2 bit/参数（GPT-2 类）。</td><td>0.2M 位模型约 25 KB 知识容量，与 GPT-2 500 MB 差 2×10⁴；这决定了只能做窄任务，必须把记忆整数化才有讨论价值。</td></tr>
+<tr><td><strong>BLT / edge SLM</strong><br><span class="tag info">背景</span></td><td>Byte Latent Transformer 证明字节级可在规模上匹配子词；edge SLM 研究覆盖 100M–5B 参数。</td><td>字节级路线有外部可行性；但我们的 0.2M 位规模比这些工作小几个数量级，不能直接类比亚军。</td></tr>
+</tbody></table></div>
+<p class="note">另外两条边界：知识容量文献给出 GPT-2 类模型约 <strong>2 bit/参数</strong>；我们的 0.2M 位权重约 25 KB，比 GPT-2 500 MB 小约 2×10⁴ 倍——这决定了“窄任务”而非“GPT-2 级”定位。低位 CPU 内核方面，2-bit GEMV/T-MAC 的外部收益也没有宣传的那么普适。</p></section><section id="internal"><h2><span class="n">04</span>本机实测：我们验证了什么</h2>
+<p class="sub">全部来自 shared/results 与 docs/PROGRESS-2026-12-09.md；浮点/STE 臂均标注“探针、非验收”。</p>
+<div class="table-wrap"><table>
+<thead><tr><th style="width:26%">实验</th><th style="width:38%">读数</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>真实 bit-sliced 前向</td><td>1-bit：AVX2 2.34 µs @ctx64，2.03 @ctx32；2-bit：3.70 µs @ctx16，4.2 @ctx64；H=128 为 7.8/12.6 µs</td><td>速度通过；2-bit 必须短上下文或继续优化；H=128 否决。</td></tr>
+<tr><td>S1 post-hoc 二值化</td><td>float 3.267 bpb；int8 3.267；1-bit 5.291（+2.02）；2-bit 4.943（+1.68）</td><td>“int8 训练→低位推理”不可行，必须从零 QAT/整数训练。</td></tr>
+<tr><td>S4 从零 STE</td><td>1-bit 3.96（+0.69）；2-bit 3.84（+0.58）；2-bit+MoE 3.71（+0.44）</td><td>PR-2 的 0.024 差约 24 倍；1-bit 质量桥接基本证伪。</td></tr>
+<tr><td>S5-lite / 课程</td><td>float MoE：dev 97.7%、para 56.9%，reverse/comp 0%；课程后 comp 19.3%、reverse 1.1%、forward 50%；2-bit QA 生成崩</td><td>评测链有效；reverse 是最难的迁移；2-bit 在任务学习上同样崩。</td></tr>
+<tr><td>整数训练最小闭环</td><td>单层感知机 majority 100%；固定随机特征 XOR 100%；两层整数 delta 50%</td><td>输出层整数训练可行；隐层信用分配未解，BEP/ED 是下一步。</td></tr>
+<tr><td>官方 QA 基线</td><td>手写静态表 base 54/55、gen 51/53；GPT-2 12/55、8/53</td><td>官方题库接近查表饱和，不能再作为“学会”的主判据。</td></tr>
+</tbody></table></div>
+<p class="note">证据文件：shared/results/s1-*.json、s3-bitslice-check.json、moe-hash-probe.json、2bit-moe-probe.json、diag-*.json、int-train-probe.json；原始命令与限制见 docs/PROGRESS-2026-12-09.md §3–§10。</p></section>
+
+<section id="synthesis"><h2><span class="n">05</span>交叉判断：新需求的可实现性</h2>
+<p class="sub">把外部证据与本机读数列在一起，逐项给出判断；这里不写“乐观/悲观”，只写证据强弱。</p>
+<div class="table-wrap"><table>
+<thead><tr><th style="width:22%">需求项</th><th style="width:20%">判断</th><th>依据与剩余风险</th></tr></thead>
+<tbody>
+<tr><td><strong>只用位运算/二进制（推理）</strong></td><td><span class="tag ok">基本可行</span></td><td>C 内核计算路径全整数；1-bit/2-bit 真实前向已跑。风险：最终模型尚未用训练权重做完整验收。</td></tr>
+<tr><td><strong>训练全程无浮点</strong></td><td><span class="tag warn">有条件可行</span></td><td>ZeroFloat 证明 int8 全整数训练可到 1B；但 <strong>1/2-bit 训练 + QA 任务未验证</strong>，我们的整数隐层只有 50%。</td></tr>
+<tr><td><strong>1-bit 表示质量</strong></td><td><span class="tag bad">基本不可行</span></td><td>post-hoc +2.02；STE +0.69；外部低位 cliff 在 2-bit 附近；PR-2 0.024 差 24 倍。除非改判据或改表示。</td></tr>
+<tr><td><strong>常识问答 + 泛化</strong></td><td><span class="tag warn">窄任务可能</span></td><td>官方题库无效；诊断 reverse 35.9%/comp 4.5% 是更真实的门槛。课程能把 comp 拉到 19.3%，但 reverse 仅 1.1%；0.2M 位容量只支持窄任务。</td></tr>
+<tr><td><strong>1000× 速度</strong></td><td><span class="tag ok">已验证</span></td><td>1-bit 2.34 µs；2-bit 3.70 µs @ctx16；attention 必须硬/二值化，soft attention 会吃掉余量。</td></tr>
+<tr><td><strong>10000× 总成本</strong></td><td><span class="tag warn">未验证</span></td><td>成本口径修正为 3.69×10⁸ → 3.69×10⁴ 核·秒（51 min）；但训练成本没测，且 1000× 速度与逐项 10000× 不一致，需要总量口径。</td></tr>
+<tr><td><strong>四项同一模型同时成立</strong></td><td><span class="tag bad">未演示</span></td><td>目前 0/4；最接近的 bit-feasible 组合是 2-bit+MoE+课程，但仍差 float 0.44 bpb，reverse 远未达标。</td></tr>
+</tbody></table></div></section><section id="strategy"><h2><span class="n">06</span>建议路线：先证伪“低位律”，再攻整数训练</h2>
+<p class="sub">外部证据把优先级改了：不要先优化内核，也不要把 1-bit 当默认；先测精度悬崖，再做无浮点训练。</p>
+<div class="phase">
+<div class="card"><h3>Phase 0 · 需求裁决（1 天）</h3><p>PR-2 改为 ≤2-bit 还是放宽阈值；PR-5 改两段式（sanity floor + reverse/comp）；成本口径定为“总量 10000×”。</p></div>
+<div class="card"><h3>Phase 1 · 低位律（3–5 天）</h3><p>同一 tiny QA/byte 架构，用 STE 比 1/2/3-bit/ternary 的 bpb 与生成正确率；找 cliff 位置，决定最低可用精度。</p></div>
+<div class="card"><h3>Phase 2 · 整数训练（1–2 周）</h3><p>借 ZeroFloat 的整数优化器做 int8 全整数训练；再 QAT/整数蒸馏到 Phase 1 选出的精度；源码扫描 + FPU 检测。</p></div>
+<div class="card"><h3>Phase 3 · QA 课程（1 周）</h3><p>reverse/comp 模板训练 + 未见模板/实体测试；先 float MoE 验证任务可学，再换 bit；reverse 需显式双向训练或结构改动。</p></div>
+<div class="card"><h3>Phase 4 · 速度/成本</h3><p>2/3-bit ctx16 内核；训练成本逐项计；四项同模型联测。只有前三个 phase 都过才做。</p></div>
+</div>
+<div class="table-wrap" style="margin-top:14px"><table>
+<thead><tr><th>Gate</th><th>判据</th><th>失败处理</th></tr></thead>
+<tbody>
+<tr><td>G1 低位律</td><td>2-bit 或 3-bit 相对 float 的生成/QA 差落在可接受范围（先预注册具体值）</td><td>若 2-bit 在 cliff 下而 3-bit 恢复：改 3-bit；若全崩：停线或重定任务</td></tr>
+<tr><td>G2 整数训练</td><td>全整数训练的 bpb/QA 与 STE 差 ≤ 预注册容差，且 PR-6 通过</td><td>若 int8 可行但低位不可行：交付改为“int8 整数训练 + 低位推理”？需需求层批准；否则停线</td></tr>
+<tr><td>G3 QA 课程</td><td>diagnostic reverse ≥45%、comp ≥15%（PR-5 提案）</td><td>若 reverse 仍 0：改双向训练/结构；仍不行则任务不可达</td></tr>
+<tr><td>G4 速度/成本</td><td>2/3-bit ctx16 ≤4.24 µs；训练+推理 ≤3.69×10⁴ 核·秒</td><td>回退 1-bit 或缩 H/L；不要靠 soft attention</td></tr>
+</tbody></table></div></section>
+
+<section id="risk"><h2><span class="n">07</span>未解问题与停止条件</h2>
+<ul>
+<li><strong>低位律是否适用于我们：</strong>外部 cliff 是 PTQ ternary planes；我们是二进制激活 + 1/2-bit 权重，需自己测 1/2/3-bit 的生成与 QA。</li>
+<li><strong>整数训练能否到低位：</strong>ZeroFloat 是 int8；从 int8 到 2-bit 还要 QAT/蒸馏，且必须全程无浮点；目前没有证据。</li>
+<li><strong>reverse 关系：</strong>课程后仅 1.1%，比 composition（19.3%）难得多；可能需要显式双向监督或改结构，不是多训几步。</li>
+<li><strong>稀疏容量外推：</strong>小规模 MoE 有增益，但外部显示增益随规模递减；目标规模未验证。</li>
+<li><strong>成本口径：</strong>1000× 速度与逐项 10000× 成本在推理项上差 10 倍；必须定“总量”还是“逐项”。</li>
+</ul>
+<p class="note">停止条件（建议）：若 Phase 1 显示 2/3-bit 都无法超过随机/静态表；或 Phase 2 整数训练无法接近 STE；或 Phase 3 reverse 持续为 0——则当前“四项同时成立”需求不可实现，应重写需求而不是继续调参。</p></section>
+
+<section id="refs"><h2><span class="n">08</span>证据链接</h2>
+<ul>
+<li>外部：<a href="https://researchbriefs.org/works/01a15409-3bbb-738c-a2e6-fc14474dcaed" target="_blank" rel="noreferrer">ZeroFloat: Fully Integer Training ... up to 1B</a>（预印本/摘要，单种子 1B）</li>
+<li>外部：<a href="https://zenodo.org/records/21284507" target="_blank" rel="noreferrer">How Many Ternary Planes Does Reasoning Need?</a>（低比特 cliff，二手摘要）</li>
+<li>外部：<a href="https://github.com/zhaoyang97/Paper-Notes-en/blob/main/docs/ICLR2026/model_compression/bep_a_binary_error_propagation_algorithm_for_binary_neural_networks_training.md" target="_blank" rel="noreferrer">BEP 论文笔记</a>；<a href="https://github.com/AI-Tech-Research-Lab/BEP" target="_blank" rel="noreferrer">BEP 代码</a></li>
+<li>外部：<a href="https://github.com/karumaru-kakikukekodoumei/boolean-attention" target="_blank" rel="noreferrer">DLGN / Boolean Attention</a>；<a href="https://export.arxiv.org/abs/2612.01664" target="_blank" rel="noreferrer">BitState</a></li>
+<li>外部：<a href="https://ar5iv.labs.arxiv.org/html/2106.04426" target="_blank" rel="noreferrer">Hash Layers</a>；<a href="https://arxiv.org/abs/2209.01667" target="_blank" rel="noreferrer">稀疏专家 scaling 综述</a>；<a href="https://proceedings.neurips.cc/paper_files/paper/2019/hash/9d8df73a3cfbf3c5b47bc9b50f214aff-Abstract.html" target="_blank" rel="noreferrer">Product-Key Memory</a></li>
+<li>外部：<a href="https://ar5iv.labs.arxiv.org/html/2404.05405" target="_blank" rel="noreferrer">知识容量 2 bit/param</a>；<a href="https://zenodo.org/records/22050250" target="_blank" rel="noreferrer">2-bit 位串 GEMV</a>；<a href="https://dl.acm.org/doi/10.1145/3689031.3696099" target="_blank" rel="noreferrer">T-MAC</a></li>
+<li>内部：<a href="../GOAL.md">GOAL.md</a> · <a href="../BENCHMARK.md">BENCHMARK.md</a> · <a href="CHALLENGE.md">CHALLENGE.md</a> · <a href="PROGRESS-2026-12-09.md">PROGRESS-2026-12-09.md</a> · <a href="PR-5-PROPOSAL.md">PR-5-PROPOSAL.md</a></li>
+<li>内部：<a href="../../projects/a02-zb5/results/">shared/results/</a> · <a href="../../shared/benchmark/">shared/bench/</a> · <a href="../../shared/datasets/diag/">shared/qa/diag/</a> · <a href="stage-2026-12-09.html">当前阶段页</a></li>
+</ul></section>
+</main>
+<footer><div class="wrap">bi-gpt · 2026-12-10 · 本页为调研总结，不是验收报告；外部数字均需按原文复核，内部数字见 shared/results/*。四项验收当前 0/4。</div></footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+# 主树的唯一数据源。节点 ID 和研究目录保持稳定，改归属只改 parent。
+# 每个节点的 next 写一个能执行、能判定的实验或决策。
+[root]
+title = "在 CPU 上训练和运行全二进制语言模型"
+brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
+status = "未达标"
+focus = "a03"
+finding = "目前有内核速度、量化对照与小规模布尔电路的独立证据，尚无一个模型同时满足四项要求。"
+next = "优先检验离散误差能否指导有效更新。进入语言任务后，固定同一份权重开展联合验收。"
+links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
+
+[learn]
+parent = "root"
+title = "全程二进制学习"
+brief = "数据、训练、推理均无浮点"
+status = "研究中"
+finding = "数据从原始字节进入。误差分配和参数更新也必须能用位运算与整数实现。"
+next = "用同一组小型教师电路比较不同的离散学习规则，检查未见输入上的错误率。"
+links = { "计算约束" = "docs/GOAL.md" }
+
+[a03]
+parent = "learn"
+dir = "projects/a03-boolean"
+title = "可学习布尔网络"
+brief = "反向分配误差，选择要翻转的参数"
+status = "研究中"
+finding = "穷举 4,096 个三门布尔电路。786,432 次单参数比较中，反向计算的影响与真实翻转全部一致。仅覆盖无共享的小树。"
+next = "核对批量更新的预计收益和实际错误减少量，再测试多个翻转相互抵消的情况。"
+links = { "穷举检查" = "projects/a03-boolean/check.py" }
+
+[a01]
+parent = "learn"
+dir = "projects/a01-bit-bep"
+title = "二值误差传播"
+brief = "用竞争规则传递误差位"
+status = "待验证"
+finding = "单层竞争更新通过 8,192 组局部检查。多层误差传播与留出集效果尚待实验。"
+next = "若启动对照实验，沿用 A03 的教师电路、数据划分和更新预算。"
+links = { "局部更新检查" = "projects/a01-bit-bep/tests/wta_check.c" }
+
+[speed]
+parent = "root"
+title = "单线程生成"
+brief = "≥ 1,000× · ≤ 4.71 µs/字节"
+status = "未达标"
+finding = "GPT-2 small 本机参照为 4.71 ms/字节。工程选型按 4.24 µs/字节预留余量。"
+next = "在单线程下让输出逐字节回送，单列批量前向吞吐，保存原始输出作一致性检查。"
+links = { "速度测法" = "docs/BENCHMARK.md" }
+
+[a00]
+parent = "speed"
+dir = "projects/a00-bitspec"
+title = "位切片与无分支前向"
+brief = "验证 CPU 内核的速度上限"
+status = "有对照"
+finding = "活阈值、随机权重、六层、上下文 64 的历史读数为 1.791 µs/字节。仅为给定输入上的内核计时。"
+next = "接入实际训练的权重，比较标量与 AVX2 的逐字节生成结果。"
+links = { "内核记录" = "projects/a00-bitspec/results/branchless-forward-2026-12-10.txt", "阈值复核" = "docs/archive/FINDINGS-2026-12-10.md" }
+
+[cost]
+parent = "root"
+title = "总成本"
+brief = "降低 10,000 倍 · ≤ 36,900 核·秒"
+status = "未达标"
+finding = "按本机训练吞吐和 100 亿 token 假设估算参照成本。对照预处理成本未核实，尚无候选完整交付记录。"
+next = "以同一候选的固定数据、训练脚本和权重为单位，分别记录预处理、训练和推理。"
+links = { "成本口径" = "docs/BENCHMARK.md" }
+
+[budget]
+parent = "cost"
+title = "完整交付核算"
+brief = "训练与生成一千万字节合计"
+status = "待验证"
+finding = "若每字节恰好耗时 4.71 µs，生成一千万字节使用 47.1 核·秒。这只是按上限换算的预算。"
+next = "用实测线程数和耗时记账，单列研发试错费用，并注明预处理是否具备可比数据。"
+links = { "核算规则" = "docs/BENCHMARK.md" }
+
+[quality]
+parent = "root"
+title = "语言能力与泛化"
+brief = "对齐 GPT-2 small · 常识与新问法"
+status = "未达标"
+finding = "语言建模按每字节平均信息量（bpb，越低越好）衡量。GPT-2 历史参照为 dev 1.07、test 1.11。常识和未见问法另测。"
+next = "统一数据切分和评分窗口，在冻结权重下重测基线，分开报告语言质量与问答结果。"
+links = { "测法与题库" = "docs/BENCHMARK.md", "历史参照" = "docs/archive/EXPERIMENTS.md" }
+
+[a02]
+parent = "quality"
+dir = "projects/a02-zb5"
+title = "低比特语言模型"
+brief = "ZB-5 量化与混合专家对照"
+status = "有对照"
+finding = "小样本下，浮点参考为 3.27 bpb，2-bit STE 为 3.89 bpb。后者反向训练仍依赖浮点。"
+next = "保留同数据、同窗口的质量对照，供布尔网络进入真实文本阶段时比较。"
+links = { "量化实验" = "projects/a02-zb5/results/s1-ste-probe.json", "浮点对照" = "projects/a02-zb5/results/s1-binarize-probe.json" }
+
+[qa]
+parent = "quality"
+title = "反向与组合问答"
+brief = "区分知识记忆与关系泛化"
+status = "待复核"
+finding = "组合题的最高频答案占 54/132。固定回答就能获得 40.9%，原有 10% 门槛无法单独判定泛化。"
+next = "增加按题型划分的常量对照和泄漏检查，比较同一模型在原问与改写上的差异。"
+links = { "诊断集" = "shared/datasets/diag/README.md", "复核说明" = "docs/archive/README.md" }
+
+[support]
+parent = "root"
+title = "支撑研究"
+brief = "提高各分支的实验与复核效率"
+status = "研究中"
+finding = "支撑项目服务于四项模型目标，其自身测试单独记录。"
+next = "检查自动实验是否使用主树当前节点并保留可追溯的轮次证据。"
+links = { "维护说明" = "README.md" }
+
+[a04]
+parent = "support"
+dir = "projects/a04-autoresearch"
+title = "自动研究系统"
+brief = "读取当前节点 → 提出假设 → 实验 → 独立验证 → 记账"
+status = "研究中"
+finding = "每轮从主树读取关注点、上级目标和下一步。自动记录节点 ID 与主树版本，历史 35 轮保留原始口径。"
+next = "按节点复核实验结果和失败原因。只有经复核的发现才写回主树。"
+links = { "调度程序" = "projects/a04-autoresearch/run_loop.py", "实验协议" = "projects/a04-autoresearch/protocol.json", "历史说明" = "docs/archive/README.md" }

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bi-gpt · 研究主树</title>
+<style>
+:root{--ink:#152c38;--muted:#546b75;--line:#b6c8cc;--green:#036d59;--soft:#e3f6ee;--paper:#fff;--ground:#f4f8f8;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.6 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+header,footer,.info{background:var(--paper)}
+header{border-bottom:1px solid #dae5e7}
+.wrap{width:min(1232px,94%);margin:auto}
+.bar,.brand,nav,.meta,.links,footer .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.bar,footer .wrap{justify-content:space-between;padding:17px 0}
+.brand{gap:11px;font-weight:700;font-size:17px}
+.brand b{font:700 21px var(--mono);letter-spacing:-1px}
+.brand span{border-left:1px solid var(--line);padding-left:13px}
+a{color:var(--green);font-size:14px;text-underline-offset:4px;text-decoration-thickness:1px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{background:radial-gradient(#c5d6da77 .8px,transparent .9px) 0 0/18px 18px}
+#map{padding:31px 0 26px}
+button{display:block;font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;overflow-wrap:anywhere}
+.node{background:var(--paper);width:100%;padding:13px 15px;border:1px solid #d0dfe1;border-radius:10px;position:relative;box-shadow:0 2px 3px #264b5710}
+.node:hover{border-color:var(--green)}
+.node[aria-pressed=true]{outline:2px solid var(--green);outline-offset:1px;background:var(--soft)}
+.node:focus-visible,a:focus-visible{outline:3px solid #357bf2;outline-offset:4px}
+.node strong,.node small{display:block}
+.node strong{font-size:16px;line-height:1.45}
+small{font-size:13px;color:var(--muted);margin-top:3px}
+.meta{font-size:12px;line-height:1.4;justify-content:space-between;gap:5px;margin-bottom:6px}
+.id,.index,.path{font:600 12px/1.6 var(--mono);letter-spacing:.05em;color:var(--green)}
+.status{color:var(--muted);display:flex;align-items:center;gap:6px}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid currentColor}
+[data-state="研究中"]{color:var(--green);font-weight:600}
+[data-state="待复核"]{color:#9f4c0c}
+[data-state="研究中"]:before,[data-state="有对照"]:before{background:currentColor}
+.goal{margin:auto;text-align:center;max-width:620px;padding:18px 25px 20px;background:#123c40;color:white;border-color:#123c40;box-shadow:0 6px 15px #123c4014}
+.goal[aria-pressed=true]{background:#123c40}
+.goal .meta{justify-content:center;gap:12px}
+.goal .id,.goal .status{color:#97ebcd}
+.goal strong{font-size:clamp(18px,2vw,24px);letter-spacing:.01em}
+.goal small{color:#d4e7e9;font-size:14px}
+.branches{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;padding-top:23px;margin:0 -10px}
+.branches:before,.branch:before,.branch:after,.children>li:before,.children>li:after{position:absolute;content:"";pointer-events:none}
+.branches:before,.branch:after{height:24px;width:1px;left:50%;top:0;background:var(--line)}
+.branch{position:relative;padding:24px 10px 0;min-width:0}
+.branch:before{left:0;right:0;top:0;border-top:1px solid var(--line)}
+.branch:first-child:before{left:50%}
+.branch:last-child:before{right:50%}
+.branch>.node{padding:15px 16px;border-top:3px solid #72949e}
+.branch>.node strong{font-size:18px}
+.branch:has([aria-pressed=true])>.node{border-top-color:var(--green)}
+.children{padding:0;margin:0 0 0 17px;list-style:none}
+.children>li{position:relative;padding:13px 0 0 18px}
+.children>li:before{left:0;top:0;bottom:0;border-left:1px solid var(--line)}
+.children>li:last-child:before{bottom:auto;height:37px;border-radius:0 0 0 7px;border-bottom:1px solid var(--line);width:17px}
+.children>li:after{top:37px;left:0;width:18px;border-bottom:1px solid var(--line)}
+.children>li:last-child:after{display:none}
+.info{border:1px solid #cbdcdd;border-radius:12px;padding:20px 23px;margin-bottom:26px;box-shadow:0 2px 8px #14394908;overflow-wrap:anywhere}
+.path{font-family:inherit;letter-spacing:0}
+h1{margin:3px 0 12px;font-size:21px}
+.detail{display:grid;grid-template-columns:1.3fr 1fr;gap:9px 36px}
+.detail p{font-size:14px;line-height:1.75;margin:3px 0;color:#344f5b}
+.detail b{font-size:13px}
+.links{margin-top:14px;gap:12px 22px}
+.links a:first-child{font-weight:600}
+footer{border-top:1px solid #dae5e7;color:var(--muted);font-size:13px}
+footer a{font-size:13px}
+@media(min-width:981px){
+.support{margin-top:20px;display:grid;grid-template-columns:1fr 3fr;align-items:start}
+.support>.node{border-left:4px solid #72949e}
+.support>.children{margin:0}
+.support>.children>li{padding:0 0 0 21px}
+.support>.children>li:before{border-left:0;border-radius:0;width:21px;top:9px}
+}
+@media(max-width:980px){
+.support{margin-top:16px}
+.branches{display:block;padding:0 0 0 17px;margin:0 0 0 14px;border-left:1px solid var(--line)}
+.branch{padding:15px 0 0}
+.branches:before,.branch:after{display:none}
+.branches .branch:before{left:-17px;right:auto;width:17px;top:47px}
+.goal{max-width:none}
+.detail{display:block}.detail p{margin-bottom:12px}
+.info{margin:12px 0 0;padding:15px}
+.bar{gap:10px}nav{gap:14px}.wrap{width:92%}#map{padding-top:20px}
+.children{margin-left:10px}.children>li{padding-left:16px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#036d59"/><path d="M16 8v7H7v8m9-8h9v8m-9-8v8" fill="none" stroke="#fff" stroke-width="1.8"/><path fill="#a4f4ce" d="M13 5h6v6h-6zM4 20h6v6H4zm9 0h6v6h-6zm9 0h6v6h-6z"/></svg>
+<b>bi-gpt</b><span>研究主树</span></div>
+<nav><a href="docs/GOAL.md">验收目标</a><a href="docs/BENCHMARK.md">测量方法</a><a href="docs/archive/README.md">历史归档</a></nav>
+</div></header>
+<main><div class="wrap"><section id="map" aria-label="研究目标和分支"></section>
+<section class="info" aria-live="polite" aria-label="节点详情"></section>
+<noscript>请启用 JavaScript 查看研究树，或直接阅读 <a href="tree/tree.toml">主树数据</a>。</noscript>
+</div></main>
+<footer><div class="wrap"><span id="count"></span><nav><a href="README.md">维护说明</a><a href="tree/tree.toml">tree/tree.toml ↗</a></nav></div></footer>
+<script>
+const nodes = /*TREE_DATA*/;
+const ids = Object.keys(nodes);
+const map = document.querySelector('#map');
+const info = document.querySelector('.info');
+const narrow = matchMedia('(max-width:980px)');
+const children = id => ids.filter(k => nodes[k].parent === id);
+const buttons = new Map();
+function element(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text) el.textContent = text;
+  return el;
+}
+function draw(id, host, label) {
+  const n = nodes[id], btn = element('button',id === 'root' ? 'node goal' : 'node');
+  const meta = element('span','meta'), status = element('span','status',n.status);
+  status.dataset.state = n.status;
+  meta.append(element('span','id',label || id.toUpperCase()),status);
+  btn.append(meta,element('strong','',n.title),element('small','',n.brief));
+  btn.onclick = () => { if (location.hash === '#'+id) select(); else location.hash = id; };
+  buttons.set(id,btn);
+  host.append(btn);
+  const sub = children(id).filter(k=>id!=="root" || k!=="support");
+  if (!sub.length) return;
+  const top = id === 'root';
+  const list = element(top ? 'div':'ul', top ? 'branches':'children');
+  if (top) list.style.setProperty('--n',sub.length);
+  sub.forEach((child,i) => {
+    const item = element(top ? 'div':'li',top ? 'branch':'');
+    draw(child,item,top ? String(i+1).padStart(2,'0')+' / '+child.toUpperCase() : '');
+    list.append(item);
+  });
+  host.append(list);
+}
+function select() {
+  const hash = location.hash.slice(1);
+  const id = buttons.has(hash) ? hash : nodes.root.focus;
+  const n = nodes[id], path = [];
+  for (let k=id; k!=='root'; k=nodes[k].parent) path.unshift(nodes[k].title);
+  buttons.forEach((btn,k) => btn.setAttribute('aria-pressed',String(k===id)));
+  const detail = element('div','detail'), links = element('div','links');
+  for (const [title,text] of [['已有证据',n.finding],['下一步',n.next]]) {
+    const part = element('div');
+    part.append(element('b','',title),element('p','',text));
+    detail.append(part);
+  }
+  function link(name,url) {
+    const a=element('a','',name+' ↗');
+    a.href=url;
+    links.append(a);
+  }
+  if (n.dir) {
+    link('研究说明',n.dir+'/README.md');
+    link(n.dir+'/',n.dir+'/');
+  }
+  Object.entries(n.links || {}).forEach(([name,url]) => link(name,url));
+  info.replaceChildren(element('div','path',['总目标',...path.slice(0,-1),id.toUpperCase()].join('  /  ')),
+    element('h1','',n.title),detail,links);
+  if (narrow.matches) buttons.get(id).after(info);
+  else map.after(info);
+}
+draw('root',map,'研究总目标');
+if (nodes.support?.parent==='root') {
+  const support=element('div','support');
+  draw('support',support,'SUPPORT');
+  map.append(support);
+}
+document.querySelector('#count').textContent = children('root').filter(k=>k!=='support').length+' 项约束 · '+ids.filter(k=>nodes[k].dir).length+' 个研究目录 · 选择节点查看证据和下一步';
+addEventListener('hashchange',select);
+narrow.addEventListener('change',select);
+select();
+</script>
+</body>
+</html>

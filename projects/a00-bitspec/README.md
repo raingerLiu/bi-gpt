@@ -1,10 +1,21 @@
-# a00 二进制语法的位运算网络（bitspec）
+# A00 · 位切片与无分支前向
 
-**方案**：权重与激活都是位；每一层是“位切片矩阵乘 + 位运算非线性”：
-`acc_b = popcount(A & W_b)`，再经阈值/移位得到下一层位。
+[返回主树](../../index.html#a00) · 上级目标为单线程生成速度
 
-**已实测**：位切片矩阵乘在单线程上约 **2.5×10¹¹ 次位乘加/秒**（[bitops-results.txt](../../shared/bench/bitops-results.txt)，[bitops.c](../../shared/bench/bitops.c)），是浮点乘加速度的十倍以上。由此得到的结论：
-- 1000× 生成速度（≤4.71 µs/字节 ⇔ 约 18 µs/token）在这个机器上**没有硬件障碍**——模型可以有约 4.5×10⁷ 位级权重（约 5.6 MB 位打包）。
-- 真正的难点在**训练**：位运算没有梯度，必须先把前向的位函数补全（多组权重阈值做隐式枚举），才能用误差信号更新。这是 a01 要证明的第一步。
+**问题**　位切片、阈值逻辑与硬注意力在当前 CPU 的耗时是多少？
 
-**状态**：速度预算已实测；网络与训练未实现。
+- [位切片矩阵乘](../../shared/bitops/bitops.c) 的[历史读数](../../shared/benchmark/bitops-results.txt)约为单线程 2.5×10¹¹ 位乘加/秒。按 4.71 µs/字节折合约 118 万位乘加/字节，尚未扣除访存和控制开销。
+- 早期阈值导致中间层全零，见[复核记录](../../docs/archive/FINDINGS-2026-12-10.md)。活阈值的[无分支内核](src/bitslice_fwd_avx2_branchless_1bit.c)在随机权重、六层、上下文 64 下[测得](results/branchless-forward-2026-12-10.txt) 1.791 µs/字节。它顺序读入给定字节，仅作内核参考。
+
+下一步用训练后的同一份权重，将上一步输出作为下一步输入，验证生成速度、输出一致性和质量。
+
+## 复现
+
+从仓库根运行。使用 `-DL=6`、`-DL=8` 或 `-DL=9` 选择层数，省略时为六层。
+
+```bash
+mkdir -p tmp
+cc -O3 -march=native -DCTX=64 -DL=6 projects/a00-bitspec/src/bitslice_fwd_avx2_branchless_1bit.c -o tmp/forward
+taskset -c 23 tmp/forward
+.venv/bin/python projects/a00-bitspec/tests/bitslice_check.py
+```
