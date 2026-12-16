@@ -1,6 +1,6 @@
 # bi-gpt
 
-**[打开研究主树](index.html)** · [主树数据](tree/tree.toml) · [验收目标](docs/GOAL.md) · [基准测法](docs/BENCHMARK.md) · [历史归档](docs/archive/README.md)
+**[打开研究主树](index.html)** · [A03 阶段报告 01](projects/a03-boolean/report.html) · [主树数据](tree/tree.toml) · [验收目标](docs/GOAL.md) · [基准测法](docs/BENCHMARK.md) · [历史归档](docs/archive/README.md) · [研究协作](AGENTS.md)
 
 在本机 CPU 上训练和运行全二进制语言模型。同一个模型须接近 GPT-2 small 的语言能力，能回答常识与未见问法，单线程生成快至少 1,000 倍，总成本降至万分之一。尚未联合达标。
 
@@ -16,7 +16,7 @@
 | `projects/<id>-<name>/` | 一个稳定 ID 对应一个独立研究目录，以 README.md 为入口。改变父节点无需搬动代码。 |
 | `docs/` · `docs/archive/` | 当前验收规范、历史资料。旧阶段页和流程图只归档。 |
 | [shared/](shared/README.md) | 公共位运算、基准、数据集、评分与参考模型。专用实验和结果放回各项目。 |
-| [A04](projects/a04-autoresearch/README.md) | 自动实验调度、独立验证与记账。读取主树当前关注点，结论由人复核后更新。 |
+| [A04](projects/a04-autoresearch/README.md) | 自动实验调度、独立验证与记账。读取主树当前关注点，结论由主代理复核后更新。 |
 | `tree/build.py` · `tree/template.html` | 校验、生成脚本和离线页面模板。 |
 | `data/raw/fineweb/` · `data/processed/fineweb/` · `data/models/gpt2/` | 本地原始数据、按文档划分的字节流和外部对照权重。 |
 | `.runtime/a04/` · `.runtime/archive/` | 自动实验的私有状态与历史调试材料。旧标签仍使用 loop/rNNNN。 |

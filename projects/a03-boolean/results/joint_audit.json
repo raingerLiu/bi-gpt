@@ -1,0 +1,242 @@
+{
+  "circuit": "R(L(x0,x1),H(x0,x2))",
+  "mask_bit": "4*x0 + 2*x1 + x2",
+  "parameter_bit": "4*gate + 2*a + b; gate L=0 H=1 R=2",
+  "exhaustive": {
+    "2": {
+      "all": {
+        "total": 270336,
+        "disjoint": 237568,
+        "disjoint_mismatch": 86016,
+        "xor_mismatch": 114688,
+        "same_gate": 73728,
+        "same_gate_overlap": 0,
+        "same_gate_mismatch": 0
+      },
+      "all_nonempty": {
+        "total": 138176,
+        "disjoint": 105408,
+        "disjoint_mismatch": 38912,
+        "xor_mismatch": 67584,
+        "same_gate": 43968,
+        "same_gate_overlap": 0,
+        "same_gate_mismatch": 0
+      }
+    },
+    "3": {
+      "all": {
+        "total": 901120,
+        "disjoint": 624128,
+        "disjoint_mismatch": 396800,
+        "xor_mismatch": 622592,
+        "same_gate": 49152,
+        "same_gate_overlap": 0,
+        "same_gate_mismatch": 0
+      },
+      "all_nonempty": {
+        "total": 363776,
+        "disjoint": 156288,
+        "disjoint_mismatch": 101248,
+        "xor_mismatch": 264256,
+        "same_gate": 26624,
+        "same_gate_overlap": 0,
+        "same_gate_mismatch": 0
+      }
+    }
+  },
+  "counterexamples": {
+    "2": {
+      "tables": [
+        10,
+        10,
+        8
+      ],
+      "selected": [
+        0,
+        4
+      ],
+      "single_masks": [
+        2,
+        4
+      ],
+      "xor_mask": 6,
+      "joint_mask": 7,
+      "missed_input": "000"
+    },
+    "3": {
+      "tables": [
+        10,
+        10,
+        8
+      ],
+      "selected": [
+        0,
+        4,
+        2
+      ],
+      "single_masks": [
+        2,
+        4,
+        32
+      ],
+      "xor_mask": 38,
+      "joint_mask": 39,
+      "missed_input": "000"
+    }
+  },
+  "constructed_batch": {
+    "tables": [
+      10,
+      10,
+      8
+    ],
+    "batch": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "chosen": [
+      0,
+      4
+    ],
+    "all_gains": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -3,
+      1,
+      1,
+      0
+    ],
+    "predicted": 2,
+    "actual": -1,
+    "errors_before": 2,
+    "errors_after": 3
+  },
+  "replay": {
+    "tag": "loop/r0037",
+    "seed": 0,
+    "trees": 200,
+    "batch_size": 16,
+    "counts": {
+      "all": {
+        "total": 400,
+        "gain_mismatch": 277,
+        "regression": 15,
+        "no_gain": 61,
+        "disjoint": 172,
+        "disjoint_gain_mismatch": 53,
+        "disjoint_regression": 10
+      },
+      "all_positive": {
+        "total": 266,
+        "gain_mismatch": 212,
+        "regression": 2,
+        "no_gain": 7,
+        "disjoint": 70,
+        "disjoint_gain_mismatch": 17,
+        "disjoint_regression": 0
+      },
+      "top2": {
+        "total": 200,
+        "gain_mismatch": 123,
+        "regression": 3,
+        "no_gain": 23,
+        "disjoint": 101,
+        "disjoint_gain_mismatch": 25,
+        "disjoint_regression": 1
+      },
+      "top3": {
+        "total": 200,
+        "gain_mismatch": 154,
+        "regression": 12,
+        "no_gain": 38,
+        "disjoint": 71,
+        "disjoint_gain_mismatch": 28,
+        "disjoint_regression": 9
+      },
+      "positive2": {
+        "total": 154,
+        "gain_mismatch": 109,
+        "regression": 1,
+        "no_gain": 1,
+        "disjoint": 58,
+        "disjoint_gain_mismatch": 13,
+        "disjoint_regression": 0
+      },
+      "positive3": {
+        "total": 112,
+        "gain_mismatch": 103,
+        "regression": 1,
+        "no_gain": 6,
+        "disjoint": 12,
+        "disjoint_gain_mismatch": 4,
+        "disjoint_regression": 0
+      }
+    },
+    "all_positive_regressions": [
+      {
+        "index": 110,
+        "k": 3,
+        "selected": [
+          1,
+          5,
+          8
+        ],
+        "gains": [
+          2,
+          2,
+          2
+        ],
+        "expected": 6,
+        "actual": -2
+      },
+      {
+        "index": 114,
+        "k": 2,
+        "selected": [
+          1,
+          4
+        ],
+        "gains": [
+          2,
+          1
+        ],
+        "expected": 3,
+        "actual": -1
+      }
+    ]
+  }
+}

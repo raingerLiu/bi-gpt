@@ -152,11 +152,11 @@ function select() {
     a.href=url;
     links.append(a);
   }
+  Object.entries(n.links || {}).forEach(([name,url]) => link(name,url));
   if (n.dir) {
     link('研究说明',n.dir+'/README.md');
     link(n.dir+'/',n.dir+'/');
   }
-  Object.entries(n.links || {}).forEach(([name,url]) => link(name,url));
   info.replaceChildren(element('div','path',['总目标',...path.slice(0,-1),id.toUpperCase()].join('  /  ')),
     element('h1','',n.title),detail,links);
   if (narrow.matches) buttons.get(id).after(info);

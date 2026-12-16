@@ -107,8 +107,8 @@ const nodes = {
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
     "focus": "a03",
-    "finding": "目前有内核速度、量化对照与小规模布尔电路的独立证据，尚无一个模型同时满足四项要求。",
-    "next": "优先检验离散误差能否指导有效更新。进入语言任务后，固定同一份权重开展联合验收。",
+    "finding": "A03 已在受控进位任务中从最终输出学习规则和接线。语言任务及四项联合验收仍未完成。",
+    "next": "在相同数据与 CPU 预算下检验高分歧选样是否改善真实文本的预测。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -120,7 +120,7 @@ const nodes = {
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
     "finding": "数据从原始字节进入。误差分配和参数更新也必须能用位运算与整数实现。",
-    "next": "用同一组小型教师电路比较不同的离散学习规则，检查未见输入上的错误率。",
+    "next": "检查合成任务中的样本选择方法能否迁移到有歧义的字节序列。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -131,10 +131,12 @@ const nodes = {
     "title": "可学习布尔网络",
     "brief": "反向分配误差，选择要翻转的参数",
     "status": "研究中",
-    "finding": "穷举 4,096 个三门布尔电路。786,432 次单参数比较中，反向计算的影响与真实翻转全部一致。仅覆盖无共享的小树。",
-    "next": "核对批量更新的预计收益和实际错误减少量，再测试多个翻转相互抵消的情况。",
+    "finding": "隐藏八位加法接线的 96 次试验中，主动选样恢复 96 次，随机选样 43 次。仅搜索低四列，依赖正确的高四列、重复规则与无噪声标签。",
+    "next": "在固定 FineWeb 片段池中比较分歧选样和随机选样。统一训练字节数，另按总 CPU 时间配对，记录未见文档的 bpb。",
     "links": {
-      "穷举检查": "projects/a03-boolean/check.py"
+      "阶段报告 01": "projects/a03-boolean/report.html",
+      "选样试验": "projects/a03-boolean/QUERY.md",
+      "独立复核": "projects/a03-boolean/tests/replay_queries.py"
     }
   },
   "a01": {
@@ -308,11 +310,11 @@ function select() {
     a.href=url;
     links.append(a);
   }
+  Object.entries(n.links || {}).forEach(([name,url]) => link(name,url));
   if (n.dir) {
     link('研究说明',n.dir+'/README.md');
     link(n.dir+'/',n.dir+'/');
   }
-  Object.entries(n.links || {}).forEach(([name,url]) => link(name,url));
   info.replaceChildren(element('div','path',['总目标',...path.slice(0,-1),id.toUpperCase()].join('  /  ')),
     element('h1','',n.title),detail,links);
   if (narrow.matches) buttons.get(id).after(info);
