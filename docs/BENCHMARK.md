@@ -63,7 +63,7 @@ GPT-2 训练 token 数 OpenAI 未公开，取偏严的 10B；若用 modded-nanog
 
 ## 3. 数据
 
-- 训练：以字节/比特位流为主（满足“只用二进制表示”）。FineWeb 文本在本地以 UTF-8 字节序列使用，16 字节文档分隔符。
+- 训练：以字节/比特位流为主（满足“只用二进制表示”）。FineWeb 文本在本地以 UTF-8 字节序列使用，每篇后接 8 个 NUL 字节作为分隔符，评分时跳过分隔符并重置历史。参见[切分审计](../projects/a05-active-text/results/corpus.json)。
 - 评测的问答题库与 FineWeb 独立（自建，避免与训练数据同源）。
 - 训练/留出切分沿用 `data/processed/fineweb` 的按文档切分（末 637 篇 test、再前 605 篇 dev）。
 

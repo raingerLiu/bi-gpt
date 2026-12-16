@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a06"
-finding = "A05 已在 FineWeb 上完成 24 次配对。等 CPU 时间时随机训练全部胜出。尚无模型同时满足四项要求。"
-next = "转向 A06，固定训练数据与冻结模型体积上限，检验字节级布尔特征能否缩小预测损失差距。"
+focus = "a07"
+finding = "A06 在一个冻结检查点上实测合法 UTF-8 采样 0.2004 µs/字节。三字节历史令 108 道同后缀题产生相同输出，四项尚未联合达标。"
+next = "引入长程状态，验证模型能否利用远端信息同时降低真实文本损失和改善同后缀任务。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -15,7 +15,7 @@ title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
 finding = "数据从原始字节进入。误差分配和参数更新也必须能用位运算与整数实现。"
-next = "在同样的模型空间上限下，比较逐位与成组位运算的预测效果、训练成本和生成耗时。"
+next = "对照固定历史窗口与二进制累积状态，在相同后缀下检验远端信息的预测价值。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -43,10 +43,20 @@ parent = "learn"
 dir = "projects/a06-byte-gates"
 title = "有限容量下的字节特征"
 brief = "成组位测试与单比特对照"
+status = "有对照"
+finding = "256 KiB 上限下，集合树 0/32 胜出。计数表与单比特树实际体积配平后，单比特树在 32 组中均胜出。"
+next = "保留无损压缩的单比特树作局部基线。暂停扩大当前字节集合，转入 A07。"
+links = { "阶段报告 03" = "projects/a06-byte-gates/report.html", "统计与区间" = "projects/a06-byte-gates/results/summary.json" }
+
+[a07]
+parent = "learn"
+dir = "projects/a07-context"
+title = "可学习的长程状态"
+brief = "相同后缀，不同前文"
 status = "研究中"
-finding = "A05 相同训练量下，短上下文计数表领先逐位决策树约 0.64 bpb。两者体积尚未匹配。"
-next = "固定随机样本和 256 KiB 冻结模型上限，比较逐位测试、字节集合谓词和同预算的上下文表。"
-links = { "上阶段报告" = "projects/a05-active-text/report.html" }
+finding = "A06 生成第一位时只看见提示末尾的 A、冒号与空格。新模型须让更早的信息改善预测。"
+next = "先测延迟关联与远端擦除对照，再用真实文本比较 32 字节历史和二进制状态。"
+links = { "阶段报告 03" = "projects/a06-byte-gates/report.html" }
 
 [a01]
 parent = "learn"
@@ -63,8 +73,8 @@ parent = "root"
 title = "单线程生成"
 brief = "≥ 1,000× · ≤ 4.71 µs/字节"
 status = "未达标"
-finding = "GPT-2 small 本机参照为 4.71 ms/字节。工程选型按 4.24 µs/字节预留余量。"
-next = "在单线程下让输出逐字节回送，单列批量前向吞吐，保存原始输出作一致性检查。"
+finding = "A06 固定种子 600 的合法 UTF-8 自回归采样为 0.2004 µs/字节，生成一千万字节。仍须在质量达标的同一模型上复测。"
+next = "用相同的单核逐字节方法核算新增长程状态的耗时。"
 links = { "速度测法" = "docs/BENCHMARK.md" }
 
 [a00]

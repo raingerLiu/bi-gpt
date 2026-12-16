@@ -1,0 +1,272 @@
+{
+ "setup_ns": 8723155486,
+ "datasets": {
+  "even": {
+   "sha256": "b78bc251ed713715f739f6ad7e0bc42afef0ece9cf16be4b31532558edd65fc5",
+   "docs": 297,
+   "size": 1323538
+  },
+  "odd": {
+   "sha256": "6a30f5b95f6e89dc23b273a95531f32fa40f6a7afafceeb030c489c5a9c184b4",
+   "docs": 308,
+   "size": 949292
+  },
+  "fresh": {
+   "sha256": "c07afe450411ac91311d4cda7edbdf5590c043f4e39c86b88afbd06e60b73286",
+   "docs": 511,
+   "size": 1661403
+  }
+ },
+ "seeds": {
+  "600": {
+   "sha256": "2a6e6a0fa59439871faa26e116ddb54851ae4fecb6eeac8066ad8c007a1cc5a7",
+   "group": "even",
+   "last_doc": 32769,
+   "prepare_ns": 146721899,
+   "overlap_docs": []
+  },
+  "601": {
+   "sha256": "7b83996188f74bc334102e9f806ff2ce4bb52b311e838be98e3a217c1b3be438",
+   "group": "even",
+   "last_doc": 65537,
+   "prepare_ns": 132336210,
+   "overlap_docs": [
+    147
+   ]
+  },
+  "602": {
+   "sha256": "b942d242a04369e1d29020e88b028be0c820d62cdcc78e0c878ee142879ed61d",
+   "group": "even",
+   "last_doc": 98305,
+   "prepare_ns": 136620034,
+   "overlap_docs": []
+  },
+  "603": {
+   "sha256": "358027e14c9efc2aa7c16d44fb951c54951dd33e323d5e82ea9a47da8fe158e8",
+   "group": "even",
+   "last_doc": 131074,
+   "prepare_ns": 130079118,
+   "overlap_docs": [
+    63
+   ]
+  },
+  "604": {
+   "sha256": "b6f891ed78a27cd3895fc5d4a466c196300797fda63ca9c6945187c87fab3a17",
+   "group": "even",
+   "last_doc": 163844,
+   "prepare_ns": 133309102,
+   "overlap_docs": []
+  },
+  "605": {
+   "sha256": "782dec0fbbdb5593ba24d5ea18b07b2bdf988c4bbbda4af64b56bbbdd69e9d1e",
+   "group": "even",
+   "last_doc": 196615,
+   "prepare_ns": 124195637,
+   "overlap_docs": [
+    63
+   ]
+  },
+  "606": {
+   "sha256": "a868487cf1f884431f5e5825d95736cfdeb43980d4a27dce2a069841439143aa",
+   "group": "even",
+   "last_doc": 229388,
+   "prepare_ns": 126504616,
+   "overlap_docs": [
+    66
+   ]
+  },
+  "607": {
+   "sha256": "a36e1f0f9d4461f0530317b3881489611aa095a4ab19e64672bcd0d64c5d0319",
+   "group": "even",
+   "last_doc": 262160,
+   "prepare_ns": 120358544,
+   "overlap_docs": []
+  },
+  "608": {
+   "sha256": "4ed15261d3f4c34c9fdd999a60da3e07c3d8d0e1da16cde0b0953b8bc7d0046e",
+   "group": "even",
+   "last_doc": 294933,
+   "prepare_ns": 119521605,
+   "overlap_docs": []
+  },
+  "609": {
+   "sha256": "4316ae954464585f24e02c296c8aa28de0c45cd8daf362a5c078d970bae9d8e0",
+   "group": "even",
+   "last_doc": 327702,
+   "prepare_ns": 137060092,
+   "overlap_docs": [
+    115
+   ]
+  },
+  "610": {
+   "sha256": "436cf5ef09a17a5773d7f247e3aafb999a6dd966628e4345648874761cd48eb1",
+   "group": "even",
+   "last_doc": 360472,
+   "prepare_ns": 122233100,
+   "overlap_docs": [
+    149
+   ]
+  },
+  "611": {
+   "sha256": "a788c2565ef282067240ed6d19b319593db956d1c42495a7d32807559b306691",
+   "group": "even",
+   "last_doc": 393242,
+   "prepare_ns": 129064258,
+   "overlap_docs": []
+  },
+  "612": {
+   "sha256": "2ee7790a430f3daf568bddf272eea348138b0f3cf033005931f8afd5e63436ea",
+   "group": "even",
+   "last_doc": 426013,
+   "prepare_ns": 118315864,
+   "overlap_docs": [
+    9
+   ]
+  },
+  "613": {
+   "sha256": "7ff5327da4c43ece6692dff631da042bb7e0a62d7497ac2475633b237ac75cdd",
+   "group": "even",
+   "last_doc": 458786,
+   "prepare_ns": 114237175,
+   "overlap_docs": [
+    78
+   ]
+  },
+  "614": {
+   "sha256": "207863ff03ea6e07f20031ed55c2b6a46ce5ed70bb5fe87f00d4d93f35c31bfb",
+   "group": "even",
+   "last_doc": 491559,
+   "prepare_ns": 118565517,
+   "overlap_docs": []
+  },
+  "615": {
+   "sha256": "3f51403384f0615f06c9cf2a73ed78c7fdaeb4e0b60813935cdf8b067e7107d8",
+   "group": "even",
+   "last_doc": 524332,
+   "prepare_ns": 122220612,
+   "overlap_docs": []
+  },
+  "700": {
+   "sha256": "015a59b2f4936bcad34c77c80f2a8a16356a822aeaac09df0b2b1fc3674a7fed",
+   "group": "odd",
+   "last_doc": 557105,
+   "prepare_ns": 126562025,
+   "overlap_docs": []
+  },
+  "701": {
+   "sha256": "e6ee90f42de6af92960095951f5837fd7b13b4b9c115c0026e3e8b8d4e46d42e",
+   "group": "odd",
+   "last_doc": 589883,
+   "prepare_ns": 127994108,
+   "overlap_docs": []
+  },
+  "702": {
+   "sha256": "c775c04879f0c5d72ba695ef11afee6dca1118ac85c46700b82189af337b3b37",
+   "group": "odd",
+   "last_doc": 622657,
+   "prepare_ns": 132216475,
+   "overlap_docs": []
+  },
+  "703": {
+   "sha256": "c0f8c64491851ecad49d6b816be0a01578b8474ff01215f9ac31fa516c33582b",
+   "group": "odd",
+   "last_doc": 655429,
+   "prepare_ns": 147242101,
+   "overlap_docs": []
+  },
+  "704": {
+   "sha256": "94debc0dc5acc6a8feb02d09ad94b692614abe31c4119ade44aa29166e19076e",
+   "group": "odd",
+   "last_doc": 688204,
+   "prepare_ns": 123979933,
+   "overlap_docs": []
+  },
+  "705": {
+   "sha256": "711199d873edad953005f549110dc56a64f93344805dd8adac7992c36e15a999",
+   "group": "odd",
+   "last_doc": 720975,
+   "prepare_ns": 119216700,
+   "overlap_docs": []
+  },
+  "706": {
+   "sha256": "e257d4216dd945d9985b497bfe108f6b0bcedf340c94747184a7cc01e4066807",
+   "group": "odd",
+   "last_doc": 753747,
+   "prepare_ns": 117498793,
+   "overlap_docs": []
+  },
+  "707": {
+   "sha256": "15f1e3acff1199cc987bd12b801f85b3e7e02e788db0939dba5a3d23fd47dbe7",
+   "group": "odd",
+   "last_doc": 786524,
+   "prepare_ns": 115339657,
+   "overlap_docs": []
+  },
+  "800": {
+   "sha256": "c7932fd23434eccd28d2b84da7d7914937e6c29295b6bea0a2206b5a385fce86",
+   "group": "fresh",
+   "last_doc": 790623,
+   "prepare_ns": 16125813,
+   "overlap_docs": []
+  },
+  "801": {
+   "sha256": "a38c00ba9fc0200f91c9a58ff7770ee6f0b31760c7e490267a09859faf556fd4",
+   "group": "fresh",
+   "last_doc": 794721,
+   "prepare_ns": 14815073,
+   "overlap_docs": []
+  },
+  "802": {
+   "sha256": "52ce0fe7e8ce4a8d5bc54659865aea1e25544a6e57a3c57fb0c0f643b395de7b",
+   "group": "fresh",
+   "last_doc": 798817,
+   "prepare_ns": 17403279,
+   "overlap_docs": [
+    45
+   ]
+  },
+  "803": {
+   "sha256": "79db9657590b3ca73481df765b1ea94451d81add77d58c59b993a9a3cb855401",
+   "group": "fresh",
+   "last_doc": 802914,
+   "prepare_ns": 15551747,
+   "overlap_docs": [
+    367
+   ]
+  },
+  "804": {
+   "sha256": "6c3c7872425ac8ed3b5fd5240ae51042861050db79b75784ee8ba2136015f057",
+   "group": "fresh",
+   "last_doc": 807010,
+   "prepare_ns": 15251373,
+   "overlap_docs": []
+  },
+  "805": {
+   "sha256": "034d0b4a67565f84863060fc966a244c753635f72e9765da8fd19e13b40aac9d",
+   "group": "fresh",
+   "last_doc": 811107,
+   "prepare_ns": 15464387,
+   "overlap_docs": []
+  },
+  "806": {
+   "sha256": "c98d940deb031ec46a3dde50fe56d3d8030a0a6fc3e3ef2b8d6bd72604112fde",
+   "group": "fresh",
+   "last_doc": 815204,
+   "prepare_ns": 15222031,
+   "overlap_docs": [
+    18,
+    367
+   ]
+  },
+  "807": {
+   "sha256": "ef05e2129235e3b6f0e900c7647c976103f5ce7047cf92b26a53940ef627a5f2",
+   "group": "fresh",
+   "last_doc": 819300,
+   "prepare_ns": 17229482,
+   "overlap_docs": []
+  }
+ },
+ "source": "d3e70491389b790018d9116f335530b9faf37580307285c01a98f80612f6d587",
+ "reserve_ns": 724318634,
+ "overlap_ns": 395193969
+}
