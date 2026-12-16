@@ -1,0 +1,200 @@
+{
+ "partitions": {
+  "a27": {
+   "start": 28507,
+   "sources": 16384,
+   "segments": 17951,
+   "bytes": 48809941
+  },
+  "natural": {
+   "start": 44891,
+   "sources": 32768,
+   "segments": 35884,
+   "bytes": 97963685
+  },
+  "first": {
+   "start": 77659,
+   "sources": 1024,
+   "segments": 1140,
+   "bytes": 3090058
+  },
+  "second": {
+   "start": 78683,
+   "sources": 1024,
+   "segments": 1119,
+   "bytes": 3139698
+  }
+ },
+ "pairs": 12199,
+ "unique_sources": 24398,
+ "lengths": {
+  "11": 821,
+  "12": 974,
+  "13": 1003,
+  "14": 1041,
+  "15": 1108,
+  "16": 1098,
+  "17": 984,
+  "18": 867,
+  "19": 860,
+  "20": 688,
+  "21": 593,
+  "22": 495,
+  "23": 360,
+  "24": 297,
+  "25": 236,
+  "26": 171,
+  "27": 142,
+  "28": 123,
+  "29": 85,
+  "30": 72,
+  "31": 48,
+  "32": 40,
+  "33": 28,
+  "34": 16,
+  "35": 15,
+  "36": 10,
+  "37": 9,
+  "38": 4,
+  "39": 3,
+  "40": 8
+ },
+ "long_pairs": 2755,
+ "cross_copy": 64,
+ "long_cross_copy": 10,
+ "verify_cpu_ns": 6847958161,
+ "long": {
+  "trace": {
+   "bits": 527712,
+   "active_bits": 209750,
+   "cap": {
+    "found_bits": 122839,
+    "nonzero_bits": 99594
+   },
+   "recent": {
+    "found_bits": 168888,
+    "nonzero_bits": 133754
+   },
+   "cap.wrong": {
+    "found_bits": 122839,
+    "nonzero_bits": 99246
+   },
+   "predictions_sha256": "ebe6d983b488962f667a2ff994a38d5aa8930952d338a8528e0d4036ea87ecc4",
+   "actions_sha256": "d3ba0c67e2409ff85d448242d15ab52433121f52f1677548ae315d10b3f6605a",
+   "cpu_ns": 464578001
+  },
+  "preference": {
+   "a26": {
+    "counts": {
+     "both_tied": 2218,
+     "other": 347,
+     "both_right": 109,
+     "both_wrong": 81
+    },
+    "excluding_cross_copy": {
+     "both_tied": 2210,
+     "other": 346,
+     "both_right": 108,
+     "both_wrong": 81
+    },
+    "mean_swap_bpb": 0.0006862083396528979
+   },
+   "cap": {
+    "counts": {
+     "both_tied": 596,
+     "both_right": 582,
+     "other": 1153,
+     "both_wrong": 424
+    },
+    "excluding_cross_copy": {
+     "both_tied": 594,
+     "both_right": 581,
+     "other": 1146,
+     "both_wrong": 424
+    },
+    "mean_swap_bpb": 0.00827122874299496
+   },
+   "recent": {
+    "counts": {
+     "both_tied": 2218,
+     "other": 353,
+     "both_right": 106,
+     "both_wrong": 78
+    },
+    "excluding_cross_copy": {
+     "both_tied": 2210,
+     "other": 352,
+     "both_right": 105,
+     "both_wrong": 78
+    },
+    "mean_swap_bpb": 0.0006661719239204486
+   },
+   "cap.wrong": {
+    "counts": {
+     "both_tied": 598,
+     "both_right": 530,
+     "other": 1144,
+     "both_wrong": 483
+    },
+    "excluding_cross_copy": {
+     "both_tied": 596,
+     "both_right": 527,
+     "other": 1141,
+     "both_wrong": 481
+    },
+    "mean_swap_bpb": 0.0017473262736470343
+   }
+  }
+ },
+ "first": {
+  "bits": 24720464,
+  "active_bits": 5303320,
+  "cap": {
+   "found_bits": 3258656,
+   "nonzero_bits": 2697802
+  },
+  "recent": {
+   "found_bits": 3860866,
+   "nonzero_bits": 3060670
+  },
+  "cap.wrong": {
+   "found_bits": 3258656,
+   "nonzero_bits": 2689149
+  },
+  "predictions_sha256": "0ed6f720a23d87d454a57dc152f6cd79bcb7fd73123c245c36b74f55cc738128",
+  "actions_sha256": "ac955a01e65b31b98c7327d6259cc9be2f070071c7daf7b9906bf2f82556f287",
+  "cpu_ns": 11142135549,
+  "bpb": {
+   "a26": 1.8285987338362795,
+   "cap": 1.8260986916194795,
+   "recent": 1.8244226911926602,
+   "cap.wrong": 1.8308691909914994
+  }
+ },
+ "second": {
+  "bits": 25117584,
+  "active_bits": 5362920,
+  "cap": {
+   "found_bits": 3309159,
+   "nonzero_bits": 2736895
+  },
+  "recent": {
+   "found_bits": 3896783,
+   "nonzero_bits": 3088717
+  },
+  "cap.wrong": {
+   "found_bits": 3309159,
+   "nonzero_bits": 2732106
+  },
+  "predictions_sha256": "fda4875e6cf764512e760ff1463943842c3cc24f428aa24619bfec05b9ba75f4",
+  "actions_sha256": "18b0c2d64208370b69da3663b5e71c3049705690a1b50547e69ac90ee88e2fa9",
+  "cpu_ns": 12511662477,
+  "bpb": {
+   "a26": 1.8277223497526722,
+   "cap": 1.8253288424854777,
+   "recent": 1.823734737443041,
+   "cap.wrong": 1.8299881014746713
+  }
+ },
+ "cpu_ns": 31730683482
+}

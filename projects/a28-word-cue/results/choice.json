@@ -1,0 +1,2375 @@
+{
+ "sources": {
+  "projects/a25-causal-memory/common25.py": "1b263c22b12d1b891d86beff9ddbcdb533dfc69e84f08f3db3782e53aa9cdfd5",
+  "projects/a27-question-path/lib27.py": "81424919836fe66605b09097eff8f1530d2ee763156e347ad86bcc7220a74fd7",
+  "projects/a27-question-path/PLAN.md": "f9e7cc1c329258b89d50bcf773a7c6e990d4564cd15b9cec89bb52e91b56324f",
+  "projects/a26-separated-memory/lab.py": "6e4912b549e245af7a01bb82194b7d9337e9e8bf19c19e0fbdbd9ca744e9cd46",
+  "projects/a26-separated-memory/PLAN.md": "8190625563578bf2f3213b91949ba7f046936840ee0233bb6791a3e3913e5942",
+  "projects/a25-causal-memory/stats.py": "1c6c051c5bf9eec2b3ed8f5c490fa9d7cd50fd7b449ac14244a99e864389bdb6",
+  "projects/a25-causal-memory/gates.py": "c59e4386cf946f83d55c62e1daa032cee9afe650e9e5f7585c64324b022d0832",
+  "projects/a06-byte-gates/src/tree.hpp": "390d7d4df964874a3dc9d1505e49fa187554083e2f87c9de4ea2813ecafa0524",
+  "projects/a06-byte-gates/src/common.hpp": "9fef8818a0646d6be4d08ccdbd5dd6ec1087932047ae0318175e32cd7bc7caad",
+  "projects/a08-scale/src/model.hpp": "089b3678b67771b4ae5cdf2c75991d8572ab66440d19a9450fe63dfc8f6b87f7",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a25-causal-memory/src/multi.hpp": "5a0b076656a29f8ab06fbcc1e83c2847f8192c35023d2bf58787d488bdc06dd3",
+  "projects/a26-separated-memory/src/separate.hpp": "a9c75a928d3bf44618a98d495005bc7a8c6551cceac54107d42045d2a5f287ac",
+  "projects/a26-separated-memory/src/calibrate.cpp": "4b35e7f56fef6d7a9cbd1f1157da79c98878298bc7d6fe79f74bb8e51599ee2b",
+  "projects/a25-causal-memory/results/data.json": "d80002bc7737bad03af20cb84fecc33e9388db55f97bf874da9bf056fb072682",
+  "projects/a26-separated-memory/full.py": "fd9059e88c735e648ca71906da5a15fd5988ca6310434cbd9259a2548e1eca33",
+  "projects/a11-document-memory/src/learn.cpp": "365eacbed6b8cc57685ee91e21f10e6c49768ce8032744415237c6696db2679b",
+  "projects/a15-long-context/src/long.hpp": "a60c068038e829c281707ee436e0b2cc15aabc336f522714f47819453a9c7568",
+  "projects/a15-long-context/src/learn.cpp": "04ddeeda4ff3cac58ad1d6a4eff46d13c877339920d1f650cd47fcd9629fc1df",
+  "projects/a16-repeat/src/repeat.hpp": "376250d75b5eb82bc2aa15871464381affa403043631ea6316a2a6185382e53b",
+  "projects/a17-distant-cues/src/cue.hpp": "485e0a4bcbede87577beaca22e6a4dbb866fa8c6985e354c5cbd49e438325c79",
+  "projects/a17-distant-cues/src/train.cpp": "20bc524242858d8564cc76e078fae2ef7e890127ee645ca6aa676c63e1833054",
+  "projects/a18-packed-cues/src/pack.hpp": "3070c4bf79261fa0d480d7fc9da40a7d4bef7b2846c206a73cca2b9c1b067997",
+  "projects/a18-packed-cues/src/pack.cpp": "e8cd4b1344999afcaa1f2ab89627d8d87ff066822bab1a932306fff120a13d28",
+  "projects/a18-packed-cues/src/generate.cpp": "8a80562e3181140a1ac49c00a0a59312c381cac05cb3be04e173a39731670299",
+  "projects/a06-byte-gates/src/utf8.hpp": "c8229697ceb66f2f91d11e67a8c3f82a0b049b0f1b4e6fb24664db23e6e70df2",
+  "projects/a25-causal-memory/results/base_tree.json": "6b52ad722a95f58424742560ec4548aa7b7c95a07b8a8cc8d3a600e4dc8477b0",
+  "projects/a26-separated-memory/results/small.json": "d5270bd0df941916fae065a1951eb4e1f71b186a08e0ae2d393257dfaea433c8",
+  "projects/a28-word-cue/kit28.py": "217bc71b4bb0789890c4faf501d071009d5b74d7195b4c8e28550a8555aafc52",
+  "projects/a28-word-cue/PLAN.md": "c26c6c26e6a98663ce0ea6b6432efa67de28d5b960e41a39750c7d026267a7bd",
+  "projects/a26-separated-memory/results/full.json": "da41e6d92e17def5f4bd0140ec4835444491fb8f93c4bfea3e7fd5e60a64f884",
+  "projects/a28-word-cue/choice.py": "9bab322367ada301e5df57ea4b0b29e2f775768d8060c3f509322a0fc41ec223",
+  "projects/a28-word-cue/results/score.json": "04af61fa9c99a9844a428a47bb0fbea4d2a8e49d7644fc8eecc50306078e099e",
+  "projects/a28-word-cue/results/summary.json": "c7b5f100d6f95bdf8083698066f011319e2b821090e6291ed6e5823954e10343",
+  "projects/a26-separated-memory/results/binding.json": "9cbfd4cb941d86e924fc8c12c101821374b0e2cd24b00580bfac383279d5aa3f",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471",
+  "shared/datasets/diag/diag-qa.jsonl": "2f3fec0eda8ebec0af46370b8bc9ca045bd07c8407f9fc6995496e710851a516"
+ },
+ "tables": {
+  "base_raw": {
+   "rank": [
+    {
+     "best": 36,
+     "ahead": 12,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 11,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 36,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 40,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 16,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 1,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 25,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 20,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 6,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 8,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 27,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 15,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 23,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 38,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 22,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 28,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 24,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 33,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 30,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 32,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 13,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 17,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 19,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 4,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 41,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 43,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 9,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 37,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 14,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 34,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 39,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 29,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 26,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 31,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 20,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 35,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 5,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 42,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 18,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 2,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 7,
+     "equal": 1
+    }
+   ],
+   "correct": 1
+  },
+  "base_gain": {
+   "rank": [
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    }
+   ],
+   "correct": 0
+  },
+  "cap_raw": {
+   "rank": [
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 11,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 34,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 40,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 16,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 1,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 25,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 17,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 6,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 8,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 27,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 23,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 38,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 18,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 28,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 23,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 30,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 27,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 26,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 13,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 19,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 4,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 41,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 43,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 9,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 36,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 31,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 39,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 28,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 26,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 31,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 20,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 35,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 4,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 41,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 18,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 2,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 7,
+     "equal": 1
+    }
+   ],
+   "correct": 1
+  },
+  "cap_gain": {
+   "rank": [
+    {
+     "best": 0,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 2,
+     "ahead": 8,
+     "equal": 1
+    },
+    {
+     "best": 18,
+     "ahead": 1,
+     "equal": 1
+    },
+    {
+     "best": 3,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 8,
+     "ahead": 2,
+     "equal": 1
+    },
+    {
+     "best": 16,
+     "ahead": 9,
+     "equal": 1
+    },
+    {
+     "best": 38,
+     "ahead": 13,
+     "equal": 1
+    },
+    {
+     "best": 7,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 8,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 13,
+     "ahead": 30,
+     "equal": 1
+    },
+    {
+     "best": 14,
+     "ahead": 1,
+     "equal": 1
+    },
+    {
+     "best": 19,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 12,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 15,
+     "ahead": 4,
+     "equal": 1
+    },
+    {
+     "best": 14,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 15,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 28,
+     "ahead": 2,
+     "equal": 1
+    },
+    {
+     "best": 21,
+     "ahead": 5,
+     "equal": 1
+    },
+    {
+     "best": 18,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 19,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 20,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 37,
+     "ahead": 6,
+     "equal": 1
+    },
+    {
+     "best": 22,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 2,
+     "ahead": 26,
+     "equal": 1
+    },
+    {
+     "best": 2,
+     "ahead": 7,
+     "equal": 1
+    },
+    {
+     "best": 25,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 26,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 34,
+     "equal": 2
+    },
+    {
+     "best": 3,
+     "ahead": 8,
+     "equal": 1
+    },
+    {
+     "best": 13,
+     "ahead": 4,
+     "equal": 1
+    },
+    {
+     "best": 30,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 31,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 29,
+     "ahead": 6,
+     "equal": 1
+    },
+    {
+     "best": 33,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": 40,
+     "ahead": 5,
+     "equal": 1
+    },
+    {
+     "best": 39,
+     "ahead": 17,
+     "equal": 1
+    },
+    {
+     "best": 4,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 25,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 39,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 41,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 13,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 31,
+     "ahead": 5,
+     "equal": 1
+    }
+   ],
+   "correct": 19
+  },
+  "recent_raw": {
+   "rank": [
+    {
+     "best": 36,
+     "ahead": 11,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 12,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 36,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 40,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 15,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 1,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 25,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 21,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 6,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 9,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 27,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 16,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 24,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 39,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 22,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 30,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 23,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 32,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 29,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 35,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 13,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 17,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 19,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 5,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 41,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 43,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 8,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 37,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 14,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 33,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 38,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 28,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 26,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 31,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 19,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 34,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 4,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 42,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 18,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 2,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 7,
+     "equal": 1
+    }
+   ],
+   "correct": 1
+  },
+  "recent_gain": {
+   "rank": [
+    {
+     "best": 40,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 14,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 29,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 43,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 11,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 5,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 21,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 32,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 13,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 19,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 38,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 17,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 36,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 37,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 34,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 25,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 41,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 16,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 30,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 6,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 42,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 12,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 26,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 20,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 40,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 9,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 22,
+     "equal": 2
+    },
+    {
+     "best": 40,
+     "ahead": 22,
+     "equal": 2
+    },
+    {
+     "best": 40,
+     "ahead": 27,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 39,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 33,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 28,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 4,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 15,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 18,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 8,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 1,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 31,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 24,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 7,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 35,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 2,
+     "equal": 1
+    }
+   ],
+   "correct": 1
+  },
+  "cap.wrong_raw": {
+   "rank": [
+    {
+     "best": 36,
+     "ahead": 15,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 37,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 40,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 17,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 1,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 25,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 3,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 20,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 6,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 9,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 27,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 14,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 23,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 39,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 21,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 28,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 24,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 32,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 31,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 34,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 13,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 17,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 18,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 4,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 41,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 43,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 9,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 36,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 14,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 34,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 39,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 29,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 26,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 31,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 20,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 35,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 6,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 42,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 18,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 2,
+     "equal": 1
+    },
+    {
+     "best": 36,
+     "ahead": 7,
+     "equal": 1
+    }
+   ],
+   "correct": 1
+  },
+  "cap.wrong_gain": {
+   "rank": [
+    {
+     "best": 41,
+     "ahead": 37,
+     "equal": 1
+    },
+    {
+     "best": 20,
+     "ahead": 27,
+     "equal": 1
+    },
+    {
+     "best": 39,
+     "ahead": 33,
+     "equal": 1
+    },
+    {
+     "best": 3,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 3,
+     "ahead": 24,
+     "equal": 1
+    },
+    {
+     "best": 19,
+     "ahead": 30,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 23,
+     "equal": 1
+    },
+    {
+     "best": 3,
+     "ahead": 2,
+     "equal": 1
+    },
+    {
+     "best": 8,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 10,
+     "equal": 1
+    },
+    {
+     "best": 38,
+     "ahead": 39,
+     "equal": 1
+    },
+    {
+     "best": 0,
+     "ahead": 40,
+     "equal": 1
+    },
+    {
+     "best": 22,
+     "ahead": 2,
+     "equal": 1
+    },
+    {
+     "best": 10,
+     "ahead": 5,
+     "equal": 1
+    },
+    {
+     "best": 21,
+     "ahead": 43,
+     "equal": 1
+    },
+    {
+     "best": 15,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 38,
+     "ahead": 5,
+     "equal": 1
+    },
+    {
+     "best": 22,
+     "ahead": 31,
+     "equal": 1
+    },
+    {
+     "best": 16,
+     "ahead": 7,
+     "equal": 1
+    },
+    {
+     "best": 35,
+     "ahead": 19,
+     "equal": 1
+    },
+    {
+     "best": 8,
+     "ahead": 40,
+     "equal": 1
+    },
+    {
+     "best": 8,
+     "ahead": 29,
+     "equal": 1
+    },
+    {
+     "best": 17,
+     "ahead": 38,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 16,
+     "equal": 1
+    },
+    {
+     "best": 2,
+     "ahead": 7,
+     "equal": 1
+    },
+    {
+     "best": 25,
+     "ahead": 0,
+     "equal": 1
+    },
+    {
+     "best": 38,
+     "ahead": 42,
+     "equal": 1
+    },
+    {
+     "best": 35,
+     "ahead": 29,
+     "equal": 2
+    },
+    {
+     "best": 22,
+     "ahead": 38,
+     "equal": 1
+    },
+    {
+     "best": 22,
+     "ahead": 33,
+     "equal": 1
+    },
+    {
+     "best": -1,
+     "ahead": 40,
+     "equal": 1
+    },
+    {
+     "best": -1,
+     "ahead": 42,
+     "equal": 1
+    },
+    {
+     "best": 43,
+     "ahead": 36,
+     "equal": 1
+    },
+    {
+     "best": 37,
+     "ahead": 43,
+     "equal": 1
+    },
+    {
+     "best": -1,
+     "ahead": 0,
+     "equal": 44
+    },
+    {
+     "best": 23,
+     "ahead": 7,
+     "equal": 23
+    },
+    {
+     "best": 8,
+     "ahead": 37,
+     "equal": 1
+    },
+    {
+     "best": 3,
+     "ahead": 34,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 23,
+     "equal": 1
+    },
+    {
+     "best": 22,
+     "ahead": 43,
+     "equal": 1
+    },
+    {
+     "best": 3,
+     "ahead": 41,
+     "equal": 1
+    },
+    {
+     "best": 0,
+     "ahead": 7,
+     "equal": 1
+    },
+    {
+     "best": 40,
+     "ahead": 26,
+     "equal": 1
+    },
+    {
+     "best": 20,
+     "ahead": 37,
+     "equal": 1
+    }
+   ],
+   "correct": 4
+  }
+ },
+ "questions": [
+  {
+   "id": "d0005",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Paris as its capital?",
+   "answers": [
+    "france"
+   ],
+   "entity": "France",
+   "capital": "Paris"
+  },
+  {
+   "id": "d0013",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Berlin as its capital?",
+   "answers": [
+    "germany"
+   ],
+   "entity": "Germany",
+   "capital": "Berlin"
+  },
+  {
+   "id": "d0021",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Rome as its capital?",
+   "answers": [
+    "italy"
+   ],
+   "entity": "Italy",
+   "capital": "Rome"
+  },
+  {
+   "id": "d0029",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Madrid as its capital?",
+   "answers": [
+    "spain"
+   ],
+   "entity": "Spain",
+   "capital": "Madrid"
+  },
+  {
+   "id": "d0037",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Lisbon as its capital?",
+   "answers": [
+    "portugal"
+   ],
+   "entity": "Portugal",
+   "capital": "Lisbon"
+  },
+  {
+   "id": "d0045",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has London as its capital?",
+   "answers": [
+    "united kingdom"
+   ],
+   "entity": "United Kingdom",
+   "capital": "London"
+  },
+  {
+   "id": "d0053",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Dublin as its capital?",
+   "answers": [
+    "ireland"
+   ],
+   "entity": "Ireland",
+   "capital": "Dublin"
+  },
+  {
+   "id": "d0061",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Amsterdam as its capital?",
+   "answers": [
+    "netherlands"
+   ],
+   "entity": "Netherlands",
+   "capital": "Amsterdam"
+  },
+  {
+   "id": "d0069",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Brussels as its capital?",
+   "answers": [
+    "belgium"
+   ],
+   "entity": "Belgium",
+   "capital": "Brussels"
+  },
+  {
+   "id": "d0077",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Bern as its capital?",
+   "answers": [
+    "switzerland"
+   ],
+   "entity": "Switzerland",
+   "capital": "Bern"
+  },
+  {
+   "id": "d0085",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Vienna as its capital?",
+   "answers": [
+    "austria"
+   ],
+   "entity": "Austria",
+   "capital": "Vienna"
+  },
+  {
+   "id": "d0093",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Stockholm as its capital?",
+   "answers": [
+    "sweden"
+   ],
+   "entity": "Sweden",
+   "capital": "Stockholm"
+  },
+  {
+   "id": "d0102",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Copenhagen as its capital?",
+   "answers": [
+    "denmark"
+   ],
+   "entity": "Denmark",
+   "capital": "Copenhagen"
+  },
+  {
+   "id": "d0110",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Helsinki as its capital?",
+   "answers": [
+    "finland"
+   ],
+   "entity": "Finland",
+   "capital": "Helsinki"
+  },
+  {
+   "id": "d0119",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Prague as its capital?",
+   "answers": [
+    "czechia"
+   ],
+   "entity": "Czechia",
+   "capital": "Prague"
+  },
+  {
+   "id": "d0127",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Budapest as its capital?",
+   "answers": [
+    "hungary"
+   ],
+   "entity": "Hungary",
+   "capital": "Budapest"
+  },
+  {
+   "id": "d0135",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Athens as its capital?",
+   "answers": [
+    "greece"
+   ],
+   "entity": "Greece",
+   "capital": "Athens"
+  },
+  {
+   "id": "d0143",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Kyiv as its capital?",
+   "answers": [
+    "ukraine"
+   ],
+   "entity": "Ukraine",
+   "capital": "Kyiv"
+  },
+  {
+   "id": "d0151",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Tokyo as its capital?",
+   "answers": [
+    "japan"
+   ],
+   "entity": "Japan",
+   "capital": "Tokyo"
+  },
+  {
+   "id": "d0159",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Beijing as its capital?",
+   "answers": [
+    "china"
+   ],
+   "entity": "China",
+   "capital": "Beijing"
+  },
+  {
+   "id": "d0167",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has New Delhi as its capital?",
+   "answers": [
+    "india"
+   ],
+   "entity": "India",
+   "capital": "New Delhi"
+  },
+  {
+   "id": "d0175",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Seoul as its capital?",
+   "answers": [
+    "south korea"
+   ],
+   "entity": "South Korea",
+   "capital": "Seoul"
+  },
+  {
+   "id": "d0183",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Bangkok as its capital?",
+   "answers": [
+    "thailand"
+   ],
+   "entity": "Thailand",
+   "capital": "Bangkok"
+  },
+  {
+   "id": "d0191",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Hanoi as its capital?",
+   "answers": [
+    "vietnam"
+   ],
+   "entity": "Vietnam",
+   "capital": "Hanoi"
+  },
+  {
+   "id": "d0199",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Jakarta as its capital?",
+   "answers": [
+    "indonesia"
+   ],
+   "entity": "Indonesia",
+   "capital": "Jakarta"
+  },
+  {
+   "id": "d0207",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Riyadh as its capital?",
+   "answers": [
+    "saudi arabia"
+   ],
+   "entity": "Saudi Arabia",
+   "capital": "Riyadh"
+  },
+  {
+   "id": "d0215",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Tehran as its capital?",
+   "answers": [
+    "iran"
+   ],
+   "entity": "Iran",
+   "capital": "Tehran"
+  },
+  {
+   "id": "d0223",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Baghdad as its capital?",
+   "answers": [
+    "iraq"
+   ],
+   "entity": "Iraq",
+   "capital": "Baghdad"
+  },
+  {
+   "id": "d0231",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Islamabad as its capital?",
+   "answers": [
+    "pakistan"
+   ],
+   "entity": "Pakistan",
+   "capital": "Islamabad"
+  },
+  {
+   "id": "d0240",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Cairo as its capital?",
+   "answers": [
+    "egypt"
+   ],
+   "entity": "Egypt",
+   "capital": "Cairo"
+  },
+  {
+   "id": "d0248",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Abuja as its capital?",
+   "answers": [
+    "nigeria"
+   ],
+   "entity": "Nigeria",
+   "capital": "Abuja"
+  },
+  {
+   "id": "d0256",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Nairobi as its capital?",
+   "answers": [
+    "kenya"
+   ],
+   "entity": "Kenya",
+   "capital": "Nairobi"
+  },
+  {
+   "id": "d0264",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Addis Ababa as its capital?",
+   "answers": [
+    "ethiopia"
+   ],
+   "entity": "Ethiopia",
+   "capital": "Addis Ababa"
+  },
+  {
+   "id": "d0272",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Rabat as its capital?",
+   "answers": [
+    "morocco"
+   ],
+   "entity": "Morocco",
+   "capital": "Rabat"
+  },
+  {
+   "id": "d0281",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Dodoma as its capital?",
+   "answers": [
+    "tanzania"
+   ],
+   "entity": "Tanzania",
+   "capital": "Dodoma"
+  },
+  {
+   "id": "d0289",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Dakar as its capital?",
+   "answers": [
+    "senegal"
+   ],
+   "entity": "Senegal",
+   "capital": "Dakar"
+  },
+  {
+   "id": "d0297",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Washington, D.C. as its capital?",
+   "answers": [
+    "united states"
+   ],
+   "entity": "United States",
+   "capital": "Washington, D.C."
+  },
+  {
+   "id": "d0306",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Mexico City as its capital?",
+   "answers": [
+    "mexico"
+   ],
+   "entity": "Mexico",
+   "capital": "Mexico City"
+  },
+  {
+   "id": "d0314",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Brasilia as its capital?",
+   "answers": [
+    "brazil"
+   ],
+   "entity": "Brazil",
+   "capital": "Brasilia"
+  },
+  {
+   "id": "d0322",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Buenos Aires as its capital?",
+   "answers": [
+    "argentina"
+   ],
+   "entity": "Argentina",
+   "capital": "Buenos Aires"
+  },
+  {
+   "id": "d0331",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Lima as its capital?",
+   "answers": [
+    "peru"
+   ],
+   "entity": "Peru",
+   "capital": "Lima"
+  },
+  {
+   "id": "d0339",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Bogota as its capital?",
+   "answers": [
+    "colombia"
+   ],
+   "entity": "Colombia",
+   "capital": "Bogota"
+  },
+  {
+   "id": "d0347",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Canberra as its capital?",
+   "answers": [
+    "australia"
+   ],
+   "entity": "Australia",
+   "capital": "Canberra"
+  },
+  {
+   "id": "d0355",
+   "split": "reverse",
+   "topic": "geography",
+   "kind": "capital",
+   "q": "Which country has Wellington as its capital?",
+   "answers": [
+    "new zealand"
+   ],
+   "entity": "New Zealand",
+   "capital": "Wellington"
+  }
+ ],
+ "cpu_ns": 127589971
+}
