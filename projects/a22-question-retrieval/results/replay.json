@@ -1,0 +1,88 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a22-question-retrieval/recheck.py": "67dda8654205c2842e7118ee63ed296b51b9778d4c6a72e83475f698bc88bd51",
+  "projects/a22-question-retrieval/tests/replay.cpp": "422f11d974a7ac9eba18c43023c4bde574c77cd2105329c286c58b43f5c46d66",
+  "projects/a22-question-retrieval/tests/replay.py": "7b951936c9bbb411d721e831287caffbdd9106f324ae818f50e2901279138f59",
+  "projects/a22-question-retrieval/results/frozen.json": "6b8f688f80613b02dac967e7409ce9ab9fc7ccc1f7b32155fd440835288c4528"
+ },
+ "proof": {
+  "questions": 108,
+  "segments": 510668,
+  "postings": 189051481,
+  "hits": 53830003,
+  "candidate_segments": 18288867,
+  "pairs": 28,
+  "arms": {
+   "144": {
+    "covered": 108,
+    "full_five": 108,
+    "rows": 540,
+    "matching_rows": 540,
+    "matching_lists": 108,
+    "max_score_error": 0,
+    "max_offset_error": 0
+   },
+   "0": {
+    "covered": 108,
+    "full_five": 108,
+    "rows": 540,
+    "matching_rows": 540,
+    "matching_lists": 108,
+    "max_score_error": 0,
+    "max_offset_error": 0
+   }
+  },
+  "short_left_trimmed": [
+   {
+    "width": 0,
+    "question": 25,
+    "rank": 0,
+    "segment": 1702,
+    "frozen": [
+     13,
+     183
+    ],
+    "full_segment": [
+     0,
+     183
+    ],
+    "full_sha": "34b4ca7294ed1c5fb36744026190897ce4e21d8d8cdc8bf95f52101cd71b4da3",
+    "extra": 13
+   },
+   {
+    "width": 0,
+    "question": 78,
+    "rank": 0,
+    "segment": 1702,
+    "frozen": [
+     13,
+     183
+    ],
+    "full_segment": [
+     0,
+     183
+    ],
+    "full_sha": "34b4ca7294ed1c5fb36744026190897ce4e21d8d8cdc8bf95f52101cd71b4da3",
+    "extra": 13
+   },
+   {
+    "width": 144,
+    "question": 92,
+    "rank": 0,
+    "segment": 82567,
+    "frozen": [
+     20,
+     239
+    ],
+    "full_segment": [
+     0,
+     239
+    ],
+    "full_sha": "8230e62bc8639e8544adcd497c2e82bc9fb2d8c7f348cfc4646284d3b1661cd4",
+    "extra": 20
+   }
+  ]
+ },
+ "cpu_ns": 13143319178
+}

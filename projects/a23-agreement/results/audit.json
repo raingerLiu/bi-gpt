@@ -1,0 +1,2174 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a23-agreement/tests/audit.py": "6c24beebbf1f1fc568e005b40390dc0de25153e667a6d21e98dec0440c0c89ac",
+  "projects/a22-question-retrieval/tests/replay.py": "7b951936c9bbb411d721e831287caffbdd9106f324ae818f50e2901279138f59",
+  "projects/a22-question-retrieval/tests/replay.cpp": "422f11d974a7ac9eba18c43023c4bde574c77cd2105329c286c58b43f5c46d66",
+  "projects/a23-agreement/results/frozen.json": "61016269260e988e093af24bcd092defa1bb922d9c4e5b9cbdefa125f40aac2a",
+  "projects/a23-agreement/results/graded.json": "db4c19b4c97a07e584355a9259f06e2b632fd78b03824ea1b36f5461748648be"
+ },
+ "rows": 13824,
+ "checks": [
+  {
+   "n": 128,
+   "sources": 122,
+   "top5_sources": 5,
+   "word": "spain",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "pari",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 17,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "pari",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 17,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "tokyo",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "tokyo",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": true,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "milan",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 117,
+   "top5_sources": 4,
+   "word": "cairo",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "territory",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 22,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "ontario",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "comando",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 2,
+   "max_hits": [
+    0,
+    0,
+    0
+   ],
+   "changed_first": false,
+   "changed_five": true,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "barcelona",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 116,
+   "top5_sources": 5,
+   "word": "african",
+   "word_hit": [
+    1,
+    0,
+    0
+   ],
+   "word_sources": 5,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "water",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "largest",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "peak",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 39,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "palm",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 5,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "orbiting",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "earth",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "star",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "total",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    0,
+    0
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "across",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 14,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 4,
+   "word": "70th",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 3,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": true,
+   "changed_five": true,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "barack",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "antibiotic",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 22,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "east",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 117,
+   "top5_sources": 5,
+   "word": "prophetic",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 2,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": true,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "roman",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "armstrong",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 123,
+   "top5_sources": 5,
+   "word": "leonardo",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 123,
+   "top5_sources": 5,
+   "word": "east",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "ever",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 4,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "dioxide",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 15,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "skin",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 15,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "element",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    0,
+    0,
+    0
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "element",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "wavelength",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 2,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 115,
+   "top5_sources": 5,
+   "word": "earth",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 32,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "mitochondria",
+   "word_hit": [
+    1,
+    0,
+    1
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    0,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "right",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 16,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "low",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "heart",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 36,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "natural",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 26,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "honey",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 22,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "wild",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 15,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "vein",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "red",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 21,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "north",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 3,
+   "max_hits": [
+    0,
+    0,
+    0
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "month",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 66,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "ago",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 18,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "night",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "each",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "water",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "dog",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 16,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "every",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "refrigerator",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 5,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 122,
+   "top5_sources": 5,
+   "word": "spain",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "largest",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 16,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "largest",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 4,
+   "word": "rome",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 121,
+   "top5_sources": 5,
+   "word": "cairo",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 15,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "perth",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "largest",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 11,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "comando",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 2,
+   "max_hits": [
+    0,
+    0,
+    0
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "barcelona",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 116,
+   "top5_sources": 5,
+   "word": "african",
+   "word_hit": [
+    1,
+    0,
+    0
+   ],
+   "word_sources": 5,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "atlantic",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "largest",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "sea",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "sahara",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "earth",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 18,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "earth",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 123,
+   "top5_sources": 5,
+   "word": "planet",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 17,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "locked",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 4,
+   "max_hits": [
+    1,
+    0,
+    0
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "state",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 30,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "cold",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 7,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 4,
+   "word": "vice",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 46,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "antibiotic",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 22,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "before",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 5,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "because",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 12,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "roman",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 12,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 121,
+   "top5_sources": 5,
+   "word": "apollo",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 24,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 123,
+   "top5_sources": 5,
+   "word": "leonardo",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 123,
+   "top5_sources": 5,
+   "word": "early",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "ever",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 4,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "root",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "transplantation",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "molecular",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "element",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "wave",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 6,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 118,
+   "top5_sources": 5,
+   "word": "earth",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 29,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "solar",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 24,
+   "max_hits": [
+    1,
+    0,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "god",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "temperature",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "vein",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 5,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "turbine",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 4,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "honey",
+   "word_hit": [
+    1,
+    1,
+    1
+   ],
+   "word_sources": 19,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "book",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 14,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "man",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 27,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 4,
+   "word": "orange",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 12,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": true,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "north",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 3,
+   "max_hits": [
+    0,
+    0,
+    0
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "last",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 23,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "date",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "right",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 10,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 124,
+   "top5_sources": 5,
+   "word": "holding",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 5,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": true,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 128,
+   "top5_sources": 5,
+   "word": "heavy",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 8,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": false
+  },
+  {
+   "n": 128,
+   "sources": 125,
+   "top5_sources": 5,
+   "word": "people",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 127,
+   "top5_sources": 5,
+   "word": "flower",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 11,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  },
+  {
+   "n": 128,
+   "sources": 126,
+   "top5_sources": 5,
+   "word": "hour",
+   "word_hit": [
+    0,
+    0,
+    0
+   ],
+   "word_sources": 9,
+   "max_hits": [
+    1,
+    1,
+    1
+   ],
+   "changed_first": false,
+   "changed_five": false,
+   "dedup_hit": true
+  }
+ ],
+ "cpu_ns": 12510298065
+}

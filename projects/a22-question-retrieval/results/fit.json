@@ -1,0 +1,22 @@
+{
+ "sources": {
+  "projects/a22-question-retrieval/common22.py": "e211eef51c3d4829da941056fb9c8867c6d46973f94550fb02b863d82a529216",
+  "projects/a22-question-retrieval/PILOT.md": "b7705ab107482cf0380dcac1b016e1ce9b8fa992cfbd8f6075333f8a8506206b",
+  "projects/a22-question-retrieval/fit.py": "89ff1411a9894571d9bf68e7417ba58d6f6760210ff35538c56444f1cfadf348",
+  "projects/a22-question-retrieval/src/build.cpp": "7b4360c0669f37c55fccef08fe14cd69c44b1cec09e585a1a033e7e99acd949e",
+  "projects/a22-question-retrieval/src/index.hpp": "0b3800325480ddaa48ca35df863158178560d1bcc8f58d776a7ef8f408258dd7"
+ },
+ "train": "3867ba4a7ada5c911c65365aa138ae7a2d7d10f6b466d74c9df8de683ea8058e",
+ "sha": "d58d3991fa716999219799b968b6eb1293d5c484739d374de982a3414583b8e2",
+ "size": 775025836,
+ "log": [
+  1410081498,
+  510668,
+  189051481,
+  709063716,
+  9837510583,
+  854389461,
+  2154168
+ ],
+ "cpu_ns": 13522880467
+}

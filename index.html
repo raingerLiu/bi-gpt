@@ -106,9 +106,9 @@ const nodes = {
     "title": "在 CPU 上训练和运行全二进制语言模型",
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
-    "focus": "a22",
-    "finding": "A21 清洗后 108 道固定题的题面重合清零，原别名子串频次均达到 20 次。抽查仅 30/52 组找到直接支持。未训练新模型，四项尚未达成。",
-    "next": "只给问题，检验能否从 1.31 GiB 新训练流找到支持答案的原句。",
+    "focus": "a24",
+    "finding": "只给问题，近邻检索前五在 18/54 道原题和 11/51 道改写中有直接证据。尚未生成答案，平均每次检索 12.36 毫秒。四项未联合达标。",
+    "next": "用真实问句的后续句提供弱监督，先测跨来源能否恢复答案信息。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -120,7 +120,7 @@ const nodes = {
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
     "finding": "A19 按依赖顺序把异或误差分给专用参数，完整读回 5,547 条写入记录。多主体定位失败，A20 的证据排序未稳定超过共现规则。",
-    "next": "后续学习使用 A21 冻结流。A18 只作历史文本基线，区分证据检索和答案生成。",
+    "next": "A24 在 A21 冻结流上检验来自其它原文的监督，再决定是否训练整数答案选择器。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -381,12 +381,41 @@ const nodes = {
     "dir": "projects/a22-question-retrieval",
     "title": "仅凭问题检索原文证据",
     "brief": "去掉答案和人工提示后，能否自己找到支持答案的原句",
-    "status": "研究中",
-    "finding": "A21 在回答前提供主体词和答案作检查时，52 组中有 47 组存在近邻。只给问题时的表现尚未测。",
-    "next": "冻结答案不可见的检索方案，比较原问题、交换主体及错误文档，核查检索到的原句和执行成本。",
+    "status": "有对照",
+    "finding": "固定题面，扣除自带别名的三题，前五双评支持 18/54 和 10/51。八个国家互换前后均无同时支持的一对。",
+    "next": "保留失败与单特征对照。复用索引，在 A23 比较内容近邻与跨片段投票。",
     "links": {
-      "阶段报告 15": "projects/a21-clean-evidence/report.html",
-      "训练流说明": "projects/a21-clean-evidence/README.md"
+      "阶段报告 16": "projects/a23-agreement/report.html",
+      "事前判据": "projects/a22-question-retrieval/PLAN.md",
+      "独立复算": "projects/a22-question-retrieval/results/replay.json"
+    }
+  },
+  "a23": {
+    "parent": "a22",
+    "dir": "projects/a23-agreement",
+    "title": "多片段投票与近邻排序",
+    "brief": "不同片段共同提到的词能否帮助找到直接证据",
+    "status": "有对照",
+    "finding": "近邻前五支持 18/54 和 11/51，投票为 22/54 和 12/51。投票在改写中少增一题，最高票词只有 16/105 命中完整别名。",
+    "next": "保留近邻排序作对照。A24 让问题参与选择，用原始字节保留完整词形。",
+    "links": {
+      "阶段报告 16": "projects/a23-agreement/report.html",
+      "事前判据": "projects/a23-agreement/PLAN.md",
+      "复核": "projects/a23-agreement/results/audit.json"
+    }
+  },
+  "a24": {
+    "parent": "learn",
+    "dir": "projects/a24-answer-readout",
+    "title": "从原文学习答案选择",
+    "brief": "自然问句的后续句能否提供跨来源的训练信号",
+    "status": "研究中",
+    "finding": "训练流中初筛出 79,826 个问句与后续句组合。尚未去重、核实能否回答或检验跨来源复现。",
+    "next": "排除提问来源及近重复，冻结候选后比较真实与打乱后续句的新内容恢复率。",
+    "links": {
+      "阶段报告 16": "projects/a23-agreement/report.html",
+      "研究设计": "projects/a24-answer-readout/README.md",
+      "检索对照": "projects/a23-agreement/README.md"
     }
   },
   "a01": {
@@ -407,7 +436,7 @@ const nodes = {
     "brief": "≥ 1,000× · ≤ 4.71 µs/字节",
     "status": "未达标",
     "finding": "A18 种子 900 单核中位 2.4299 µs/字节，近端版 1.3539。十条随机流重复检查通过，语言能力未达标。",
-    "next": "增加实体读取时保持相同测法和十条随机流。",
+    "next": "单次近邻检索约 12.36 毫秒，按 64 字节回答分摊超预算约 41 倍。验证窄候选集能否保留有效证据。",
     "links": {
       "速度测法": "docs/BENCHMARK.md"
     }
@@ -442,7 +471,7 @@ const nodes = {
     "brief": "训练与生成一千万字节合计",
     "status": "待验证",
     "finding": "A18 底座、两组修正和打包共 188.51 核秒，生成千万字节 24.30 核秒，已核合计 212.81。双方完整预处理未核。",
-    "next": "记录 A21 流重建、检索训练和生成各自成本。单用已处理 train.bin 重建约 7.92 核秒，原始预处理未核。",
+    "next": "A21 由已处理流重建约 7.92 核秒，索引读入、构建和写出共 11.40 核秒。继续单列检索与生成。",
     "links": {
       "核算规则": "docs/BENCHMARK.md"
     }
@@ -452,8 +481,8 @@ const nodes = {
     "title": "语言能力与泛化",
     "brief": "对齐 GPT-2 small · 常识与新问法",
     "status": "未达标",
-    "finding": "A21 新流已过 108 题字面隔离和别名子串频次检查。三道题面自带可接受片段。A18 历史原题 0/55、改写 0/53，不作为新流结果。",
-    "next": "A22 只给题面检索；取回支持和生成答案分开测。",
+    "finding": "A23 近邻检索前五确认支持 29/105 题，多片段投票为 34 题。改写净增一题，未过额外增益门槛。新流生成未测。",
+    "next": "A24 对照真实与错配后续句，检验能否在不同来源读出问题所需的信息。",
     "links": {
       "问答误中复核": "projects/a10-byte-features/results/qa-audit.json",
       "测法与题库": "docs/BENCHMARK.md",
