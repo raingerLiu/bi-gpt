@@ -1,0 +1,42 @@
+{
+ "sources": {
+  "projects/a19-relations/PLAN.md": "e7c30f70c83dbfdcf231d6101da18e9424a3c34bbb7008c6ea350caa7dad14ea",
+  "projects/a19-relations/common19.py": "1aa294adbc804f684f606a4779892326a3bd4ed9aa3e2e9731e5e07f339939bd",
+  "projects/a20-name-evidence/names.py": "e018cba2a70e5a5ae5cbfe450c0b82567c0a5d2cbb03b9548d8a94ea6a9885c7",
+  "projects/a20-name-evidence/PILOT.md": "71e4617b5375cb5f3ab81cea4b1ca55f8e41d164b1375c8ffef26ec2018abd9e",
+  "projects/a19-relations/extract.py": "6996757231d1499a8521d67112393314e79824c1669d75caa78f4601999b6cd9",
+  "projects/a19-relations/results/train.json": "77c5cd68b7a76cd2ceb106ee2b64e870e1bd98cd3ef9e64ca04e49c6d0dbb393",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471",
+  "shared/datasets/diag/diag-qa.jsonl": "2f3fec0eda8ebec0af46370b8bc9ca045bd07c8407f9fc6995496e710851a516",
+  "projects/a19-relations/results/data.json": "1a24e2f30b757941f6b62507137f16ebb3aa6aabc53252c9526582023e7ea172",
+  "projects/a14-memory-scale/results/data.json": "f6c1d3e48a907e7167388feb2eb790d214652152716bc1f428d2e4f1b8f66fca"
+ },
+ "trials": [
+  {
+   "seed": 901,
+   "keys": 110202,
+   "names": 265409,
+   "rows": 278204,
+   "sha": "c77e8eff9b9d5a9e15152931df6fff64a4b4a6f79764f40d2e069f63a29c0912",
+   "cpu_ns": 4036887165
+  },
+  {
+   "seed": 902,
+   "keys": 132951,
+   "names": 306221,
+   "rows": 319023,
+   "sha": "fcfb76cd4a1101084688e8e4831969eaeab875772e22db1148183aa69857f426",
+   "cpu_ns": 4385180123
+  },
+  {
+   "seed": 903,
+   "keys": 111702,
+   "names": 268376,
+   "rows": 281337,
+   "sha": "ef59ea7d20b4b180387a123cc4ec3af38515836a957d7affca7d74a8349220da",
+   "cpu_ns": 4158001397
+  }
+ ],
+ "cpu_ns": 12703698033
+}

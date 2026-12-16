@@ -1,0 +1,47 @@
+{
+ "sources": {
+  "projects/a19-relations/PLAN.md": "e7c30f70c83dbfdcf231d6101da18e9424a3c34bbb7008c6ea350caa7dad14ea",
+  "projects/a19-relations/common19.py": "1aa294adbc804f684f606a4779892326a3bd4ed9aa3e2e9731e5e07f339939bd",
+  "projects/a19-relations/reserve.py": "7bf0a185e2f93bd438fa9c1107c12e762d612a40a49097582e9f6156c582683b",
+  "projects/a19-relations/extract.py": "6996757231d1499a8521d67112393314e79824c1669d75caa78f4601999b6cd9",
+  "projects/a19-relations/results/fit.json": "9b3a7c955fad5e3864bab647eab6e8c310623c28ff8c30d759777219f7af53ac",
+  "projects/a05-active-text/results/corpus.json": "88068e4053e49b56c2f45a05680c1c1a43309a23164a3018baef055e53c213ee",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471",
+  "shared/datasets/diag/diag-qa.jsonl": "2f3fec0eda8ebec0af46370b8bc9ca045bd07c8407f9fc6995496e710851a516",
+  "projects/a14-memory-scale/results/data.json": "f6c1d3e48a907e7167388feb2eb790d214652152716bc1f428d2e4f1b8f66fca",
+  "projects/a09-reliability/results/data.json": "aee39c143afa15af3d58bda5031e5dbf4e45fea994b4dd900c4929a75d2fb9b0",
+  "projects/a08-scale/results/data.json": "7021e7d7c362424ea3da9f253e7a8b7c5bab1c5f46bef4b02dc3639a2f756bba",
+  "projects/a08-scale/tests/overlap.cpp": "16585d76e2998c786d7ac8290afad4b298bf703ef664a37e3f2d0130de375487",
+  "projects/a17-distant-cues/results/data.json": "f39afcb1ee70b809a7efb589595ba492e98c00f04e5aad5c30e3751da042d0f2"
+ },
+ "stats": {
+  "documents": 262076,
+  "bytes": 806150965,
+  "in_prompt": 12,
+  "duplicates": 68
+ },
+ "counts": [
+  {
+   "parentheses": 53555,
+   "aligned": 22945,
+   "accepted": 21345,
+   "excluded": 1600
+  },
+  {
+   "parentheses": 15306,
+   "aligned": 1872,
+   "accepted": 1807,
+   "excluded": 65
+  }
+ ],
+ "range": [
+  196608,
+  458752
+ ],
+ "sha": "3f652d1eba45b80adc884ee8523b26490f0c890e574fc475b35d28c09aa72c1a",
+ "n": 15883,
+ "prompts": "e491e34dc8ef48262399ab6239a4af3f2ae7cdea9765ec144a1cae98f65cfe80",
+ "prep_ns": 15167777350,
+ "cpu_ns": 18530129680
+}

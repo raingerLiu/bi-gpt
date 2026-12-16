@@ -1,0 +1,58 @@
+{
+ "sources": {
+  "projects/a19-relations/PLAN.md": "e7c30f70c83dbfdcf231d6101da18e9424a3c34bbb7008c6ea350caa7dad14ea",
+  "projects/a19-relations/common19.py": "1aa294adbc804f684f606a4779892326a3bd4ed9aa3e2e9731e5e07f339939bd",
+  "projects/a19-relations/tests/evidence.py": "456f58accd12d869e3f921a811c7e65d3ae12d9ef3fbeb0684b689678005f423",
+  "projects/a19-relations/tests/records.py": "36a8dc669cef809b0575e2d97c697947714340a201831fbe449a6bd522851f58",
+  "projects/a19-relations/results/data.json": "1a24e2f30b757941f6b62507137f16ebb3aa6aabc53252c9526582023e7ea172",
+  "projects/a19-relations/results/train.json": "77c5cd68b7a76cd2ceb106ee2b64e870e1bd98cd3ef9e64ca04e49c6d0dbb393",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471",
+  "shared/datasets/diag/diag-qa.jsonl": "2f3fec0eda8ebec0af46370b8bc9ca045bd07c8407f9fc6995496e710851a516"
+ },
+ "train": {
+  "votes": 6588,
+  "keys": 5547,
+  "ambiguous": 462,
+  "pools": {
+   "900": {
+    "votes": 1663,
+    "keys": 1390,
+    "ambiguous": 122,
+    "tied_winners": 100,
+    "voting_documents": 1119,
+    "stream_sha256": "72e7217b76029c3f183ca37693886640dcb184a974d26b1984b928932cf1e7e2"
+   },
+   "901": {
+    "votes": 1662,
+    "keys": 1389,
+    "ambiguous": 114,
+    "tied_winners": 90,
+    "voting_documents": 1099,
+    "stream_sha256": "bfd38e0ba3e54fcf528fded1d24bf20c17b964f38fd92b96024d2e9fa8a3725c"
+   },
+   "902": {
+    "votes": 1579,
+    "keys": 1347,
+    "ambiguous": 104,
+    "tied_winners": 85,
+    "voting_documents": 1091,
+    "stream_sha256": "70bb22a23c96d50243a68ad5d178aaba39447b3d37d035219b1c40e3849eb513"
+   },
+   "903": {
+    "votes": 1684,
+    "keys": 1421,
+    "ambiguous": 122,
+    "tied_winners": 104,
+    "voting_documents": 1103,
+    "stream_sha256": "f79d8015fa77ee6e0a9cd7478ecbd076fb447350126235416736ec015af0bfe5"
+   }
+  },
+  "exclusions_checked": true
+ },
+ "evidence": {
+  "forward": 14339,
+  "reverse": 1544
+ },
+ "cpu_ns": 1428021227
+}

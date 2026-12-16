@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a19"
-finding = "A18 新留出 1.81854 bpb，同批 A16 为 1.85089。远端线索有小幅增益。固定常识与改写仍为零，尚未联合达标。"
-next = "先核查原文对实体关系的证据，再分开测指定主体和自动选择主体时的回答能力。"
+focus = "a21"
+finding = "A19 完整读回写入关系，真实新文档全称命中仅 6.48%。A20 未过采用门槛。保留 A18 文本基线，固定常识与改写仍未达标。"
+next = "按验收规范清除训练与问题的字节重合，核对答案及关系证据覆盖。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -14,8 +14,8 @@ parent = "root"
 title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
-finding = "按已知位和远近线索分配整数预测误差，A18 四位合并版相对同参数空间的近端版改善 0.00304 bpb。"
-next = "保留 A18 文本基线和近端开销对照，分辨关系证据、训练与取回的影响。"
+finding = "A19 按依赖顺序把异或误差分给专用参数，完整读回 5,547 条写入记录。多主体定位失败，A20 的证据排序未稳定超过共现规则。"
+next = "区分原文证据覆盖、模型写入与问法取回。继续以 A18 为通用模型基线。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -173,10 +173,30 @@ parent = "learn"
 dir = "projects/a19-relations"
 title = "从原文学习实体关系"
 brief = "区分关系证据、主体选择和换问法取回"
+status = "有对照"
+finding = "逆序写入 5,547 条关系全部读回。独立网页中已见配对答对 400/444，全部仅 400/6,176，与直接字典相同。双主体定位全对 0/3,888。"
+next = "保留静态异或记忆的写入验证。A20 研究没有显式缩写定义时如何补全。"
+links = { "阶段报告 14" = "projects/a20-name-evidence/report.html", "事前判据" = "projects/a19-relations/PLAN.md", "统计" = "projects/a19-relations/results/summary.json" }
+
+[a20]
+parent = "a19"
+dir = "projects/a20-name-evidence"
+title = "从独立名称补全缩写"
+brief = "通过首字母和原文线索寻找没有明确写入的全称"
+status = "有对照"
+finding = "4,959 个未写入对次仅 514 个有正确候选。学习排序答对 352 次，共现规则 328 次。允许拒答仍有两池净分为负。"
+next = "暂停专用缩写方法。回到固定题库，先核查训练隔离和证据是否存在。"
+links = { "阶段报告 14" = "projects/a20-name-evidence/report.html", "事前判据" = "projects/a20-name-evidence/PLAN.md", "统计" = "projects/a20-name-evidence/results/summary.json" }
+
+[a21]
+parent = "quality"
+dir = "projects/a21-clean-evidence"
+title = "固定问答的训练隔离与证据覆盖"
+brief = "排除题面重合后，原文还剩多少可用证据"
 status = "研究中"
-finding = "A18 四池 58,642 次目标名称出现中，答案开头选中指定城市线索仅 82 次。强制指定题中城市后效果两正两负。"
-next = "先筛选有原始文档证据、与固定题库隔离的关系，比较真实关联和打乱关联，测指定主体和自动选择的差距。"
-links = { "阶段报告 13" = "projects/a18-packed-cues/report.html", "定位复查" = "projects/a18-packed-cues/results/intervention.json" }
+finding = "A18 的 108 道原题与改写中，69 道与训练流连续重合至少 16 字节，6 道答案别名最高频次不足 20。"
+next = "冻结与答案无关的语料顺序和规模，剔除重合文档，分别测答案频率、共现和关系证据。"
+links = { "阶段报告 14" = "projects/a20-name-evidence/report.html", "验收规范" = "docs/BENCHMARK.md" }
 
 [a01]
 parent = "learn"
@@ -230,8 +250,8 @@ parent = "root"
 title = "语言能力与泛化"
 brief = "对齐 GPT-2 small · 常识与新问法"
 status = "未达标"
-finding = "A18 完整 dev 1.76428 bpb，历史 GPT-2 参照 1.07。原题 0/55、改写 0/53，训练重合与答案覆盖问题仍在。"
-next = "继续分开评估文本和问答。正式问答验收需排除训练重合并复查答案覆盖。"
+finding = "A18 完整 dev 1.76428 bpb，历史 GPT-2 参照 1.07。原题 0/55、改写 0/53。A19 与 A20 仅测试专用关联。"
+next = "A21 处理题面重合并复查原始训练文档对常识问答的支持。"
 links = { "问答误中复核" = "projects/a10-byte-features/results/qa-audit.json", "测法与题库" = "docs/BENCHMARK.md", "历史参照" = "docs/archive/EXPERIMENTS.md" }
 
 [a02]

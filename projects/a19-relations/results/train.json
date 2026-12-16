@@ -1,0 +1,51 @@
+{
+ "sources": {
+  "projects/a19-relations/PLAN.md": "e7c30f70c83dbfdcf231d6101da18e9424a3c34bbb7008c6ea350caa7dad14ea",
+  "projects/a19-relations/common19.py": "1aa294adbc804f684f606a4779892326a3bd4ed9aa3e2e9731e5e07f339939bd",
+  "projects/a19-relations/extract.py": "6996757231d1499a8521d67112393314e79824c1669d75caa78f4601999b6cd9",
+  "projects/a14-memory-scale/results/data.json": "f6c1d3e48a907e7167388feb2eb790d214652152716bc1f428d2e4f1b8f66fca",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471",
+  "shared/datasets/diag/diag-qa.jsonl": "2f3fec0eda8ebec0af46370b8bc9ca045bd07c8407f9fc6995496e710851a516"
+ },
+ "sha": "55301dbcb98a7b82874997b38bd6be7d02c3a684b246f25bc7a12e5f2a03b7bf",
+ "stats": {
+  "900": {
+   "parentheses": 4418,
+   "aligned": 1864,
+   "accepted": 1753,
+   "excluded": 111,
+   "votes": 1663,
+   "keys": 1390,
+   "ambiguous": 122
+  },
+  "901": {
+   "parentheses": 4325,
+   "aligned": 1910,
+   "accepted": 1776,
+   "excluded": 134,
+   "votes": 1662,
+   "keys": 1389,
+   "ambiguous": 114
+  },
+  "902": {
+   "parentheses": 4253,
+   "aligned": 1790,
+   "accepted": 1689,
+   "excluded": 101,
+   "votes": 1579,
+   "keys": 1347,
+   "ambiguous": 104
+  },
+  "903": {
+   "parentheses": 4657,
+   "aligned": 2005,
+   "accepted": 1860,
+   "excluded": 145,
+   "votes": 1684,
+   "keys": 1421,
+   "ambiguous": 122
+  }
+ },
+ "cpu_ns": 822513740
+}
