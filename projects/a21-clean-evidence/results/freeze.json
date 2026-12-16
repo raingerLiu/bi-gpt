@@ -1,0 +1,76 @@
+{
+ "sources": {
+  "projects/a21-clean-evidence/PLAN.md": "e9485a2969936a9f20b67fed4899222aeb02211da3140acf839f3ee10814bbd6",
+  "projects/a21-clean-evidence/common21.py": "69994c6674356038be0444ba27686269536128dd0cdfefa54ce306db84655661",
+  "projects/a21-clean-evidence/freeze.py": "b17b19c24d2549545bc06513fd220a9fbc7b5ea63fc5ca405691543e3f1bfd9a",
+  "projects/a21-clean-evidence/src/filter.cpp": "108078aac067871091529a2529e4b705624fc7d7590ca86ff0f1b5468121356d",
+  "projects/a05-active-text/results/corpus.json": "88068e4053e49b56c2f45a05680c1c1a43309a23164a3018baef055e53c213ee",
+  "projects/a08-scale/results/data.json": "7021e7d7c362424ea3da9f253e7a8b7c5bab1c5f46bef4b02dc3639a2f756bba",
+  "projects/a09-reliability/results/data.json": "aee39c143afa15af3d58bda5031e5dbf4e45fea994b4dd900c4929a75d2fb9b0",
+  "projects/a10-byte-features/results/data.json": "f2a7952023c6e7e6bbfe8b38f86667e1ce9ecdb064887c1c2c35ad731a389fe9",
+  "projects/a11-document-memory/results/data.json": "b5d9fd4e208404075722f1fa64131298e2ded9197b4d0b1080547a6605f22f4c",
+  "projects/a12-binding/results/data.json": "53f331327222a2bc69bd8e691ae67208d5d4a08a32c00dae162d73f520be18d6",
+  "projects/a13-span-readout/results/data.json": "c996f3fcb00704181463e52119a848c0e72cff7c1406fad22918f2dc6ef5ba25",
+  "projects/a14-memory-scale/results/data.json": "f6c1d3e48a907e7167388feb2eb790d214652152716bc1f428d2e4f1b8f66fca",
+  "projects/a15-long-context/results/data.json": "61dde67cc7fdfd7cf42fb22b033d9ff9327d593e750d1d547fc5dbba81476806",
+  "projects/a16-repeat/results/data.json": "bff0d44c57eaa404f81d01682c914b7d95a78e37d96610f8cd02dc1465f5f163",
+  "projects/a17-distant-cues/results/data.json": "f39afcb1ee70b809a7efb589595ba492e98c00f04e5aad5c30e3751da042d0f2",
+  "projects/a19-relations/results/data.json": "1a24e2f30b757941f6b62507137f16ebb3aa6aabc53252c9526582023e7ea172",
+  "projects/a20-name-evidence/results/data.json": "44fad04f6353efc95219d35ce5d36dec930f966536864fe395c75d8e8080996b",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471"
+ },
+ "levels": {
+  "65": {
+   "docs": 25604,
+   "bytes": 68157419,
+   "sha": "c4c41229e3740f5d19693b87ec68e4cd43587f7f5705d4b883e3491ba64913b4",
+   "size": 68362251
+  },
+  "256": {
+   "docs": 101793,
+   "bytes": 268434395,
+   "sha": "93fc7481950231e5d295e447ce2e96700b7051557df203ceea6778805a16463e",
+   "size": 269248739
+  },
+  "512": {
+   "docs": 204059,
+   "bytes": 536869072,
+   "sha": "16ace8bf318ab261160603e460bde53c5d928c0614d76b2186d1d2bf2983dce0",
+   "size": 538501544
+  },
+  "1024": {
+   "docs": 407642,
+   "bytes": 1073734038,
+   "sha": "ca33275aa87c022ba033c99a87deb6d2d8b0988377cc01fcb9a09fe5f3c4582d",
+   "size": 1076995174
+  },
+  "all": {
+   "docs": 429788,
+   "bytes": 1131258683,
+   "sha": "5c345679f0c45e8e599785b940c57c23eb0f014992e083ad9c97302e5c4a96ae",
+   "size": 1134696987
+  }
+ },
+ "counts": {
+  "eligible_bytes": 1437827638,
+  "other_exclusions_or_duplicate": 109,
+  "reserved": 580253,
+  "bytes": 1131258683,
+  "exact": 32870,
+  "exact_bytes": 276879853,
+  "fold_extra": 4302,
+  "fold_extra_bytes": 29611429,
+  "short_extra": 17,
+  "short_extra_bytes": 77673
+ },
+ "source_rows": 1047339,
+ "n": 466977,
+ "row_sha": "8ce9f83689e4d80d5cad02dce600d37940685d06a6cfc96efd86b0fd59d4b0d7",
+ "flags": "7ed09838f0c5f491f9086208f0048b5920192a19fbc41c976d56f09b894697c0",
+ "questions": "3d0e9a57b2488e033e5a19b74515c107b8e1e22d6f806da600ab5396fdab7937",
+ "short": 5,
+ "setup_ns": 7447876699,
+ "filter_ns": 7251615483,
+ "cpu_ns": 18190700161
+}

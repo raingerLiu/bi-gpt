@@ -1,0 +1,16801 @@
+{
+ "sources": {
+  "projects/a21-clean-evidence/PLAN.md": "e9485a2969936a9f20b67fed4899222aeb02211da3140acf839f3ee10814bbd6",
+  "projects/a21-clean-evidence/common21.py": "69994c6674356038be0444ba27686269536128dd0cdfefa54ce306db84655661",
+  "projects/a21-clean-evidence/COVERAGE.md": "a32ae0014a93eda95bdec899820a421d26c8fb5c8b31a61ea29ab120980e6cc2",
+  "projects/a21-clean-evidence/cues.tsv": "665ee08d9558169411415bc6cd809d7dcc56b846791aec0cf191e7629cfa642d",
+  "projects/a21-clean-evidence/measure.py": "7dae45e31d399305275d8b9c2170e44850228b845122fbc09bb145696959b742",
+  "projects/a21-clean-evidence/src/count.cpp": "5350f7fb98cd4a8c73848332d7beed630815c98fd9a64f5245bcaa070aee4cd9",
+  "projects/a21-clean-evidence/results/freeze.json": "cf9a3661daed0b4cb6c8c2cb9a062e5fe70ec78e8888466be69715952242165e",
+  "shared/datasets/build_qa.py": "4deafff453535eb28ed858c41b1cf66696b45d79a219f4290f31859e614d90d8",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471"
+ },
+ "schema": [
+  {
+   "ids": [
+    "b001",
+    "b002",
+    "b003",
+    "g001",
+    "g002"
+   ],
+   "answers": [
+    "paris"
+   ],
+   "terms": [
+    "paris"
+   ],
+   "subject": [
+    "france"
+   ],
+   "relation": [
+    "capital"
+   ]
+  },
+  {
+   "ids": [
+    "b004",
+    "b005",
+    "g003"
+   ],
+   "answers": [
+    "tokyo"
+   ],
+   "terms": [
+    "tokyo"
+   ],
+   "subject": [
+    "japan"
+   ],
+   "relation": [
+    "capital"
+   ]
+  },
+  {
+   "ids": [
+    "b006",
+    "g004"
+   ],
+   "answers": [
+    "rome"
+   ],
+   "terms": [
+    "rome"
+   ],
+   "subject": [
+    "italy"
+   ],
+   "relation": [
+    "capital"
+   ]
+  },
+  {
+   "ids": [
+    "b007",
+    "g005"
+   ],
+   "answers": [
+    "cairo"
+   ],
+   "terms": [
+    "cairo"
+   ],
+   "subject": [
+    "egypt"
+   ],
+   "relation": [
+    "capital"
+   ]
+  },
+  {
+   "ids": [
+    "b008",
+    "g006"
+   ],
+   "answers": [
+    "canberra"
+   ],
+   "terms": [
+    "canberra"
+   ],
+   "subject": [
+    "australia"
+   ],
+   "relation": [
+    "capital"
+   ]
+  },
+  {
+   "ids": [
+    "b009",
+    "g007"
+   ],
+   "answers": [
+    "ottawa"
+   ],
+   "terms": [
+    "ottawa"
+   ],
+   "subject": [
+    "canada"
+   ],
+   "relation": [
+    "capital"
+   ]
+  },
+  {
+   "ids": [
+    "b010",
+    "g008"
+   ],
+   "answers": [
+    "brasilia"
+   ],
+   "terms": [
+    "brasilia"
+   ],
+   "subject": [
+    "brazil"
+   ],
+   "relation": [
+    "capital"
+   ]
+  },
+  {
+   "ids": [
+    "b011",
+    "g009"
+   ],
+   "answers": [
+    "madrid"
+   ],
+   "terms": [
+    "madrid"
+   ],
+   "subject": [
+    "spain"
+   ],
+   "relation": [
+    "capital"
+   ]
+  },
+  {
+   "ids": [
+    "b012",
+    "g010"
+   ],
+   "answers": [
+    "africa"
+   ],
+   "terms": [
+    "africa"
+   ],
+   "subject": [
+    "egypt"
+   ],
+   "relation": [
+    "continent",
+    "north",
+    "northern",
+    "located"
+   ]
+  },
+  {
+   "ids": [
+    "b013",
+    "g011"
+   ],
+   "answers": [
+    "pacific"
+   ],
+   "terms": [
+    "pacific"
+   ],
+   "subject": [
+    "ocean",
+    "oceans"
+   ],
+   "relation": [
+    "largest",
+    "biggest"
+   ]
+  },
+  {
+   "ids": [
+    "b014",
+    "g012"
+   ],
+   "answers": [
+    "nile"
+   ],
+   "terms": [
+    "nile"
+   ],
+   "subject": [
+    "river",
+    "rivers"
+   ],
+   "relation": [
+    "longest"
+   ]
+  },
+  {
+   "ids": [
+    "b015",
+    "g013"
+   ],
+   "answers": [
+    "everest"
+   ],
+   "terms": [
+    "everest"
+   ],
+   "subject": [
+    "mountain",
+    "mountains",
+    "peak"
+   ],
+   "relation": [
+    "highest",
+    "tallest"
+   ]
+  },
+  {
+   "ids": [
+    "b016",
+    "g014"
+   ],
+   "answers": [
+    "sahara"
+   ],
+   "terms": [
+    "sahara"
+   ],
+   "subject": [
+    "desert",
+    "deserts"
+   ],
+   "relation": [
+    "largest",
+    "biggest"
+   ]
+  },
+  {
+   "ids": [
+    "b017",
+    "g015"
+   ],
+   "answers": [
+    "mercury"
+   ],
+   "terms": [
+    "mercury"
+   ],
+   "subject": [
+    "sun"
+   ],
+   "relation": [
+    "closest",
+    "nearest",
+    "first planet"
+   ]
+  },
+  {
+   "ids": [
+    "b018",
+    "g016"
+   ],
+   "answers": [
+    "jupiter"
+   ],
+   "terms": [
+    "jupiter"
+   ],
+   "subject": [
+    "planet",
+    "planets"
+   ],
+   "relation": [
+    "largest",
+    "biggest"
+   ]
+  },
+  {
+   "ids": [
+    "b019",
+    "g017"
+   ],
+   "answers": [
+    "eight",
+    "8"
+   ],
+   "terms": [
+    "eight",
+    "8"
+   ],
+   "subject": [
+    "solar system"
+   ],
+   "relation": [
+    "planets"
+   ]
+  },
+  {
+   "ids": [
+    "b020",
+    "g018"
+   ],
+   "answers": [
+    "russia"
+   ],
+   "terms": [
+    "russia"
+   ],
+   "subject": [
+    "country",
+    "countries"
+   ],
+   "relation": [
+    "largest",
+    "biggest",
+    "area"
+   ]
+  },
+  {
+   "ids": [
+    "b021",
+    "g019"
+   ],
+   "answers": [
+    "india",
+    "china"
+   ],
+   "terms": [
+    "india",
+    "china"
+   ],
+   "subject": [
+    "country",
+    "countries"
+   ],
+   "relation": [
+    "populous",
+    "population",
+    "populated"
+   ]
+  },
+  {
+   "ids": [
+    "b022",
+    "g020"
+   ],
+   "answers": [
+    "1945"
+   ],
+   "terms": [
+    "1945"
+   ],
+   "subject": [
+    "world war ii",
+    "second world war",
+    "wwii"
+   ],
+   "relation": [
+    "end",
+    "ended",
+    "ending",
+    "surrender",
+    "victory"
+   ]
+  },
+  {
+   "ids": [
+    "b023",
+    "g021"
+   ],
+   "answers": [
+    "washington"
+   ],
+   "terms": [
+    "washington"
+   ],
+   "subject": [
+    "united states",
+    "america",
+    "us",
+    "usa"
+   ],
+   "relation": [
+    "first president",
+    "first u.s. president"
+   ]
+  },
+  {
+   "ids": [
+    "b024",
+    "g022"
+   ],
+   "answers": [
+    "fleming"
+   ],
+   "terms": [
+    "fleming"
+   ],
+   "subject": [
+    "penicillin"
+   ],
+   "relation": [
+    "discovered",
+    "discovery",
+    "discoverer"
+   ]
+  },
+  {
+   "ids": [
+    "b025",
+    "g023"
+   ],
+   "answers": [
+    "1989"
+   ],
+   "terms": [
+    "1989"
+   ],
+   "subject": [
+    "berlin wall"
+   ],
+   "relation": [
+    "fall",
+    "fell",
+    "torn",
+    "collapsed",
+    "demolition"
+   ]
+  },
+  {
+   "ids": [
+    "b026",
+    "g024"
+   ],
+   "answers": [
+    "jefferson"
+   ],
+   "terms": [
+    "jefferson"
+   ],
+   "subject": [
+    "declaration of independence"
+   ],
+   "relation": [
+    "wrote",
+    "author",
+    "drafted",
+    "draft"
+   ]
+  },
+  {
+   "ids": [
+    "b027",
+    "g025"
+   ],
+   "answers": [
+    "roman"
+   ],
+   "terms": [
+    "roman"
+   ],
+   "subject": [
+    "colosseum"
+   ],
+   "relation": [
+    "built",
+    "construction",
+    "empire",
+    "constructed"
+   ]
+  },
+  {
+   "ids": [
+    "b028",
+    "g026"
+   ],
+   "answers": [
+    "1969"
+   ],
+   "terms": [
+    "1969"
+   ],
+   "subject": [
+    "moon"
+   ],
+   "relation": [
+    "landed",
+    "landing",
+    "apollo",
+    "first",
+    "walked"
+   ]
+  },
+  {
+   "ids": [
+    "b029",
+    "g027"
+   ],
+   "answers": [
+    "leonardo",
+    "da vinci"
+   ],
+   "terms": [
+    "leonardo",
+    "da vinci"
+   ],
+   "subject": [
+    "mona lisa"
+   ],
+   "relation": [
+    "painted",
+    "painting",
+    "artist",
+    "portrait"
+   ]
+  },
+  {
+   "ids": [
+    "b030",
+    "g028"
+   ],
+   "answers": [
+    "berlin wall"
+   ],
+   "terms": [
+    "berlin wall"
+   ],
+   "subject": [
+    "cold war",
+    "east berlin",
+    "west berlin"
+   ],
+   "relation": [
+    "divided",
+    "separated",
+    "dividing",
+    "separating"
+   ]
+  },
+  {
+   "ids": [
+    "b031",
+    "g029"
+   ],
+   "answers": [
+    "bell"
+   ],
+   "terms": [
+    "bell"
+   ],
+   "subject": [
+    "telephone"
+   ],
+   "relation": [
+    "inventor",
+    "invention",
+    "invented",
+    "patent"
+   ]
+  },
+  {
+   "ids": [
+    "b032",
+    "g030"
+   ],
+   "answers": [
+    "carbon dioxide",
+    "co2"
+   ],
+   "terms": [
+    "carbon dioxide",
+    "co2"
+   ],
+   "subject": [
+    "plant",
+    "plants",
+    "trees"
+   ],
+   "relation": [
+    "absorb",
+    "absorbing",
+    "take in",
+    "photosynthesis"
+   ]
+  },
+  {
+   "ids": [
+    "b033",
+    "g031"
+   ],
+   "answers": [
+    "skin"
+   ],
+   "terms": [
+    "skin"
+   ],
+   "subject": [
+    "body",
+    "human"
+   ],
+   "relation": [
+    "largest organ"
+   ]
+  },
+  {
+   "ids": [
+    "b034",
+    "g032"
+   ],
+   "answers": [
+    "h2o"
+   ],
+   "terms": [
+    "h2o"
+   ],
+   "subject": [
+    "water"
+   ],
+   "relation": [
+    "molecule",
+    "formula",
+    "chemical",
+    "hydrogen",
+    "symbol"
+   ]
+  },
+  {
+   "ids": [
+    "b035",
+    "g033"
+   ],
+   "answers": [
+    "au"
+   ],
+   "terms": [
+    "au"
+   ],
+   "subject": [
+    "gold"
+   ],
+   "relation": [
+    "symbol",
+    "element",
+    "periodic"
+   ]
+  },
+  {
+   "ids": [
+    "b036",
+    "g034"
+   ],
+   "answers": [
+    "300,000",
+    "299,792",
+    "186,000"
+   ],
+   "terms": [
+    "300,000",
+    "299,792",
+    "186,000"
+   ],
+   "subject": [
+    "light"
+   ],
+   "relation": [
+    "speed",
+    "vacuum",
+    "second"
+   ]
+  },
+  {
+   "ids": [
+    "b037",
+    "g035"
+   ],
+   "answers": [
+    "gravity"
+   ],
+   "terms": [
+    "gravity"
+   ],
+   "subject": [
+    "orbit",
+    "orbits",
+    "orbiting"
+   ],
+   "relation": [
+    "planets",
+    "planet",
+    "sun"
+   ]
+  },
+  {
+   "ids": [
+    "b038",
+    "g036"
+   ],
+   "answers": [
+    "mitochond"
+   ],
+   "terms": [
+    "mitochond",
+    "mitochondrion",
+    "mitochondria"
+   ],
+   "subject": [
+    "cell",
+    "cells"
+   ],
+   "relation": [
+    "powerhouse",
+    "powerhouses",
+    "energy",
+    "atp"
+   ]
+  },
+  {
+   "ids": [
+    "b039",
+    "g037"
+   ],
+   "answers": [
+    "four",
+    "4"
+   ],
+   "terms": [
+    "four",
+    "4"
+   ],
+   "subject": [
+    "heart"
+   ],
+   "relation": [
+    "chambers",
+    "chambered"
+   ]
+  },
+  {
+   "ids": [
+    "b040",
+    "g038"
+   ],
+   "answers": [
+    "100"
+   ],
+   "terms": [
+    "100"
+   ],
+   "subject": [
+    "water"
+   ],
+   "relation": [
+    "boils",
+    "boiling",
+    "boil"
+   ]
+  },
+  {
+   "ids": [
+    "b041",
+    "g039"
+   ],
+   "answers": [
+    "heart"
+   ],
+   "terms": [
+    "heart"
+   ],
+   "subject": [
+    "blood"
+   ],
+   "relation": [
+    "pumps",
+    "pump",
+    "pumping",
+    "circulation"
+   ]
+  },
+  {
+   "ids": [
+    "b042",
+    "g040"
+   ],
+   "answers": [
+    "nitrogen"
+   ],
+   "terms": [
+    "nitrogen"
+   ],
+   "subject": [
+    "atmosphere",
+    "air"
+   ],
+   "relation": [
+    "abundant",
+    "common",
+    "percent",
+    "78"
+   ]
+  },
+  {
+   "ids": [
+    "b043",
+    "g041"
+   ],
+   "answers": [
+    "honey"
+   ],
+   "terms": [
+    "honey"
+   ],
+   "subject": [
+    "bees",
+    "bee"
+   ],
+   "relation": [
+    "make",
+    "produce",
+    "making",
+    "producing"
+   ]
+  },
+  {
+   "ids": [
+    "b044",
+    "g042"
+   ],
+   "answers": [
+    "lion"
+   ],
+   "terms": [
+    "lion"
+   ],
+   "subject": [
+    "jungle"
+   ],
+   "relation": [
+    "king"
+   ]
+  },
+  {
+   "ids": [
+    "b045",
+    "g043"
+   ],
+   "answers": [
+    "eight",
+    "8"
+   ],
+   "terms": [
+    "eight",
+    "8"
+   ],
+   "subject": [
+    "spider",
+    "spiders"
+   ],
+   "relation": [
+    "legs",
+    "legged"
+   ]
+  },
+  {
+   "ids": [
+    "b046",
+    "g044"
+   ],
+   "answers": [
+    "banana"
+   ],
+   "terms": [
+    "banana"
+   ],
+   "subject": [
+    "monkey",
+    "monkeys"
+   ],
+   "relation": [
+    "yellow",
+    "eat",
+    "eating",
+    "love",
+    "like"
+   ]
+  },
+  {
+   "ids": [
+    "b047",
+    "g045"
+   ],
+   "answers": [
+    "cheetah"
+   ],
+   "terms": [
+    "cheetah"
+   ],
+   "subject": [
+    "animal",
+    "animals",
+    "mammal"
+   ],
+   "relation": [
+    "fastest"
+   ]
+  },
+  {
+   "ids": [
+    "b048",
+    "g046"
+   ],
+   "answers": [
+    "seven",
+    "7"
+   ],
+   "terms": [
+    "seven",
+    "7"
+   ],
+   "subject": [
+    "week"
+   ],
+   "relation": [
+    "days"
+   ]
+  },
+  {
+   "ids": [
+    "b049",
+    "g047"
+   ],
+   "answers": [
+    "seven",
+    "7"
+   ],
+   "terms": [
+    "seven",
+    "7"
+   ],
+   "subject": [
+    "months"
+   ],
+   "relation": [
+    "31 days"
+   ]
+  },
+  {
+   "ids": [
+    "b050",
+    "g048"
+   ],
+   "answers": [
+    "airplane",
+    "aeroplane",
+    "plane"
+   ],
+   "terms": [
+    "airplane",
+    "aeroplane",
+    "plane"
+   ],
+   "subject": [
+    "wings",
+    "wing"
+   ],
+   "relation": [
+    "fly",
+    "flies",
+    "flight"
+   ]
+  },
+  {
+   "ids": [
+    "b051",
+    "g049"
+   ],
+   "answers": [
+    "five",
+    "5"
+   ],
+   "terms": [
+    "five",
+    "5"
+   ],
+   "subject": [
+    "hand"
+   ],
+   "relation": [
+    "fingers",
+    "digits"
+   ]
+  },
+  {
+   "ids": [
+    "b052",
+    "g050"
+   ],
+   "answers": [
+    "water"
+   ],
+   "terms": [
+    "water"
+   ],
+   "subject": [
+    "rain",
+    "rains",
+    "raindrops"
+   ],
+   "relation": [
+    "clouds",
+    "cloud",
+    "drops"
+   ]
+  },
+  {
+   "ids": [
+    "b053",
+    "g051"
+   ],
+   "answers": [
+    "kitten"
+   ],
+   "terms": [
+    "kitten"
+   ],
+   "subject": [
+    "cat",
+    "cats"
+   ],
+   "relation": [
+    "baby",
+    "young",
+    "called",
+    "newborn"
+   ]
+  },
+  {
+   "ids": [
+    "b054",
+    "g052"
+   ],
+   "answers": [
+    "leaf",
+    "leaves",
+    "photosynthesis",
+    "food"
+   ],
+   "terms": [
+    "leaf",
+    "leaves",
+    "photosynthesis",
+    "food"
+   ],
+   "subject": [
+    "plant",
+    "plants"
+   ],
+   "relation": [
+    "green",
+    "photosynthesis",
+    "chlorophyll"
+   ]
+  },
+  {
+   "ids": [
+    "b055",
+    "g053"
+   ],
+   "answers": [
+    "fridge",
+    "refrigerator"
+   ],
+   "terms": [
+    "fridge",
+    "refrigerator"
+   ],
+   "subject": [
+    "food",
+    "foods"
+   ],
+   "relation": [
+    "cold",
+    "cool",
+    "fresh",
+    "chilled"
+   ]
+  }
+ ],
+ "levels": {
+  "65": {
+   "counts": {
+    "100": [
+     3940,
+     2895,
+     2549,
+     2036
+    ],
+    "186,000": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "1945": [
+     59,
+     58,
+     50,
+     49
+    ],
+    "1969": [
+     94,
+     92,
+     81,
+     79
+    ],
+    "1989": [
+     161,
+     157,
+     126,
+     125
+    ],
+    "299,792": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "300,000": [
+     54,
+     53,
+     49,
+     48
+    ],
+    "31 days": [
+     7,
+     7,
+     6,
+     6
+    ],
+    "4": [
+     44397,
+     9293,
+     12174,
+     4792
+    ],
+    "5": [
+     53171,
+     10061,
+     13365,
+     5086
+    ],
+    "7": [
+     33946,
+     5979,
+     10250,
+     3347
+    ],
+    "78": [
+     1081,
+     180,
+     725,
+     159
+    ],
+    "8": [
+     35903,
+     5594,
+     10640,
+     3211
+    ],
+    "absorb": [
+     435,
+     119,
+     276,
+     98
+    ],
+    "absorbing": [
+     74,
+     72,
+     38,
+     37
+    ],
+    "abundant": [
+     122,
+     105,
+     111,
+     96
+    ],
+    "aeroplane": [
+     7,
+     4,
+     6,
+     3
+    ],
+    "africa": [
+     1263,
+     638,
+     522,
+     320
+    ],
+    "air": [
+     16644,
+     2548,
+     6662,
+     1386
+    ],
+    "airplane": [
+     84,
+     60,
+     64,
+     50
+    ],
+    "america": [
+     4871,
+     1478,
+     2555,
+     978
+    ],
+    "animal": [
+     1617,
+     779,
+     772,
+     453
+    ],
+    "animals": [
+     819,
+     806,
+     460,
+     459
+    ],
+    "apollo": [
+     35,
+     26,
+     28,
+     20
+    ],
+    "area": [
+     6483,
+     4373,
+     3756,
+     2704
+    ],
+    "artist": [
+     1923,
+     908,
+     993,
+     564
+    ],
+    "atmosphere": [
+     392,
+     386,
+     333,
+     328
+    ],
+    "atp": [
+     111,
+     45,
+     58,
+     19
+    ],
+    "au": [
+     54714,
+     206,
+     15600,
+     122
+    ],
+    "australia": [
+     1428,
+     847,
+     659,
+     482
+    ],
+    "author": [
+     3706,
+     1332,
+     2108,
+     857
+    ],
+    "baby": [
+     1569,
+     1415,
+     733,
+     671
+    ],
+    "banana": [
+     215,
+     143,
+     105,
+     78
+    ],
+    "bee": [
+     19771,
+     95,
+     9183,
+     63
+    ],
+    "bees": [
+     118,
+     74,
+     74,
+     46
+    ],
+    "bell": [
+     1712,
+     355,
+     1035,
+     221
+    ],
+    "berlin wall": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "biggest": [
+     935,
+     935,
+     793,
+     793
+    ],
+    "blood": [
+     1731,
+     1383,
+     860,
+     668
+    ],
+    "body": [
+     5139,
+     3299,
+     2595,
+     1612
+    ],
+    "boil": [
+     514,
+     161,
+     275,
+     115
+    ],
+    "boiling": [
+     92,
+     91,
+     73,
+     72
+    ],
+    "boils": [
+     22,
+     22,
+     21,
+     21
+    ],
+    "brasilia": [
+     4,
+     4,
+     2,
+     2
+    ],
+    "brazil": [
+     320,
+     197,
+     173,
+     121
+    ],
+    "built": [
+     1750,
+     1686,
+     1237,
+     1205
+    ],
+    "cairo": [
+     93,
+     92,
+     35,
+     34
+    ],
+    "called": [
+     3465,
+     3333,
+     2443,
+     2382
+    ],
+    "canada": [
+     1104,
+     1087,
+     553,
+     550
+    ],
+    "canberra": [
+     36,
+     34,
+     25,
+     25
+    ],
+    "capital": [
+     1122,
+     822,
+     673,
+     495
+    ],
+    "carbon dioxide": [
+     49,
+     48,
+     35,
+     34
+    ],
+    "cat": [
+     32312,
+     530,
+     11382,
+     298
+    ],
+    "cats": [
+     404,
+     269,
+     238,
+     176
+    ],
+    "cell": [
+     4300,
+     902,
+     2302,
+     393
+    ],
+    "cells": [
+     682,
+     655,
+     240,
+     231
+    ],
+    "chambered": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "chambers": [
+     116,
+     111,
+     70,
+     69
+    ],
+    "cheetah": [
+     37,
+     16,
+     10,
+     7
+    ],
+    "chemical": [
+     851,
+     435,
+     440,
+     255
+    ],
+    "chilled": [
+     57,
+     57,
+     49,
+     49
+    ],
+    "china": [
+     1147,
+     1093,
+     494,
+     462
+    ],
+    "chlorophyll": [
+     10,
+     10,
+     6,
+     6
+    ],
+    "circulation": [
+     121,
+     114,
+     96,
+     90
+    ],
+    "closest": [
+     163,
+     163,
+     145,
+     145
+    ],
+    "cloud": [
+     1238,
+     862,
+     526,
+     330
+    ],
+    "clouds": [
+     165,
+     157,
+     119,
+     113
+    ],
+    "co2": [
+     97,
+     90,
+     46,
+     45
+    ],
+    "cold": [
+     1307,
+     1128,
+     881,
+     784
+    ],
+    "cold war": [
+     23,
+     22,
+     19,
+     19
+    ],
+    "collapsed": [
+     63,
+     63,
+     54,
+     54
+    ],
+    "colosseum": [
+     5,
+     5,
+     4,
+     4
+    ],
+    "common": [
+     2542,
+     1818,
+     1726,
+     1283
+    ],
+    "constructed": [
+     256,
+     239,
+     216,
+     201
+    ],
+    "construction": [
+     1424,
+     1305,
+     763,
+     700
+    ],
+    "continent": [
+     224,
+     56,
+     177,
+     50
+    ],
+    "cool": [
+     2184,
+     1438,
+     1380,
+     1063
+    ],
+    "countries": [
+     1132,
+     1131,
+     737,
+     736
+    ],
+    "country": [
+     2892,
+     2721,
+     1889,
+     1789
+    ],
+    "da vinci": [
+     23,
+     23,
+     17,
+     17
+    ],
+    "days": [
+     6087,
+     5028,
+     3699,
+     3189
+    ],
+    "declaration of independence": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "demolition": [
+     72,
+     67,
+     47,
+     43
+    ],
+    "desert": [
+     316,
+     259,
+     212,
+     177
+    ],
+    "deserts": [
+     19,
+     18,
+     15,
+     14
+    ],
+    "digits": [
+     56,
+     56,
+     44,
+     44
+    ],
+    "discovered": [
+     567,
+     540,
+     483,
+     459
+    ],
+    "discoverer": [
+     14,
+     13,
+     8,
+     7
+    ],
+    "discovery": [
+     369,
+     353,
+     267,
+     265
+    ],
+    "divided": [
+     275,
+     256,
+     237,
+     224
+    ],
+    "dividing": [
+     56,
+     55,
+     50,
+     49
+    ],
+    "draft": [
+     831,
+     540,
+     424,
+     283
+    ],
+    "drafted": [
+     105,
+     96,
+     90,
+     85
+    ],
+    "drops": [
+     334,
+     286,
+     231,
+     197
+    ],
+    "east berlin": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "eat": [
+     51918,
+     1215,
+     15507,
+     760
+    ],
+    "eating": [
+     3512,
+     828,
+     2397,
+     539
+    ],
+    "egypt": [
+     445,
+     282,
+     149,
+     112
+    ],
+    "eight": [
+     4798,
+     1117,
+     2686,
+     848
+    ],
+    "element": [
+     1562,
+     416,
+     1019,
+     304
+    ],
+    "empire": [
+     284,
+     266,
+     170,
+     158
+    ],
+    "end": [
+     45493,
+     5407,
+     14975,
+     3628
+    ],
+    "ended": [
+     3992,
+     856,
+     2905,
+     686
+    ],
+    "ending": [
+     4049,
+     468,
+     2901,
+     377
+    ],
+    "energy": [
+     2692,
+     2654,
+     1156,
+     1149
+    ],
+    "everest": [
+     24,
+     21,
+     16,
+     13
+    ],
+    "fall": [
+     3305,
+     1664,
+     2198,
+     1211
+    ],
+    "fastest": [
+     225,
+     225,
+     195,
+     195
+    ],
+    "fell": [
+     1557,
+     587,
+     1131,
+     450
+    ],
+    "fingers": [
+     371,
+     342,
+     263,
+     257
+    ],
+    "first": [
+     15903,
+     15124,
+     8120,
+     7703
+    ],
+    "first planet": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "first president": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "first u.s. president": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "five": [
+     3254,
+     3205,
+     2190,
+     2177
+    ],
+    "fleming": [
+     21,
+     20,
+     15,
+     14
+    ],
+    "flies": [
+     202,
+     136,
+     131,
+     85
+    ],
+    "flight": [
+     1072,
+     751,
+     401,
+     328
+    ],
+    "fly": [
+     1796,
+     559,
+     1063,
+     365
+    ],
+    "food": [
+     4879,
+     3920,
+     1944,
+     1733
+    ],
+    "foods": [
+     691,
+     634,
+     353,
+     329
+    ],
+    "formula": [
+     756,
+     427,
+     441,
+     254
+    ],
+    "four": [
+     4941,
+     3852,
+     3068,
+     2584
+    ],
+    "france": [
+     691,
+     541,
+     404,
+     333
+    ],
+    "fresh": [
+     2361,
+     1368,
+     1562,
+     977
+    ],
+    "fridge": [
+     217,
+     201,
+     138,
+     125
+    ],
+    "gold": [
+     2479,
+     1432,
+     1295,
+     705
+    ],
+    "gravity": [
+     163,
+     145,
+     83,
+     81
+    ],
+    "green": [
+     3128,
+     2157,
+     1602,
+     1188
+    ],
+    "h2o": [
+     27,
+     14,
+     17,
+     14
+    ],
+    "hand": [
+     9569,
+     3237,
+     5315,
+     2154
+    ],
+    "heart": [
+     3302,
+     2311,
+     1956,
+     1384
+    ],
+    "highest": [
+     882,
+     882,
+     747,
+     747
+    ],
+    "honey": [
+     453,
+     258,
+     281,
+     177
+    ],
+    "human": [
+     3335,
+     2246,
+     1809,
+     1344
+    ],
+    "hydrogen": [
+     81,
+     69,
+     33,
+     25
+    ],
+    "india": [
+     2337,
+     1075,
+     931,
+     480
+    ],
+    "invented": [
+     143,
+     133,
+     105,
+     96
+    ],
+    "invention": [
+     361,
+     316,
+     115,
+     79
+    ],
+    "inventor": [
+     492,
+     113,
+     273,
+     48
+    ],
+    "italy": [
+     461,
+     454,
+     260,
+     256
+    ],
+    "japan": [
+     1087,
+     560,
+     502,
+     285
+    ],
+    "jefferson": [
+     144,
+     140,
+     74,
+     71
+    ],
+    "jungle": [
+     159,
+     146,
+     92,
+     84
+    ],
+    "jupiter": [
+     49,
+     45,
+     23,
+     20
+    ],
+    "king": [
+     37142,
+     1362,
+     13559,
+     622
+    ],
+    "kitten": [
+     107,
+     58,
+     47,
+     29
+    ],
+    "landed": [
+     156,
+     156,
+     144,
+     144
+    ],
+    "landing": [
+     242,
+     227,
+     160,
+     149
+    ],
+    "largest": [
+     835,
+     835,
+     666,
+     666
+    ],
+    "largest organ": [
+     5,
+     2,
+     5,
+     2
+    ],
+    "leaf": [
+     435,
+     259,
+     249,
+     164
+    ],
+    "leaves": [
+     803,
+     798,
+     592,
+     587
+    ],
+    "legged": [
+     48,
+     45,
+     40,
+     37
+    ],
+    "legs": [
+     512,
+     503,
+     316,
+     310
+    ],
+    "leonardo": [
+     22,
+     22,
+     19,
+     19
+    ],
+    "light": [
+     10770,
+     3482,
+     5084,
+     1781
+    ],
+    "like": [
+     24639,
+     19768,
+     10182,
+     8840
+    ],
+    "lion": [
+     5635,
+     147,
+     2490,
+     97
+    ],
+    "located": [
+     1551,
+     1406,
+     1178,
+     1073
+    ],
+    "longest": [
+     157,
+     157,
+     148,
+     148
+    ],
+    "love": [
+     10449,
+     6698,
+     4854,
+     3421
+    ],
+    "madrid": [
+     164,
+     164,
+     70,
+     70
+    ],
+    "make": [
+     19377,
+     14089,
+     9287,
+     7579
+    ],
+    "making": [
+     4520,
+     4322,
+     3304,
+     3217
+    ],
+    "mammal": [
+     104,
+     30,
+     56,
+     15
+    ],
+    "mercury": [
+     111,
+     107,
+     54,
+     51
+    ],
+    "mitochond": [
+     61,
+     0,
+     14,
+     0
+    ],
+    "mitochondria": [
+     61,
+     16,
+     14,
+     6
+    ],
+    "mitochondrion": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "molecule": [
+     133,
+     51,
+     75,
+     34
+    ],
+    "mona lisa": [
+     5,
+     4,
+     4,
+     3
+    ],
+    "monkey": [
+     192,
+     120,
+     123,
+     81
+    ],
+    "monkeys": [
+     52,
+     51,
+     36,
+     35
+    ],
+    "months": [
+     2834,
+     2829,
+     1942,
+     1939
+    ],
+    "moon": [
+     667,
+     439,
+     350,
+     222
+    ],
+    "mountain": [
+     1234,
+     795,
+     643,
+     422
+    ],
+    "mountains": [
+     358,
+     346,
+     256,
+     251
+    ],
+    "nearest": [
+     136,
+     136,
+     125,
+     125
+    ],
+    "newborn": [
+     83,
+     71,
+     67,
+     59
+    ],
+    "nile": [
+     206,
+     32,
+     123,
+     23
+    ],
+    "nitrogen": [
+     67,
+     65,
+     37,
+     37
+    ],
+    "north": [
+     3314,
+     2073,
+     1885,
+     1281
+    ],
+    "northern": [
+     569,
+     565,
+     391,
+     387
+    ],
+    "ocean": [
+     601,
+     449,
+     357,
+     285
+    ],
+    "oceans": [
+     80,
+     69,
+     62,
+     54
+    ],
+    "orbit": [
+     105,
+     40,
+     75,
+     30
+    ],
+    "orbiting": [
+     10,
+     10,
+     6,
+     6
+    ],
+    "orbits": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "ottawa": [
+     100,
+     98,
+     54,
+     53
+    ],
+    "pacific": [
+     445,
+     409,
+     278,
+     266
+    ],
+    "painted": [
+     338,
+     328,
+     249,
+     241
+    ],
+    "painting": [
+     686,
+     523,
+     358,
+     296
+    ],
+    "paris": [
+     1162,
+     439,
+     683,
+     241
+    ],
+    "patent": [
+     618,
+     376,
+     195,
+     101
+    ],
+    "peak": [
+     3237,
+     321,
+     2074,
+     237
+    ],
+    "penicillin": [
+     3,
+     2,
+     3,
+     2
+    ],
+    "percent": [
+     2704,
+     2230,
+     1164,
+     908
+    ],
+    "periodic": [
+     161,
+     64,
+     134,
+     49
+    ],
+    "photosynthesis": [
+     10,
+     9,
+     7,
+     6
+    ],
+    "plane": [
+     1303,
+     425,
+     683,
+     210
+    ],
+    "planet": [
+     629,
+     509,
+     369,
+     322
+    ],
+    "planets": [
+     41,
+     38,
+     34,
+     31
+    ],
+    "plant": [
+     2668,
+     1019,
+     1039,
+     479
+    ],
+    "plants": [
+     830,
+     640,
+     402,
+     337
+    ],
+    "populated": [
+     59,
+     54,
+     59,
+     54
+    ],
+    "population": [
+     913,
+     758,
+     551,
+     477
+    ],
+    "populous": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "portrait": [
+     285,
+     177,
+     174,
+     124
+    ],
+    "powerhouse": [
+     62,
+     58,
+     57,
+     53
+    ],
+    "powerhouses": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "produce": [
+     3041,
+     1078,
+     1930,
+     780
+    ],
+    "producing": [
+     393,
+     377,
+     325,
+     314
+    ],
+    "pump": [
+     796,
+     307,
+     376,
+     153
+    ],
+    "pumping": [
+     95,
+     95,
+     70,
+     70
+    ],
+    "pumps": [
+     101,
+     100,
+     65,
+     64
+    ],
+    "rain": [
+     9726,
+     597,
+     4234,
+     389
+    ],
+    "raindrops": [
+     3,
+     3,
+     3,
+     3
+    ],
+    "rains": [
+     698,
+     64,
+     434,
+     49
+    ],
+    "refrigerator": [
+     186,
+     157,
+     120,
+     103
+    ],
+    "river": [
+     3245,
+     1097,
+     1371,
+     513
+    ],
+    "rivers": [
+     821,
+     198,
+     466,
+     124
+    ],
+    "roman": [
+     1168,
+     308,
+     658,
+     154
+    ],
+    "rome": [
+     1075,
+     203,
+     557,
+     110
+    ],
+    "russia": [
+     890,
+     331,
+     371,
+     189
+    ],
+    "sahara": [
+     47,
+     27,
+     33,
+     14
+    ],
+    "second": [
+     5712,
+     4519,
+     3487,
+     2884
+    ],
+    "second world war": [
+     26,
+     25,
+     21,
+     20
+    ],
+    "separated": [
+     206,
+     206,
+     178,
+     178
+    ],
+    "separating": [
+     58,
+     58,
+     54,
+     54
+    ],
+    "seven": [
+     1726,
+     1321,
+     1220,
+     979
+    ],
+    "skin": [
+     3338,
+     1835,
+     1622,
+     632
+    ],
+    "solar system": [
+     9,
+     8,
+     6,
+     5
+    ],
+    "spain": [
+     307,
+     306,
+     191,
+     190
+    ],
+    "speed": [
+     1979,
+     1434,
+     1164,
+     915
+    ],
+    "spider": [
+     264,
+     182,
+     109,
+     73
+    ],
+    "spiders": [
+     57,
+     57,
+     34,
+     34
+    ],
+    "sun": [
+     5349,
+     1252,
+     2842,
+     754
+    ],
+    "surrender": [
+     123,
+     76,
+     94,
+     57
+    ],
+    "symbol": [
+     588,
+     257,
+     334,
+     168
+    ],
+    "take in": [
+     338,
+     96,
+     312,
+     93
+    ],
+    "tallest": [
+     35,
+     35,
+     26,
+     26
+    ],
+    "telephone": [
+     353,
+     328,
+     240,
+     222
+    ],
+    "tokyo": [
+     124,
+     121,
+     88,
+     86
+    ],
+    "torn": [
+     1248,
+     147,
+     594,
+     119
+    ],
+    "trees": [
+     731,
+     694,
+     399,
+     382
+    ],
+    "united states": [
+     325,
+     319,
+     242,
+     236
+    ],
+    "us": [
+     206394,
+     13068,
+     23413,
+     6432
+    ],
+    "usa": [
+     3680,
+     840,
+     2416,
+     549
+    ],
+    "vacuum": [
+     167,
+     136,
+     102,
+     91
+    ],
+    "victory": [
+     598,
+     596,
+     403,
+     401
+    ],
+    "walked": [
+     454,
+     453,
+     350,
+     349
+    ],
+    "washington": [
+     1172,
+     1155,
+     727,
+     724
+    ],
+    "water": [
+     6671,
+     4807,
+     2660,
+     2004
+    ],
+    "week": [
+     9674,
+     5272,
+     4913,
+     3058
+    ],
+    "west berlin": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "wing": [
+     11474,
+     337,
+     6747,
+     177
+    ],
+    "wings": [
+     587,
+     291,
+     374,
+     177
+    ],
+    "world war ii": [
+     109,
+     105,
+     89,
+     85
+    ],
+    "wrote": [
+     1231,
+     1224,
+     882,
+     875
+    ],
+    "wwii": [
+     85,
+     85,
+     54,
+     54
+    ],
+    "yellow": [
+     736,
+     643,
+     458,
+     416
+    ],
+    "young": [
+     3497,
+     2720,
+     2070,
+     1643
+    ]
+   },
+   "groups": [
+    {
+     "docs": [
+      241,
+      62,
+      5,
+      1
+     ],
+     "examples": [
+      [
+       31,
+       22473,
+       238
+      ]
+     ]
+    },
+    {
+     "docs": [
+      86,
+      49,
+      4,
+      1
+     ],
+     "examples": [
+      [
+       78,
+       11305,
+       1060
+      ]
+     ]
+    },
+    {
+     "docs": [
+      110,
+      27,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      34,
+      22,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      25,
+      17,
+      3,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      53,
+      28,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      70,
+      31,
+      1,
+      1
+     ],
+     "examples": [
+      [
+       64,
+       11712,
+       112
+      ]
+     ]
+    },
+    {
+     "docs": [
+      320,
+      27,
+      17,
+      3
+     ],
+     "examples": [
+      [
+       57,
+       4331,
+       1689
+      ],
+      [
+       78,
+       23232,
+       1919
+      ],
+      [
+       127,
+       7354,
+       5523
+      ]
+     ]
+    },
+    {
+     "docs": [
+      266,
+      37,
+      4,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      23,
+      4,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      13,
+      7,
+      4,
+      3
+     ],
+     "examples": [
+      [
+       34,
+       22224,
+       468
+      ],
+      [
+       70,
+       15135,
+       2068
+      ],
+      [
+       140,
+       6232,
+       2424
+      ]
+     ]
+    },
+    {
+     "docs": [
+      14,
+      4,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      51,
+      7,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      20,
+      7,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      3832,
+      3,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      189,
+      83,
+      30,
+      3
+     ],
+     "examples": [
+      [
+       111,
+       6585,
+       557
+      ],
+      [
+       118,
+       23260,
+       3393
+      ],
+      [
+       151,
+       16023,
+       14682
+      ]
+     ]
+    },
+    {
+     "docs": [
+      874,
+      269,
+      31,
+      4
+     ],
+     "examples": [
+      [
+       65,
+       16023,
+       159
+      ],
+      [
+       86,
+       18213,
+       473
+      ],
+      [
+       172,
+       9965,
+       9766
+      ]
+     ]
+    },
+    {
+     "docs": [
+      49,
+      17,
+      11,
+      2
+     ],
+     "examples": [
+      [
+       37,
+       13870,
+       761
+      ],
+      [
+       65,
+       25491,
+       7684
+      ]
+     ]
+    },
+    {
+     "docs": [
+      724,
+      312,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      125,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      71,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      154,
+      1,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      79,
+      4,
+      4,
+      2
+     ],
+     "examples": [
+      [
+       75,
+       48,
+       137
+      ],
+      [
+       127,
+       16642,
+       234
+      ]
+     ]
+    },
+    {
+     "docs": [
+      28,
+      1,
+      1,
+      1
+     ],
+     "examples": [
+      [
+       150,
+       7826,
+       77
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      221,
+      4,
+      3,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      73,
+      17,
+      3,
+      1
+     ],
+     "examples": [
+      [
+       16,
+       14554,
+       1311
+      ]
+     ]
+    },
+    {
+     "docs": [
+      632,
+      254,
+      1,
+      1
+     ],
+     "examples": [
+      [
+       34,
+       1188,
+       218
+      ]
+     ]
+    },
+    {
+     "docs": [
+      14,
+      9,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      122,
+      8,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      48,
+      5,
+      2,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      81,
+      1,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      6,
+      5,
+      2,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      6511,
+      478,
+      8,
+      2
+     ],
+     "examples": [
+      [
+       73,
+       8871,
+       42
+      ],
+      [
+       131,
+       1585,
+       10101
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2036,
+      244,
+      9,
+      3
+     ],
+     "examples": [
+      [
+       35,
+       10062,
+       2512
+      ],
+      [
+       50,
+       23371,
+       2519
+      ],
+      [
+       177,
+       14446,
+       1278
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1384,
+      176,
+      19,
+      10
+     ],
+     "examples": [
+      [
+       19,
+       22378,
+       1036
+      ],
+      [
+       19,
+       22408,
+       483
+      ],
+      [
+       28,
+       19436,
+       630
+      ]
+     ]
+    },
+    {
+     "docs": [
+      37,
+      9,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      177,
+      13,
+      9,
+      1
+     ],
+     "examples": [
+      [
+       167,
+       17842,
+       844
+      ]
+     ]
+    },
+    {
+     "docs": [
+      97,
+      1,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      3832,
+      25,
+      2,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      78,
+      2,
+      1,
+      1
+     ],
+     "examples": [
+      [
+       76,
+       3396,
+       280
+      ]
+     ]
+    },
+    {
+     "docs": [
+      7,
+      4,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      4044,
+      813,
+      326,
+      76
+     ],
+     "examples": [
+      [
+       12,
+       6571,
+       895
+      ],
+      [
+       13,
+       145,
+       1128
+      ],
+      [
+       13,
+       538,
+       623
+      ]
+     ]
+    },
+    {
+     "docs": [
+      4044,
+      538,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      247,
+      20,
+      12,
+      1
+     ],
+     "examples": [
+      [
+       63,
+       678,
+       395
+      ]
+     ]
+    },
+    {
+     "docs": [
+      6479,
+      810,
+      48,
+      3
+     ],
+     "examples": [
+      [
+       56,
+       10079,
+       642
+      ],
+      [
+       121,
+       15710,
+       38632
+      ],
+      [
+       152,
+       12800,
+       1631
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2004,
+      124,
+      21,
+      1
+     ],
+     "examples": [
+      [
+       175,
+       13724,
+       3485
+      ]
+     ]
+    },
+    {
+     "docs": [
+      29,
+      12,
+      6,
+      1
+     ],
+     "examples": [
+      [
+       52,
+       741,
+       242
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2319,
+      225,
+      61,
+      7
+     ],
+     "examples": [
+      [
+       60,
+       17167,
+       234
+      ],
+      [
+       124,
+       2857,
+       1220
+      ],
+      [
+       150,
+       7791,
+       142
+      ]
+     ]
+    },
+    {
+     "docs": [
+      213,
+      81,
+      46,
+      5
+     ],
+     "examples": [
+      [
+       78,
+       12410,
+       2258
+      ],
+      [
+       119,
+       16208,
+       4807
+      ],
+      [
+       139,
+       10703,
+       8330
+      ]
+     ]
+    }
+   ]
+  },
+  "256": {
+   "counts": {
+    "100": [
+     15412,
+     11156,
+     9937,
+     7859
+    ],
+    "186,000": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "1945": [
+     257,
+     246,
+     197,
+     189
+    ],
+    "1969": [
+     331,
+     324,
+     277,
+     270
+    ],
+    "1989": [
+     685,
+     674,
+     537,
+     530
+    ],
+    "299,792": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "300,000": [
+     233,
+     226,
+     208,
+     201
+    ],
+    "31 days": [
+     29,
+     28,
+     24,
+     23
+    ],
+    "4": [
+     173135,
+     36675,
+     48332,
+     18845
+    ],
+    "5": [
+     203471,
+     39155,
+     52590,
+     20264
+    ],
+    "7": [
+     129737,
+     22859,
+     40422,
+     13157
+    ],
+    "78": [
+     4288,
+     698,
+     2872,
+     608
+    ],
+    "8": [
+     138272,
+     21403,
+     41893,
+     12616
+    ],
+    "absorb": [
+     1427,
+     473,
+     1062,
+     406
+    ],
+    "absorbing": [
+     209,
+     204,
+     163,
+     160
+    ],
+    "abundant": [
+     447,
+     357,
+     408,
+     333
+    ],
+    "aeroplane": [
+     22,
+     10,
+     17,
+     9
+    ],
+    "africa": [
+     4855,
+     2555,
+     2146,
+     1320
+    ],
+    "air": [
+     65175,
+     10318,
+     26184,
+     5343
+    ],
+    "airplane": [
+     415,
+     279,
+     292,
+     212
+    ],
+    "america": [
+     19112,
+     5847,
+     10161,
+     3915
+    ],
+    "animal": [
+     6374,
+     3147,
+     2889,
+     1701
+    ],
+    "animals": [
+     3155,
+     3119,
+     1711,
+     1703
+    ],
+    "apollo": [
+     240,
+     156,
+     140,
+     107
+    ],
+    "area": [
+     25447,
+     16873,
+     14665,
+     10552
+    ],
+    "artist": [
+     8252,
+     3693,
+     4069,
+     2235
+    ],
+    "atmosphere": [
+     1586,
+     1554,
+     1310,
+     1286
+    ],
+    "atp": [
+     375,
+     107,
+     224,
+     58
+    ],
+    "au": [
+     218088,
+     937,
+     61864,
+     522
+    ],
+    "australia": [
+     5761,
+     3502,
+     2568,
+     1916
+    ],
+    "author": [
+     14553,
+     5344,
+     8298,
+     3541
+    ],
+    "baby": [
+     6763,
+     6150,
+     3032,
+     2745
+    ],
+    "banana": [
+     979,
+     648,
+     432,
+     308
+    ],
+    "bee": [
+     77671,
+     420,
+     36399,
+     279
+    ],
+    "bees": [
+     535,
+     352,
+     292,
+     189
+    ],
+    "bell": [
+     6734,
+     1275,
+     3978,
+     816
+    ],
+    "berlin wall": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "biggest": [
+     3733,
+     3732,
+     3166,
+     3166
+    ],
+    "blood": [
+     7174,
+     5945,
+     3389,
+     2705
+    ],
+    "body": [
+     20554,
+     13375,
+     10540,
+     6586
+    ],
+    "boil": [
+     1857,
+     609,
+     1075,
+     426
+    ],
+    "boiling": [
+     364,
+     363,
+     274,
+     273
+    ],
+    "boils": [
+     102,
+     102,
+     96,
+     96
+    ],
+    "brasilia": [
+     13,
+     10,
+     10,
+     8
+    ],
+    "brazil": [
+     1327,
+     842,
+     717,
+     514
+    ],
+    "built": [
+     6974,
+     6695,
+     5141,
+     4990
+    ],
+    "cairo": [
+     207,
+     202,
+     100,
+     97
+    ],
+    "called": [
+     13425,
+     12917,
+     9663,
+     9379
+    ],
+    "canada": [
+     3875,
+     3819,
+     2023,
+     2006
+    ],
+    "canberra": [
+     147,
+     144,
+     99,
+     98
+    ],
+    "capital": [
+     5012,
+     3817,
+     2845,
+     2198
+    ],
+    "carbon dioxide": [
+     191,
+     190,
+     130,
+     129
+    ],
+    "cat": [
+     127706,
+     2382,
+     45346,
+     1138
+    ],
+    "cats": [
+     1771,
+     1229,
+     858,
+     641
+    ],
+    "cell": [
+     17982,
+     3904,
+     9189,
+     1666
+    ],
+    "cells": [
+     3139,
+     3044,
+     995,
+     974
+    ],
+    "chambered": [
+     21,
+     21,
+     14,
+     14
+    ],
+    "chambers": [
+     407,
+     384,
+     259,
+     253
+    ],
+    "cheetah": [
+     90,
+     44,
+     40,
+     27
+    ],
+    "chemical": [
+     3216,
+     1734,
+     1675,
+     981
+    ],
+    "chilled": [
+     219,
+     219,
+     185,
+     185
+    ],
+    "china": [
+     4610,
+     4331,
+     1957,
+     1811
+    ],
+    "chlorophyll": [
+     59,
+     52,
+     29,
+     25
+    ],
+    "circulation": [
+     527,
+     502,
+     393,
+     372
+    ],
+    "closest": [
+     675,
+     675,
+     604,
+     604
+    ],
+    "cloud": [
+     5045,
+     3389,
+     2082,
+     1308
+    ],
+    "clouds": [
+     628,
+     609,
+     463,
+     448
+    ],
+    "co2": [
+     430,
+     395,
+     201,
+     194
+    ],
+    "cold": [
+     5154,
+     4497,
+     3425,
+     3066
+    ],
+    "cold war": [
+     103,
+     97,
+     75,
+     73
+    ],
+    "collapsed": [
+     258,
+     257,
+     235,
+     234
+    ],
+    "colosseum": [
+     22,
+     22,
+     17,
+     17
+    ],
+    "common": [
+     9917,
+     6839,
+     6860,
+     5031
+    ],
+    "constructed": [
+     1005,
+     917,
+     846,
+     777
+    ],
+    "construction": [
+     5439,
+     4974,
+     2991,
+     2763
+    ],
+    "continent": [
+     970,
+     287,
+     767,
+     245
+    ],
+    "cool": [
+     8286,
+     5287,
+     5278,
+     3965
+    ],
+    "countries": [
+     4585,
+     4581,
+     2875,
+     2871
+    ],
+    "country": [
+     11513,
+     10818,
+     7458,
+     7106
+    ],
+    "da vinci": [
+     83,
+     83,
+     53,
+     53
+    ],
+    "days": [
+     23655,
+     19389,
+     14617,
+     12600
+    ],
+    "declaration of independence": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "demolition": [
+     231,
+     210,
+     146,
+     132
+    ],
+    "desert": [
+     1284,
+     1051,
+     802,
+     642
+    ],
+    "deserts": [
+     85,
+     80,
+     73,
+     69
+    ],
+    "digits": [
+     190,
+     190,
+     150,
+     150
+    ],
+    "discovered": [
+     2271,
+     2174,
+     1942,
+     1870
+    ],
+    "discoverer": [
+     27,
+     23,
+     17,
+     13
+    ],
+    "discovery": [
+     1432,
+     1387,
+     1031,
+     1012
+    ],
+    "divided": [
+     1130,
+     1041,
+     965,
+     897
+    ],
+    "dividing": [
+     164,
+     159,
+     148,
+     145
+    ],
+    "draft": [
+     3269,
+     2135,
+     1597,
+     1086
+    ],
+    "drafted": [
+     407,
+     364,
+     332,
+     307
+    ],
+    "drops": [
+     1212,
+     1037,
+     863,
+     741
+    ],
+    "east berlin": [
+     5,
+     5,
+     4,
+     4
+    ],
+    "eat": [
+     204200,
+     4826,
+     61541,
+     2961
+    ],
+    "eating": [
+     13895,
+     3290,
+     9489,
+     2114
+    ],
+    "egypt": [
+     1368,
+     837,
+     567,
+     401
+    ],
+    "eight": [
+     19327,
+     4405,
+     10606,
+     3405
+    ],
+    "element": [
+     6362,
+     1741,
+     4101,
+     1219
+    ],
+    "empire": [
+     1066,
+     986,
+     651,
+     598
+    ],
+    "end": [
+     180637,
+     21287,
+     59424,
+     14191
+    ],
+    "ended": [
+     15728,
+     3322,
+     11464,
+     2713
+    ],
+    "ending": [
+     16271,
+     1699,
+     11848,
+     1418
+    ],
+    "energy": [
+     11179,
+     11041,
+     4767,
+     4744
+    ],
+    "everest": [
+     156,
+     145,
+     71,
+     61
+    ],
+    "fall": [
+     13146,
+     6417,
+     8761,
+     4781
+    ],
+    "fastest": [
+     820,
+     818,
+     701,
+     699
+    ],
+    "fell": [
+     6017,
+     2358,
+     4490,
+     1866
+    ],
+    "fingers": [
+     1320,
+     1211,
+     928,
+     910
+    ],
+    "first": [
+     61981,
+     58869,
+     32207,
+     30518
+    ],
+    "first planet": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "first president": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "first u.s. president": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "five": [
+     12548,
+     12357,
+     8727,
+     8653
+    ],
+    "fleming": [
+     138,
+     128,
+     90,
+     82
+    ],
+    "flies": [
+     771,
+     446,
+     511,
+     315
+    ],
+    "flight": [
+     4064,
+     2855,
+     1640,
+     1316
+    ],
+    "fly": [
+     6459,
+     1997,
+     3985,
+     1384
+    ],
+    "food": [
+     19654,
+     15870,
+     7927,
+     7125
+    ],
+    "foods": [
+     2682,
+     2486,
+     1402,
+     1305
+    ],
+    "formula": [
+     2606,
+     1477,
+     1611,
+     910
+    ],
+    "four": [
+     19751,
+     15555,
+     12220,
+     10386
+    ],
+    "france": [
+     2657,
+     2216,
+     1612,
+     1388
+    ],
+    "fresh": [
+     9643,
+     5544,
+     6391,
+     3960
+    ],
+    "fridge": [
+     808,
+     746,
+     537,
+     502
+    ],
+    "gold": [
+     9582,
+     5526,
+     4998,
+     2688
+    ],
+    "gravity": [
+     592,
+     546,
+     392,
+     379
+    ],
+    "green": [
+     12542,
+     8422,
+     6568,
+     4794
+    ],
+    "h2o": [
+     109,
+     78,
+     53,
+     43
+    ],
+    "hand": [
+     37335,
+     12603,
+     20855,
+     8361
+    ],
+    "heart": [
+     13490,
+     9290,
+     7916,
+     5659
+    ],
+    "highest": [
+     3468,
+     3467,
+     2873,
+     2872
+    ],
+    "honey": [
+     1790,
+     1115,
+     1094,
+     698
+    ],
+    "human": [
+     13657,
+     9416,
+     6951,
+     5295
+    ],
+    "hydrogen": [
+     491,
+     382,
+     194,
+     135
+    ],
+    "india": [
+     9519,
+     4601,
+     3683,
+     1897
+    ],
+    "invented": [
+     437,
+     390,
+     371,
+     328
+    ],
+    "invention": [
+     986,
+     811,
+     402,
+     273
+    ],
+    "inventor": [
+     1673,
+     223,
+     1021,
+     135
+    ],
+    "italy": [
+     1797,
+     1773,
+     1060,
+     1048
+    ],
+    "japan": [
+     4305,
+     2164,
+     2030,
+     1226
+    ],
+    "jefferson": [
+     531,
+     503,
+     283,
+     264
+    ],
+    "jungle": [
+     537,
+     473,
+     349,
+     303
+    ],
+    "jupiter": [
+     204,
+     192,
+     109,
+     98
+    ],
+    "king": [
+     144813,
+     4602,
+     53608,
+     2401
+    ],
+    "kitten": [
+     377,
+     190,
+     173,
+     95
+    ],
+    "landed": [
+     651,
+     650,
+     585,
+     584
+    ],
+    "landing": [
+     1045,
+     979,
+     698,
+     651
+    ],
+    "largest": [
+     3240,
+     3238,
+     2681,
+     2680
+    ],
+    "largest organ": [
+     11,
+     4,
+     11,
+     4
+    ],
+    "leaf": [
+     1727,
+     1059,
+     1042,
+     647
+    ],
+    "leaves": [
+     3138,
+     3125,
+     2213,
+     2204
+    ],
+    "legged": [
+     188,
+     177,
+     155,
+     145
+    ],
+    "legs": [
+     2053,
+     2020,
+     1295,
+     1273
+    ],
+    "leonardo": [
+     120,
+     119,
+     87,
+     87
+    ],
+    "light": [
+     41269,
+     12753,
+     20053,
+     7136
+    ],
+    "like": [
+     98523,
+     79365,
+     40201,
+     34908
+    ],
+    "lion": [
+     21931,
+     632,
+     9982,
+     399
+    ],
+    "located": [
+     6498,
+     5924,
+     4868,
+     4433
+    ],
+    "longest": [
+     578,
+     576,
+     537,
+     536
+    ],
+    "love": [
+     42389,
+     26963,
+     19204,
+     13466
+    ],
+    "madrid": [
+     554,
+     549,
+     264,
+     261
+    ],
+    "make": [
+     76040,
+     55218,
+     36563,
+     29651
+    ],
+    "making": [
+     18539,
+     17683,
+     13429,
+     13059
+    ],
+    "mammal": [
+     395,
+     104,
+     229,
+     65
+    ],
+    "mercury": [
+     565,
+     554,
+     258,
+     253
+    ],
+    "mitochond": [
+     169,
+     0,
+     56,
+     0
+    ],
+    "mitochondria": [
+     164,
+     46,
+     53,
+     21
+    ],
+    "mitochondrion": [
+     5,
+     5,
+     4,
+     4
+    ],
+    "molecule": [
+     565,
+     192,
+     305,
+     123
+    ],
+    "mona lisa": [
+     15,
+     14,
+     12,
+     11
+    ],
+    "monkey": [
+     736,
+     401,
+     407,
+     252
+    ],
+    "monkeys": [
+     210,
+     207,
+     129,
+     126
+    ],
+    "months": [
+     10956,
+     10929,
+     7716,
+     7698
+    ],
+    "moon": [
+     2769,
+     1836,
+     1403,
+     892
+    ],
+    "mountain": [
+     4511,
+     2895,
+     2474,
+     1682
+    ],
+    "mountains": [
+     1295,
+     1259,
+     928,
+     904
+    ],
+    "nearest": [
+     589,
+     589,
+     503,
+     503
+    ],
+    "newborn": [
+     568,
+     473,
+     286,
+     243
+    ],
+    "nile": [
+     841,
+     103,
+     438,
+     62
+    ],
+    "nitrogen": [
+     288,
+     281,
+     159,
+     155
+    ],
+    "north": [
+     13512,
+     8380,
+     7628,
+     5161
+    ],
+    "northern": [
+     2308,
+     2274,
+     1593,
+     1568
+    ],
+    "ocean": [
+     2431,
+     1796,
+     1380,
+     1094
+    ],
+    "oceans": [
+     302,
+     228,
+     209,
+     172
+    ],
+    "orbit": [
+     595,
+     196,
+     350,
+     126
+    ],
+    "orbiting": [
+     45,
+     44,
+     38,
+     37
+    ],
+    "orbits": [
+     35,
+     34,
+     29,
+     28
+    ],
+    "ottawa": [
+     420,
+     408,
+     213,
+     207
+    ],
+    "pacific": [
+     1649,
+     1553,
+     1028,
+     987
+    ],
+    "painted": [
+     1377,
+     1316,
+     1043,
+     1007
+    ],
+    "painting": [
+     3078,
+     2197,
+     1500,
+     1152
+    ],
+    "paris": [
+     4574,
+     1790,
+     2823,
+     996
+    ],
+    "patent": [
+     1729,
+     958,
+     746,
+     348
+    ],
+    "peak": [
+     13248,
+     1371,
+     8428,
+     970
+    ],
+    "penicillin": [
+     34,
+     29,
+     26,
+     24
+    ],
+    "percent": [
+     10546,
+     8615,
+     4435,
+     3464
+    ],
+    "periodic": [
+     604,
+     225,
+     527,
+     193
+    ],
+    "photosynthesis": [
+     118,
+     117,
+     40,
+     39
+    ],
+    "plane": [
+     4995,
+     1384,
+     2782,
+     773
+    ],
+    "planet": [
+     2528,
+     2003,
+     1520,
+     1310
+    ],
+    "planets": [
+     209,
+     187,
+     139,
+     128
+    ],
+    "plant": [
+     11055,
+     4346,
+     4128,
+     1957
+    ],
+    "plants": [
+     3494,
+     2892,
+     1595,
+     1391
+    ],
+    "populated": [
+     246,
+     232,
+     229,
+     217
+    ],
+    "population": [
+     3662,
+     3014,
+     2180,
+     1900
+    ],
+    "populous": [
+     28,
+     28,
+     27,
+     27
+    ],
+    "portrait": [
+     1130,
+     715,
+     710,
+     507
+    ],
+    "powerhouse": [
+     200,
+     172,
+     183,
+     157
+    ],
+    "powerhouses": [
+     28,
+     28,
+     27,
+     27
+    ],
+    "produce": [
+     11638,
+     3988,
+     7592,
+     3007
+    ],
+    "producing": [
+     1507,
+     1450,
+     1296,
+     1252
+    ],
+    "pump": [
+     3403,
+     1312,
+     1562,
+     638
+    ],
+    "pumping": [
+     316,
+     316,
+     242,
+     242
+    ],
+    "pumps": [
+     444,
+     443,
+     273,
+     272
+    ],
+    "rain": [
+     37932,
+     2292,
+     16841,
+     1457
+    ],
+    "raindrops": [
+     29,
+     29,
+     26,
+     26
+    ],
+    "rains": [
+     2699,
+     234,
+     1824,
+     197
+    ],
+    "refrigerator": [
+     632,
+     533,
+     439,
+     368
+    ],
+    "river": [
+     11926,
+     4190,
+     5415,
+     2029
+    ],
+    "rivers": [
+     3183,
+     661,
+     1840,
+     425
+    ],
+    "roman": [
+     4973,
+     1124,
+     2756,
+     612
+    ],
+    "rome": [
+     4370,
+     782,
+     2307,
+     395
+    ],
+    "russia": [
+     3634,
+     1477,
+     1430,
+     764
+    ],
+    "sahara": [
+     214,
+     120,
+     118,
+     52
+    ],
+    "second": [
+     22841,
+     17869,
+     13712,
+     11327
+    ],
+    "second world war": [
+     90,
+     89,
+     77,
+     76
+    ],
+    "separated": [
+     722,
+     720,
+     619,
+     617
+    ],
+    "separating": [
+     189,
+     189,
+     181,
+     181
+    ],
+    "seven": [
+     6946,
+     5289,
+     4814,
+     3875
+    ],
+    "skin": [
+     13019,
+     7190,
+     6437,
+     2553
+    ],
+    "solar system": [
+     46,
+     36,
+     34,
+     29
+    ],
+    "spain": [
+     1341,
+     1265,
+     761,
+     752
+    ],
+    "speed": [
+     7619,
+     5576,
+     4389,
+     3403
+    ],
+    "spider": [
+     1035,
+     754,
+     444,
+     301
+    ],
+    "spiders": [
+     180,
+     180,
+     117,
+     117
+    ],
+    "sun": [
+     20665,
+     4662,
+     11287,
+     2889
+    ],
+    "surrender": [
+     474,
+     286,
+     346,
+     203
+    ],
+    "symbol": [
+     2215,
+     889,
+     1291,
+     594
+    ],
+    "take in": [
+     1301,
+     405,
+     1173,
+     366
+    ],
+    "tallest": [
+     109,
+     109,
+     88,
+     88
+    ],
+    "telephone": [
+     1467,
+     1386,
+     1026,
+     980
+    ],
+    "tokyo": [
+     598,
+     586,
+     383,
+     376
+    ],
+    "torn": [
+     4828,
+     473,
+     2284,
+     410
+    ],
+    "trees": [
+     2806,
+     2683,
+     1626,
+     1547
+    ],
+    "united states": [
+     1212,
+     1194,
+     895,
+     879
+    ],
+    "us": [
+     812752,
+     52763,
+     93043,
+     25433
+    ],
+    "usa": [
+     15131,
+     3365,
+     9508,
+     2135
+    ],
+    "vacuum": [
+     742,
+     615,
+     435,
+     380
+    ],
+    "victory": [
+     2433,
+     2422,
+     1636,
+     1632
+    ],
+    "walked": [
+     1904,
+     1903,
+     1419,
+     1418
+    ],
+    "washington": [
+     4435,
+     4392,
+     2777,
+     2763
+    ],
+    "water": [
+     26514,
+     18885,
+     10502,
+     7781
+    ],
+    "week": [
+     38273,
+     20838,
+     19892,
+     12327
+    ],
+    "west berlin": [
+     6,
+     6,
+     5,
+     5
+    ],
+    "wing": [
+     44388,
+     1208,
+     26705,
+     742
+    ],
+    "wings": [
+     2146,
+     951,
+     1456,
+     599
+    ],
+    "world war ii": [
+     444,
+     433,
+     345,
+     337
+    ],
+    "wrote": [
+     4837,
+     4801,
+     3404,
+     3377
+    ],
+    "wwii": [
+     218,
+     217,
+     163,
+     162
+    ],
+    "yellow": [
+     2743,
+     2404,
+     1755,
+     1591
+    ],
+    "young": [
+     13821,
+     10842,
+     8289,
+     6649
+    ]
+   },
+   "groups": [
+    {
+     "docs": [
+      996,
+      239,
+      29,
+      4
+     ],
+     "examples": [
+      [
+       31,
+       22473,
+       238
+      ],
+      [
+       95,
+       91726,
+       1133
+      ],
+      [
+       107,
+       88230,
+       196
+      ]
+     ]
+    },
+    {
+     "docs": [
+      376,
+      180,
+      22,
+      5
+     ],
+     "examples": [
+      [
+       78,
+       11305,
+       1060
+      ],
+      [
+       140,
+       37379,
+       893
+      ],
+      [
+       141,
+       63897,
+       958
+      ]
+     ]
+    },
+    {
+     "docs": [
+      395,
+      91,
+      9,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      97,
+      60,
+      3,
+      1
+     ],
+     "examples": [
+      [
+       152,
+       88490,
+       473
+      ]
+     ]
+    },
+    {
+     "docs": [
+      98,
+      61,
+      7,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      207,
+      100,
+      8,
+      2
+     ],
+     "examples": [
+      [
+       135,
+       70999,
+       19956
+      ],
+      [
+       170,
+       75079,
+       893
+      ]
+     ]
+    },
+    {
+     "docs": [
+      8,
+      2,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      261,
+      101,
+      10,
+      4
+     ],
+     "examples": [
+      [
+       37,
+       100618,
+       1195
+      ],
+      [
+       64,
+       11712,
+       112
+      ],
+      [
+       69,
+       70711,
+       1542
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1320,
+      81,
+      45,
+      7
+     ],
+     "examples": [
+      [
+       49,
+       51473,
+       1942
+      ],
+      [
+       57,
+       4331,
+       1689
+      ],
+      [
+       65,
+       37084,
+       1898
+      ]
+     ]
+    },
+    {
+     "docs": [
+      987,
+      143,
+      19,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      62,
+      14,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      61,
+      25,
+      8,
+      4
+     ],
+     "examples": [
+      [
+       34,
+       22224,
+       468
+      ],
+      [
+       39,
+       36375,
+       756
+      ],
+      [
+       70,
+       15135,
+       2068
+      ]
+     ]
+    },
+    {
+     "docs": [
+      52,
+      16,
+      3,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      253,
+      42,
+      4,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      98,
+      27,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      15061,
+      9,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      764,
+      322,
+      107,
+      7
+     ],
+     "examples": [
+      [
+       76,
+       70679,
+       4403
+      ],
+      [
+       81,
+       56597,
+       534
+      ],
+      [
+       111,
+       6585,
+       557
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3442,
+      1074,
+      132,
+      19
+     ],
+     "examples": [
+      [
+       37,
+       82087,
+       1749
+      ],
+      [
+       43,
+       45245,
+       1520
+      ],
+      [
+       56,
+       82631,
+       351
+      ]
+     ]
+    },
+    {
+     "docs": [
+      189,
+      51,
+      26,
+      6
+     ],
+     "examples": [
+      [
+       37,
+       13870,
+       761
+      ],
+      [
+       65,
+       25491,
+       7684
+      ],
+      [
+       65,
+       35117,
+       0
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2763,
+      1221,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      82,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      530,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      264,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      612,
+      5,
+      2,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      270,
+      15,
+      13,
+      7
+     ],
+     "examples": [
+      [
+       19,
+       63472,
+       3815
+      ],
+      [
+       27,
+       68393,
+       2349
+      ],
+      [
+       48,
+       94516,
+       4620
+      ]
+     ]
+    },
+    {
+     "docs": [
+      117,
+      2,
+      2,
+      2
+     ],
+     "examples": [
+      [
+       33,
+       52637,
+       934
+      ],
+      [
+       150,
+       7826,
+       77
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      816,
+      25,
+      5,
+      1
+     ],
+     "examples": [
+      [
+       84,
+       88034,
+       1269
+      ]
+     ]
+    },
+    {
+     "docs": [
+      292,
+      87,
+      16,
+      7
+     ],
+     "examples": [
+      [
+       16,
+       14554,
+       1311
+      ],
+      [
+       28,
+       52958,
+       1760
+      ],
+      [
+       49,
+       78510,
+       2378
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2553,
+      1055,
+      2,
+      1
+     ],
+     "examples": [
+      [
+       34,
+       1188,
+       218
+      ]
+     ]
+    },
+    {
+     "docs": [
+      43,
+      25,
+      4,
+      1
+     ],
+     "examples": [
+      [
+       24,
+       97749,
+       965
+      ]
+     ]
+    },
+    {
+     "docs": [
+      522,
+      40,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      202,
+      19,
+      10,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      379,
+      14,
+      8,
+      4
+     ],
+     "examples": [
+      [
+       40,
+       101444,
+       263
+      ],
+      [
+       51,
+       97959,
+       2963
+      ],
+      [
+       80,
+       65695,
+       1442
+      ]
+     ]
+    },
+    {
+     "docs": [
+      25,
+      18,
+      9,
+      2
+     ],
+     "examples": [
+      [
+       71,
+       25726,
+       664
+      ],
+      [
+       87,
+       98248,
+       1345
+      ]
+     ]
+    },
+    {
+     "docs": [
+      25839,
+      2002,
+      23,
+      4
+     ],
+     "examples": [
+      [
+       26,
+       84496,
+       1350
+      ],
+      [
+       73,
+       8871,
+       42
+      ],
+      [
+       75,
+       88028,
+       150
+      ]
+     ]
+    },
+    {
+     "docs": [
+      7859,
+      1019,
+      46,
+      6
+     ],
+     "examples": [
+      [
+       25,
+       39625,
+       594
+      ],
+      [
+       35,
+       10062,
+       2512
+      ],
+      [
+       50,
+       23371,
+       2519
+      ]
+     ]
+    },
+    {
+     "docs": [
+      5659,
+      724,
+      94,
+      41
+     ],
+     "examples": [
+      [
+       17,
+       84496,
+       984
+      ],
+      [
+       19,
+       22378,
+       1036
+      ],
+      [
+       19,
+       22408,
+       483
+      ]
+     ]
+    },
+    {
+     "docs": [
+      155,
+      49,
+      11,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      698,
+      63,
+      43,
+      9
+     ],
+     "examples": [
+      [
+       49,
+       63492,
+       234
+      ],
+      [
+       54,
+       75460,
+       742
+      ],
+      [
+       57,
+       75644,
+       1056
+      ]
+     ]
+    },
+    {
+     "docs": [
+      399,
+      10,
+      3,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      15061,
+      77,
+      7,
+      2
+     ],
+     "examples": [
+      [
+       25,
+       55340,
+       1497
+      ],
+      [
+       61,
+       29658,
+       2783
+      ]
+     ]
+    },
+    {
+     "docs": [
+      308,
+      11,
+      9,
+      1
+     ],
+     "examples": [
+      [
+       76,
+       3396,
+       280
+      ]
+     ]
+    },
+    {
+     "docs": [
+      27,
+      8,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      15897,
+      3176,
+      1261,
+      296
+     ],
+     "examples": [
+      [
+       11,
+       37367,
+       402
+      ],
+      [
+       11,
+       97496,
+       1426
+      ],
+      [
+       12,
+       6571,
+       895
+      ]
+     ]
+    },
+    {
+     "docs": [
+      15897,
+      2045,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      940,
+      60,
+      34,
+      6
+     ],
+     "examples": [
+      [
+       35,
+       59771,
+       176
+      ],
+      [
+       51,
+       38648,
+       2465
+      ],
+      [
+       63,
+       678,
+       395
+      ]
+     ]
+    },
+    {
+     "docs": [
+      25836,
+      3082,
+      159,
+      8
+     ],
+     "examples": [
+      [
+       21,
+       30282,
+       1150
+      ],
+      [
+       22,
+       52029,
+       206
+      ],
+      [
+       29,
+       68741,
+       927
+      ]
+     ]
+    },
+    {
+     "docs": [
+      7781,
+      508,
+      77,
+      10
+     ],
+     "examples": [
+      [
+       43,
+       77413,
+       840
+      ],
+      [
+       45,
+       88568,
+       1061
+      ],
+      [
+       70,
+       91980,
+       1154
+      ]
+     ]
+    },
+    {
+     "docs": [
+      95,
+      47,
+      22,
+      3
+     ],
+     "examples": [
+      [
+       52,
+       741,
+       242
+      ],
+      [
+       91,
+       92033,
+       917
+      ],
+      [
+       114,
+       68687,
+       714
+      ]
+     ]
+    },
+    {
+     "docs": [
+      9294,
+      838,
+      246,
+      40
+     ],
+     "examples": [
+      [
+       18,
+       75357,
+       324
+      ],
+      [
+       30,
+       72185,
+       508
+      ],
+      [
+       37,
+       47347,
+       176
+      ]
+     ]
+    },
+    {
+     "docs": [
+      828,
+      303,
+      177,
+      17
+     ],
+     "examples": [
+      [
+       38,
+       56838,
+       4771
+      ],
+      [
+       39,
+       45506,
+       2450
+      ],
+      [
+       45,
+       90831,
+       850
+      ]
+     ]
+    }
+   ]
+  },
+  "512": {
+   "counts": {
+    "100": [
+     31448,
+     22535,
+     19971,
+     15740
+    ],
+    "186,000": [
+     6,
+     6,
+     5,
+     5
+    ],
+    "1945": [
+     487,
+     467,
+     368,
+     352
+    ],
+    "1969": [
+     685,
+     673,
+     556,
+     544
+    ],
+    "1989": [
+     1385,
+     1363,
+     1063,
+     1049
+    ],
+    "299,792": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "300,000": [
+     484,
+     471,
+     430,
+     417
+    ],
+    "31 days": [
+     55,
+     51,
+     48,
+     44
+    ],
+    "4": [
+     344306,
+     72463,
+     96415,
+     37493
+    ],
+    "5": [
+     402648,
+     77352,
+     105174,
+     40265
+    ],
+    "7": [
+     256753,
+     44508,
+     80576,
+     26053
+    ],
+    "78": [
+     8748,
+     1404,
+     5736,
+     1186
+    ],
+    "8": [
+     277087,
+     42302,
+     83686,
+     25034
+    ],
+    "absorb": [
+     2804,
+     881,
+     2061,
+     771
+    ],
+    "absorbing": [
+     424,
+     418,
+     356,
+     352
+    ],
+    "abundant": [
+     856,
+     689,
+     769,
+     627
+    ],
+    "aeroplane": [
+     58,
+     39,
+     46,
+     31
+    ],
+    "africa": [
+     9736,
+     5190,
+     4406,
+     2707
+    ],
+    "air": [
+     129781,
+     20532,
+     52238,
+     10569
+    ],
+    "airplane": [
+     947,
+     678,
+     583,
+     424
+    ],
+    "america": [
+     37851,
+     11770,
+     20145,
+     7891
+    ],
+    "animal": [
+     12984,
+     6357,
+     5790,
+     3374
+    ],
+    "animals": [
+     6490,
+     6442,
+     3464,
+     3449
+    ],
+    "apollo": [
+     488,
+     374,
+     276,
+     218
+    ],
+    "area": [
+     51274,
+     33862,
+     29330,
+     21086
+    ],
+    "artist": [
+     16902,
+     7576,
+     8277,
+     4592
+    ],
+    "atmosphere": [
+     3131,
+     3054,
+     2593,
+     2539
+    ],
+    "atp": [
+     749,
+     261,
+     438,
+     127
+    ],
+    "au": [
+     436002,
+     1777,
+     123990,
+     992
+    ],
+    "australia": [
+     11858,
+     7243,
+     5146,
+     3857
+    ],
+    "author": [
+     29429,
+     10796,
+     16824,
+     7114
+    ],
+    "baby": [
+     12784,
+     11516,
+     6040,
+     5431
+    ],
+    "banana": [
+     1777,
+     1209,
+     888,
+     648
+    ],
+    "bee": [
+     155462,
+     934,
+     73038,
+     570
+    ],
+    "bees": [
+     1175,
+     754,
+     615,
+     385
+    ],
+    "bell": [
+     13818,
+     2771,
+     8028,
+     1659
+    ],
+    "berlin wall": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "biggest": [
+     7416,
+     7413,
+     6298,
+     6296
+    ],
+    "blood": [
+     14180,
+     11714,
+     6683,
+     5306
+    ],
+    "body": [
+     40777,
+     26683,
+     21179,
+     13312
+    ],
+    "boil": [
+     3820,
+     1172,
+     2167,
+     833
+    ],
+    "boiling": [
+     728,
+     724,
+     553,
+     551
+    ],
+    "boils": [
+     211,
+     211,
+     200,
+     200
+    ],
+    "brasilia": [
+     38,
+     30,
+     22,
+     18
+    ],
+    "brazil": [
+     2749,
+     1784,
+     1466,
+     1053
+    ],
+    "built": [
+     14056,
+     13492,
+     10373,
+     10061
+    ],
+    "cairo": [
+     432,
+     426,
+     200,
+     196
+    ],
+    "called": [
+     26593,
+     25640,
+     19121,
+     18606
+    ],
+    "canada": [
+     7788,
+     7667,
+     4195,
+     4156
+    ],
+    "canberra": [
+     334,
+     323,
+     201,
+     198
+    ],
+    "capital": [
+     9718,
+     7329,
+     5681,
+     4381
+    ],
+    "carbon dioxide": [
+     390,
+     389,
+     262,
+     261
+    ],
+    "cat": [
+     254007,
+     5153,
+     91368,
+     2350
+    ],
+    "cats": [
+     3566,
+     2507,
+     1758,
+     1321
+    ],
+    "cell": [
+     36231,
+     7855,
+     18374,
+     3259
+    ],
+    "cells": [
+     6096,
+     5966,
+     1991,
+     1952
+    ],
+    "chambered": [
+     39,
+     38,
+     30,
+     29
+    ],
+    "chambers": [
+     770,
+     735,
+     526,
+     513
+    ],
+    "cheetah": [
+     189,
+     99,
+     88,
+     64
+    ],
+    "chemical": [
+     6647,
+     3619,
+     3409,
+     2049
+    ],
+    "chilled": [
+     427,
+     426,
+     371,
+     370
+    ],
+    "china": [
+     9494,
+     8916,
+     3971,
+     3658
+    ],
+    "chlorophyll": [
+     85,
+     75,
+     49,
+     42
+    ],
+    "circulation": [
+     1147,
+     1102,
+     798,
+     769
+    ],
+    "closest": [
+     1287,
+     1287,
+     1159,
+     1159
+    ],
+    "cloud": [
+     9880,
+     6662,
+     4176,
+     2583
+    ],
+    "clouds": [
+     1382,
+     1342,
+     977,
+     955
+    ],
+    "co2": [
+     922,
+     811,
+     421,
+     398
+    ],
+    "cold": [
+     10354,
+     9108,
+     6899,
+     6204
+    ],
+    "cold war": [
+     203,
+     194,
+     154,
+     149
+    ],
+    "collapsed": [
+     542,
+     540,
+     488,
+     486
+    ],
+    "colosseum": [
+     51,
+     51,
+     33,
+     33
+    ],
+    "common": [
+     19694,
+     13627,
+     13804,
+     10121
+    ],
+    "constructed": [
+     2084,
+     1909,
+     1759,
+     1623
+    ],
+    "construction": [
+     11086,
+     10144,
+     6083,
+     5596
+    ],
+    "continent": [
+     1924,
+     571,
+     1545,
+     481
+    ],
+    "cool": [
+     16246,
+     10523,
+     10468,
+     7837
+    ],
+    "countries": [
+     8972,
+     8962,
+     5698,
+     5692
+    ],
+    "country": [
+     23040,
+     21696,
+     14924,
+     14210
+    ],
+    "da vinci": [
+     184,
+     183,
+     110,
+     109
+    ],
+    "days": [
+     47017,
+     38469,
+     29175,
+     25019
+    ],
+    "declaration of independence": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "demolition": [
+     498,
+     456,
+     306,
+     285
+    ],
+    "desert": [
+     2510,
+     2022,
+     1608,
+     1264
+    ],
+    "deserts": [
+     162,
+     156,
+     139,
+     134
+    ],
+    "digits": [
+     433,
+     431,
+     322,
+     321
+    ],
+    "discovered": [
+     4511,
+     4301,
+     3852,
+     3687
+    ],
+    "discoverer": [
+     44,
+     35,
+     33,
+     25
+    ],
+    "discovery": [
+     2984,
+     2891,
+     2077,
+     2040
+    ],
+    "divided": [
+     2261,
+     2078,
+     1947,
+     1811
+    ],
+    "dividing": [
+     368,
+     356,
+     318,
+     311
+    ],
+    "draft": [
+     6366,
+     4165,
+     3172,
+     2138
+    ],
+    "drafted": [
+     844,
+     766,
+     661,
+     614
+    ],
+    "drops": [
+     2412,
+     2046,
+     1769,
+     1531
+    ],
+    "east berlin": [
+     6,
+     6,
+     5,
+     5
+    ],
+    "eat": [
+     409029,
+     9678,
+     123331,
+     5934
+    ],
+    "eating": [
+     27714,
+     6501,
+     18954,
+     4133
+    ],
+    "egypt": [
+     2626,
+     1597,
+     1127,
+     807
+    ],
+    "eight": [
+     38760,
+     8664,
+     21167,
+     6670
+    ],
+    "element": [
+     12905,
+     3619,
+     8371,
+     2570
+    ],
+    "empire": [
+     2063,
+     1893,
+     1264,
+     1168
+    ],
+    "end": [
+     361188,
+     42758,
+     119262,
+     28345
+    ],
+    "ended": [
+     31273,
+     6508,
+     22969,
+     5375
+    ],
+    "ending": [
+     32417,
+     3534,
+     23630,
+     2913
+    ],
+    "energy": [
+     21664,
+     21425,
+     9504,
+     9462
+    ],
+    "everest": [
+     314,
+     296,
+     132,
+     118
+    ],
+    "fall": [
+     26443,
+     12895,
+     17596,
+     9604
+    ],
+    "fastest": [
+     1606,
+     1602,
+     1370,
+     1367
+    ],
+    "fell": [
+     12180,
+     4751,
+     8990,
+     3759
+    ],
+    "fingers": [
+     2579,
+     2437,
+     1898,
+     1862
+    ],
+    "first": [
+     123624,
+     117396,
+     64744,
+     61306
+    ],
+    "first planet": [
+     3,
+     2,
+     3,
+     2
+    ],
+    "first president": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "first u.s. president": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "five": [
+     24896,
+     24526,
+     17404,
+     17256
+    ],
+    "fleming": [
+     273,
+     240,
+     183,
+     163
+    ],
+    "flies": [
+     1546,
+     884,
+     1030,
+     620
+    ],
+    "flight": [
+     8245,
+     5836,
+     3335,
+     2695
+    ],
+    "fly": [
+     12938,
+     4193,
+     7906,
+     2788
+    ],
+    "food": [
+     39440,
+     31898,
+     15794,
+     14244
+    ],
+    "foods": [
+     5369,
+     4969,
+     2732,
+     2549
+    ],
+    "formula": [
+     5167,
+     2834,
+     3238,
+     1786
+    ],
+    "four": [
+     38780,
+     30411,
+     24016,
+     20372
+    ],
+    "france": [
+     5216,
+     4411,
+     3218,
+     2774
+    ],
+    "fresh": [
+     19239,
+     11230,
+     12741,
+     7942
+    ],
+    "fridge": [
+     1615,
+     1482,
+     1087,
+     1010
+    ],
+    "gold": [
+     19466,
+     11121,
+     9964,
+     5369
+    ],
+    "gravity": [
+     1153,
+     1088,
+     744,
+     722
+    ],
+    "green": [
+     24644,
+     16655,
+     12916,
+     9412
+    ],
+    "h2o": [
+     194,
+     143,
+     122,
+     96
+    ],
+    "hand": [
+     74851,
+     25285,
+     41587,
+     16765
+    ],
+    "heart": [
+     26877,
+     18625,
+     15941,
+     11446
+    ],
+    "highest": [
+     6753,
+     6748,
+     5633,
+     5629
+    ],
+    "honey": [
+     3646,
+     2283,
+     2135,
+     1348
+    ],
+    "human": [
+     27280,
+     18703,
+     13889,
+     10572
+    ],
+    "hydrogen": [
+     963,
+     778,
+     406,
+     292
+    ],
+    "india": [
+     18562,
+     9064,
+     7355,
+     3808
+    ],
+    "invented": [
+     826,
+     741,
+     705,
+     630
+    ],
+    "invention": [
+     2055,
+     1717,
+     807,
+     573
+    ],
+    "inventor": [
+     3335,
+     403,
+     1980,
+     263
+    ],
+    "italy": [
+     3309,
+     3259,
+     2076,
+     2049
+    ],
+    "japan": [
+     9028,
+     4461,
+     4132,
+     2506
+    ],
+    "jefferson": [
+     1008,
+     961,
+     573,
+     540
+    ],
+    "jungle": [
+     1058,
+     911,
+     678,
+     577
+    ],
+    "jupiter": [
+     448,
+     425,
+     209,
+     189
+    ],
+    "king": [
+     289796,
+     9113,
+     107611,
+     4837
+    ],
+    "kitten": [
+     748,
+     376,
+     327,
+     186
+    ],
+    "landed": [
+     1248,
+     1238,
+     1119,
+     1115
+    ],
+    "landing": [
+     2274,
+     2115,
+     1470,
+     1376
+    ],
+    "largest": [
+     6499,
+     6496,
+     5397,
+     5396
+    ],
+    "largest organ": [
+     18,
+     7,
+     18,
+     7
+    ],
+    "leaf": [
+     3298,
+     2023,
+     2006,
+     1259
+    ],
+    "leaves": [
+     6194,
+     6163,
+     4430,
+     4407
+    ],
+    "legged": [
+     380,
+     355,
+     309,
+     289
+    ],
+    "legs": [
+     3963,
+     3888,
+     2590,
+     2537
+    ],
+    "leonardo": [
+     266,
+     264,
+     188,
+     188
+    ],
+    "light": [
+     80957,
+     24403,
+     40120,
+     14213
+    ],
+    "like": [
+     196625,
+     158502,
+     80760,
+     70439
+    ],
+    "lion": [
+     43776,
+     1320,
+     19802,
+     786
+    ],
+    "located": [
+     13205,
+     11999,
+     9923,
+     9026
+    ],
+    "longest": [
+     1203,
+     1200,
+     1116,
+     1114
+    ],
+    "love": [
+     84095,
+     53319,
+     38534,
+     26987
+    ],
+    "madrid": [
+     1027,
+     1011,
+     525,
+     517
+    ],
+    "make": [
+     153298,
+     111708,
+     73451,
+     59702
+    ],
+    "making": [
+     37620,
+     35759,
+     27098,
+     26348
+    ],
+    "mammal": [
+     648,
+     164,
+     413,
+     113
+    ],
+    "mercury": [
+     952,
+     937,
+     468,
+     461
+    ],
+    "mitochond": [
+     336,
+     0,
+     116,
+     0
+    ],
+    "mitochondria": [
+     328,
+     96,
+     112,
+     44
+    ],
+    "mitochondrion": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "molecule": [
+     1150,
+     405,
+     605,
+     256
+    ],
+    "mona lisa": [
+     41,
+     39,
+     30,
+     28
+    ],
+    "monkey": [
+     1491,
+     855,
+     818,
+     518
+    ],
+    "monkeys": [
+     409,
+     405,
+     256,
+     252
+    ],
+    "months": [
+     21910,
+     21851,
+     15431,
+     15398
+    ],
+    "moon": [
+     5416,
+     3512,
+     2794,
+     1734
+    ],
+    "mountain": [
+     9504,
+     6058,
+     5125,
+     3451
+    ],
+    "mountains": [
+     2812,
+     2738,
+     1963,
+     1916
+    ],
+    "nearest": [
+     1218,
+     1215,
+     1038,
+     1037
+    ],
+    "newborn": [
+     926,
+     763,
+     518,
+     435
+    ],
+    "nile": [
+     1545,
+     219,
+     867,
+     134
+    ],
+    "nitrogen": [
+     586,
+     575,
+     324,
+     316
+    ],
+    "north": [
+     27116,
+     16847,
+     15231,
+     10284
+    ],
+    "northern": [
+     4719,
+     4630,
+     3250,
+     3199
+    ],
+    "ocean": [
+     5214,
+     3790,
+     2830,
+     2226
+    ],
+    "oceans": [
+     695,
+     499,
+     418,
+     351
+    ],
+    "orbit": [
+     1151,
+     402,
+     673,
+     251
+    ],
+    "orbiting": [
+     77,
+     76,
+     66,
+     65
+    ],
+    "orbits": [
+     80,
+     77,
+     57,
+     55
+    ],
+    "ottawa": [
+     772,
+     747,
+     415,
+     402
+    ],
+    "pacific": [
+     3199,
+     3058,
+     2024,
+     1959
+    ],
+    "painted": [
+     2718,
+     2558,
+     2014,
+     1945
+    ],
+    "painting": [
+     6139,
+     4311,
+     2952,
+     2275
+    ],
+    "paris": [
+     9112,
+     3615,
+     5607,
+     2006
+    ],
+    "patent": [
+     3280,
+     1868,
+     1466,
+     702
+    ],
+    "peak": [
+     26360,
+     2760,
+     16792,
+     1927
+    ],
+    "penicillin": [
+     107,
+     98,
+     55,
+     52
+    ],
+    "percent": [
+     20522,
+     16837,
+     8685,
+     6726
+    ],
+    "periodic": [
+     1310,
+     499,
+     1084,
+     387
+    ],
+    "photosynthesis": [
+     152,
+     150,
+     66,
+     65
+    ],
+    "plane": [
+     10114,
+     2814,
+     5590,
+     1582
+    ],
+    "planet": [
+     5069,
+     3946,
+     3063,
+     2596
+    ],
+    "planets": [
+     460,
+     416,
+     301,
+     281
+    ],
+    "plant": [
+     22358,
+     8902,
+     8290,
+     3929
+    ],
+    "plants": [
+     7054,
+     5926,
+     3240,
+     2827
+    ],
+    "populated": [
+     496,
+     464,
+     460,
+     432
+    ],
+    "population": [
+     7597,
+     6144,
+     4407,
+     3804
+    ],
+    "populous": [
+     57,
+     57,
+     56,
+     56
+    ],
+    "portrait": [
+     2347,
+     1459,
+     1417,
+     1008
+    ],
+    "powerhouse": [
+     376,
+     322,
+     350,
+     300
+    ],
+    "powerhouses": [
+     54,
+     53,
+     52,
+     51
+    ],
+    "produce": [
+     23273,
+     7971,
+     15157,
+     6011
+    ],
+    "producing": [
+     3178,
+     3070,
+     2722,
+     2635
+    ],
+    "pump": [
+     6371,
+     2388,
+     3080,
+     1246
+    ],
+    "pumping": [
+     614,
+     613,
+     458,
+     457
+    ],
+    "pumps": [
+     860,
+     855,
+     553,
+     551
+    ],
+    "rain": [
+     75043,
+     4619,
+     33732,
+     2929
+    ],
+    "raindrops": [
+     57,
+     55,
+     51,
+     49
+    ],
+    "rains": [
+     5336,
+     502,
+     3647,
+     395
+    ],
+    "refrigerator": [
+     1268,
+     1084,
+     856,
+     721
+    ],
+    "river": [
+     24430,
+     8861,
+     10857,
+     4213
+    ],
+    "rivers": [
+     6555,
+     1441,
+     3702,
+     919
+    ],
+    "roman": [
+     9963,
+     2162,
+     5537,
+     1199
+    ],
+    "rome": [
+     8736,
+     1491,
+     4630,
+     802
+    ],
+    "russia": [
+     7279,
+     3019,
+     2816,
+     1489
+    ],
+    "sahara": [
+     388,
+     200,
+     224,
+     104
+    ],
+    "second": [
+     45283,
+     35288,
+     27332,
+     22533
+    ],
+    "second world war": [
+     191,
+     186,
+     164,
+     160
+    ],
+    "separated": [
+     1395,
+     1391,
+     1226,
+     1223
+    ],
+    "separating": [
+     403,
+     403,
+     371,
+     371
+    ],
+    "seven": [
+     13544,
+     10251,
+     9474,
+     7617
+    ],
+    "skin": [
+     26113,
+     14704,
+     12645,
+     5059
+    ],
+    "solar system": [
+     91,
+     70,
+     68,
+     54
+    ],
+    "spain": [
+     2618,
+     2513,
+     1549,
+     1527
+    ],
+    "speed": [
+     15652,
+     11512,
+     8790,
+     6857
+    ],
+    "spider": [
+     1981,
+     1412,
+     858,
+     576
+    ],
+    "spiders": [
+     355,
+     355,
+     229,
+     229
+    ],
+    "sun": [
+     41273,
+     9169,
+     22629,
+     5753
+    ],
+    "surrender": [
+     988,
+     579,
+     713,
+     421
+    ],
+    "symbol": [
+     4506,
+     1758,
+     2668,
+     1220
+    ],
+    "take in": [
+     2610,
+     810,
+     2353,
+     746
+    ],
+    "tallest": [
+     215,
+     215,
+     176,
+     176
+    ],
+    "telephone": [
+     3010,
+     2814,
+     2106,
+     1995
+    ],
+    "tokyo": [
+     1270,
+     1228,
+     746,
+     734
+    ],
+    "torn": [
+     9292,
+     946,
+     4572,
+     842
+    ],
+    "trees": [
+     5777,
+     5507,
+     3215,
+     3067
+    ],
+    "united states": [
+     2484,
+     2452,
+     1854,
+     1828
+    ],
+    "us": [
+     1626715,
+     105357,
+     186336,
+     50792
+    ],
+    "usa": [
+     30170,
+     6784,
+     18989,
+     4333
+    ],
+    "vacuum": [
+     1614,
+     1347,
+     841,
+     734
+    ],
+    "victory": [
+     4773,
+     4748,
+     3203,
+     3197
+    ],
+    "walked": [
+     3899,
+     3896,
+     2847,
+     2846
+    ],
+    "washington": [
+     9097,
+     8989,
+     5586,
+     5554
+    ],
+    "water": [
+     53965,
+     38843,
+     20976,
+     15655
+    ],
+    "week": [
+     77132,
+     42046,
+     39955,
+     24638
+    ],
+    "west berlin": [
+     15,
+     15,
+     11,
+     11
+    ],
+    "wing": [
+     88788,
+     2496,
+     53437,
+     1537
+    ],
+    "wings": [
+     4524,
+     2010,
+     2930,
+     1232
+    ],
+    "world war ii": [
+     840,
+     819,
+     665,
+     650
+    ],
+    "wrote": [
+     9201,
+     9115,
+     6569,
+     6514
+    ],
+    "wwii": [
+     376,
+     371,
+     285,
+     281
+    ],
+    "yellow": [
+     5610,
+     4873,
+     3552,
+     3204
+    ],
+    "young": [
+     27635,
+     21771,
+     16723,
+     13455
+    ]
+   },
+   "groups": [
+    {
+     "docs": [
+      2006,
+      480,
+      53,
+      8
+     ],
+     "examples": [
+      [
+       31,
+       22473,
+       238
+      ],
+      [
+       63,
+       189581,
+       1483
+      ],
+      [
+       73,
+       102236,
+       292
+      ]
+     ]
+    },
+    {
+     "docs": [
+      734,
+      355,
+      38,
+      6
+     ],
+     "examples": [
+      [
+       36,
+       115519,
+       663
+      ],
+      [
+       78,
+       11305,
+       1060
+      ],
+      [
+       140,
+       37379,
+       893
+      ]
+     ]
+    },
+    {
+     "docs": [
+      802,
+      175,
+      14,
+      1
+     ],
+     "examples": [
+      [
+       149,
+       174164,
+       2138
+      ]
+     ]
+    },
+    {
+     "docs": [
+      196,
+      117,
+      9,
+      1
+     ],
+     "examples": [
+      [
+       152,
+       88490,
+       473
+      ]
+     ]
+    },
+    {
+     "docs": [
+      198,
+      118,
+      13,
+      1
+     ],
+     "examples": [
+      [
+       49,
+       109624,
+       175
+      ]
+     ]
+    },
+    {
+     "docs": [
+      402,
+      193,
+      15,
+      2
+     ],
+     "examples": [
+      [
+       135,
+       70999,
+       19956
+      ],
+      [
+       170,
+       75079,
+       893
+      ]
+     ]
+    },
+    {
+     "docs": [
+      18,
+      9,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      517,
+      191,
+      24,
+      6
+     ],
+     "examples": [
+      [
+       37,
+       100618,
+       1195
+      ],
+      [
+       45,
+       162609,
+       1373
+      ],
+      [
+       64,
+       11712,
+       112
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2707,
+      137,
+      84,
+      15
+     ],
+     "examples": [
+      [
+       22,
+       131755,
+       1261
+      ],
+      [
+       45,
+       170842,
+       339
+      ],
+      [
+       49,
+       51473,
+       1942
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1959,
+      280,
+      43,
+      7
+     ],
+     "examples": [
+      [
+       26,
+       159416,
+       542
+      ],
+      [
+       44,
+       103663,
+       6879
+      ],
+      [
+       47,
+       162600,
+       3463
+      ]
+     ]
+    },
+    {
+     "docs": [
+      134,
+      31,
+      2,
+      1
+     ],
+     "examples": [
+      [
+       50,
+       129974,
+       9134
+      ]
+     ]
+    },
+    {
+     "docs": [
+      118,
+      46,
+      14,
+      6
+     ],
+     "examples": [
+      [
+       34,
+       22224,
+       468
+      ],
+      [
+       39,
+       36375,
+       756
+      ],
+      [
+       70,
+       15135,
+       2068
+      ]
+     ]
+    },
+    {
+     "docs": [
+      104,
+      29,
+      7,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      461,
+      73,
+      5,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      189,
+      49,
+      3,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      29889,
+      15,
+      3,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      1489,
+      624,
+      202,
+      14
+     ],
+     "examples": [
+      [
+       44,
+       149936,
+       177
+      ],
+      [
+       61,
+       108241,
+       6400
+      ],
+      [
+       72,
+       103330,
+       5982
+      ]
+     ]
+    },
+    {
+     "docs": [
+      6895,
+      2072,
+      250,
+      34
+     ],
+     "examples": [
+      [
+       37,
+       82087,
+       1749
+      ],
+      [
+       40,
+       103487,
+       1986
+      ],
+      [
+       43,
+       45245,
+       1520
+      ]
+     ]
+    },
+    {
+     "docs": [
+      352,
+      89,
+      44,
+      10
+     ],
+     "examples": [
+      [
+       37,
+       13870,
+       761
+      ],
+      [
+       50,
+       133232,
+       2275
+      ],
+      [
+       65,
+       25491,
+       7684
+      ]
+     ]
+    },
+    {
+     "docs": [
+      5554,
+      2467,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      163,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      1049,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      540,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      1199,
+      11,
+      5,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      544,
+      27,
+      24,
+      11
+     ],
+     "examples": [
+      [
+       19,
+       63472,
+       3815
+      ],
+      [
+       27,
+       68393,
+       2349
+      ],
+      [
+       48,
+       94516,
+       4620
+      ]
+     ]
+    },
+    {
+     "docs": [
+      246,
+      4,
+      4,
+      2
+     ],
+     "examples": [
+      [
+       33,
+       52637,
+       934
+      ],
+      [
+       150,
+       7826,
+       77
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      1659,
+      46,
+      9,
+      3
+     ],
+     "examples": [
+      [
+       51,
+       152171,
+       4316
+      ],
+      [
+       84,
+       88034,
+       1269
+      ],
+      [
+       89,
+       139299,
+       32971
+      ]
+     ]
+    },
+    {
+     "docs": [
+      593,
+      161,
+      31,
+      16
+     ],
+     "examples": [
+      [
+       16,
+       14554,
+       1311
+      ],
+      [
+       20,
+       198989,
+       1374
+      ],
+      [
+       26,
+       191685,
+       2305
+      ]
+     ]
+    },
+    {
+     "docs": [
+      5059,
+      2050,
+      5,
+      1
+     ],
+     "examples": [
+      [
+       34,
+       1188,
+       218
+      ]
+     ]
+    },
+    {
+     "docs": [
+      96,
+      55,
+      15,
+      4
+     ],
+     "examples": [
+      [
+       24,
+       97749,
+       965
+      ],
+      [
+       85,
+       179519,
+       810
+      ],
+      [
+       87,
+       169148,
+       1748
+      ]
+     ]
+    },
+    {
+     "docs": [
+      992,
+      70,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      421,
+      40,
+      18,
+      1
+     ],
+     "examples": [
+      [
+       109,
+       186820,
+       3129
+      ]
+     ]
+    },
+    {
+     "docs": [
+      722,
+      23,
+      12,
+      5
+     ],
+     "examples": [
+      [
+       40,
+       101444,
+       263
+      ],
+      [
+       51,
+       97959,
+       2963
+      ],
+      [
+       55,
+       178273,
+       793
+      ]
+     ]
+    },
+    {
+     "docs": [
+      49,
+      38,
+      21,
+      9
+     ],
+     "examples": [
+      [
+       34,
+       186883,
+       1828
+      ],
+      [
+       47,
+       150251,
+       2759
+      ],
+      [
+       65,
+       138130,
+       873
+      ]
+     ]
+    },
+    {
+     "docs": [
+      51152,
+      3941,
+      39,
+      4
+     ],
+     "examples": [
+      [
+       26,
+       84496,
+       1350
+      ],
+      [
+       73,
+       8871,
+       42
+      ],
+      [
+       75,
+       88028,
+       150
+      ]
+     ]
+    },
+    {
+     "docs": [
+      15740,
+      2059,
+      92,
+      9
+     ],
+     "examples": [
+      [
+       25,
+       39625,
+       594
+      ],
+      [
+       35,
+       10062,
+       2512
+      ],
+      [
+       46,
+       120040,
+       1386
+      ]
+     ]
+    },
+    {
+     "docs": [
+      11446,
+      1415,
+      176,
+      68
+     ],
+     "examples": [
+      [
+       17,
+       84496,
+       984
+      ],
+      [
+       17,
+       172892,
+       7434
+      ],
+      [
+       17,
+       184796,
+       7500
+      ]
+     ]
+    },
+    {
+     "docs": [
+      316,
+      102,
+      31,
+      1
+     ],
+     "examples": [
+      [
+       66,
+       166605,
+       12471
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1348,
+      130,
+      85,
+      24
+     ],
+     "examples": [
+      [
+       15,
+       143482,
+       664
+      ],
+      [
+       20,
+       186369,
+       1274
+      ],
+      [
+       33,
+       201434,
+       1367
+      ]
+     ]
+    },
+    {
+     "docs": [
+      786,
+      20,
+      10,
+      3
+     ],
+     "examples": [
+      [
+       30,
+       194715,
+       989
+      ],
+      [
+       86,
+       155125,
+       303
+      ],
+      [
+       154,
+       195262,
+       432
+      ]
+     ]
+    },
+    {
+     "docs": [
+      29889,
+      156,
+      19,
+      5
+     ],
+     "examples": [
+      [
+       25,
+       55340,
+       1497
+      ],
+      [
+       25,
+       107082,
+       4050
+      ],
+      [
+       47,
+       177925,
+       1354
+      ]
+     ]
+    },
+    {
+     "docs": [
+      648,
+      30,
+      23,
+      4
+     ],
+     "examples": [
+      [
+       36,
+       203386,
+       1813
+      ],
+      [
+       76,
+       3396,
+       280
+      ],
+      [
+       77,
+       122512,
+       333
+      ]
+     ]
+    },
+    {
+     "docs": [
+      64,
+      18,
+      1,
+      1
+     ],
+     "examples": [
+      [
+       61,
+       183986,
+       623
+      ]
+     ]
+    },
+    {
+     "docs": [
+      31440,
+      6212,
+      2424,
+      569
+     ],
+     "examples": [
+      [
+       11,
+       37367,
+       402
+      ],
+      [
+       11,
+       97496,
+       1426
+      ],
+      [
+       11,
+       117262,
+       1745
+      ]
+     ]
+    },
+    {
+     "docs": [
+      31440,
+      4030,
+      3,
+      1
+     ],
+     "examples": [
+      [
+       178,
+       104544,
+       126
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1929,
+      122,
+      63,
+      11
+     ],
+     "examples": [
+      [
+       35,
+       59771,
+       176
+      ],
+      [
+       38,
+       165862,
+       422
+      ],
+      [
+       51,
+       38648,
+       2465
+      ]
+     ]
+    },
+    {
+     "docs": [
+      51537,
+      6195,
+      343,
+      16
+     ],
+     "examples": [
+      [
+       21,
+       30282,
+       1150
+      ],
+      [
+       22,
+       52029,
+       206
+      ],
+      [
+       22,
+       109234,
+       15444
+      ]
+     ]
+    },
+    {
+     "docs": [
+      15655,
+      1003,
+      145,
+      20
+     ],
+     "examples": [
+      [
+       38,
+       132608,
+       1328
+      ],
+      [
+       43,
+       77413,
+       840
+      ],
+      [
+       45,
+       88568,
+       1061
+      ]
+     ]
+    },
+    {
+     "docs": [
+      186,
+      96,
+      38,
+      12
+     ],
+     "examples": [
+      [
+       48,
+       102393,
+       997
+      ],
+      [
+       52,
+       741,
+       242
+      ],
+      [
+       52,
+       168431,
+       303
+      ]
+     ]
+    },
+    {
+     "docs": [
+      18621,
+      1740,
+      496,
+      90
+     ],
+     "examples": [
+      [
+       18,
+       75357,
+       324
+      ],
+      [
+       20,
+       164195,
+       14851
+      ],
+      [
+       30,
+       72185,
+       508
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1639,
+      586,
+      346,
+      39
+     ],
+     "examples": [
+      [
+       38,
+       56838,
+       4771
+      ],
+      [
+       38,
+       110073,
+       760
+      ],
+      [
+       39,
+       45506,
+       2450
+      ]
+     ]
+    }
+   ]
+  },
+  "1024": {
+   "counts": {
+    "100": [
+     62546,
+     44726,
+     39669,
+     31211
+    ],
+    "186,000": [
+     13,
+     13,
+     12,
+     12
+    ],
+    "1945": [
+     980,
+     946,
+     738,
+     709
+    ],
+    "1969": [
+     1422,
+     1390,
+     1133,
+     1105
+    ],
+    "1989": [
+     2771,
+     2730,
+     2123,
+     2098
+    ],
+    "299,792": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "300,000": [
+     914,
+     893,
+     817,
+     797
+    ],
+    "31 days": [
+     107,
+     99,
+     89,
+     81
+    ],
+    "4": [
+     682717,
+     143876,
+     191981,
+     74842
+    ],
+    "5": [
+     799362,
+     154709,
+     209205,
+     80448
+    ],
+    "7": [
+     510088,
+     88032,
+     160175,
+     51655
+    ],
+    "78": [
+     17124,
+     2749,
+     11311,
+     2345
+    ],
+    "8": [
+     549322,
+     84078,
+     166581,
+     49804
+    ],
+    "absorb": [
+     5387,
+     1736,
+     3994,
+     1516
+    ],
+    "absorbing": [
+     800,
+     790,
+     688,
+     680
+    ],
+    "abundant": [
+     1692,
+     1360,
+     1516,
+     1235
+    ],
+    "aeroplane": [
+     128,
+     84,
+     103,
+     72
+    ],
+    "africa": [
+     19414,
+     10411,
+     8772,
+     5482
+    ],
+    "air": [
+     261733,
+     41233,
+     104589,
+     21272
+    ],
+    "airplane": [
+     1867,
+     1328,
+     1187,
+     862
+    ],
+    "america": [
+     73514,
+     22717,
+     39341,
+     15329
+    ],
+    "animal": [
+     25471,
+     12434,
+     11607,
+     6811
+    ],
+    "animals": [
+     12761,
+     12640,
+     6856,
+     6825
+    ],
+    "apollo": [
+     984,
+     796,
+     579,
+     464
+    ],
+    "area": [
+     104122,
+     69005,
+     59013,
+     42491
+    ],
+    "artist": [
+     33651,
+     15041,
+     16609,
+     9208
+    ],
+    "atmosphere": [
+     6292,
+     6138,
+     5212,
+     5114
+    ],
+    "atp": [
+     1577,
+     494,
+     908,
+     234
+    ],
+    "au": [
+     873210,
+     3472,
+     248474,
+     2033
+    ],
+    "australia": [
+     24512,
+     15045,
+     10545,
+     7968
+    ],
+    "author": [
+     58421,
+     21492,
+     33373,
+     14174
+    ],
+    "baby": [
+     26056,
+     23401,
+     12119,
+     10907
+    ],
+    "banana": [
+     3555,
+     2413,
+     1832,
+     1337
+    ],
+    "bee": [
+     311302,
+     2007,
+     146065,
+     1145
+    ],
+    "bees": [
+     2443,
+     1565,
+     1261,
+     792
+    ],
+    "bell": [
+     27511,
+     5268,
+     16032,
+     3232
+    ],
+    "berlin wall": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "biggest": [
+     15004,
+     14996,
+     12741,
+     12735
+    ],
+    "blood": [
+     27919,
+     22913,
+     13384,
+     10589
+    ],
+    "body": [
+     82282,
+     54524,
+     42416,
+     26848
+    ],
+    "boil": [
+     7839,
+     2336,
+     4366,
+     1682
+    ],
+    "boiling": [
+     1543,
+     1532,
+     1144,
+     1137
+    ],
+    "boils": [
+     415,
+     413,
+     396,
+     394
+    ],
+    "brasilia": [
+     58,
+     46,
+     40,
+     32
+    ],
+    "brazil": [
+     5443,
+     3430,
+     2874,
+     2020
+    ],
+    "built": [
+     28563,
+     27383,
+     20936,
+     20283
+    ],
+    "cairo": [
+     781,
+     770,
+     402,
+     394
+    ],
+    "called": [
+     52707,
+     50899,
+     38016,
+     37002
+    ],
+    "canada": [
+     15758,
+     15461,
+     8313,
+     8235
+    ],
+    "canberra": [
+     643,
+     626,
+     385,
+     381
+    ],
+    "capital": [
+     19770,
+     14888,
+     11410,
+     8806
+    ],
+    "carbon dioxide": [
+     711,
+     710,
+     497,
+     496
+    ],
+    "cat": [
+     509459,
+     10481,
+     182683,
+     4727
+    ],
+    "cats": [
+     7140,
+     5232,
+     3502,
+     2670
+    ],
+    "cell": [
+     71763,
+     15143,
+     36987,
+     6595
+    ],
+    "cells": [
+     11839,
+     11607,
+     4039,
+     3961
+    ],
+    "chambered": [
+     80,
+     79,
+     65,
+     64
+    ],
+    "chambers": [
+     1534,
+     1475,
+     1050,
+     1024
+    ],
+    "cheetah": [
+     366,
+     231,
+     162,
+     124
+    ],
+    "chemical": [
+     12929,
+     7073,
+     6786,
+     4129
+    ],
+    "chilled": [
+     898,
+     894,
+     761,
+     757
+    ],
+    "china": [
+     18691,
+     17483,
+     8072,
+     7419
+    ],
+    "chlorophyll": [
+     184,
+     174,
+     110,
+     103
+    ],
+    "circulation": [
+     2323,
+     2215,
+     1672,
+     1603
+    ],
+    "closest": [
+     2513,
+     2513,
+     2306,
+     2306
+    ],
+    "cloud": [
+     20377,
+     13783,
+     8525,
+     5277
+    ],
+    "clouds": [
+     2807,
+     2702,
+     1985,
+     1936
+    ],
+    "co2": [
+     1684,
+     1518,
+     817,
+     770
+    ],
+    "cold": [
+     20485,
+     17971,
+     13707,
+     12322
+    ],
+    "cold war": [
+     401,
+     391,
+     312,
+     306
+    ],
+    "collapsed": [
+     1118,
+     1114,
+     987,
+     984
+    ],
+    "colosseum": [
+     153,
+     153,
+     72,
+     72
+    ],
+    "common": [
+     39336,
+     27288,
+     27566,
+     20220
+    ],
+    "constructed": [
+     4262,
+     3882,
+     3602,
+     3307
+    ],
+    "construction": [
+     22109,
+     20053,
+     12243,
+     11174
+    ],
+    "continent": [
+     3953,
+     1176,
+     3079,
+     971
+    ],
+    "cool": [
+     32837,
+     21151,
+     20823,
+     15603
+    ],
+    "countries": [
+     17885,
+     17868,
+     11379,
+     11369
+    ],
+    "country": [
+     45519,
+     42890,
+     29644,
+     28215
+    ],
+    "da vinci": [
+     377,
+     372,
+     216,
+     214
+    ],
+    "days": [
+     93472,
+     76232,
+     58230,
+     49790
+    ],
+    "declaration of independence": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "demolition": [
+     1078,
+     1005,
+     645,
+     613
+    ],
+    "desert": [
+     5082,
+     4071,
+     3195,
+     2482
+    ],
+    "deserts": [
+     331,
+     322,
+     289,
+     282
+    ],
+    "digits": [
+     878,
+     870,
+     679,
+     674
+    ],
+    "discovered": [
+     9093,
+     8696,
+     7787,
+     7478
+    ],
+    "discoverer": [
+     92,
+     75,
+     63,
+     50
+    ],
+    "discovery": [
+     5841,
+     5658,
+     4052,
+     3969
+    ],
+    "divided": [
+     4506,
+     4098,
+     3823,
+     3553
+    ],
+    "dividing": [
+     728,
+     697,
+     652,
+     631
+    ],
+    "draft": [
+     12471,
+     8083,
+     6269,
+     4198
+    ],
+    "drafted": [
+     1626,
+     1435,
+     1280,
+     1173
+    ],
+    "drops": [
+     4668,
+     3959,
+     3458,
+     2991
+    ],
+    "east berlin": [
+     13,
+     13,
+     11,
+     11
+    ],
+    "eat": [
+     820139,
+     19648,
+     246811,
+     12109
+    ],
+    "eating": [
+     56094,
+     13311,
+     38357,
+     8462
+    ],
+    "egypt": [
+     5019,
+     3103,
+     2267,
+     1591
+    ],
+    "eight": [
+     76306,
+     16403,
+     41634,
+     12777
+    ],
+    "element": [
+     25944,
+     7246,
+     16963,
+     5255
+    ],
+    "empire": [
+     4084,
+     3708,
+     2546,
+     2357
+    ],
+    "end": [
+     722587,
+     85742,
+     238694,
+     56741
+    ],
+    "ended": [
+     62133,
+     12867,
+     45696,
+     10678
+    ],
+    "ending": [
+     64320,
+     6982,
+     46870,
+     5737
+    ],
+    "energy": [
+     42996,
+     42479,
+     18922,
+     18842
+    ],
+    "everest": [
+     576,
+     528,
+     278,
+     239
+    ],
+    "fall": [
+     53189,
+     25774,
+     34911,
+     19150
+    ],
+    "fastest": [
+     3258,
+     3251,
+     2779,
+     2775
+    ],
+    "fell": [
+     24300,
+     9443,
+     17838,
+     7452
+    ],
+    "fingers": [
+     5474,
+     5249,
+     3884,
+     3809
+    ],
+    "first": [
+     243934,
+     231607,
+     128926,
+     122176
+    ],
+    "first planet": [
+     7,
+     4,
+     6,
+     4
+    ],
+    "first president": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "first u.s. president": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "five": [
+     48933,
+     48190,
+     34267,
+     33944
+    ],
+    "fleming": [
+     613,
+     494,
+     344,
+     292
+    ],
+    "flies": [
+     3141,
+     1805,
+     2065,
+     1258
+    ],
+    "flight": [
+     15806,
+     11001,
+     6726,
+     5391
+    ],
+    "fly": [
+     26342,
+     8649,
+     15785,
+     5649
+    ],
+    "food": [
+     78262,
+     63040,
+     31762,
+     28558
+    ],
+    "foods": [
+     11008,
+     10173,
+     5613,
+     5217
+    ],
+    "formula": [
+     10599,
+     5804,
+     6584,
+     3573
+    ],
+    "four": [
+     75238,
+     59340,
+     47318,
+     40180
+    ],
+    "france": [
+     10491,
+     8907,
+     6472,
+     5567
+    ],
+    "fresh": [
+     38013,
+     22400,
+     25247,
+     15772
+    ],
+    "fridge": [
+     3220,
+     2960,
+     2219,
+     2061
+    ],
+    "gold": [
+     38457,
+     21960,
+     19849,
+     10706
+    ],
+    "gravity": [
+     2120,
+     2002,
+     1407,
+     1368
+    ],
+    "green": [
+     48965,
+     33170,
+     25853,
+     18860
+    ],
+    "h2o": [
+     413,
+     267,
+     247,
+     192
+    ],
+    "hand": [
+     149670,
+     50556,
+     82930,
+     33358
+    ],
+    "heart": [
+     53645,
+     36966,
+     32053,
+     22972
+    ],
+    "highest": [
+     13378,
+     13369,
+     11142,
+     11134
+    ],
+    "honey": [
+     7615,
+     4912,
+     4343,
+     2786
+    ],
+    "human": [
+     54539,
+     36993,
+     27853,
+     20989
+    ],
+    "hydrogen": [
+     2040,
+     1662,
+     827,
+     597
+    ],
+    "india": [
+     37141,
+     18357,
+     14729,
+     7646
+    ],
+    "invented": [
+     1670,
+     1496,
+     1470,
+     1316
+    ],
+    "invention": [
+     4247,
+     3583,
+     1613,
+     1144
+    ],
+    "inventor": [
+     6523,
+     756,
+     3971,
+     520
+    ],
+    "italy": [
+     6340,
+     6240,
+     4083,
+     4030
+    ],
+    "japan": [
+     18371,
+     9007,
+     8242,
+     4932
+    ],
+    "jefferson": [
+     1868,
+     1782,
+     1060,
+     1004
+    ],
+    "jungle": [
+     2057,
+     1789,
+     1313,
+     1142
+    ],
+    "jupiter": [
+     819,
+     760,
+     394,
+     340
+    ],
+    "king": [
+     585304,
+     18286,
+     215669,
+     9448
+    ],
+    "kitten": [
+     1470,
+     731,
+     670,
+     378
+    ],
+    "landed": [
+     2541,
+     2521,
+     2233,
+     2220
+    ],
+    "landing": [
+     4544,
+     4210,
+     2921,
+     2745
+    ],
+    "largest": [
+     12988,
+     12979,
+     10777,
+     10772
+    ],
+    "largest organ": [
+     39,
+     12,
+     38,
+     12
+    ],
+    "leaf": [
+     6547,
+     4098,
+     3972,
+     2529
+    ],
+    "leaves": [
+     12609,
+     12504,
+     8993,
+     8934
+    ],
+    "legged": [
+     713,
+     672,
+     601,
+     567
+    ],
+    "legs": [
+     8226,
+     8049,
+     5255,
+     5158
+    ],
+    "leonardo": [
+     583,
+     578,
+     382,
+     380
+    ],
+    "light": [
+     161061,
+     49215,
+     80196,
+     28495
+    ],
+    "like": [
+     395483,
+     318904,
+     162362,
+     141675
+    ],
+    "lion": [
+     85788,
+     2495,
+     39220,
+     1537
+    ],
+    "located": [
+     26660,
+     24267,
+     19715,
+     17986
+    ],
+    "longest": [
+     2255,
+     2252,
+     2066,
+     2064
+    ],
+    "love": [
+     168818,
+     107595,
+     77630,
+     54534
+    ],
+    "madrid": [
+     2016,
+     1989,
+     1022,
+     1010
+    ],
+    "make": [
+     308923,
+     226127,
+     147244,
+     119993
+    ],
+    "making": [
+     75496,
+     71945,
+     54578,
+     53119
+    ],
+    "mammal": [
+     1227,
+     283,
+     792,
+     202
+    ],
+    "mercury": [
+     1892,
+     1851,
+     927,
+     905
+    ],
+    "mitochond": [
+     604,
+     0,
+     224,
+     0
+    ],
+    "mitochondria": [
+     590,
+     189,
+     218,
+     105
+    ],
+    "mitochondrion": [
+     13,
+     12,
+     9,
+     8
+    ],
+    "molecule": [
+     2325,
+     826,
+     1205,
+     522
+    ],
+    "mona lisa": [
+     95,
+     93,
+     66,
+     64
+    ],
+    "monkey": [
+     3165,
+     1901,
+     1631,
+     1021
+    ],
+    "monkeys": [
+     871,
+     858,
+     527,
+     517
+    ],
+    "months": [
+     44013,
+     43886,
+     31125,
+     31060
+    ],
+    "moon": [
+     10638,
+     6932,
+     5538,
+     3475
+    ],
+    "mountain": [
+     18678,
+     11978,
+     10080,
+     6788
+    ],
+    "mountains": [
+     5396,
+     5239,
+     3879,
+     3776
+    ],
+    "nearest": [
+     2552,
+     2549,
+     2171,
+     2170
+    ],
+    "newborn": [
+     1754,
+     1430,
+     1063,
+     901
+    ],
+    "nile": [
+     3164,
+     467,
+     1743,
+     273
+    ],
+    "nitrogen": [
+     1136,
+     1082,
+     631,
+     608
+    ],
+    "north": [
+     53616,
+     33588,
+     30123,
+     20432
+    ],
+    "northern": [
+     9190,
+     9022,
+     6357,
+     6255
+    ],
+    "ocean": [
+     10301,
+     7643,
+     5712,
+     4563
+    ],
+    "oceans": [
+     1216,
+     914,
+     796,
+     675
+    ],
+    "orbit": [
+     2375,
+     885,
+     1346,
+     519
+    ],
+    "orbiting": [
+     156,
+     154,
+     137,
+     135
+    ],
+    "orbits": [
+     158,
+     154,
+     107,
+     104
+    ],
+    "ottawa": [
+     1498,
+     1449,
+     816,
+     790
+    ],
+    "pacific": [
+     6536,
+     6230,
+     4097,
+     3971
+    ],
+    "painted": [
+     5342,
+     5042,
+     3972,
+     3830
+    ],
+    "painting": [
+     12103,
+     8482,
+     5862,
+     4520
+    ],
+    "paris": [
+     18532,
+     7222,
+     11355,
+     4066
+    ],
+    "patent": [
+     6993,
+     4056,
+     2897,
+     1450
+    ],
+    "peak": [
+     52992,
+     5532,
+     33784,
+     3896
+    ],
+    "penicillin": [
+     224,
+     198,
+     108,
+     100
+    ],
+    "percent": [
+     39445,
+     32219,
+     16798,
+     12918
+    ],
+    "periodic": [
+     2690,
+     1040,
+     2207,
+     815
+    ],
+    "photosynthesis": [
+     350,
+     341,
+     124,
+     118
+    ],
+    "plane": [
+     19753,
+     5453,
+     11086,
+     3144
+    ],
+    "planet": [
+     9934,
+     7703,
+     6071,
+     5176
+    ],
+    "planets": [
+     922,
+     838,
+     577,
+     551
+    ],
+    "plant": [
+     44927,
+     17763,
+     16641,
+     7939
+    ],
+    "plants": [
+     14333,
+     12001,
+     6529,
+     5689
+    ],
+    "populated": [
+     1013,
+     954,
+     930,
+     878
+    ],
+    "population": [
+     14787,
+     12027,
+     8600,
+     7410
+    ],
+    "populous": [
+     123,
+     123,
+     117,
+     117
+    ],
+    "portrait": [
+     4872,
+     3056,
+     2851,
+     2027
+    ],
+    "powerhouse": [
+     766,
+     640,
+     719,
+     601
+    ],
+    "powerhouses": [
+     124,
+     121,
+     119,
+     117
+    ],
+    "produce": [
+     46022,
+     15883,
+     30252,
+     12103
+    ],
+    "producing": [
+     6490,
+     6280,
+     5494,
+     5327
+    ],
+    "pump": [
+     13023,
+     5295,
+     6164,
+     2509
+    ],
+    "pumping": [
+     1240,
+     1238,
+     936,
+     934
+    ],
+    "pumps": [
+     1889,
+     1871,
+     1138,
+     1128
+    ],
+    "rain": [
+     150459,
+     9143,
+     67746,
+     5736
+    ],
+    "raindrops": [
+     115,
+     113,
+     103,
+     101
+    ],
+    "rains": [
+     10874,
+     983,
+     7324,
+     745
+    ],
+    "refrigerator": [
+     2533,
+     2149,
+     1717,
+     1456
+    ],
+    "river": [
+     48838,
+     17336,
+     21486,
+     8366
+    ],
+    "rivers": [
+     13230,
+     2697,
+     7378,
+     1792
+    ],
+    "roman": [
+     19421,
+     4051,
+     11062,
+     2365
+    ],
+    "rome": [
+     17231,
+     2885,
+     9239,
+     1591
+    ],
+    "russia": [
+     14511,
+     6096,
+     5742,
+     3008
+    ],
+    "sahara": [
+     727,
+     381,
+     429,
+     199
+    ],
+    "second": [
+     88724,
+     68742,
+     53992,
+     44270
+    ],
+    "second world war": [
+     423,
+     408,
+     368,
+     358
+    ],
+    "separated": [
+     2853,
+     2844,
+     2483,
+     2475
+    ],
+    "separating": [
+     847,
+     847,
+     782,
+     782
+    ],
+    "seven": [
+     26029,
+     19808,
+     18477,
+     14925
+    ],
+    "skin": [
+     52308,
+     29413,
+     25207,
+     10177
+    ],
+    "solar system": [
+     180,
+     129,
+     140,
+     105
+    ],
+    "spain": [
+     5052,
+     4923,
+     3076,
+     3036
+    ],
+    "speed": [
+     31084,
+     22964,
+     17537,
+     13755
+    ],
+    "spider": [
+     4008,
+     2857,
+     1719,
+     1171
+    ],
+    "spiders": [
+     744,
+     734,
+     457,
+     449
+    ],
+    "sun": [
+     82869,
+     18687,
+     44973,
+     11699
+    ],
+    "surrender": [
+     1922,
+     1149,
+     1436,
+     867
+    ],
+    "symbol": [
+     8982,
+     3502,
+     5356,
+     2468
+    ],
+    "take in": [
+     5201,
+     1587,
+     4678,
+     1472
+    ],
+    "tallest": [
+     472,
+     471,
+     379,
+     378
+    ],
+    "telephone": [
+     6052,
+     5622,
+     4247,
+     4000
+    ],
+    "tokyo": [
+     2608,
+     2526,
+     1457,
+     1434
+    ],
+    "torn": [
+     18395,
+     1867,
+     8953,
+     1641
+    ],
+    "trees": [
+     11368,
+     10867,
+     6477,
+     6178
+    ],
+    "united states": [
+     4783,
+     4698,
+     3550,
+     3505
+    ],
+    "us": [
+     3259701,
+     212193,
+     372708,
+     102414
+    ],
+    "usa": [
+     59906,
+     13718,
+     38041,
+     8662
+    ],
+    "vacuum": [
+     3437,
+     2879,
+     1721,
+     1517
+    ],
+    "victory": [
+     9191,
+     9152,
+     6217,
+     6204
+    ],
+    "walked": [
+     8077,
+     8065,
+     5774,
+     5768
+    ],
+    "washington": [
+     16882,
+     16696,
+     10567,
+     10508
+    ],
+    "water": [
+     107806,
+     78085,
+     41842,
+     31408
+    ],
+    "week": [
+     152097,
+     82585,
+     79154,
+     48702
+    ],
+    "west berlin": [
+     22,
+     22,
+     18,
+     18
+    ],
+    "wing": [
+     178158,
+     4859,
+     106982,
+     3085
+    ],
+    "wings": [
+     8991,
+     3923,
+     5878,
+     2444
+    ],
+    "world war ii": [
+     1607,
+     1566,
+     1298,
+     1265
+    ],
+    "wrote": [
+     17791,
+     17624,
+     12807,
+     12702
+    ],
+    "wwii": [
+     705,
+     690,
+     540,
+     529
+    ],
+    "yellow": [
+     11201,
+     9734,
+     7163,
+     6451
+    ],
+    "young": [
+     55650,
+     43643,
+     33422,
+     26978
+    ]
+   },
+   "groups": [
+    {
+     "docs": [
+      4066,
+      1004,
+      104,
+      12
+     ],
+     "examples": [
+      [
+       31,
+       22473,
+       238
+      ],
+      [
+       63,
+       189581,
+       1483
+      ],
+      [
+       73,
+       102236,
+       292
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1434,
+      681,
+      61,
+      13
+     ],
+     "examples": [
+      [
+       36,
+       115519,
+       663
+      ],
+      [
+       64,
+       231358,
+       1296
+      ],
+      [
+       71,
+       391501,
+       0
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1591,
+      383,
+      29,
+      3
+     ],
+     "examples": [
+      [
+       87,
+       283453,
+       2641
+      ],
+      [
+       144,
+       387278,
+       3011
+      ],
+      [
+       149,
+       174164,
+       2138
+      ]
+     ]
+    },
+    {
+     "docs": [
+      394,
+      226,
+      24,
+      3
+     ],
+     "examples": [
+      [
+       40,
+       274260,
+       897
+      ],
+      [
+       40,
+       291952,
+       79
+      ],
+      [
+       152,
+       88490,
+       473
+      ]
+     ]
+    },
+    {
+     "docs": [
+      381,
+      237,
+      27,
+      5
+     ],
+     "examples": [
+      [
+       49,
+       109624,
+       175
+      ],
+      [
+       70,
+       206561,
+       182
+      ],
+      [
+       112,
+       363885,
+       675
+      ]
+     ]
+    },
+    {
+     "docs": [
+      790,
+      358,
+      27,
+      5
+     ],
+     "examples": [
+      [
+       46,
+       353760,
+       1
+      ],
+      [
+       91,
+       210765,
+       610
+      ],
+      [
+       135,
+       70999,
+       19956
+      ]
+     ]
+    },
+    {
+     "docs": [
+      32,
+      16,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      1010,
+      364,
+      45,
+      9
+     ],
+     "examples": [
+      [
+       37,
+       100618,
+       1195
+      ],
+      [
+       45,
+       162609,
+       1373
+      ],
+      [
+       64,
+       11712,
+       112
+      ]
+     ]
+    },
+    {
+     "docs": [
+      5482,
+      276,
+      162,
+      25
+     ],
+     "examples": [
+      [
+       22,
+       131755,
+       1261
+      ],
+      [
+       45,
+       170842,
+       339
+      ],
+      [
+       49,
+       51473,
+       1942
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3971,
+      593,
+      102,
+      18
+     ],
+     "examples": [
+      [
+       26,
+       159416,
+       542
+      ],
+      [
+       36,
+       313122,
+       37859
+      ],
+      [
+       44,
+       103663,
+       6879
+      ]
+     ]
+    },
+    {
+     "docs": [
+      273,
+      67,
+      3,
+      2
+     ],
+     "examples": [
+      [
+       50,
+       129974,
+       9134
+      ],
+      [
+       50,
+       221143,
+       813
+      ]
+     ]
+    },
+    {
+     "docs": [
+      239,
+      81,
+      21,
+      7
+     ],
+     "examples": [
+      [
+       27,
+       271384,
+       48
+      ],
+      [
+       34,
+       22224,
+       468
+      ],
+      [
+       39,
+       36375,
+       756
+      ]
+     ]
+    },
+    {
+     "docs": [
+      199,
+      50,
+      13,
+      1
+     ],
+     "examples": [
+      [
+       85,
+       323968,
+       1487
+      ]
+     ]
+    },
+    {
+     "docs": [
+      905,
+      126,
+      8,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      340,
+      85,
+      9,
+      1
+     ],
+     "examples": [
+      [
+       31,
+       394417,
+       1005
+      ]
+     ]
+    },
+    {
+     "docs": [
+      59142,
+      31,
+      8,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      3008,
+      1215,
+      384,
+      25
+     ],
+     "examples": [
+      [
+       44,
+       149936,
+       177
+      ],
+      [
+       47,
+       261313,
+       3522
+      ],
+      [
+       56,
+       250282,
+       19748
+      ]
+     ]
+    },
+    {
+     "docs": [
+      13910,
+      4267,
+      468,
+      59
+     ],
+     "examples": [
+      [
+       26,
+       289829,
+       4281
+      ],
+      [
+       37,
+       82087,
+       1749
+      ],
+      [
+       40,
+       103487,
+       1986
+      ]
+     ]
+    },
+    {
+     "docs": [
+      709,
+      177,
+      102,
+      16
+     ],
+     "examples": [
+      [
+       18,
+       388178,
+       3221
+      ],
+      [
+       27,
+       385532,
+       553
+      ],
+      [
+       34,
+       262299,
+       411
+      ]
+     ]
+    },
+    {
+     "docs": [
+      10508,
+      4771,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      292,
+      4,
+      3,
+      2
+     ],
+     "examples": [
+      [
+       37,
+       358078,
+       1358
+      ],
+      [
+       59,
+       298765,
+       438
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2098,
+      1,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      1004,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      2365,
+      26,
+      15,
+      4
+     ],
+     "examples": [
+      [
+       63,
+       308114,
+       3440
+      ],
+      [
+       104,
+       308139,
+       4203
+      ],
+      [
+       179,
+       235459,
+       420
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1105,
+      43,
+      39,
+      20
+     ],
+     "examples": [
+      [
+       19,
+       63472,
+       3815
+      ],
+      [
+       27,
+       68393,
+       2349
+      ],
+      [
+       35,
+       234492,
+       1218
+      ]
+     ]
+    },
+    {
+     "docs": [
+      492,
+      14,
+      11,
+      6
+     ],
+     "examples": [
+      [
+       33,
+       52637,
+       934
+      ],
+      [
+       51,
+       310757,
+       1122
+      ],
+      [
+       73,
+       321826,
+       1904
+      ]
+     ]
+    },
+    {
+     "docs": [
+      6,
+      1,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      3232,
+      103,
+      20,
+      4
+     ],
+     "examples": [
+      [
+       51,
+       152171,
+       4316
+      ],
+      [
+       51,
+       278172,
+       304
+      ],
+      [
+       84,
+       88034,
+       1269
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1141,
+      317,
+      55,
+      29
+     ],
+     "examples": [
+      [
+       16,
+       14554,
+       1311
+      ],
+      [
+       20,
+       198989,
+       1374
+      ],
+      [
+       26,
+       191685,
+       2305
+      ]
+     ]
+    },
+    {
+     "docs": [
+      10177,
+      4078,
+      10,
+      4
+     ],
+     "examples": [
+      [
+       34,
+       1188,
+       218
+      ],
+      [
+       34,
+       360618,
+       3717
+      ],
+      [
+       35,
+       250405,
+       312
+      ]
+     ]
+    },
+    {
+     "docs": [
+      192,
+      113,
+      36,
+      10
+     ],
+     "examples": [
+      [
+       24,
+       97749,
+       965
+      ],
+      [
+       31,
+       229875,
+       706
+      ],
+      [
+       36,
+       333152,
+       7403
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2033,
+      148,
+      10,
+      3
+     ],
+     "examples": [
+      [
+       44,
+       287166,
+       6708
+      ],
+      [
+       87,
+       365773,
+       1169
+      ],
+      [
+       88,
+       297972,
+       35839
+      ]
+     ]
+    },
+    {
+     "docs": [
+      806,
+      64,
+      22,
+      1
+     ],
+     "examples": [
+      [
+       109,
+       186820,
+       3129
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1368,
+      38,
+      19,
+      7
+     ],
+     "examples": [
+      [
+       29,
+       379735,
+       1170
+      ],
+      [
+       40,
+       101444,
+       263
+      ],
+      [
+       51,
+       97959,
+       2963
+      ]
+     ]
+    },
+    {
+     "docs": [
+      111,
+      82,
+      46,
+      25
+     ],
+     "examples": [
+      [
+       32,
+       353474,
+       457
+      ],
+      [
+       34,
+       186883,
+       1828
+      ],
+      [
+       41,
+       358239,
+       1367
+      ]
+     ]
+    },
+    {
+     "docs": [
+      101862,
+      7931,
+      79,
+      7
+     ],
+     "examples": [
+      [
+       20,
+       370663,
+       175
+      ],
+      [
+       23,
+       389681,
+       1433
+      ],
+      [
+       26,
+       84496,
+       1350
+      ]
+     ]
+    },
+    {
+     "docs": [
+      31211,
+      4134,
+      181,
+      16
+     ],
+     "examples": [
+      [
+       18,
+       243675,
+       6002
+      ],
+      [
+       23,
+       284357,
+       3138
+      ],
+      [
+       25,
+       39625,
+       594
+      ]
+     ]
+    },
+    {
+     "docs": [
+      22972,
+      2865,
+      351,
+      123
+     ],
+     "examples": [
+      [
+       17,
+       84496,
+       984
+      ],
+      [
+       17,
+       172892,
+       7434
+      ],
+      [
+       17,
+       184796,
+       7500
+      ]
+     ]
+    },
+    {
+     "docs": [
+      608,
+      190,
+      57,
+      2
+     ],
+     "examples": [
+      [
+       54,
+       296715,
+       1257
+      ],
+      [
+       66,
+       166605,
+       12471
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2786,
+      283,
+      181,
+      43
+     ],
+     "examples": [
+      [
+       15,
+       143482,
+       664
+      ],
+      [
+       15,
+       356671,
+       1158
+      ],
+      [
+       20,
+       186369,
+       1274
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1537,
+      43,
+      18,
+      5
+     ],
+     "examples": [
+      [
+       29,
+       229849,
+       932
+      ],
+      [
+       30,
+       194715,
+       989
+      ],
+      [
+       86,
+       155125,
+       303
+      ]
+     ]
+    },
+    {
+     "docs": [
+      59142,
+      322,
+      37,
+      12
+     ],
+     "examples": [
+      [
+       13,
+       323535,
+       1336
+      ],
+      [
+       21,
+       265150,
+       2257
+      ],
+      [
+       24,
+       353291,
+       310
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1337,
+      53,
+      44,
+      6
+     ],
+     "examples": [
+      [
+       36,
+       203386,
+       1813
+      ],
+      [
+       46,
+       400593,
+       45
+      ],
+      [
+       76,
+       3396,
+       280
+      ]
+     ]
+    },
+    {
+     "docs": [
+      124,
+      35,
+      3,
+      2
+     ],
+     "examples": [
+      [
+       54,
+       346957,
+       174
+      ],
+      [
+       61,
+       183986,
+       623
+      ]
+     ]
+    },
+    {
+     "docs": [
+      62265,
+      12147,
+      4785,
+      1155
+     ],
+     "examples": [
+      [
+       11,
+       37367,
+       402
+      ],
+      [
+       11,
+       97496,
+       1426
+      ],
+      [
+       11,
+       117262,
+       1745
+      ]
+     ]
+    },
+    {
+     "docs": [
+      62265,
+      7993,
+      5,
+      1
+     ],
+     "examples": [
+      [
+       178,
+       104544,
+       126
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3866,
+      266,
+      146,
+      28
+     ],
+     "examples": [
+      [
+       35,
+       59771,
+       176
+      ],
+      [
+       36,
+       252305,
+       1537
+      ],
+      [
+       38,
+       165862,
+       422
+      ]
+     ]
+    },
+    {
+     "docs": [
+      102684,
+      12421,
+      718,
+      31
+     ],
+     "examples": [
+      [
+       20,
+       316299,
+       488
+      ],
+      [
+       21,
+       30282,
+       1150
+      ],
+      [
+       22,
+       52029,
+       206
+      ]
+     ]
+    },
+    {
+     "docs": [
+      31408,
+      1995,
+      299,
+      34
+     ],
+     "examples": [
+      [
+       22,
+       216690,
+       1498
+      ],
+      [
+       38,
+       132608,
+       1328
+      ],
+      [
+       40,
+       371919,
+       919
+      ]
+     ]
+    },
+    {
+     "docs": [
+      378,
+      194,
+      74,
+      19
+     ],
+     "examples": [
+      [
+       48,
+       102393,
+       997
+      ],
+      [
+       52,
+       741,
+       242
+      ],
+      [
+       52,
+       168431,
+       303
+      ]
+     ]
+    },
+    {
+     "docs": [
+      37494,
+      3488,
+      999,
+      180
+     ],
+     "examples": [
+      [
+       18,
+       75357,
+       324
+      ],
+      [
+       19,
+       278440,
+       10176
+      ],
+      [
+       20,
+       164195,
+       14851
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3317,
+      1149,
+      694,
+      65
+     ],
+     "examples": [
+      [
+       22,
+       359227,
+       2182
+      ],
+      [
+       33,
+       225515,
+       838
+      ],
+      [
+       36,
+       252338,
+       1462
+      ]
+     ]
+    }
+   ]
+  },
+  "all": {
+   "counts": {
+    "100": [
+     65854,
+     47164,
+     41777,
+     32875
+    ],
+    "186,000": [
+     13,
+     13,
+     12,
+     12
+    ],
+    "1945": [
+     1032,
+     997,
+     773,
+     743
+    ],
+    "1969": [
+     1520,
+     1484,
+     1202,
+     1170
+    ],
+    "1989": [
+     2928,
+     2883,
+     2244,
+     2216
+    ],
+    "299,792": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "300,000": [
+     959,
+     938,
+     857,
+     837
+    ],
+    "31 days": [
+     113,
+     104,
+     95,
+     86
+    ],
+    "4": [
+     719238,
+     151396,
+     202430,
+     78906
+    ],
+    "5": [
+     842686,
+     163071,
+     220532,
+     84730
+    ],
+    "7": [
+     537594,
+     92695,
+     168821,
+     54431
+    ],
+    "78": [
+     17963,
+     2872,
+     11861,
+     2448
+    ],
+    "8": [
+     578721,
+     88569,
+     175571,
+     52488
+    ],
+    "absorb": [
+     5726,
+     1855,
+     4249,
+     1621
+    ],
+    "absorbing": [
+     844,
+     834,
+     727,
+     719
+    ],
+    "abundant": [
+     1775,
+     1427,
+     1589,
+     1294
+    ],
+    "aeroplane": [
+     133,
+     88,
+     107,
+     75
+    ],
+    "africa": [
+     20517,
+     11050,
+     9244,
+     5809
+    ],
+    "air": [
+     275551,
+     43282,
+     110178,
+     22383
+    ],
+    "airplane": [
+     1960,
+     1383,
+     1257,
+     905
+    ],
+    "america": [
+     77316,
+     23908,
+     41333,
+     16121
+    ],
+    "animal": [
+     26851,
+     13101,
+     12241,
+     7171
+    ],
+    "animals": [
+     13459,
+     13329,
+     7239,
+     7207
+    ],
+    "apollo": [
+     1021,
+     827,
+     604,
+     487
+    ],
+    "area": [
+     109489,
+     72510,
+     62135,
+     44715
+    ],
+    "artist": [
+     35469,
+     15878,
+     17554,
+     9759
+    ],
+    "atmosphere": [
+     6609,
+     6448,
+     5486,
+     5383
+    ],
+    "atp": [
+     1659,
+     516,
+     952,
+     247
+    ],
+    "au": [
+     920583,
+     3627,
+     262043,
+     2130
+    ],
+    "australia": [
+     25953,
+     15973,
+     11170,
+     8448
+    ],
+    "author": [
+     61481,
+     22619,
+     35132,
+     14915
+    ],
+    "baby": [
+     27473,
+     24696,
+     12772,
+     11502
+    ],
+    "banana": [
+     3738,
+     2542,
+     1933,
+     1412
+    ],
+    "bee": [
+     327966,
+     2138,
+     153941,
+     1214
+    ],
+    "bees": [
+     2580,
+     1655,
+     1332,
+     833
+    ],
+    "bell": [
+     29202,
+     5554,
+     16942,
+     3415
+    ],
+    "berlin wall": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "biggest": [
+     15809,
+     15800,
+     13436,
+     13429
+    ],
+    "blood": [
+     29318,
+     24063,
+     14096,
+     11148
+    ],
+    "body": [
+     86643,
+     57483,
+     44679,
+     28311
+    ],
+    "boil": [
+     8167,
+     2462,
+     4600,
+     1785
+    ],
+    "boiling": [
+     1598,
+     1587,
+     1190,
+     1183
+    ],
+    "boils": [
+     440,
+     438,
+     420,
+     418
+    ],
+    "brasilia": [
+     58,
+     46,
+     40,
+     32
+    ],
+    "brazil": [
+     5823,
+     3662,
+     3050,
+     2141
+    ],
+    "built": [
+     30130,
+     28880,
+     22070,
+     21378
+    ],
+    "cairo": [
+     818,
+     805,
+     423,
+     414
+    ],
+    "called": [
+     55502,
+     53588,
+     40022,
+     38950
+    ],
+    "canada": [
+     16668,
+     16363,
+     8805,
+     8724
+    ],
+    "canberra": [
+     674,
+     657,
+     403,
+     399
+    ],
+    "capital": [
+     20785,
+     15659,
+     12013,
+     9261
+    ],
+    "carbon dioxide": [
+     747,
+     746,
+     521,
+     520
+    ],
+    "cat": [
+     536479,
+     11019,
+     192602,
+     4969
+    ],
+    "cats": [
+     7515,
+     5487,
+     3678,
+     2801
+    ],
+    "cell": [
+     75679,
+     16100,
+     38960,
+     6969
+    ],
+    "cells": [
+     12488,
+     12246,
+     4289,
+     4206
+    ],
+    "chambered": [
+     85,
+     84,
+     70,
+     69
+    ],
+    "chambers": [
+     1645,
+     1581,
+     1122,
+     1093
+    ],
+    "cheetah": [
+     380,
+     241,
+     172,
+     131
+    ],
+    "chemical": [
+     13630,
+     7497,
+     7143,
+     4349
+    ],
+    "chilled": [
+     934,
+     929,
+     791,
+     787
+    ],
+    "china": [
+     19897,
+     18612,
+     8526,
+     7834
+    ],
+    "chlorophyll": [
+     188,
+     178,
+     114,
+     107
+    ],
+    "circulation": [
+     2413,
+     2301,
+     1743,
+     1671
+    ],
+    "closest": [
+     2644,
+     2644,
+     2428,
+     2428
+    ],
+    "cloud": [
+     21515,
+     14551,
+     8990,
+     5580
+    ],
+    "clouds": [
+     2973,
+     2863,
+     2088,
+     2036
+    ],
+    "co2": [
+     1735,
+     1563,
+     850,
+     802
+    ],
+    "cold": [
+     21470,
+     18836,
+     14437,
+     12975
+    ],
+    "cold war": [
+     424,
+     413,
+     333,
+     326
+    ],
+    "collapsed": [
+     1183,
+     1179,
+     1040,
+     1037
+    ],
+    "colosseum": [
+     153,
+     153,
+     72,
+     72
+    ],
+    "common": [
+     41425,
+     28692,
+     29094,
+     21314
+    ],
+    "constructed": [
+     4494,
+     4095,
+     3784,
+     3473
+    ],
+    "construction": [
+     23299,
+     21130,
+     12891,
+     11774
+    ],
+    "continent": [
+     4177,
+     1240,
+     3264,
+     1028
+    ],
+    "cool": [
+     34707,
+     22334,
+     21968,
+     16445
+    ],
+    "countries": [
+     18914,
+     18895,
+     12034,
+     12022
+    ],
+    "country": [
+     48081,
+     45283,
+     31279,
+     29746
+    ],
+    "da vinci": [
+     404,
+     399,
+     231,
+     229
+    ],
+    "days": [
+     98681,
+     80523,
+     61420,
+     52512
+    ],
+    "declaration of independence": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "demolition": [
+     1132,
+     1052,
+     681,
+     647
+    ],
+    "desert": [
+     5345,
+     4266,
+     3370,
+     2615
+    ],
+    "deserts": [
+     348,
+     338,
+     301,
+     293
+    ],
+    "digits": [
+     921,
+     912,
+     712,
+     706
+    ],
+    "discovered": [
+     9598,
+     9187,
+     8235,
+     7915
+    ],
+    "discoverer": [
+     95,
+     76,
+     66,
+     51
+    ],
+    "discovery": [
+     6146,
+     5955,
+     4252,
+     4165
+    ],
+    "divided": [
+     4754,
+     4324,
+     4031,
+     3747
+    ],
+    "dividing": [
+     756,
+     722,
+     678,
+     655
+    ],
+    "draft": [
+     13069,
+     8465,
+     6586,
+     4392
+    ],
+    "drafted": [
+     1709,
+     1514,
+     1354,
+     1243
+    ],
+    "drops": [
+     4936,
+     4203,
+     3674,
+     3188
+    ],
+    "east berlin": [
+     16,
+     16,
+     13,
+     13
+    ],
+    "eat": [
+     863664,
+     20671,
+     260151,
+     12722
+    ],
+    "eating": [
+     58986,
+     14013,
+     40373,
+     8917
+    ],
+    "egypt": [
+     5287,
+     3270,
+     2386,
+     1679
+    ],
+    "eight": [
+     80333,
+     17289,
+     43828,
+     13471
+    ],
+    "element": [
+     27218,
+     7598,
+     17837,
+     5528
+    ],
+    "empire": [
+     4359,
+     3966,
+     2688,
+     2493
+    ],
+    "end": [
+     761713,
+     90148,
+     251572,
+     59708
+    ],
+    "ended": [
+     65461,
+     13544,
+     48156,
+     11236
+    ],
+    "ending": [
+     67866,
+     7333,
+     49384,
+     6031
+    ],
+    "energy": [
+     45068,
+     44534,
+     19901,
+     19819
+    ],
+    "everest": [
+     659,
+     609,
+     291,
+     251
+    ],
+    "fall": [
+     56024,
+     27142,
+     36769,
+     20159
+    ],
+    "fastest": [
+     3405,
+     3398,
+     2908,
+     2904
+    ],
+    "fell": [
+     25640,
+     9977,
+     18790,
+     7856
+    ],
+    "fingers": [
+     5718,
+     5488,
+     4076,
+     3997
+    ],
+    "first": [
+     256950,
+     243948,
+     135774,
+     128670
+    ],
+    "first planet": [
+     7,
+     4,
+     6,
+     4
+    ],
+    "first president": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "first u.s. president": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "five": [
+     51473,
+     50698,
+     36045,
+     35708
+    ],
+    "fleming": [
+     649,
+     529,
+     362,
+     309
+    ],
+    "flies": [
+     3315,
+     1885,
+     2174,
+     1323
+    ],
+    "flight": [
+     16676,
+     11608,
+     7114,
+     5700
+    ],
+    "fly": [
+     27668,
+     9043,
+     16627,
+     5943
+    ],
+    "food": [
+     82574,
+     66535,
+     33553,
+     30187
+    ],
+    "foods": [
+     11614,
+     10750,
+     5916,
+     5502
+    ],
+    "formula": [
+     11134,
+     6104,
+     6938,
+     3767
+    ],
+    "four": [
+     79208,
+     62501,
+     49783,
+     42286
+    ],
+    "france": [
+     11056,
+     9383,
+     6844,
+     5888
+    ],
+    "fresh": [
+     40054,
+     23584,
+     26588,
+     16623
+    ],
+    "fridge": [
+     3397,
+     3127,
+     2346,
+     2180
+    ],
+    "gold": [
+     40434,
+     23150,
+     20885,
+     11290
+    ],
+    "gravity": [
+     2235,
+     2115,
+     1475,
+     1435
+    ],
+    "green": [
+     51662,
+     34902,
+     27320,
+     19889
+    ],
+    "h2o": [
+     425,
+     275,
+     259,
+     200
+    ],
+    "hand": [
+     157408,
+     53144,
+     87313,
+     35109
+    ],
+    "heart": [
+     56501,
+     38930,
+     33812,
+     24214
+    ],
+    "highest": [
+     14063,
+     14053,
+     11733,
+     11724
+    ],
+    "honey": [
+     8126,
+     5262,
+     4582,
+     2939
+    ],
+    "human": [
+     57573,
+     39061,
+     29429,
+     22140
+    ],
+    "hydrogen": [
+     2111,
+     1721,
+     863,
+     627
+    ],
+    "india": [
+     39276,
+     19345,
+     15567,
+     8092
+    ],
+    "invented": [
+     1761,
+     1573,
+     1551,
+     1384
+    ],
+    "invention": [
+     4485,
+     3778,
+     1691,
+     1201
+    ],
+    "inventor": [
+     6829,
+     792,
+     4164,
+     548
+    ],
+    "italy": [
+     6691,
+     6585,
+     4319,
+     4263
+    ],
+    "japan": [
+     19363,
+     9485,
+     8697,
+     5227
+    ],
+    "jefferson": [
+     1937,
+     1849,
+     1107,
+     1049
+    ],
+    "jungle": [
+     2168,
+     1889,
+     1389,
+     1210
+    ],
+    "jupiter": [
+     865,
+     801,
+     417,
+     358
+    ],
+    "king": [
+     617132,
+     19212,
+     227481,
+     9952
+    ],
+    "kitten": [
+     1535,
+     776,
+     713,
+     406
+    ],
+    "landed": [
+     2677,
+     2657,
+     2345,
+     2332
+    ],
+    "landing": [
+     4810,
+     4456,
+     3080,
+     2895
+    ],
+    "largest": [
+     13697,
+     13688,
+     11376,
+     11371
+    ],
+    "largest organ": [
+     39,
+     12,
+     38,
+     12
+    ],
+    "leaf": [
+     6910,
+     4316,
+     4194,
+     2672
+    ],
+    "leaves": [
+     13284,
+     13176,
+     9458,
+     9396
+    ],
+    "legged": [
+     765,
+     723,
+     635,
+     600
+    ],
+    "legs": [
+     8634,
+     8450,
+     5522,
+     5421
+    ],
+    "leonardo": [
+     625,
+     620,
+     406,
+     404
+    ],
+    "light": [
+     169733,
+     51805,
+     84452,
+     29972
+    ],
+    "like": [
+     416975,
+     336141,
+     171154,
+     149331
+    ],
+    "lion": [
+     90446,
+     2626,
+     41330,
+     1626
+    ],
+    "located": [
+     28206,
+     25649,
+     20824,
+     18989
+    ],
+    "longest": [
+     2381,
+     2378,
+     2179,
+     2177
+    ],
+    "love": [
+     178155,
+     113628,
+     81973,
+     57636
+    ],
+    "madrid": [
+     2136,
+     2109,
+     1071,
+     1059
+    ],
+    "make": [
+     325121,
+     237953,
+     155136,
+     126401
+    ],
+    "making": [
+     79509,
+     75749,
+     57488,
+     55934
+    ],
+    "mammal": [
+     1289,
+     298,
+     839,
+     215
+    ],
+    "mercury": [
+     1962,
+     1918,
+     968,
+     945
+    ],
+    "mitochond": [
+     633,
+     0,
+     232,
+     0
+    ],
+    "mitochondria": [
+     619,
+     201,
+     226,
+     112
+    ],
+    "mitochondrion": [
+     13,
+     12,
+     9,
+     8
+    ],
+    "molecule": [
+     2467,
+     880,
+     1275,
+     557
+    ],
+    "mona lisa": [
+     108,
+     106,
+     73,
+     71
+    ],
+    "monkey": [
+     3382,
+     2051,
+     1732,
+     1091
+    ],
+    "monkeys": [
+     915,
+     900,
+     556,
+     545
+    ],
+    "months": [
+     46394,
+     46261,
+     32819,
+     32753
+    ],
+    "moon": [
+     11249,
+     7319,
+     5844,
+     3671
+    ],
+    "mountain": [
+     19853,
+     12747,
+     10620,
+     7154
+    ],
+    "mountains": [
+     5722,
+     5552,
+     4098,
+     3988
+    ],
+    "nearest": [
+     2689,
+     2685,
+     2286,
+     2285
+    ],
+    "newborn": [
+     1839,
+     1505,
+     1116,
+     949
+    ],
+    "nile": [
+     3335,
+     495,
+     1848,
+     291
+    ],
+    "nitrogen": [
+     1206,
+     1152,
+     655,
+     632
+    ],
+    "north": [
+     56495,
+     35394,
+     31718,
+     21520
+    ],
+    "northern": [
+     9645,
+     9470,
+     6666,
+     6559
+    ],
+    "ocean": [
+     10954,
+     8156,
+     6049,
+     4835
+    ],
+    "oceans": [
+     1260,
+     954,
+     831,
+     706
+    ],
+    "orbit": [
+     2503,
+     923,
+     1408,
+     544
+    ],
+    "orbiting": [
+     159,
+     157,
+     140,
+     138
+    ],
+    "orbits": [
+     162,
+     158,
+     111,
+     108
+    ],
+    "ottawa": [
+     1587,
+     1534,
+     874,
+     844
+    ],
+    "pacific": [
+     6865,
+     6540,
+     4318,
+     4179
+    ],
+    "painted": [
+     5630,
+     5311,
+     4180,
+     4028
+    ],
+    "painting": [
+     12759,
+     8928,
+     6203,
+     4801
+    ],
+    "paris": [
+     19637,
+     7604,
+     12011,
+     4300
+    ],
+    "patent": [
+     7370,
+     4262,
+     3059,
+     1540
+    ],
+    "peak": [
+     55934,
+     5826,
+     35606,
+     4104
+    ],
+    "penicillin": [
+     241,
+     213,
+     114,
+     106
+    ],
+    "percent": [
+     41520,
+     33951,
+     17662,
+     13608
+    ],
+    "periodic": [
+     2843,
+     1105,
+     2329,
+     861
+    ],
+    "photosynthesis": [
+     360,
+     351,
+     132,
+     126
+    ],
+    "plane": [
+     20672,
+     5731,
+     11657,
+     3312
+    ],
+    "planet": [
+     10359,
+     8042,
+     6374,
+     5436
+    ],
+    "planets": [
+     968,
+     883,
+     606,
+     579
+    ],
+    "plant": [
+     47226,
+     18642,
+     17545,
+     8334
+    ],
+    "plants": [
+     15059,
+     12654,
+     6857,
+     5977
+    ],
+    "populated": [
+     1045,
+     985,
+     962,
+     909
+    ],
+    "population": [
+     15630,
+     12710,
+     9079,
+     7823
+    ],
+    "populous": [
+     129,
+     129,
+     123,
+     123
+    ],
+    "portrait": [
+     5151,
+     3223,
+     3017,
+     2147
+    ],
+    "powerhouse": [
+     812,
+     677,
+     763,
+     637
+    ],
+    "powerhouses": [
+     133,
+     130,
+     127,
+     125
+    ],
+    "produce": [
+     48232,
+     16644,
+     31779,
+     12706
+    ],
+    "producing": [
+     6845,
+     6627,
+     5793,
+     5619
+    ],
+    "pump": [
+     13769,
+     5622,
+     6480,
+     2643
+    ],
+    "pumping": [
+     1320,
+     1317,
+     985,
+     982
+    ],
+    "pumps": [
+     1976,
+     1957,
+     1189,
+     1179
+    ],
+    "rain": [
+     158280,
+     9601,
+     71396,
+     6034
+    ],
+    "raindrops": [
+     119,
+     117,
+     106,
+     104
+    ],
+    "rains": [
+     11447,
+     1035,
+     7694,
+     786
+    ],
+    "refrigerator": [
+     2698,
+     2294,
+     1814,
+     1543
+    ],
+    "river": [
+     51385,
+     18241,
+     22625,
+     8791
+    ],
+    "rivers": [
+     13948,
+     2823,
+     7782,
+     1886
+    ],
+    "roman": [
+     20573,
+     4254,
+     11646,
+     2481
+    ],
+    "rome": [
+     18015,
+     3020,
+     9709,
+     1669
+    ],
+    "russia": [
+     15290,
+     6454,
+     6062,
+     3186
+    ],
+    "sahara": [
+     761,
+     395,
+     453,
+     211
+    ],
+    "second": [
+     93466,
+     72379,
+     56891,
+     46624
+    ],
+    "second world war": [
+     445,
+     430,
+     386,
+     376
+    ],
+    "separated": [
+     3005,
+     2996,
+     2622,
+     2614
+    ],
+    "separating": [
+     878,
+     878,
+     812,
+     812
+    ],
+    "seven": [
+     27468,
+     20934,
+     19503,
+     15773
+    ],
+    "skin": [
+     55460,
+     31241,
+     26583,
+     10742
+    ],
+    "solar system": [
+     188,
+     131,
+     148,
+     107
+    ],
+    "spain": [
+     5317,
+     5184,
+     3248,
+     3204
+    ],
+    "speed": [
+     32751,
+     24244,
+     18479,
+     14513
+    ],
+    "spider": [
+     4214,
+     3007,
+     1814,
+     1243
+    ],
+    "spiders": [
+     779,
+     769,
+     478,
+     470
+    ],
+    "sun": [
+     87229,
+     19617,
+     47385,
+     12313
+    ],
+    "surrender": [
+     2017,
+     1207,
+     1504,
+     907
+    ],
+    "symbol": [
+     9430,
+     3679,
+     5641,
+     2594
+    ],
+    "take in": [
+     5513,
+     1696,
+     4952,
+     1570
+    ],
+    "tallest": [
+     489,
+     488,
+     395,
+     394
+    ],
+    "telephone": [
+     6331,
+     5883,
+     4469,
+     4210
+    ],
+    "tokyo": [
+     2768,
+     2686,
+     1535,
+     1512
+    ],
+    "torn": [
+     19439,
+     1966,
+     9433,
+     1735
+    ],
+    "trees": [
+     11986,
+     11466,
+     6817,
+     6504
+    ],
+    "united states": [
+     5082,
+     4994,
+     3735,
+     3688
+    ],
+    "us": [
+     3434561,
+     223604,
+     393023,
+     107966
+    ],
+    "usa": [
+     63187,
+     14488,
+     40110,
+     9133
+    ],
+    "vacuum": [
+     3592,
+     3011,
+     1822,
+     1605
+    ],
+    "victory": [
+     9661,
+     9620,
+     6557,
+     6543
+    ],
+    "walked": [
+     8476,
+     8464,
+     6062,
+     6056
+    ],
+    "washington": [
+     17633,
+     17436,
+     11053,
+     10991
+    ],
+    "water": [
+     113293,
+     82088,
+     44059,
+     33070
+    ],
+    "week": [
+     160553,
+     87031,
+     83525,
+     51303
+    ],
+    "west berlin": [
+     23,
+     23,
+     19,
+     19
+    ],
+    "wing": [
+     187689,
+     5082,
+     112718,
+     3243
+    ],
+    "wings": [
+     9454,
+     4112,
+     6204,
+     2582
+    ],
+    "world war ii": [
+     1696,
+     1655,
+     1374,
+     1341
+    ],
+    "wrote": [
+     18681,
+     18507,
+     13449,
+     13341
+    ],
+    "wwii": [
+     743,
+     726,
+     569,
+     557
+    ],
+    "yellow": [
+     11781,
+     10256,
+     7532,
+     6789
+    ],
+    "young": [
+     58610,
+     45978,
+     35200,
+     28419
+    ]
+   },
+   "groups": [
+    {
+     "docs": [
+      4300,
+      1059,
+      109,
+      12
+     ],
+     "examples": [
+      [
+       31,
+       22473,
+       238
+      ],
+      [
+       63,
+       189581,
+       1483
+      ],
+      [
+       73,
+       102236,
+       292
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1512,
+      720,
+      62,
+      13
+     ],
+     "examples": [
+      [
+       36,
+       115519,
+       663
+      ],
+      [
+       64,
+       231358,
+       1296
+      ],
+      [
+       71,
+       391501,
+       0
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1669,
+      403,
+      32,
+      4
+     ],
+     "examples": [
+      [
+       87,
+       283453,
+       2641
+      ],
+      [
+       133,
+       424062,
+       539
+      ],
+      [
+       144,
+       387278,
+       3011
+      ]
+     ]
+    },
+    {
+     "docs": [
+      414,
+      235,
+      27,
+      4
+     ],
+     "examples": [
+      [
+       23,
+       421255,
+       125
+      ],
+      [
+       40,
+       274260,
+       897
+      ],
+      [
+       40,
+       291952,
+       79
+      ]
+     ]
+    },
+    {
+     "docs": [
+      399,
+      249,
+      28,
+      5
+     ],
+     "examples": [
+      [
+       49,
+       109624,
+       175
+      ],
+      [
+       70,
+       206561,
+       182
+      ],
+      [
+       112,
+       363885,
+       675
+      ]
+     ]
+    },
+    {
+     "docs": [
+      844,
+      388,
+      29,
+      5
+     ],
+     "examples": [
+      [
+       46,
+       353760,
+       1
+      ],
+      [
+       91,
+       210765,
+       610
+      ],
+      [
+       135,
+       70999,
+       19956
+      ]
+     ]
+    },
+    {
+     "docs": [
+      32,
+      16,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      1059,
+      375,
+      45,
+      9
+     ],
+     "examples": [
+      [
+       37,
+       100618,
+       1195
+      ],
+      [
+       45,
+       162609,
+       1373
+      ],
+      [
+       64,
+       11712,
+       112
+      ]
+     ]
+    },
+    {
+     "docs": [
+      5809,
+      296,
+      179,
+      27
+     ],
+     "examples": [
+      [
+       22,
+       131755,
+       1261
+      ],
+      [
+       45,
+       170842,
+       339
+      ],
+      [
+       49,
+       51473,
+       1942
+      ]
+     ]
+    },
+    {
+     "docs": [
+      4179,
+      637,
+      109,
+      18
+     ],
+     "examples": [
+      [
+       26,
+       159416,
+       542
+      ],
+      [
+       36,
+       313122,
+       37859
+      ],
+      [
+       44,
+       103663,
+       6879
+      ]
+     ]
+    },
+    {
+     "docs": [
+      291,
+      70,
+      3,
+      2
+     ],
+     "examples": [
+      [
+       50,
+       129974,
+       9134
+      ],
+      [
+       50,
+       221143,
+       813
+      ]
+     ]
+    },
+    {
+     "docs": [
+      251,
+      85,
+      21,
+      7
+     ],
+     "examples": [
+      [
+       27,
+       271384,
+       48
+      ],
+      [
+       34,
+       22224,
+       468
+      ],
+      [
+       39,
+       36375,
+       756
+      ]
+     ]
+    },
+    {
+     "docs": [
+      211,
+      53,
+      14,
+      2
+     ],
+     "examples": [
+      [
+       28,
+       415717,
+       1371
+      ],
+      [
+       85,
+       323968,
+       1487
+      ]
+     ]
+    },
+    {
+     "docs": [
+      945,
+      131,
+      8,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      358,
+      91,
+      9,
+      1
+     ],
+     "examples": [
+      [
+       31,
+       394417,
+       1005
+      ]
+     ]
+    },
+    {
+     "docs": [
+      62318,
+      32,
+      8,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      3186,
+      1280,
+      409,
+      26
+     ],
+     "examples": [
+      [
+       44,
+       149936,
+       177
+      ],
+      [
+       47,
+       261313,
+       3522
+      ],
+      [
+       56,
+       250282,
+       19748
+      ]
+     ]
+    },
+    {
+     "docs": [
+      14709,
+      4525,
+      497,
+      59
+     ],
+     "examples": [
+      [
+       26,
+       289829,
+       4281
+      ],
+      [
+       37,
+       82087,
+       1749
+      ],
+      [
+       40,
+       103487,
+       1986
+      ]
+     ]
+    },
+    {
+     "docs": [
+      743,
+      182,
+      105,
+      16
+     ],
+     "examples": [
+      [
+       18,
+       388178,
+       3221
+      ],
+      [
+       27,
+       385532,
+       553
+      ],
+      [
+       34,
+       262299,
+       411
+      ]
+     ]
+    },
+    {
+     "docs": [
+      10991,
+      4984,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      309,
+      5,
+      4,
+      3
+     ],
+     "examples": [
+      [
+       37,
+       358078,
+       1358
+      ],
+      [
+       59,
+       298765,
+       438
+      ],
+      [
+       190,
+       413318,
+       598
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2216,
+      1,
+      1,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      1049,
+      0,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      2481,
+      26,
+      15,
+      4
+     ],
+     "examples": [
+      [
+       63,
+       308114,
+       3440
+      ],
+      [
+       104,
+       308139,
+       4203
+      ],
+      [
+       179,
+       235459,
+       420
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1170,
+      47,
+      43,
+      21
+     ],
+     "examples": [
+      [
+       19,
+       63472,
+       3815
+      ],
+      [
+       27,
+       68393,
+       2349
+      ],
+      [
+       30,
+       427392,
+       2034
+      ]
+     ]
+    },
+    {
+     "docs": [
+      523,
+      16,
+      13,
+      7
+     ],
+     "examples": [
+      [
+       33,
+       52637,
+       934
+      ],
+      [
+       51,
+       310757,
+       1122
+      ],
+      [
+       51,
+       415372,
+       2178
+      ]
+     ]
+    },
+    {
+     "docs": [
+      8,
+      2,
+      0,
+      0
+     ],
+     "examples": []
+    },
+    {
+     "docs": [
+      3415,
+      108,
+      20,
+      4
+     ],
+     "examples": [
+      [
+       51,
+       152171,
+       4316
+      ],
+      [
+       51,
+       278172,
+       304
+      ],
+      [
+       84,
+       88034,
+       1269
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1193,
+      332,
+      59,
+      32
+     ],
+     "examples": [
+      [
+       16,
+       14554,
+       1311
+      ],
+      [
+       20,
+       198989,
+       1374
+      ],
+      [
+       26,
+       191685,
+       2305
+      ]
+     ]
+    },
+    {
+     "docs": [
+      10742,
+      4302,
+      10,
+      4
+     ],
+     "examples": [
+      [
+       34,
+       1188,
+       218
+      ],
+      [
+       34,
+       360618,
+       3717
+      ],
+      [
+       35,
+       250405,
+       312
+      ]
+     ]
+    },
+    {
+     "docs": [
+      200,
+      117,
+      38,
+      10
+     ],
+     "examples": [
+      [
+       24,
+       97749,
+       965
+      ],
+      [
+       31,
+       229875,
+       706
+      ],
+      [
+       36,
+       333152,
+       7403
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2130,
+      157,
+      12,
+      3
+     ],
+     "examples": [
+      [
+       44,
+       287166,
+       6708
+      ],
+      [
+       87,
+       365773,
+       1169
+      ],
+      [
+       88,
+       297972,
+       35839
+      ]
+     ]
+    },
+    {
+     "docs": [
+      846,
+      68,
+      23,
+      1
+     ],
+     "examples": [
+      [
+       109,
+       186820,
+       3129
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1435,
+      39,
+      19,
+      7
+     ],
+     "examples": [
+      [
+       29,
+       379735,
+       1170
+      ],
+      [
+       40,
+       101444,
+       263
+      ],
+      [
+       51,
+       97959,
+       2963
+      ]
+     ]
+    },
+    {
+     "docs": [
+      118,
+      88,
+      50,
+      28
+     ],
+     "examples": [
+      [
+       32,
+       353474,
+       457
+      ],
+      [
+       34,
+       186883,
+       1828
+      ],
+      [
+       36,
+       415988,
+       506
+      ]
+     ]
+    },
+    {
+     "docs": [
+      107357,
+      8371,
+      82,
+      7
+     ],
+     "examples": [
+      [
+       20,
+       370663,
+       175
+      ],
+      [
+       23,
+       389681,
+       1433
+      ],
+      [
+       26,
+       84496,
+       1350
+      ]
+     ]
+    },
+    {
+     "docs": [
+      32875,
+      4313,
+      190,
+      16
+     ],
+     "examples": [
+      [
+       18,
+       243675,
+       6002
+      ],
+      [
+       23,
+       284357,
+       3138
+      ],
+      [
+       25,
+       39625,
+       594
+      ]
+     ]
+    },
+    {
+     "docs": [
+      24214,
+      2971,
+      360,
+      128
+     ],
+     "examples": [
+      [
+       17,
+       84496,
+       984
+      ],
+      [
+       17,
+       172892,
+       7434
+      ],
+      [
+       17,
+       184796,
+       7500
+      ]
+     ]
+    },
+    {
+     "docs": [
+      632,
+      199,
+      58,
+      2
+     ],
+     "examples": [
+      [
+       54,
+       296715,
+       1257
+      ],
+      [
+       66,
+       166605,
+       12471
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2939,
+      296,
+      190,
+      47
+     ],
+     "examples": [
+      [
+       15,
+       143482,
+       664
+      ],
+      [
+       15,
+       356671,
+       1158
+      ],
+      [
+       20,
+       186369,
+       1274
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1626,
+      47,
+      19,
+      5
+     ],
+     "examples": [
+      [
+       29,
+       229849,
+       932
+      ],
+      [
+       30,
+       194715,
+       989
+      ],
+      [
+       86,
+       155125,
+       303
+      ]
+     ]
+    },
+    {
+     "docs": [
+      62318,
+      344,
+      38,
+      12
+     ],
+     "examples": [
+      [
+       13,
+       323535,
+       1336
+      ],
+      [
+       21,
+       265150,
+       2257
+      ],
+      [
+       24,
+       353291,
+       310
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1412,
+      56,
+      47,
+      6
+     ],
+     "examples": [
+      [
+       36,
+       203386,
+       1813
+      ],
+      [
+       46,
+       400593,
+       45
+      ],
+      [
+       76,
+       3396,
+       280
+      ]
+     ]
+    },
+    {
+     "docs": [
+      131,
+      37,
+      3,
+      2
+     ],
+     "examples": [
+      [
+       54,
+       346957,
+       174
+      ],
+      [
+       61,
+       183986,
+       623
+      ]
+     ]
+    },
+    {
+     "docs": [
+      65647,
+      12812,
+      5033,
+      1223
+     ],
+     "examples": [
+      [
+       11,
+       37367,
+       402
+      ],
+      [
+       11,
+       97496,
+       1426
+      ],
+      [
+       11,
+       117262,
+       1745
+      ]
+     ]
+    },
+    {
+     "docs": [
+      65647,
+      8421,
+      5,
+      1
+     ],
+     "examples": [
+      [
+       178,
+       104544,
+       126
+      ]
+     ]
+    },
+    {
+     "docs": [
+      4068,
+      279,
+      151,
+      28
+     ],
+     "examples": [
+      [
+       35,
+       59771,
+       176
+      ],
+      [
+       36,
+       252305,
+       1537
+      ],
+      [
+       38,
+       165862,
+       422
+      ]
+     ]
+    },
+    {
+     "docs": [
+      108127,
+      13083,
+      755,
+      34
+     ],
+     "examples": [
+      [
+       20,
+       316299,
+       488
+      ],
+      [
+       21,
+       30282,
+       1150
+      ],
+      [
+       22,
+       52029,
+       206
+      ]
+     ]
+    },
+    {
+     "docs": [
+      33070,
+      2101,
+      318,
+      38
+     ],
+     "examples": [
+      [
+       22,
+       216690,
+       1498
+      ],
+      [
+       37,
+       409335,
+       5147
+      ],
+      [
+       38,
+       132608,
+       1328
+      ]
+     ]
+    },
+    {
+     "docs": [
+      406,
+      208,
+      81,
+      20
+     ],
+     "examples": [
+      [
+       48,
+       102393,
+       997
+      ],
+      [
+       52,
+       741,
+       242
+      ],
+      [
+       52,
+       168431,
+       303
+      ]
+     ]
+    },
+    {
+     "docs": [
+      39604,
+      3685,
+      1062,
+      194
+     ],
+     "examples": [
+      [
+       18,
+       75357,
+       324
+      ],
+      [
+       19,
+       278440,
+       10176
+      ],
+      [
+       20,
+       164195,
+       14851
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3510,
+      1226,
+      740,
+      66
+     ],
+     "examples": [
+      [
+       22,
+       359227,
+       2182
+      ],
+      [
+       33,
+       225515,
+       838
+      ],
+      [
+       36,
+       252338,
+       1462
+      ]
+     ]
+    }
+   ]
+  },
+  "raw": {
+   "counts": {
+    "100": [
+     81181,
+     58444,
+     49009,
+     38965
+    ],
+    "186,000": [
+     23,
+     23,
+     21,
+     21
+    ],
+    "1945": [
+     1956,
+     1909,
+     1260,
+     1221
+    ],
+    "1969": [
+     2469,
+     2422,
+     1796,
+     1758
+    ],
+    "1989": [
+     4868,
+     4809,
+     3248,
+     3213
+    ],
+    "299,792": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "300,000": [
+     1387,
+     1363,
+     1212,
+     1189
+    ],
+    "31 days": [
+     135,
+     123,
+     111,
+     99
+    ],
+    "4": [
+     928730,
+     185506,
+     226986,
+     89764
+    ],
+    "5": [
+     1079247,
+     199565,
+     246893,
+     96516
+    ],
+    "7": [
+     713011,
+     115334,
+     191367,
+     62886
+    ],
+    "78": [
+     25286,
+     3955,
+     14820,
+     3213
+    ],
+    "8": [
+     773637,
+     110001,
+     198746,
+     60517
+    ],
+    "absorb": [
+     7473,
+     2349,
+     5323,
+     2027
+    ],
+    "absorbing": [
+     1070,
+     1056,
+     915,
+     904
+    ],
+    "abundant": [
+     2671,
+     2197,
+     2244,
+     1858
+    ],
+    "aeroplane": [
+     185,
+     124,
+     148,
+     105
+    ],
+    "africa": [
+     32504,
+     17067,
+     12634,
+     7967
+    ],
+    "air": [
+     345860,
+     55214,
+     127388,
+     26900
+    ],
+    "airplane": [
+     2604,
+     1837,
+     1664,
+     1191
+    ],
+    "america": [
+     131106,
+     40262,
+     55074,
+     23088
+    ],
+    "animal": [
+     35639,
+     17401,
+     14923,
+     8821
+    ],
+    "animals": [
+     17895,
+     17754,
+     8944,
+     8910
+    ],
+    "apollo": [
+     1493,
+     1249,
+     794,
+     657
+    ],
+    "area": [
+     139963,
+     91339,
+     73044,
+     52663
+    ],
+    "artist": [
+     42305,
+     18768,
+     19915,
+     11063
+    ],
+    "atmosphere": [
+     9033,
+     8780,
+     6887,
+     6756
+    ],
+    "atp": [
+     2009,
+     671,
+     1125,
+     309
+    ],
+    "au": [
+     1171827,
+     4515,
+     292871,
+     2570
+    ],
+    "australia": [
+     33765,
+     21057,
+     13604,
+     10447
+    ],
+    "author": [
+     84264,
+     28568,
+     43541,
+     18059
+    ],
+    "baby": [
+     31823,
+     28327,
+     14517,
+     13012
+    ],
+    "banana": [
+     4189,
+     2845,
+     2212,
+     1606
+    ],
+    "bee": [
+     422086,
+     2608,
+     176308,
+     1443
+    ],
+    "bees": [
+     3140,
+     2035,
+     1577,
+     994
+    ],
+    "bell": [
+     36528,
+     7273,
+     20156,
+     4144
+    ],
+    "berlin wall": [
+     214,
+     214,
+     143,
+     143
+    ],
+    "biggest": [
+     19656,
+     19644,
+     16259,
+     16251
+    ],
+    "blood": [
+     40462,
+     33544,
+     17580,
+     13954
+    ],
+    "body": [
+     110949,
+     73798,
+     52682,
+     33837
+    ],
+    "boil": [
+     9640,
+     2745,
+     5338,
+     1967
+    ],
+    "boiling": [
+     1959,
+     1945,
+     1430,
+     1421
+    ],
+    "boils": [
+     542,
+     540,
+     511,
+     509
+    ],
+    "brasilia": [
+     98,
+     80,
+     62,
+     51
+    ],
+    "brazil": [
+     8826,
+     5654,
+     4067,
+     2999
+    ],
+    "built": [
+     37517,
+     35956,
+     26187,
+     25390
+    ],
+    "cairo": [
+     1388,
+     1370,
+     620,
+     610
+    ],
+    "called": [
+     75348,
+     72722,
+     49336,
+     48057
+    ],
+    "canada": [
+     25033,
+     24619,
+     11942,
+     11840
+    ],
+    "canberra": [
+     811,
+     793,
+     485,
+     481
+    ],
+    "capital": [
+     31091,
+     23495,
+     16473,
+     12983
+    ],
+    "carbon dioxide": [
+     1298,
+     1296,
+     796,
+     794
+    ],
+    "cat": [
+     686455,
+     13092,
+     218397,
+     5697
+    ],
+    "cats": [
+     8880,
+     6614,
+     4215,
+     3235
+    ],
+    "cell": [
+     99421,
+     22058,
+     45773,
+     8554
+    ],
+    "cells": [
+     18956,
+     18630,
+     5568,
+     5475
+    ],
+    "chambered": [
+     104,
+     103,
+     88,
+     87
+    ],
+    "chambers": [
+     2245,
+     2167,
+     1460,
+     1427
+    ],
+    "cheetah": [
+     475,
+     297,
+     211,
+     159
+    ],
+    "chemical": [
+     18983,
+     10585,
+     9172,
+     5714
+    ],
+    "chilled": [
+     1061,
+     1055,
+     889,
+     884
+    ],
+    "china": [
+     30534,
+     28771,
+     11679,
+     10802
+    ],
+    "chlorophyll": [
+     248,
+     233,
+     145,
+     137
+    ],
+    "circulation": [
+     3400,
+     3209,
+     2268,
+     2184
+    ],
+    "closest": [
+     3790,
+     3786,
+     3387,
+     3386
+    ],
+    "cloud": [
+     25091,
+     16727,
+     10452,
+     6428
+    ],
+    "clouds": [
+     3697,
+     3577,
+     2544,
+     2487
+    ],
+    "co2": [
+     2558,
+     2333,
+     1104,
+     1043
+    ],
+    "cold": [
+     27258,
+     23815,
+     17349,
+     15623
+    ],
+    "cold war": [
+     1294,
+     1264,
+     803,
+     794
+    ],
+    "collapsed": [
+     1620,
+     1616,
+     1385,
+     1382
+    ],
+    "colosseum": [
+     222,
+     221,
+     105,
+     105
+    ],
+    "common": [
+     63067,
+     44951,
+     39132,
+     29866
+    ],
+    "constructed": [
+     5894,
+     5368,
+     4728,
+     4333
+    ],
+    "construction": [
+     30095,
+     26798,
+     15765,
+     14281
+    ],
+    "continent": [
+     7081,
+     2606,
+     4933,
+     1875
+    ],
+    "cool": [
+     39942,
+     25164,
+     24533,
+     18188
+    ],
+    "countries": [
+     32666,
+     32635,
+     17634,
+     17618
+    ],
+    "country": [
+     76657,
+     72980,
+     42167,
+     40416
+    ],
+    "da vinci": [
+     499,
+     494,
+     287,
+     285
+    ],
+    "days": [
+     119853,
+     98671,
+     70790,
+     60912
+    ],
+    "declaration of independence": [
+     401,
+     401,
+     272,
+     272
+    ],
+    "demolition": [
+     1357,
+     1248,
+     813,
+     768
+    ],
+    "desert": [
+     7247,
+     5620,
+     4406,
+     3383
+    ],
+    "deserts": [
+     512,
+     502,
+     426,
+     418
+    ],
+    "digits": [
+     1171,
+     1161,
+     870,
+     864
+    ],
+    "discovered": [
+     13510,
+     13006,
+     10943,
+     10569
+    ],
+    "discoverer": [
+     146,
+     118,
+     109,
+     86
+    ],
+    "discovery": [
+     8274,
+     8041,
+     5463,
+     5359
+    ],
+    "divided": [
+     6874,
+     6322,
+     5556,
+     5209
+    ],
+    "dividing": [
+     1068,
+     1021,
+     933,
+     899
+    ],
+    "draft": [
+     15758,
+     10045,
+     8001,
+     5243
+    ],
+    "drafted": [
+     2159,
+     1945,
+     1712,
+     1591
+    ],
+    "drops": [
+     5833,
+     4964,
+     4290,
+     3740
+    ],
+    "east berlin": [
+     42,
+     42,
+     32,
+     32
+    ],
+    "eat": [
+     1069051,
+     24900,
+     289416,
+     14724
+    ],
+    "eating": [
+     71698,
+     17241,
+     47143,
+     10433
+    ],
+    "egypt": [
+     9047,
+     5543,
+     3348,
+     2431
+    ],
+    "eight": [
+     100591,
+     22112,
+     51609,
+     16642
+    ],
+    "element": [
+     35036,
+     9814,
+     21368,
+     6795
+    ],
+    "empire": [
+     6877,
+     6290,
+     3804,
+     3548
+    ],
+    "end": [
+     958691,
+     112132,
+     281061,
+     69697
+    ],
+    "ended": [
+     84837,
+     16749,
+     57592,
+     13496
+    ],
+    "ending": [
+     86201,
+     9094,
+     58714,
+     7349
+    ],
+    "energy": [
+     59356,
+     58681,
+     24076,
+     23978
+    ],
+    "everest": [
+     988,
+     909,
+     409,
+     344
+    ],
+    "fall": [
+     71771,
+     33935,
+     43947,
+     24290
+    ],
+    "fastest": [
+     4633,
+     4625,
+     3842,
+     3837
+    ],
+    "fell": [
+     33700,
+     12736,
+     23060,
+     9674
+    ],
+    "fingers": [
+     6688,
+     6436,
+     4678,
+     4587
+    ],
+    "first": [
+     323442,
+     308110,
+     155707,
+     148051
+    ],
+    "first planet": [
+     15,
+     11,
+     14,
+     11
+    ],
+    "first president": [
+     302,
+     226,
+     270,
+     198
+    ],
+    "first u.s. president": [
+     6,
+     5,
+     6,
+     5
+    ],
+    "five": [
+     65724,
+     64735,
+     43489,
+     43107
+    ],
+    "fleming": [
+     814,
+     671,
+     477,
+     415
+    ],
+    "flies": [
+     4064,
+     2337,
+     2610,
+     1619
+    ],
+    "flight": [
+     21737,
+     15168,
+     8772,
+     6989
+    ],
+    "fly": [
+     33973,
+     11059,
+     19848,
+     7159
+    ],
+    "food": [
+     104898,
+     84491,
+     39228,
+     35406
+    ],
+    "foods": [
+     15061,
+     13970,
+     7120,
+     6630
+    ],
+    "formula": [
+     14165,
+     7531,
+     8435,
+     4498
+    ],
+    "four": [
+     99914,
+     78568,
+     59276,
+     50451
+    ],
+    "france": [
+     16325,
+     14181,
+     9177,
+     8005
+    ],
+    "fresh": [
+     46007,
+     27136,
+     29882,
+     18784
+    ],
+    "fridge": [
+     3830,
+     3488,
+     2551,
+     2358
+    ],
+    "gold": [
+     51269,
+     29415,
+     24562,
+     13329
+    ],
+    "gravity": [
+     3058,
+     2876,
+     1910,
+     1863
+    ],
+    "green": [
+     63551,
+     42343,
+     31978,
+     23114
+    ],
+    "h2o": [
+     560,
+     362,
+     320,
+     250
+    ],
+    "hand": [
+     191382,
+     64880,
+     99837,
+     40882
+    ],
+    "heart": [
+     70578,
+     49314,
+     39366,
+     28422
+    ],
+    "highest": [
+     19244,
+     19231,
+     15284,
+     15274
+    ],
+    "honey": [
+     9534,
+     6144,
+     5234,
+     3332
+    ],
+    "human": [
+     85072,
+     58200,
+     37263,
+     28406
+    ],
+    "hydrogen": [
+     2746,
+     2266,
+     1142,
+     852
+    ],
+    "india": [
+     55600,
+     27225,
+     19520,
+     10291
+    ],
+    "invented": [
+     2652,
+     2422,
+     2214,
+     2011
+    ],
+    "invention": [
+     6587,
+     5617,
+     2256,
+     1631
+    ],
+    "inventor": [
+     8493,
+     1057,
+     5054,
+     743
+    ],
+    "italy": [
+     9158,
+     9024,
+     5625,
+     5550
+    ],
+    "japan": [
+     27487,
+     14253,
+     11167,
+     7058
+    ],
+    "jefferson": [
+     2989,
+     2839,
+     1556,
+     1484
+    ],
+    "jungle": [
+     2799,
+     2404,
+     1741,
+     1501
+    ],
+    "jupiter": [
+     1412,
+     1335,
+     599,
+     536
+    ],
+    "king": [
+     754979,
+     26579,
+     254326,
+     12455
+    ],
+    "kitten": [
+     1764,
+     911,
+     823,
+     478
+    ],
+    "landed": [
+     3454,
+     3432,
+     2911,
+     2896
+    ],
+    "landing": [
+     6001,
+     5517,
+     3780,
+     3536
+    ],
+    "largest": [
+     22218,
+     22207,
+     16799,
+     16794
+    ],
+    "largest organ": [
+     116,
+     40,
+     113,
+     39
+    ],
+    "leaf": [
+     8489,
+     5239,
+     4883,
+     3080
+    ],
+    "leaves": [
+     16259,
+     16126,
+     11151,
+     11076
+    ],
+    "legged": [
+     885,
+     829,
+     740,
+     693
+    ],
+    "legs": [
+     10141,
+     9918,
+     6369,
+     6253
+    ],
+    "leonardo": [
+     831,
+     826,
+     507,
+     505
+    ],
+    "light": [
+     206320,
+     63845,
+     96497,
+     34966
+    ],
+    "like": [
+     506144,
+     403506,
+     192105,
+     167106
+    ],
+    "lion": [
+     124396,
+     3388,
+     51820,
+     2021
+    ],
+    "located": [
+     35932,
+     32515,
+     25072,
+     22811
+    ],
+    "longest": [
+     3424,
+     3420,
+     2992,
+     2989
+    ],
+    "love": [
+     204991,
+     129901,
+     90303,
+     63371
+    ],
+    "madrid": [
+     2703,
+     2668,
+     1318,
+     1304
+    ],
+    "make": [
+     389385,
+     284013,
+     174719,
+     142832
+    ],
+    "making": [
+     97284,
+     92480,
+     66937,
+     65112
+    ],
+    "mammal": [
+     1908,
+     417,
+     1134,
+     294
+    ],
+    "mercury": [
+     2711,
+     2644,
+     1278,
+     1251
+    ],
+    "mitochond": [
+     1040,
+     0,
+     314,
+     0
+    ],
+    "mitochondria": [
+     1015,
+     342,
+     308,
+     155
+    ],
+    "mitochondrion": [
+     24,
+     22,
+     13,
+     12
+    ],
+    "molecule": [
+     3530,
+     1258,
+     1709,
+     755
+    ],
+    "mona lisa": [
+     150,
+     148,
+     99,
+     97
+    ],
+    "monkey": [
+     4238,
+     2516,
+     2106,
+     1317
+    ],
+    "monkeys": [
+     1278,
+     1259,
+     719,
+     704
+    ],
+    "months": [
+     58514,
+     58359,
+     39435,
+     39362
+    ],
+    "moon": [
+     14711,
+     9800,
+     7182,
+     4659
+    ],
+    "mountain": [
+     26380,
+     16513,
+     13109,
+     8775
+    ],
+    "mountains": [
+     7986,
+     7744,
+     5325,
+     5187
+    ],
+    "nearest": [
+     3264,
+     3260,
+     2732,
+     2731
+    ],
+    "newborn": [
+     2273,
+     1814,
+     1365,
+     1152
+    ],
+    "nile": [
+     4771,
+     874,
+     2431,
+     426
+    ],
+    "nitrogen": [
+     1796,
+     1711,
+     916,
+     886
+    ],
+    "north": [
+     78640,
+     49614,
+     39603,
+     27334
+    ],
+    "northern": [
+     13822,
+     13559,
+     8960,
+     8818
+    ],
+    "ocean": [
+     15080,
+     11150,
+     7699,
+     6165
+    ],
+    "oceans": [
+     1780,
+     1430,
+     1150,
+     994
+    ],
+    "orbit": [
+     3987,
+     1678,
+     2014,
+     900
+    ],
+    "orbiting": [
+     303,
+     301,
+     247,
+     245
+    ],
+    "orbits": [
+     307,
+     301,
+     196,
+     192
+    ],
+    "ottawa": [
+     2199,
+     2087,
+     1106,
+     1066
+    ],
+    "pacific": [
+     10098,
+     9620,
+     5840,
+     5641
+    ],
+    "painted": [
+     6684,
+     6301,
+     4877,
+     4705
+    ],
+    "painting": [
+     15137,
+     10391,
+     7151,
+     5486
+    ],
+    "paris": [
+     26326,
+     10439,
+     15050,
+     5464
+    ],
+    "patent": [
+     9839,
+     5752,
+     3847,
+     2000
+    ],
+    "peak": [
+     72516,
+     7494,
+     43027,
+     5108
+    ],
+    "penicillin": [
+     349,
+     305,
+     169,
+     158
+    ],
+    "percent": [
+     59320,
+     48995,
+     22910,
+     17942
+    ],
+    "periodic": [
+     3817,
+     1507,
+     3032,
+     1157
+    ],
+    "photosynthesis": [
+     452,
+     441,
+     182,
+     176
+    ],
+    "plane": [
+     29354,
+     7583,
+     14655,
+     4148
+    ],
+    "planet": [
+     15510,
+     11526,
+     8129,
+     6925
+    ],
+    "planets": [
+     1904,
+     1754,
+     930,
+     894
+    ],
+    "plant": [
+     62492,
+     24558,
+     21622,
+     10275
+    ],
+    "plants": [
+     20213,
+     17113,
+     8597,
+     7519
+    ],
+    "populated": [
+     1527,
+     1432,
+     1358,
+     1279
+    ],
+    "population": [
+     26892,
+     21949,
+     13143,
+     11433
+    ],
+    "populous": [
+     458,
+     456,
+     390,
+     389
+    ],
+    "portrait": [
+     6165,
+     3882,
+     3579,
+     2574
+    ],
+    "powerhouse": [
+     1084,
+     921,
+     998,
+     849
+    ],
+    "powerhouses": [
+     160,
+     157,
+     153,
+     151
+    ],
+    "produce": [
+     63136,
+     21616,
+     38480,
+     15702
+    ],
+    "producing": [
+     9020,
+     8715,
+     7386,
+     7148
+    ],
+    "pump": [
+     15901,
+     6612,
+     7487,
+     3109
+    ],
+    "pumping": [
+     1622,
+     1613,
+     1198,
+     1191
+    ],
+    "pumps": [
+     2316,
+     2284,
+     1392,
+     1379
+    ],
+    "rain": [
+     199369,
+     11579,
+     83401,
+     7084
+    ],
+    "raindrops": [
+     135,
+     133,
+     119,
+     117
+    ],
+    "rains": [
+     14914,
+     1333,
+     9587,
+     1001
+    ],
+    "refrigerator": [
+     3181,
+     2656,
+     2065,
+     1740
+    ],
+    "river": [
+     65467,
+     25160,
+     27063,
+     11047
+    ],
+    "rivers": [
+     17338,
+     3996,
+     9395,
+     2516
+    ],
+    "roman": [
+     26668,
+     6188,
+     14022,
+     3324
+    ],
+    "rome": [
+     23310,
+     4419,
+     11942,
+     2299
+    ],
+    "russia": [
+     26031,
+     11651,
+     8522,
+     4823
+    ],
+    "sahara": [
+     1172,
+     568,
+     669,
+     301
+    ],
+    "second": [
+     116912,
+     91175,
+     66925,
+     55279
+    ],
+    "second world war": [
+     784,
+     763,
+     629,
+     615
+    ],
+    "separated": [
+     4106,
+     4096,
+     3431,
+     3422
+    ],
+    "separating": [
+     1224,
+     1222,
+     1062,
+     1061
+    ],
+    "seven": [
+     35281,
+     26577,
+     23978,
+     19435
+    ],
+    "skin": [
+     66917,
+     37697,
+     30957,
+     12531
+    ],
+    "solar system": [
+     963,
+     851,
+     585,
+     521
+    ],
+    "spain": [
+     7300,
+     7147,
+     4324,
+     4269
+    ],
+    "speed": [
+     39174,
+     28834,
+     21491,
+     16927
+    ],
+    "spider": [
+     5268,
+     3813,
+     2117,
+     1461
+    ],
+    "spiders": [
+     980,
+     969,
+     574,
+     565
+    ],
+    "sun": [
+     105893,
+     24462,
+     54414,
+     14553
+    ],
+    "surrender": [
+     2863,
+     1748,
+     2043,
+     1259
+    ],
+    "symbol": [
+     12609,
+     4933,
+     7251,
+     3400
+    ],
+    "take in": [
+     7047,
+     2054,
+     6187,
+     1887
+    ],
+    "tallest": [
+     694,
+     692,
+     559,
+     558
+    ],
+    "telephone": [
+     8323,
+     7722,
+     5518,
+     5193
+    ],
+    "tokyo": [
+     3618,
+     3530,
+     1967,
+     1944
+    ],
+    "torn": [
+     26766,
+     2570,
+     12000,
+     2200
+    ],
+    "trees": [
+     15209,
+     14622,
+     8179,
+     7817
+    ],
+    "united states": [
+     41092,
+     40948,
+     22290,
+     22233
+    ],
+    "us": [
+     4351466,
+     281074,
+     429468,
+     123250
+    ],
+    "usa": [
+     85144,
+     19615,
+     49396,
+     11444
+    ],
+    "vacuum": [
+     4635,
+     3951,
+     2228,
+     1988
+    ],
+    "victory": [
+     12184,
+     12134,
+     7933,
+     7915
+    ],
+    "walked": [
+     10200,
+     10187,
+     7131,
+     7125
+    ],
+    "washington": [
+     27739,
+     27456,
+     15401,
+     15318
+    ],
+    "water": [
+     145715,
+     105585,
+     51384,
+     38659
+    ],
+    "week": [
+     188926,
+     102087,
+     94357,
+     58262
+    ],
+    "west berlin": [
+     88,
+     85,
+     45,
+     44
+    ],
+    "wing": [
+     234551,
+     6904,
+     130077,
+     4143
+    ],
+    "wings": [
+     11092,
+     4831,
+     7227,
+     3028
+    ],
+    "world war ii": [
+     3228,
+     3139,
+     2268,
+     2216
+    ],
+    "wrote": [
+     24596,
+     24369,
+     16527,
+     16396
+    ],
+    "wwii": [
+     1059,
+     1033,
+     769,
+     753
+    ],
+    "yellow": [
+     14305,
+     12351,
+     8848,
+     7942
+    ],
+    "young": [
+     74578,
+     58488,
+     41867,
+     33978
+    ]
+   },
+   "groups": [
+    {
+     "docs": [
+      5464,
+      1544,
+      265,
+      22
+     ],
+     "examples": [
+      [
+       30,
+       224931,
+       9167
+      ],
+      [
+       31,
+       24454,
+       238
+      ],
+      [
+       33,
+       158648,
+       192
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1944,
+      1003,
+      135,
+      19
+     ],
+     "examples": [
+      [
+       27,
+       180060,
+       241
+      ],
+      [
+       34,
+       462590,
+       1222
+      ],
+      [
+       36,
+       125634,
+       663
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2299,
+      600,
+      107,
+      16
+     ],
+     "examples": [
+      [
+       23,
+       365891,
+       1280
+      ],
+      [
+       29,
+       437467,
+       263
+      ],
+      [
+       33,
+       303624,
+       2126
+      ]
+     ]
+    },
+    {
+     "docs": [
+      610,
+      363,
+      66,
+      10
+     ],
+     "examples": [
+      [
+       23,
+       67942,
+       16242
+      ],
+      [
+       23,
+       457689,
+       125
+      ],
+      [
+       40,
+       297921,
+       897
+      ]
+     ]
+    },
+    {
+     "docs": [
+      481,
+      316,
+      50,
+      14
+     ],
+     "examples": [
+      [
+       31,
+       458932,
+       17916
+      ],
+      [
+       33,
+       8742,
+       1485
+      ],
+      [
+       34,
+       192044,
+       1288
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1066,
+      560,
+      76,
+      15
+     ],
+     "examples": [
+      [
+       28,
+       200784,
+       460
+      ],
+      [
+       33,
+       6330,
+       210
+      ],
+      [
+       33,
+       312871,
+       2381
+      ]
+     ]
+    },
+    {
+     "docs": [
+      51,
+      31,
+      5,
+      1
+     ],
+     "examples": [
+      [
+       167,
+       330395,
+       4410
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1304,
+      495,
+      94,
+      16
+     ],
+     "examples": [
+      [
+       28,
+       238965,
+       13744
+      ],
+      [
+       33,
+       59105,
+       4227
+      ],
+      [
+       37,
+       109376,
+       1195
+      ]
+     ]
+    },
+    {
+     "docs": [
+      7967,
+      519,
+      362,
+      52
+     ],
+     "examples": [
+      [
+       20,
+       154027,
+       2
+      ],
+      [
+       22,
+       143288,
+       1261
+      ],
+      [
+       27,
+       328281,
+       1145
+      ]
+     ]
+    },
+    {
+     "docs": [
+      5641,
+      1019,
+      293,
+      40
+     ],
+     "examples": [
+      [
+       26,
+       163452,
+       7260
+      ],
+      [
+       26,
+       173298,
+       542
+      ],
+      [
+       28,
+       351431,
+       2211
+      ]
+     ]
+    },
+    {
+     "docs": [
+      426,
+      128,
+      13,
+      5
+     ],
+     "examples": [
+      [
+       32,
+       76972,
+       34406
+      ],
+      [
+       41,
+       366139,
+       1591
+      ],
+      [
+       50,
+       141361,
+       9134
+      ]
+     ]
+    },
+    {
+     "docs": [
+      344,
+      145,
+      61,
+      26
+     ],
+     "examples": [
+      [
+       27,
+       294819,
+       48
+      ],
+      [
+       29,
+       314026,
+       6
+      ],
+      [
+       31,
+       265466,
+       106
+      ]
+     ]
+    },
+    {
+     "docs": [
+      301,
+      95,
+      35,
+      6
+     ],
+     "examples": [
+      [
+       28,
+       451641,
+       1371
+      ],
+      [
+       34,
+       213661,
+       1225
+      ],
+      [
+       41,
+       150333,
+       9657
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1251,
+      236,
+      34,
+      6
+     ],
+     "examples": [
+      [
+       37,
+       278825,
+       250
+      ],
+      [
+       40,
+       142028,
+       24455
+      ],
+      [
+       47,
+       150502,
+       38800
+      ]
+     ]
+    },
+    {
+     "docs": [
+      536,
+      194,
+      45,
+      11
+     ],
+     "examples": [
+      [
+       23,
+       150236,
+       1938
+      ],
+      [
+       27,
+       196019,
+       91
+      ],
+      [
+       29,
+       126026,
+       0
+      ]
+     ]
+    },
+    {
+     "docs": [
+      72205,
+      148,
+      58,
+      4
+     ],
+     "examples": [
+      [
+       30,
+       149164,
+       61
+      ],
+      [
+       33,
+       131228,
+       2591
+      ],
+      [
+       33,
+       318386,
+       2075
+      ]
+     ]
+    },
+    {
+     "docs": [
+      4823,
+      2437,
+      1022,
+      61
+     ],
+     "examples": [
+      [
+       36,
+       19625,
+       261
+      ],
+      [
+       37,
+       84101,
+       3802
+      ],
+      [
+       44,
+       162992,
+       177
+      ]
+     ]
+    },
+    {
+     "docs": [
+      19072,
+      7260,
+      1233,
+      125
+     ],
+     "examples": [
+      [
+       23,
+       183790,
+       393
+      ],
+      [
+       26,
+       314838,
+       4281
+      ],
+      [
+       27,
+       108437,
+       3736
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1221,
+      385,
+      266,
+      40
+     ],
+     "examples": [
+      [
+       18,
+       421672,
+       3221
+      ],
+      [
+       25,
+       354302,
+       3675
+      ],
+      [
+       27,
+       69116,
+       2749
+      ]
+     ]
+    },
+    {
+     "docs": [
+      15318,
+      8933,
+      65,
+      10
+     ],
+     "examples": [
+      [
+       48,
+       83802,
+       32538
+      ],
+      [
+       52,
+       222314,
+       220
+      ],
+      [
+       59,
+       265163,
+       6112
+      ]
+     ]
+    },
+    {
+     "docs": [
+      415,
+      14,
+      13,
+      10
+     ],
+     "examples": [
+      [
+       37,
+       388977,
+       1358
+      ],
+      [
+       46,
+       78515,
+       6172
+      ],
+      [
+       54,
+       289342,
+       774
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3213,
+      42,
+      35,
+      18
+     ],
+     "examples": [
+      [
+       24,
+       88984,
+       13617
+      ],
+      [
+       25,
+       116549,
+       797
+      ],
+      [
+       30,
+       168982,
+       3231
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1484,
+      73,
+      53,
+      20
+     ],
+     "examples": [
+      [
+       44,
+       384559,
+       227
+      ],
+      [
+       49,
+       439514,
+       1342
+      ],
+      [
+       51,
+       224912,
+       27664
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3324,
+      43,
+      25,
+      5
+     ],
+     "examples": [
+      [
+       63,
+       334718,
+       3440
+      ],
+      [
+       104,
+       334745,
+       4203
+      ],
+      [
+       117,
+       453168,
+       20656
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1758,
+      127,
+      122,
+      45
+     ],
+     "examples": [
+      [
+       17,
+       23093,
+       68266
+      ],
+      [
+       19,
+       69021,
+       3815
+      ],
+      [
+       26,
+       6318,
+       7283
+      ]
+     ]
+    },
+    {
+     "docs": [
+      649,
+      25,
+      20,
+      11
+     ],
+     "examples": [
+      [
+       30,
+       369928,
+       1700
+      ],
+      [
+       33,
+       57245,
+       934
+      ],
+      [
+       33,
+       150333,
+       8135
+      ]
+     ]
+    },
+    {
+     "docs": [
+      143,
+      51,
+      21,
+      2
+     ],
+     "examples": [
+      [
+       69,
+       82226,
+       1590
+      ],
+      [
+       139,
+       222993,
+       10718
+      ]
+     ]
+    },
+    {
+     "docs": [
+      4144,
+      179,
+      44,
+      16
+     ],
+     "examples": [
+      [
+       30,
+       427584,
+       6646
+      ],
+      [
+       31,
+       181916,
+       31620
+      ],
+      [
+       51,
+       165412,
+       4316
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1614,
+      527,
+      112,
+      48
+     ],
+     "examples": [
+      [
+       16,
+       15859,
+       1311
+      ],
+      [
+       20,
+       216270,
+       1374
+      ],
+      [
+       26,
+       208365,
+       2305
+      ]
+     ]
+    },
+    {
+     "docs": [
+      12531,
+      5525,
+      32,
+      20
+     ],
+     "examples": [
+      [
+       34,
+       1281,
+       218
+      ],
+      [
+       34,
+       391721,
+       3717
+      ],
+      [
+       35,
+       27122,
+       567
+      ]
+     ]
+    },
+    {
+     "docs": [
+      250,
+      155,
+      61,
+      12
+     ],
+     "examples": [
+      [
+       24,
+       106264,
+       965
+      ],
+      [
+       31,
+       249813,
+       706
+      ],
+      [
+       36,
+       361902,
+       7403
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2570,
+      237,
+      36,
+      3
+     ],
+     "examples": [
+      [
+       44,
+       311951,
+       6708
+      ],
+      [
+       87,
+       397289,
+       1169
+      ],
+      [
+       88,
+       323701,
+       35839
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1207,
+      170,
+      106,
+      10
+     ],
+     "examples": [
+      [
+       25,
+       116736,
+       3076
+      ],
+      [
+       26,
+       148964,
+       94
+      ],
+      [
+       26,
+       435748,
+       158
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1863,
+      113,
+      79,
+      18
+     ],
+     "examples": [
+      [
+       29,
+       412494,
+       1170
+      ],
+      [
+       40,
+       110277,
+       263
+      ],
+      [
+       40,
+       140244,
+       6328
+      ]
+     ]
+    },
+    {
+     "docs": [
+      162,
+      129,
+      77,
+      38
+     ],
+     "examples": [
+      [
+       32,
+       383953,
+       457
+      ],
+      [
+       34,
+       203142,
+       1828
+      ],
+      [
+       36,
+       451938,
+       506
+      ]
+     ]
+    },
+    {
+     "docs": [
+      122736,
+      10803,
+      164,
+      16
+     ],
+     "examples": [
+      [
+       20,
+       402634,
+       175
+      ],
+      [
+       23,
+       423303,
+       1433
+      ],
+      [
+       25,
+       42190,
+       36739
+      ]
+     ]
+    },
+    {
+     "docs": [
+      38965,
+      5908,
+      293,
+      26
+     ],
+     "examples": [
+      [
+       17,
+       151559,
+       4179
+      ],
+      [
+       18,
+       264756,
+       6002
+      ],
+      [
+       18,
+       461158,
+       5244
+      ]
+     ]
+    },
+    {
+     "docs": [
+      28422,
+      4057,
+      575,
+      194
+     ],
+     "examples": [
+      [
+       16,
+       240773,
+       14053
+      ],
+      [
+       17,
+       11228,
+       48
+      ],
+      [
+       17,
+       91873,
+       984
+      ]
+     ]
+    },
+    {
+     "docs": [
+      886,
+      330,
+      156,
+      8
+     ],
+     "examples": [
+      [
+       24,
+       136913,
+       2752
+      ],
+      [
+       30,
+       232686,
+       1505
+      ],
+      [
+       52,
+       271777,
+       35486
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3332,
+      376,
+      259,
+      61
+     ],
+     "examples": [
+      [
+       15,
+       155996,
+       664
+      ],
+      [
+       15,
+       387436,
+       1158
+      ],
+      [
+       18,
+       148544,
+       766
+      ]
+     ]
+    },
+    {
+     "docs": [
+      2021,
+      79,
+      43,
+      12
+     ],
+     "examples": [
+      [
+       22,
+       162241,
+       2271
+      ],
+      [
+       25,
+       409995,
+       957
+      ],
+      [
+       28,
+       213962,
+       334
+      ]
+     ]
+    },
+    {
+     "docs": [
+      72205,
+      494,
+      81,
+      18
+     ],
+     "examples": [
+      [
+       13,
+       351502,
+       1336
+      ],
+      [
+       21,
+       288026,
+       2257
+      ],
+      [
+       22,
+       146371,
+       18508
+      ]
+     ]
+    },
+    {
+     "docs": [
+      1606,
+      75,
+      66,
+      7
+     ],
+     "examples": [
+      [
+       36,
+       221046,
+       1813
+      ],
+      [
+       46,
+       435153,
+       45
+      ],
+      [
+       76,
+       3690,
+       280
+      ]
+     ]
+    },
+    {
+     "docs": [
+      159,
+      55,
+      9,
+      3
+     ],
+     "examples": [
+      [
+       43,
+       252028,
+       2275
+      ],
+      [
+       54,
+       376904,
+       174
+      ],
+      [
+       61,
+       200005,
+       623
+      ]
+     ]
+    },
+    {
+     "docs": [
+      76253,
+      15833,
+      6756,
+      1438
+     ],
+     "examples": [
+      [
+       11,
+       40621,
+       402
+      ],
+      [
+       11,
+       105982,
+       1426
+      ],
+      [
+       11,
+       127528,
+       1745
+      ]
+     ]
+    },
+    {
+     "docs": [
+      76253,
+      11400,
+      12,
+      3
+     ],
+     "examples": [
+      [
+       37,
+       274218,
+       9537
+      ],
+      [
+       51,
+       104589,
+       1326
+      ],
+      [
+       178,
+       113656,
+       126
+      ]
+     ]
+    },
+    {
+     "docs": [
+      5116,
+      443,
+      257,
+      38
+     ],
+     "examples": [
+      [
+       35,
+       65028,
+       176
+      ],
+      [
+       36,
+       274087,
+       1537
+      ],
+      [
+       38,
+       180300,
+       422
+      ]
+     ]
+    },
+    {
+     "docs": [
+      123734,
+      16548,
+      1061,
+      44
+     ],
+     "examples": [
+      [
+       19,
+       202104,
+       20692
+      ],
+      [
+       20,
+       343669,
+       488
+      ],
+      [
+       21,
+       32932,
+       1150
+      ]
+     ]
+    },
+    {
+     "docs": [
+      38659,
+      2717,
+      490,
+      57
+     ],
+     "examples": [
+      [
+       22,
+       235556,
+       1498
+      ],
+      [
+       23,
+       87704,
+       2212
+      ],
+      [
+       24,
+       301779,
+       48223
+      ]
+     ]
+    },
+    {
+     "docs": [
+      478,
+      250,
+      111,
+      22
+     ],
+     "examples": [
+      [
+       48,
+       111310,
+       997
+      ],
+      [
+       52,
+       809,
+       242
+      ],
+      [
+       52,
+       183123,
+       303
+      ]
+     ]
+    },
+    {
+     "docs": [
+      46129,
+      4927,
+      1555,
+      243
+     ],
+     "examples": [
+      [
+       18,
+       81960,
+       324
+      ],
+      [
+       19,
+       302481,
+       10176
+      ],
+      [
+       20,
+       178496,
+       14851
+      ]
+     ]
+    },
+    {
+     "docs": [
+      3838,
+      1401,
+      868,
+      81
+     ],
+     "examples": [
+      [
+       22,
+       390220,
+       2182
+      ],
+      [
+       32,
+       147853,
+       867
+      ],
+      [
+       33,
+       245126,
+       838
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "cpu_ns": 9224658709
+}

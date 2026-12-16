@@ -106,9 +106,9 @@ const nodes = {
     "title": "在 CPU 上训练和运行全二进制语言模型",
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
-    "focus": "a21",
-    "finding": "A19 完整读回写入关系，真实新文档全称命中仅 6.48%。A20 未过采用门槛。保留 A18 文本基线，固定常识与改写仍未达标。",
-    "next": "按验收规范清除训练与问题的字节重合，核对答案及关系证据覆盖。",
+    "focus": "a22",
+    "finding": "A21 清洗后 108 道固定题的题面重合清零，原别名子串频次均达到 20 次。抽查仅 30/52 组找到直接支持。未训练新模型，四项尚未达成。",
+    "next": "只给问题，检验能否从 1.31 GiB 新训练流找到支持答案的原句。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -120,7 +120,7 @@ const nodes = {
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
     "finding": "A19 按依赖顺序把异或误差分给专用参数，完整读回 5,547 条写入记录。多主体定位失败，A20 的证据排序未稳定超过共现规则。",
-    "next": "区分原文证据覆盖、模型写入与问法取回。继续以 A18 为通用模型基线。",
+    "next": "后续学习使用 A21 冻结流。A18 只作历史文本基线，区分证据检索和答案生成。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -367,12 +367,26 @@ const nodes = {
     "dir": "projects/a21-clean-evidence",
     "title": "固定问答的训练隔离与证据覆盖",
     "brief": "排除题面重合后，原文还剩多少可用证据",
-    "status": "研究中",
-    "finding": "A18 的 108 道原题与改写中，69 道与训练流连续重合至少 16 字节，6 道答案别名最高频次不足 20。",
-    "next": "冻结与答案无关的语料顺序和规模，剔除重合文档，分别测答案频率、共现和关系证据。",
+    "status": "有对照",
+    "finding": "按原始换行删除命中行，去重后 510,668 段。108 道题面重合为零，最高频别名最少出现 22 次。136 个近邻样本中 61 个直接支持，涉及 30 组。",
+    "next": "采用可按原始字节区间重建的 final.bin。扩展题库仍有重合，继续单列诊断。",
     "links": {
-      "阶段报告 14": "projects/a20-name-evidence/report.html",
-      "验收规范": "docs/BENCHMARK.md"
+      "阶段报告 15": "projects/a21-clean-evidence/report.html",
+      "事前判据": "projects/a21-clean-evidence/PLAN.md",
+      "重建脚本": "projects/a21-clean-evidence/materialize.py"
+    }
+  },
+  "a22": {
+    "parent": "quality",
+    "dir": "projects/a22-question-retrieval",
+    "title": "仅凭问题检索原文证据",
+    "brief": "去掉答案和人工提示后，能否自己找到支持答案的原句",
+    "status": "研究中",
+    "finding": "A21 在回答前提供主体词和答案作检查时，52 组中有 47 组存在近邻。只给问题时的表现尚未测。",
+    "next": "冻结答案不可见的检索方案，比较原问题、交换主体及错误文档，核查检索到的原句和执行成本。",
+    "links": {
+      "阶段报告 15": "projects/a21-clean-evidence/report.html",
+      "训练流说明": "projects/a21-clean-evidence/README.md"
     }
   },
   "a01": {
@@ -428,7 +442,7 @@ const nodes = {
     "brief": "训练与生成一千万字节合计",
     "status": "待验证",
     "finding": "A18 底座、两组修正和打包共 188.51 核秒，生成千万字节 24.30 核秒，已核合计 212.81。双方完整预处理未核。",
-    "next": "将原文关系证据提取和训练分别计时，核实固定题库隔离成本。",
+    "next": "记录 A21 流重建、检索训练和生成各自成本。单用已处理 train.bin 重建约 7.92 核秒，原始预处理未核。",
     "links": {
       "核算规则": "docs/BENCHMARK.md"
     }
@@ -438,8 +452,8 @@ const nodes = {
     "title": "语言能力与泛化",
     "brief": "对齐 GPT-2 small · 常识与新问法",
     "status": "未达标",
-    "finding": "A18 完整 dev 1.76428 bpb，历史 GPT-2 参照 1.07。原题 0/55、改写 0/53。A19 与 A20 仅测试专用关联。",
-    "next": "A21 处理题面重合并复查原始训练文档对常识问答的支持。",
+    "finding": "A21 新流已过 108 题字面隔离和别名子串频次检查。三道题面自带可接受片段。A18 历史原题 0/55、改写 0/53，不作为新流结果。",
+    "next": "A22 只给题面检索；取回支持和生成答案分开测。",
     "links": {
       "问答误中复核": "projects/a10-byte-features/results/qa-audit.json",
       "测法与题库": "docs/BENCHMARK.md",
@@ -465,7 +479,7 @@ const nodes = {
     "brief": "区分知识记忆与关系泛化",
     "status": "待复核",
     "finding": "A18 反向 1/64，组合 0/132。唯一反向命中 Greece 在 44 道同模板题中出现 42 次。1,655 对同结尾题无一对使两个正确答案都更偏好原问题。",
-    "next": "在与题库隔离的真实文档上判断正确关联是否比高频先验更有效。",
+    "next": "A21 最终流仍有 1,818 和 2,432 个片段与两类扩展问题重合。只作诊断，继续保留常量对照。",
     "links": {
       "诊断集": "shared/datasets/diag/README.md",
       "复核说明": "docs/archive/README.md"

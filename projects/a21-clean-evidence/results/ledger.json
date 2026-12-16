@@ -1,0 +1,1241 @@
+{
+ "sources": {
+  "projects/a21-clean-evidence/PLAN.md": "e9485a2969936a9f20b67fed4899222aeb02211da3140acf839f3ee10814bbd6",
+  "projects/a21-clean-evidence/common21.py": "69994c6674356038be0444ba27686269536128dd0cdfefa54ce306db84655661",
+  "projects/a21-clean-evidence/ledger.py": "22955bb877f0ea072196ad5e99836579c7cfa76391e0830139690d1ad8121275",
+  "projects/a21-clean-evidence/results/lines.json": "2c87ac821c384eacf15a726e32b959da284235a95637e47f6a8536905baf70a5",
+  "projects/a21-clean-evidence/results/freeze.json": "cf9a3661daed0b4cb6c8c2cb9a062e5fe70ec78e8888466be69715952242165e",
+  "projects/a21-clean-evidence/results/samples.json": "5b90b194517cb21a598b159df793c2b29b6460eee926458e8b9e78753f55a04b",
+  "projects/a21-clean-evidence/COVERAGE.md": "a32ae0014a93eda95bdec899820a421d26c8fb5c8b31a61ea29ab120980e6cc2",
+  "projects/a21-clean-evidence/LINES.md": "8dfcb1c577050711f4a1d29d85ad9357c4b94721ce57045a110bae552a8f96da"
+ },
+ "sha": "812db433fbf0a93efc6c714207e263555dacfda619105c2cf60109f034110097",
+ "independent": 136,
+ "samples": [
+  {
+   "id": "01.1",
+   "doc": 26818,
+   "row": 24459,
+   "pos": 238,
+   "size": 31,
+   "sha": "678aedc86af6a259e5be09ee874e9332623897a92c1efe8c9e63063df62df6af",
+   "reuse": "01.1"
+  },
+  {
+   "id": "01.2",
+   "doc": 225943,
+   "row": 730411,
+   "pos": 1483,
+   "size": 63,
+   "sha": "9a06ce2eda1a3196920b8d714fd7748a3cca001412091c5d3f7c1d45bd84451b",
+   "reuse": "01.2"
+  },
+  {
+   "id": "01.3",
+   "doc": 121791,
+   "row": 111154,
+   "pos": 292,
+   "size": 73,
+   "sha": "b509930982b511ad781d453f008529c844e71b75d4487c2f06e58d68160ec038",
+   "reuse": "01.3"
+  },
+  {
+   "id": "02.1",
+   "doc": 137754,
+   "row": 125659,
+   "pos": 663,
+   "size": 36,
+   "sha": "24e8662798d5a1d21376944643ed2d931455e29565d245bef6e35da606dbe94a",
+   "reuse": "02.1"
+  },
+  {
+   "id": "02.2",
+   "doc": 275438,
+   "row": 775755,
+   "pos": 1296,
+   "size": 64,
+   "sha": "cfdb84bb6cde7089091a899030e66459127efadf1b4e1e377940a41b85a6c29b",
+   "reuse": "02.2"
+  },
+  {
+   "id": "02.3",
+   "doc": 465114,
+   "row": 949665,
+   "pos": 0,
+   "size": 71,
+   "sha": "afbb09efca1f0622e8a7085745085be77686accfe2eaae2e4431857e411206f3",
+   "reuse": "02.3"
+  },
+  {
+   "id": "03.1",
+   "doc": 400281,
+   "row": 890257,
+   "pos": 1280,
+   "size": 23,
+   "sha": "1492d56e280fce993655f3312d46a2c4a2959f8fe4d2c250e5320b81711674b8",
+   "reuse": null
+  },
+  {
+   "id": "03.2",
+   "doc": 337012,
+   "row": 832268,
+   "pos": 2641,
+   "size": 87,
+   "sha": "95ac3d63b73d0635f9df899d43b3244e1bf07df05a122b0466ccbc05555b2bbf",
+   "reuse": "03.1"
+  },
+  {
+   "id": "03.3",
+   "doc": 504003,
+   "row": 985135,
+   "pos": 539,
+   "size": 133,
+   "sha": "2cd2b125b24a325b2aa0793a4677803351132a18c363afd9f6b603a4ba9b1edc",
+   "reuse": "03.2"
+  },
+  {
+   "id": "04.1",
+   "doc": 500646,
+   "row": 982083,
+   "pos": 125,
+   "size": 23,
+   "sha": "e34ab95a23e6f874f77cf2cab743d8c1b5d26d04b076328675b0f8651442e417",
+   "reuse": "04.1"
+  },
+  {
+   "id": "04.2",
+   "doc": 326149,
+   "row": 822277,
+   "pos": 897,
+   "size": 40,
+   "sha": "33a3958e5042e0e426a93acf6e1c7e75e67cf338d60c0d9935a309bc60f3e6ea",
+   "reuse": "04.2"
+  },
+  {
+   "id": "04.3",
+   "doc": 347147,
+   "row": 841516,
+   "pos": 79,
+   "size": 40,
+   "sha": "171551aa4c02b19ce6070c4aad036c234d4cca4a8b2d4caff3cd6b52ac734b4c",
+   "reuse": "04.3"
+  },
+  {
+   "id": "05.1",
+   "doc": 383924,
+   "row": 875187,
+   "pos": 36090,
+   "size": 43,
+   "sha": "44cb8201761ba6863e9dc35a6b0e3152d7e5e5b487f65196d2439c4192922a20",
+   "reuse": null
+  },
+  {
+   "id": "05.2",
+   "doc": 130678,
+   "row": 119239,
+   "pos": 175,
+   "size": 49,
+   "sha": "85908d55975a34409840e1adf93bc458fe15b264ee75b06942609b42b35979d2",
+   "reuse": "05.1"
+  },
+  {
+   "id": "05.3",
+   "doc": 246156,
+   "row": 748858,
+   "pos": 182,
+   "size": 70,
+   "sha": "864651662a59517d10819c496d1bf131e2ae2a6f02313ed148df52a9d9864e18",
+   "reuse": "05.2"
+  },
+  {
+   "id": "06.1",
+   "doc": 420328,
+   "row": 908648,
+   "pos": 1,
+   "size": 46,
+   "sha": "320f93e5bd755ace782abf1334e1133465278d06af863b54d7c1e3930b4c016a",
+   "reuse": "06.1"
+  },
+  {
+   "id": "06.2",
+   "doc": 104724,
+   "row": 95509,
+   "pos": 3142,
+   "size": 56,
+   "sha": "4a1dd35d6465758df6c57fcccbdbec7fcb5eecc4778a85b6957d72bb73c2bbe4",
+   "reuse": null
+  },
+  {
+   "id": "06.3",
+   "doc": 30411,
+   "row": 27700,
+   "pos": 36388,
+   "size": 66,
+   "sha": "32bdafa3d18a1663a97d5db56b2ee32eae67650e045b488f2794d398a1e3573c",
+   "reuse": null
+  },
+  {
+   "id": "07.1",
+   "doc": 361600,
+   "row": 854755,
+   "pos": 4410,
+   "size": 167,
+   "sha": "bd98e7e7bbf7534dff0d8d382c2f7d7cd29f6a07c950b5453ffd456551908597",
+   "reuse": null
+  },
+  {
+   "id": "08.1",
+   "doc": 64887,
+   "row": 59120,
+   "pos": 4227,
+   "size": 33,
+   "sha": "78126e185924fcf48d75fe3f78149268067e76b8af70c022178fe61747b6bc1f",
+   "reuse": null
+  },
+  {
+   "id": "08.2",
+   "doc": 119881,
+   "row": 109399,
+   "pos": 1195,
+   "size": 37,
+   "sha": "22d15402626e032bb1d4d0c7bc73835588b09bceae437baf767a34ec4be2c956",
+   "reuse": "08.1"
+  },
+  {
+   "id": "08.3",
+   "doc": 193731,
+   "row": 176788,
+   "pos": 1373,
+   "size": 45,
+   "sha": "f7fe6b02d07b8d1e60eacacbc86ce7700c199eda4abb55a14c5cf79617fd10ca",
+   "reuse": "08.2"
+  },
+  {
+   "id": "09.1",
+   "doc": 168876,
+   "row": 154058,
+   "pos": 2,
+   "size": 20,
+   "sha": "ae0c2e325eddbc82a223796c5948e6d3eb1b150b41615610a5bafdfef094db63",
+   "reuse": null
+  },
+  {
+   "id": "09.2",
+   "doc": 157113,
+   "row": 143317,
+   "pos": 1261,
+   "size": 22,
+   "sha": "044c58910d3e1b8f9f376f57da80311dc70d2b3c31eb0f30b3f59d8ab584179f",
+   "reuse": "09.1"
+  },
+  {
+   "id": "09.3",
+   "doc": 359312,
+   "row": 852641,
+   "pos": 1145,
+   "size": 27,
+   "sha": "a3fe03650f84efdca510f2a19871551805dd72d716a8773fb750b140b5cf0b90",
+   "reuse": null
+  },
+  {
+   "id": "10.1",
+   "doc": 179159,
+   "row": 163487,
+   "pos": 7260,
+   "size": 26,
+   "sha": "a55f106ed237275ac49578675cb06bac87bee3d4db21a69bd848e3eea2d807b7",
+   "reuse": null
+  },
+  {
+   "id": "10.2",
+   "doc": 189984,
+   "row": 173335,
+   "pos": 542,
+   "size": 26,
+   "sha": "d8a9d290bf61c967d9a6a05a11734a2ba0b4edc96ab437d1d216962a8663dbe1",
+   "reuse": "10.1"
+  },
+  {
+   "id": "10.3",
+   "doc": 372297,
+   "row": 864546,
+   "pos": 37859,
+   "size": 36,
+   "sha": "3f3f6b28bf0c2fd27fe9995374e483637a06a1fb0c96b2549d49679ac0040376",
+   "reuse": "10.2"
+  },
+  {
+   "id": "11.1",
+   "doc": 155033,
+   "row": 141390,
+   "pos": 9134,
+   "size": 50,
+   "sha": "f1dbe71f87ef4ee464263b78b72f5ebf9a7f4ed6f9ebc9cb3d6b88af352466a6",
+   "reuse": "11.1"
+  },
+  {
+   "id": "11.2",
+   "doc": 263484,
+   "row": 764734,
+   "pos": 813,
+   "size": 50,
+   "sha": "298100a9582753c16f1451d03ee02d9198201b984bad4fc1e6254906913e5edd",
+   "reuse": "11.2"
+  },
+  {
+   "id": "12.1",
+   "doc": 322793,
+   "row": 819173,
+   "pos": 48,
+   "size": 27,
+   "sha": "3e192f4eee59c1f7435a191b097fa96e1b962ebdbca1e58200a7f49c58d3437b",
+   "reuse": "12.1"
+  },
+  {
+   "id": "12.2",
+   "doc": 26498,
+   "row": 24180,
+   "pos": 468,
+   "size": 34,
+   "sha": "f812e40b7546b7683e0300bd785fe0d3fa84bb55f28936a529e9a1f9d83046ff",
+   "reuse": "12.2"
+  },
+  {
+   "id": "12.3",
+   "doc": 389409,
+   "row": 880259,
+   "pos": 52629,
+   "size": 38,
+   "sha": "2592c3e9eccc1ce2b8bdefa63af11f6dc25142efad695118e51acf93e349d2c0",
+   "reuse": null
+  },
+  {
+   "id": "13.1",
+   "doc": 493990,
+   "row": 976035,
+   "pos": 1371,
+   "size": 28,
+   "sha": "ddff2f3cbfd2b2e587560b00704f491f0f56e8840e577f3884cbfb9361de8d2a",
+   "reuse": "13.1"
+  },
+  {
+   "id": "13.2",
+   "doc": 164833,
+   "row": 150362,
+   "pos": 9657,
+   "size": 41,
+   "sha": "fecd2e1a781554f1f3f099d445f5d65621980ae790199a4e082846ddc584afef",
+   "reuse": null
+  },
+  {
+   "id": "13.3",
+   "doc": 385132,
+   "row": 876329,
+   "pos": 1487,
+   "size": 85,
+   "sha": "8da0b7573d168b3350620e949abeacf698626f90007e5a31fbe34e04f3266372",
+   "reuse": "13.2"
+  },
+  {
+   "id": "15.1",
+   "doc": 468515,
+   "row": 952805,
+   "pos": 1005,
+   "size": 31,
+   "sha": "ff5aa131a04f31277c615bd5df2e76837ef4fd5afa2b3ebd1886f81fa10e12d2",
+   "reuse": "15.1"
+  },
+  {
+   "id": "15.2",
+   "doc": 278902,
+   "row": 778921,
+   "pos": 19591,
+   "size": 98,
+   "sha": "64cea080210f23fde2d9e957048aa476eb3423602e2c41944fd01b1a006a9ebb",
+   "reuse": null
+  },
+  {
+   "id": "15.3",
+   "doc": 138175,
+   "row": 126051,
+   "pos": 67,
+   "size": 116,
+   "sha": "b4068bf068b288b44edeb418fcd254271b4a572dc6e63331f006e222894cfce1",
+   "reuse": null
+  },
+  {
+   "id": "17.1",
+   "doc": 178662,
+   "row": 163027,
+   "pos": 177,
+   "size": 44,
+   "sha": "d94a4b41ca002e03e5f4e3845e6a99720b7d7da8eddfca6c3059b6492429d808",
+   "reuse": "17.1"
+  },
+  {
+   "id": "17.2",
+   "doc": 310734,
+   "row": 808186,
+   "pos": 3522,
+   "size": 47,
+   "sha": "2131cbab1b97881d70b219b794df79b3532a7dae182434bb8f41205f26426e0b",
+   "reuse": "17.2"
+  },
+  {
+   "id": "17.3",
+   "doc": 470688,
+   "row": 954788,
+   "pos": 94,
+   "size": 52,
+   "sha": "bb3de982e4f19aa29d8ffc81d752cf8eebb3954b8185da2736d1b68de5d751aa",
+   "reuse": null
+  },
+  {
+   "id": "18.1",
+   "doc": 344592,
+   "row": 839195,
+   "pos": 4281,
+   "size": 26,
+   "sha": "d4dbafd3ed649d0567b20dd6d32ee9f7efb85fedba86669387ef80f703a8f518",
+   "reuse": "18.1"
+  },
+  {
+   "id": "18.2",
+   "doc": 325778,
+   "row": 821930,
+   "pos": 23124,
+   "size": 30,
+   "sha": "3254b629ba681fd1c7eea97d05d1b59dfcbacaed0b6c3c9ee0a0d7345438af92",
+   "reuse": null
+  },
+  {
+   "id": "18.3",
+   "doc": 135614,
+   "row": 123711,
+   "pos": 4811,
+   "size": 34,
+   "sha": "c3a164b75998df0a8c39f86304d18249930a0f62a71a991ab971c7483e97bace",
+   "reuse": null
+  },
+  {
+   "id": "19.1",
+   "doc": 461198,
+   "row": 946060,
+   "pos": 3221,
+   "size": 18,
+   "sha": "2dfaa8160a95117e053c6edde3764d9b77895395cf37edd97fb3bcd50777b58c",
+   "reuse": "19.1"
+  },
+  {
+   "id": "19.2",
+   "doc": 387655,
+   "row": 878666,
+   "pos": 3675,
+   "size": 25,
+   "sha": "a5d44bc61a61cbb602f9feb6ea387407e0e302d5ff15c93b29635667e1db63a8",
+   "reuse": null
+  },
+  {
+   "id": "19.3",
+   "doc": 75850,
+   "row": 69133,
+   "pos": 2749,
+   "size": 27,
+   "sha": "0a7ea7c039be66c3168a8690e7cd1b33077da7fe89b36f66119c479467c08626",
+   "reuse": null
+  },
+  {
+   "id": "21.1",
+   "doc": 425482,
+   "row": 913355,
+   "pos": 1358,
+   "size": 37,
+   "sha": "ea41c33d634058bf728c7f73d2bec34bc9fbcfb1269e92da6878cd3c7a2c84ee",
+   "reuse": "21.1"
+  },
+  {
+   "id": "21.2",
+   "doc": 316767,
+   "row": 813696,
+   "pos": 774,
+   "size": 54,
+   "sha": "a4ec2c6e47ae7d934b55792055d67f4e9f075358079fde0cff5d7df27987e30a",
+   "reuse": null
+  },
+  {
+   "id": "21.3",
+   "doc": 262820,
+   "row": 764128,
+   "pos": 4192,
+   "size": 56,
+   "sha": "990a614ed44a0a9ae7db692224ab5a2fb5a669755106522eecc3ae64fac5b126",
+   "reuse": null
+  },
+  {
+   "id": "24.1",
+   "doc": 366300,
+   "row": 859078,
+   "pos": 3440,
+   "size": 63,
+   "sha": "0dc6096aa535efaa79f7aa57dc75f66e7fa7c1279b5048e55b1c8d8e0625f197",
+   "reuse": "24.1"
+  },
+  {
+   "id": "24.2",
+   "doc": 366331,
+   "row": 859105,
+   "pos": 4203,
+   "size": 104,
+   "sha": "745d1ec1d15ff1987ea21a4be9bd7cbdad580e3d0d837db413586e80432ff975",
+   "reuse": "24.2"
+  },
+  {
+   "id": "24.3",
+   "doc": 280344,
+   "row": 780223,
+   "pos": 420,
+   "size": 179,
+   "sha": "9a4b936955b6527adbef3da24a11c92ea747c73aa17089ff3bfa7fbec8c9d31b",
+   "reuse": "24.3"
+  },
+  {
+   "id": "25.1",
+   "doc": 25338,
+   "row": 23095,
+   "pos": 68266,
+   "size": 17,
+   "sha": "d2b0b1f827fec0755651c22c346d5a1ebf684eb99123bb51764dbb358d005b6a",
+   "reuse": null
+  },
+  {
+   "id": "25.2",
+   "doc": 75735,
+   "row": 69038,
+   "pos": 3815,
+   "size": 19,
+   "sha": "cbab257129e179d462e349848d163d2ea502bcb9828be8128b6878ffa6485316",
+   "reuse": "25.1"
+  },
+  {
+   "id": "25.3",
+   "doc": 81599,
+   "row": 74395,
+   "pos": 2349,
+   "size": 27,
+   "sha": "177ad8fd76797a2db28c74b0de89f6db8d54c19168b95898ec1203f022344940",
+   "reuse": "25.2"
+  },
+  {
+   "id": "26.1",
+   "doc": 404684,
+   "row": 894295,
+   "pos": 1700,
+   "size": 30,
+   "sha": "a33e3db10367805cbfdd28807f6fb9f4be8d23580cce482458a5eb8d5705cfca",
+   "reuse": null
+  },
+  {
+   "id": "26.2",
+   "doc": 62859,
+   "row": 57259,
+   "pos": 934,
+   "size": 33,
+   "sha": "b8b0b77505a9c53343ab15661e5b3515ec0cb60043173f680a9b22b4bd84b4e6",
+   "reuse": "26.1"
+  },
+  {
+   "id": "26.3",
+   "doc": 369451,
+   "row": 861952,
+   "pos": 1122,
+   "size": 51,
+   "sha": "509f5cfbf8375af9b5a0108611d10f0f7904653009c7f54680a59fb85c0ec447",
+   "reuse": "26.2"
+  },
+  {
+   "id": "27.1",
+   "doc": 90199,
+   "row": 82243,
+   "pos": 1590,
+   "size": 69,
+   "sha": "4a332bca8986d683ed349a257b7ba260ce6dc57dec2d9339892474f1f08c207d",
+   "reuse": null
+  },
+  {
+   "id": "27.2",
+   "doc": 244457,
+   "row": 747327,
+   "pos": 10718,
+   "size": 139,
+   "sha": "6772238f379c79218ef24def213d3998693699816719fb9319b2aa8f96488916",
+   "reuse": null
+  },
+  {
+   "id": "28.1",
+   "doc": 467617,
+   "row": 951974,
+   "pos": 6646,
+   "size": 30,
+   "sha": "5b8a591bda031f2d010be5619fd497aefcd91b691f01f94a46dfbc3aaf6bf8d3",
+   "reuse": null
+  },
+  {
+   "id": "28.2",
+   "doc": 181299,
+   "row": 165448,
+   "pos": 4316,
+   "size": 51,
+   "sha": "c439946da0287ebc6ce906a5404f8bed8b3a7d182bc82015e99ea67d7d4944c9",
+   "reuse": "28.1"
+  },
+  {
+   "id": "28.3",
+   "doc": 330800,
+   "row": 826546,
+   "pos": 304,
+   "size": 51,
+   "sha": "9d4916171077e4c17d7e59e299e67c27d0f268ef279fe385e8155adb48d7c26e",
+   "reuse": "28.2"
+  },
+  {
+   "id": "29.1",
+   "doc": 17389,
+   "row": 15860,
+   "pos": 1311,
+   "size": 16,
+   "sha": "578447fb067fd37bf1475cf8787ba4dca5164f7d18e8149c9755e03281eb65b6",
+   "reuse": "29.1"
+  },
+  {
+   "id": "29.2",
+   "doc": 237084,
+   "row": 740604,
+   "pos": 1374,
+   "size": 20,
+   "sha": "76de884e9f6a4cb88e892c0436c7839bfc4e9ce9fb9fc83ad7ed49d2e738ca93",
+   "reuse": "29.2"
+  },
+  {
+   "id": "29.3",
+   "doc": 228446,
+   "row": 732699,
+   "pos": 2305,
+   "size": 26,
+   "sha": "731be77b848ddb39937f9a4ddc635e20586aa64c053aede7329865b35e2db9b2",
+   "reuse": "29.3"
+  },
+  {
+   "id": "30.1",
+   "doc": 1390,
+   "row": 1281,
+   "pos": 218,
+   "size": 34,
+   "sha": "0b26f84edbd178ddf070aba15402dc361d735d3c4bf91b4608d6ca9a8e3f95d7",
+   "reuse": "30.1"
+  },
+  {
+   "id": "30.2",
+   "doc": 428474,
+   "row": 916099,
+   "pos": 3717,
+   "size": 34,
+   "sha": "2c68603e36a27b26379a3db3a7d5c06ef28ba0ed3e13cba28c7e7ea1058af0c0",
+   "reuse": "30.2"
+  },
+  {
+   "id": "30.3",
+   "doc": 297888,
+   "row": 796381,
+   "pos": 312,
+   "size": 35,
+   "sha": "80221f2a8f799b4337da7ba45d891c0d2f196c328e2b809498576387708861ec",
+   "reuse": "30.3"
+  },
+  {
+   "id": "31.1",
+   "doc": 116510,
+   "row": 106287,
+   "pos": 965,
+   "size": 24,
+   "sha": "665f86de921cbdf79dfe8161eec7a9fe68ed1362ddaed7ce109cfa7809a0d2fa",
+   "reuse": "31.1"
+  },
+  {
+   "id": "31.2",
+   "doc": 273695,
+   "row": 774154,
+   "pos": 706,
+   "size": 31,
+   "sha": "db291504fb645bea1a901e31b2a5b4d6be91bf1937bbf10dcca52908814e8248",
+   "reuse": "31.2"
+  },
+  {
+   "id": "31.3",
+   "doc": 395949,
+   "row": 886267,
+   "pos": 7403,
+   "size": 36,
+   "sha": "7a61ca005b710bb54e3f8ecb99c8a69b9b3b28dfcc1a0698faeaa39aece49d3b",
+   "reuse": "31.3"
+  },
+  {
+   "id": "32.1",
+   "doc": 341439,
+   "row": 836308,
+   "pos": 6708,
+   "size": 44,
+   "sha": "c0be4cecd716135a5cc9f731c4d2bab5ff6fcba2cc293fba02a50d061671edd2",
+   "reuse": "32.1"
+  },
+  {
+   "id": "32.2",
+   "doc": 434561,
+   "row": 921669,
+   "pos": 1169,
+   "size": 87,
+   "sha": "ba955259725f2bbd6244a7433f563219fcc3a698015e734d04c160bda5fdc15f",
+   "reuse": "32.2"
+  },
+  {
+   "id": "32.3",
+   "doc": 354294,
+   "row": 848061,
+   "pos": 35839,
+   "size": 88,
+   "sha": "3adc2e6efd41c168408d4845cfb4b571351987f2365678c32d83a9758a172330",
+   "reuse": "32.3"
+  },
+  {
+   "id": "33.1",
+   "doc": 167119,
+   "row": 152460,
+   "pos": 10762,
+   "size": 62,
+   "sha": "dd015368bee9d92665715b040897cecd04203cafe1857506735fc335b0472dfc",
+   "reuse": null
+  },
+  {
+   "id": "33.2",
+   "doc": 507719,
+   "row": 988577,
+   "pos": 1962,
+   "size": 98,
+   "sha": "85a52e9d43d9887e2c24cba3d78c09a3a154d2bc7cb285d83da2269093628421",
+   "reuse": null
+  },
+  {
+   "id": "33.3",
+   "doc": 222641,
+   "row": 727400,
+   "pos": 3129,
+   "size": 109,
+   "sha": "9def731f051172e97a7de0487bd94ee0613b2f096bcd24b80154049ca99877c4",
+   "reuse": "33.1"
+  },
+  {
+   "id": "34.1",
+   "doc": 451186,
+   "row": 936880,
+   "pos": 1170,
+   "size": 29,
+   "sha": "4909bfd98147db17373eda9f8e5814ef0159b5cc8ac22804a345c744b6b4c817",
+   "reuse": "34.1"
+  },
+  {
+   "id": "34.2",
+   "doc": 120866,
+   "row": 110300,
+   "pos": 263,
+   "size": 40,
+   "sha": "7560963f190d161b6e918a291f95c5d5792e6b386d6cdd8fca564125605e1d22",
+   "reuse": "34.2"
+  },
+  {
+   "id": "34.3",
+   "doc": 153815,
+   "row": 140273,
+   "pos": 6328,
+   "size": 40,
+   "sha": "c6a0f210c0d552756020198a9b47b608d0c4440d46fdc3e7c52a95caf653d885",
+   "reuse": null
+  },
+  {
+   "id": "35.1",
+   "doc": 419970,
+   "row": 908327,
+   "pos": 457,
+   "size": 32,
+   "sha": "1860473e2384ca243df899b68bcb1e6a0ce36f684693bb2287723eadd81a0e27",
+   "reuse": "35.1"
+  },
+  {
+   "id": "35.2",
+   "doc": 222737,
+   "row": 727476,
+   "pos": 1828,
+   "size": 34,
+   "sha": "2f5f914669cba6f1d8ffabc662f61a8583430fce4132367eb7503292e8a35ef4",
+   "reuse": "35.2"
+  },
+  {
+   "id": "35.3",
+   "doc": 494316,
+   "row": 976332,
+   "pos": 506,
+   "size": 36,
+   "sha": "e5b519e0e06d959f44bc6d19d9f648314ddd2f1913fddc51b4a146081fb3cf9a",
+   "reuse": "35.3"
+  },
+  {
+   "id": "36.1",
+   "doc": 440431,
+   "row": 927016,
+   "pos": 175,
+   "size": 20,
+   "sha": "97f7f73d32998eeee993ff633e262abd96e0670527c0c7408bce91b9ab823751",
+   "reuse": "36.1"
+  },
+  {
+   "id": "36.2",
+   "doc": 462954,
+   "row": 947692,
+   "pos": 1433,
+   "size": 23,
+   "sha": "543b44fdfd69691894dd21609fc7b2b9cf3781d05fff914537397afc5181bf5a",
+   "reuse": "36.2"
+  },
+  {
+   "id": "36.3",
+   "doc": 46277,
+   "row": 42200,
+   "pos": 36739,
+   "size": 25,
+   "sha": "21ec873baa446a2fa25e7786ac082c1f40bb00f8816191e8ccecc4526784db58",
+   "reuse": null
+  },
+  {
+   "id": "37.1",
+   "doc": 166164,
+   "row": 151588,
+   "pos": 4179,
+   "size": 17,
+   "sha": "f59b650dccc65a426d884957587e805cd0d693282b3638e39360054016087ce0",
+   "reuse": null
+  },
+  {
+   "id": "37.2",
+   "doc": 289987,
+   "row": 789104,
+   "pos": 6002,
+   "size": 18,
+   "sha": "e2c64fcd0ca35a286a7c2f07fc0c65d4715f2f61c2020cd6b7afce04350f6f78",
+   "reuse": "37.1"
+  },
+  {
+   "id": "37.3",
+   "doc": 504444,
+   "row": 985553,
+   "pos": 5244,
+   "size": 18,
+   "sha": "dbd349176495644b51ff816efb89632c3a0d51196bf91c336318ba22b02e13d6",
+   "reuse": null
+  },
+  {
+   "id": "38.1",
+   "doc": 263893,
+   "row": 765110,
+   "pos": 14053,
+   "size": 16,
+   "sha": "bbef4d255a57fb5813481b4e6468c13becd0b18f6b3b887e1a2a6874f91296b5",
+   "reuse": null
+  },
+  {
+   "id": "38.2",
+   "doc": 100762,
+   "row": 91893,
+   "pos": 984,
+   "size": 17,
+   "sha": "189577ee5f64f9386ce128469bc4baba8082165617f3bbc8b4bfb2bd2a877231",
+   "reuse": "38.1"
+  },
+  {
+   "id": "38.3",
+   "doc": 206132,
+   "row": 188014,
+   "pos": 7434,
+   "size": 17,
+   "sha": "1b4565d36535722721b9b1de930841766c7efb694d0b233e2449835d91517e74",
+   "reuse": "38.2"
+  },
+  {
+   "id": "39.1",
+   "doc": 150172,
+   "row": 136941,
+   "pos": 2752,
+   "size": 24,
+   "sha": "af1104695d55d5722dc7a7b7905fe67a6d8d3a043acdd585cd1d0ab01201af2c",
+   "reuse": null
+  },
+  {
+   "id": "39.2",
+   "doc": 297608,
+   "row": 796128,
+   "pos": 35486,
+   "size": 52,
+   "sha": "d42100c5a1936cbd9e64667ecab062c9952ff309906fc1f656a040c85e05f153",
+   "reuse": null
+  },
+  {
+   "id": "39.3",
+   "doc": 352803,
+   "row": 846693,
+   "pos": 1257,
+   "size": 54,
+   "sha": "8028a320539eaa6962ba3cf8c8ecb1b5facf3f6a568b65c063cf391cf109fc35",
+   "reuse": "39.1"
+  },
+  {
+   "id": "40.1",
+   "doc": 170985,
+   "row": 156027,
+   "pos": 664,
+   "size": 15,
+   "sha": "80c7ccb3effd2cd86f6b6608074aefb04809baf2311cd153f3ba8ed7f2dfc508",
+   "reuse": "40.1"
+  },
+  {
+   "id": "40.2",
+   "doc": 423787,
+   "row": 911812,
+   "pos": 1158,
+   "size": 15,
+   "sha": "c4e3fade5df770b6f0086b12de75b8f18e1788f8b1205c43a2780bd4afe61058",
+   "reuse": "40.2"
+  },
+  {
+   "id": "40.3",
+   "doc": 222127,
+   "row": 726916,
+   "pos": 1274,
+   "size": 20,
+   "sha": "d8fc4939f7a5063255529f3842c526d2b8ceb61358f0cc71d5daca17cb396563",
+   "reuse": "40.3"
+  },
+  {
+   "id": "41.1",
+   "doc": 177845,
+   "row": 162276,
+   "pos": 2271,
+   "size": 22,
+   "sha": "5d0a073b3d755cb012b7e3f62a600ab6835497d44045fe8916bce85e1c465b48",
+   "reuse": null
+  },
+  {
+   "id": "41.2",
+   "doc": 273661,
+   "row": 774124,
+   "pos": 932,
+   "size": 29,
+   "sha": "1c420472f288a2f30a554cd31cef5edee43844ac9e16a94f24aec5347605b107",
+   "reuse": "41.1"
+  },
+  {
+   "id": "41.3",
+   "doc": 231970,
+   "row": 735948,
+   "pos": 989,
+   "size": 30,
+   "sha": "9e11d39b5b6f1bace2b7559fc97b0d5e22f71ae0bb0c400c6d664f1c0cfd8e71",
+   "reuse": "41.2"
+  },
+  {
+   "id": "42.1",
+   "doc": 384642,
+   "row": 875866,
+   "pos": 1336,
+   "size": 13,
+   "sha": "18889a4750802e729f54340ae329ae8947b9f631a04c34a052fcb324bed0b2f0",
+   "reuse": "42.1"
+  },
+  {
+   "id": "42.2",
+   "doc": 315340,
+   "row": 812380,
+   "pos": 2257,
+   "size": 21,
+   "sha": "1615c53a1465c737651d53a349fd51c5c0d457763222335a39ab3a006abddbad",
+   "reuse": "42.2"
+  },
+  {
+   "id": "42.3",
+   "doc": 160472,
+   "row": 146400,
+   "pos": 18508,
+   "size": 22,
+   "sha": "817d5a39dd6527b9b2758de74f1dbc2f59f5ff0cb8dbcabf4ee335aca4bb1551",
+   "reuse": null
+  },
+  {
+   "id": "43.1",
+   "doc": 242292,
+   "row": 745380,
+   "pos": 1813,
+   "size": 36,
+   "sha": "4990638cbac2b5f14f802aae461e8172868e75fc43996554404877134c006b99",
+   "reuse": "43.1"
+  },
+  {
+   "id": "43.2",
+   "doc": 475883,
+   "row": 959544,
+   "pos": 45,
+   "size": 46,
+   "sha": "fdedefa1922435ebad8792e02bb81fbc4e3f7aa16704d21597d339832a1fda30",
+   "reuse": "43.2"
+  },
+  {
+   "id": "43.3",
+   "doc": 4034,
+   "row": 3690,
+   "pos": 280,
+   "size": 76,
+   "sha": "f4d645d17b90ff73e38c36e44726f891fbf9b55c6a40b2d44e637a92b7f0162f",
+   "reuse": "43.3"
+  },
+  {
+   "id": "44.1",
+   "doc": 412299,
+   "row": 901276,
+   "pos": 174,
+   "size": 54,
+   "sha": "0f2410cdbdc601d6ca1edca484d434b51618f1400dc0bc0f99dbe0af317baf63",
+   "reuse": "44.1"
+  },
+  {
+   "id": "44.2",
+   "doc": 219296,
+   "row": 724338,
+   "pos": 623,
+   "size": 61,
+   "sha": "792f8b870849aab68e7b2a841a12558bc901ac2a5827616923ab90d7b7f15b9c",
+   "reuse": "44.2"
+  },
+  {
+   "id": "45.1",
+   "doc": 44570,
+   "row": 40630,
+   "pos": 402,
+   "size": 11,
+   "sha": "0e7b09a9c0d645cb0fa2b05e2b9cc2a25f65ef45f0d3d613bc72d656f375d4f2",
+   "reuse": "45.1"
+  },
+  {
+   "id": "45.2",
+   "doc": 116195,
+   "row": 106004,
+   "pos": 1426,
+   "size": 11,
+   "sha": "905de340cf1174661c988269fa9443baafff7fb0829a2ce1c854170c791826da",
+   "reuse": "45.2"
+  },
+  {
+   "id": "45.3",
+   "doc": 139820,
+   "row": 127553,
+   "pos": 1745,
+   "size": 11,
+   "sha": "c9155fb52824c3ea36ed5d810b9c357d46e984dee7afd84eed709b5bcf324590",
+   "reuse": "45.3"
+  },
+  {
+   "id": "46.1",
+   "doc": 300299,
+   "row": 798569,
+   "pos": 9537,
+   "size": 37,
+   "sha": "08d0ebe70d678f02b5e5e69ce386f7ca0d6f6dae1a57e01f220d34ab129b5d35",
+   "reuse": null
+  },
+  {
+   "id": "46.2",
+   "doc": 114683,
+   "row": 104611,
+   "pos": 1326,
+   "size": 51,
+   "sha": "9aff5f6e2b92f5c867e863e0ae0f41182ba7a8b279c8fcef938e02935e5e65a4",
+   "reuse": null
+  },
+  {
+   "id": "46.3",
+   "doc": 124596,
+   "row": 113679,
+   "pos": 126,
+   "size": 178,
+   "sha": "4fb5c8087a4a46788980b95599ad9c3a89c4a9c89037cc07d4db1d2306c873d4",
+   "reuse": "46.1"
+  },
+  {
+   "id": "47.1",
+   "doc": 71416,
+   "row": 65045,
+   "pos": 176,
+   "size": 35,
+   "sha": "b1af714bfb7828c0e3879b22a15a2574db549dcbf140d278a7069a3e3ab0de6f",
+   "reuse": "47.1"
+  },
+  {
+   "id": "47.2",
+   "doc": 300158,
+   "row": 798438,
+   "pos": 1537,
+   "size": 36,
+   "sha": "1c9fc9f18c6c219c764736b20db09f4db8525a14271098015142c136854676bc",
+   "reuse": "47.2"
+  },
+  {
+   "id": "47.3",
+   "doc": 197647,
+   "row": 180340,
+   "pos": 422,
+   "size": 38,
+   "sha": "867b6bb9f8f544e549a21722343cc13ed2f1c4e3dfadbfb7acdfd691b79b8cd4",
+   "reuse": "47.3"
+  },
+  {
+   "id": "48.1",
+   "doc": 221594,
+   "row": 726437,
+   "pos": 20692,
+   "size": 19,
+   "sha": "1a7baa9dadc99b45f20e8d0b025d99e8ff272d0ca30d22c893e978e49c20d1cf",
+   "reuse": null
+  },
+  {
+   "id": "48.2",
+   "doc": 376142,
+   "row": 868032,
+   "pos": 488,
+   "size": 20,
+   "sha": "3dde6afecfb7be05a786e6b7953d3bbd4caecc01d7fce5d7c742412ac44dc560",
+   "reuse": "48.1"
+  },
+  {
+   "id": "48.3",
+   "doc": 36111,
+   "row": 32940,
+   "pos": 1150,
+   "size": 21,
+   "sha": "b661b24cd4fdfd8bb19481d19b20a0c78b282005a2e828005452197ab03608f0",
+   "reuse": "48.2"
+  },
+  {
+   "id": "49.1",
+   "doc": 258189,
+   "row": 759892,
+   "pos": 1498,
+   "size": 22,
+   "sha": "9c7617e2ee7fdff0da82a2fa30ce864cd5a3e4706118611670da66d6de2c6750",
+   "reuse": "49.1"
+  },
+  {
+   "id": "49.2",
+   "doc": 96169,
+   "row": 87723,
+   "pos": 2212,
+   "size": 23,
+   "sha": "51004456f1158309819310d3e8f7c4dc4e96f450e4bc616d3093afd006473d2b",
+   "reuse": null
+  },
+  {
+   "id": "49.3",
+   "doc": 330348,
+   "row": 826135,
+   "pos": 48223,
+   "size": 24,
+   "sha": "afe6ff049dfb5d85f42740383132c1205b139ab6972c5291417e9f409e5bc03d",
+   "reuse": null
+  },
+  {
+   "id": "50.1",
+   "doc": 122012,
+   "row": 111333,
+   "pos": 997,
+   "size": 48,
+   "sha": "153df2b81b756153f353cbed31c6a1ff271aa574f172fd59dfa3aa8dace60a2d",
+   "reuse": "50.1"
+  },
+  {
+   "id": "50.2",
+   "doc": 887,
+   "row": 809,
+   "pos": 242,
+   "size": 52,
+   "sha": "4b1e96307cc12444d7c24936306318e84f6d09543f6d0344701a86cf748fbc6d",
+   "reuse": "50.2"
+  },
+  {
+   "id": "50.3",
+   "doc": 200835,
+   "row": 183164,
+   "pos": 303,
+   "size": 52,
+   "sha": "fd0a72d0dff5aa73512c6236935eff00128b966e42272b503dffdcde7dfa19e5",
+   "reuse": "50.3"
+  },
+  {
+   "id": "51.1",
+   "doc": 89901,
+   "row": 81977,
+   "pos": 324,
+   "size": 18,
+   "sha": "eb45e148279b43ce446cd61bf1c7a3d90698df847391b385d5a834f00a72fa44",
+   "reuse": "51.1"
+  },
+  {
+   "id": "51.2",
+   "doc": 331115,
+   "row": 826837,
+   "pos": 10176,
+   "size": 19,
+   "sha": "37aaf4d9ef98c4e9e5553af0c1395adeca2339139d01934c14b1d4eb0ef69828",
+   "reuse": "51.2"
+  },
+  {
+   "id": "51.3",
+   "doc": 195666,
+   "row": 178535,
+   "pos": 14851,
+   "size": 20,
+   "sha": "943a9ee539481c0560838389c4950d5b1ed20868b8ec493fc59a5c979d41f6d0",
+   "reuse": "51.3"
+  },
+  {
+   "id": "52.1",
+   "doc": 426851,
+   "row": 914598,
+   "pos": 2182,
+   "size": 22,
+   "sha": "3a81d100755a3a4a31c3b8d075c32e9ec5d7e0a5862ed3facdac467aa7fa820d",
+   "reuse": "52.1"
+  },
+  {
+   "id": "52.2",
+   "doc": 162103,
+   "row": 147882,
+   "pos": 867,
+   "size": 32,
+   "sha": "48201542b50afd37425955e0fc625b0c4c507b2980656f213ff9266e2434da9d",
+   "reuse": null
+  },
+  {
+   "id": "52.3",
+   "doc": 268608,
+   "row": 769465,
+   "pos": 838,
+   "size": 33,
+   "sha": "74f68ac327bf1113c3d79d26ffd796da33f0e32423a9f24661bc21a8b0d27dc9",
+   "reuse": "52.2"
+  }
+ ],
+ "cpu_ns": 10218056589
+}

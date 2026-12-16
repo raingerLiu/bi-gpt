@@ -1,0 +1,14 @@
+{
+ "sources": {
+  "projects/a21-clean-evidence/PLAN.md": "e9485a2969936a9f20b67fed4899222aeb02211da3140acf839f3ee10814bbd6",
+  "projects/a21-clean-evidence/common21.py": "69994c6674356038be0444ba27686269536128dd0cdfefa54ce306db84655661",
+  "projects/a21-clean-evidence/materialize.py": "b55b8b89770417ae97e577a18f1b4cc492179be9410b24ff124ee221281cd676",
+  "projects/a21-clean-evidence/results/final.json": "d188d43a8a6453140be3a750fc175c4e21bcee666984f20e5b3383ed07e540e5",
+  "projects/a05-active-text/results/corpus.json": "88068e4053e49b56c2f45a05680c1c1a43309a23164a3018baef055e53c213ee"
+ },
+ "sha": "3867ba4a7ada5c911c65365aa138ae7a2d7d10f6b466d74c9df8de683ea8058e",
+ "segments": 510668,
+ "unique": 510668,
+ "levels": 5,
+ "cpu_ns": 7918668997
+}
