@@ -4,9 +4,9 @@
 title = "在 CPU 上训练和运行全二进制语言模型"
 brief = "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束"
 status = "未达标"
-focus = "a08"
-finding = "32 字节状态让预测损失下降 0.014 至 0.018 bpb，常识仍为 0/108。四倍数据的局部模型更准。四项尚未联合达标。"
-next = "分离训练量、模型容量与历史长度的贡献，检验没有重复可复制的位置。"
+focus = "a09"
+finding = "同为 512 KiB，七字节树把完整 dev 的平均损失从 2.551 降至 2.220 bpb。训练中见过的七字节历史贡献约 97% 净改善。问答仍为 0/108。"
+next = "检验模型能否在陌生前文上减少预测错误，并保持总体优势。"
 links = { "目标与判据" = "docs/GOAL.md", "基准测法" = "docs/BENCHMARK.md" }
 
 [learn]
@@ -14,8 +14,8 @@ parent = "root"
 title = "全程二进制学习"
 brief = "数据、训练、推理均无浮点"
 status = "研究中"
-finding = "按内容读取前文在真实文本上有效。32 字节状态的收益有一半以上来自占比不到 2% 的长重复位置。"
-next = "在固定容量下比较不同历史位的预测作用，分别报告有重复和无重复的位置。"
+finding = "A08 的条件位树从原始历史位学习。允许查询第 4 到 7 个字节，在两个开发组都通过事前检验。"
+next = "学习何时降低远端预测的权重，对照固定混合与等容量单树。"
 links = { "计算约束" = "docs/GOAL.md" }
 
 [a03]
@@ -63,10 +63,20 @@ parent = "learn"
 dir = "projects/a08-scale"
 title = "数据量、容量与历史长度"
 brief = "哪些位置能从更多历史中获益"
+status = "有对照"
+finding = "8 MiB 训练、512 KiB 权重下，七字节树在 dev 和尾段比三字节树改善 0.331 和 0.314 bpb。但训练时最长只见过末尾 3 至 4 字节时反而更差。"
+next = "保留七字节树作强基线，A09 核查何时需要减弱远端影响。"
+links = { "阶段报告 05" = "projects/a08-scale/report.html", "事前方案" = "projects/a08-scale/PLAN.md", "分组与复核" = "projects/a08-scale/results/summary.json" }
+
+[a09]
+parent = "learn"
+dir = "projects/a09-reliability"
+title = "何时信任更早的历史"
+brief = "让模型学会减少陌生前文带来的误差"
 status = "研究中"
-finding = "A07 中，相同的四倍训练数据，局部树从约 75 KiB 放宽到 128 KiB，三个开发组又降低约 0.076 至 0.079 bpb。"
-next = "固定数据检验容量，固定容量检验数据量。分离复制位置后，再测更早的历史位能否提高预测能力。"
-links = { "阶段报告 04" = "projects/a07-context/report.html", "前置对照" = "projects/a07-context/results/capacity.json" }
+finding = "A08 中，最长只匹配到 3 至 4 字节历史时，七字节树在两个开发组分别多用 0.209 和 0.280 bpb，六个种子都更差。"
+next = "用独立训练文档学习按位选择可信预测的门，检查能否超过固定混合与等体积单树。"
+links = { "阶段报告 05" = "projects/a08-scale/report.html", "反例分解" = "projects/a08-scale/results/summary.json" }
 
 [a01]
 parent = "learn"
@@ -83,8 +93,8 @@ parent = "root"
 title = "单线程生成"
 brief = "≥ 1,000× · ≤ 4.71 µs/字节"
 status = "未达标"
-finding = "A07 单核生成一千万合法 UTF-8 字节，状态模型 0.2664 µs/字节，四倍数据局部模型 0.2389 µs/字节。均未达到质量目标。"
-next = "对扩大容量后的权重复测完整采样开销。"
+finding = "A08 种子 810 七字节树在 512 KiB 和 2 MiB 上限下单核生成一千万合法 UTF-8 字节，分别为 0.281 与 0.413 µs/字节。质量仍未达标。"
+next = "测两路预测及条件选择的完整自回归开销。"
 links = { "速度测法" = "docs/BENCHMARK.md" }
 
 [a00]
@@ -111,8 +121,8 @@ parent = "cost"
 title = "完整交付核算"
 brief = "训练与生成一千万字节合计"
 status = "待验证"
-finding = "种子 600 的两套流程交替重跑 8 对。四倍数据局部树的训练加千万字节采样每次均更省，配对中位差 0.053 核秒。预处理未核。"
-next = "增加数据与容量时逐项记录成本，分离研发试验与同一模型交付成本。"
+finding = "A08 种子 810 七字节 512 KiB 树训练加一千万字节采样为 7.10 核秒，预处理未核。质量尚未达标。"
+next = "核算额外校准数据、训练多棵树和双路读取的实际代价。"
 links = { "核算规则" = "docs/BENCHMARK.md" }
 
 [quality]
@@ -120,8 +130,8 @@ parent = "root"
 title = "语言能力与泛化"
 brief = "对齐 GPT-2 small · 常识与新问法"
 status = "未达标"
-finding = "语言建模按每字节平均信息量（bpb，越低越好）衡量。GPT-2 历史参照为 dev 1.07、test 1.11。常识和未见问法另测。"
-next = "统一数据切分和评分窗口，在冻结权重下重测基线，分开报告语言质量与问答结果。"
+finding = "A08 七字节树在 2 MiB 上限下完整 dev 均值为 2.151 bpb，历史 GPT-2 参照 1.07。种子 810 常识及改写诊断仍为 0/108。"
+next = "拆分训练未见历史的收益，核对问答提示中有多少信息能进入预测。"
 links = { "测法与题库" = "docs/BENCHMARK.md", "历史参照" = "docs/archive/EXPERIMENTS.md" }
 
 [a02]

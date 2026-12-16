@@ -1,0 +1,10 @@
+{
+ "sources": {
+  "projects/a08-scale/src/score.cpp": "a134ccaddbcb0006d16cb976b2a34c3392793034835740b9aba8325e33a95df0",
+  "projects/a08-scale/tests/overlap.cpp": "16585d76e2998c786d7ac8290afad4b298bf703ef664a37e3f2d0130de375487",
+  "projects/a08-scale/score.py": "8044b1d86f2b923998dc6d2690abe04e7c9db7e8320c978c4115533ad32c9061",
+  "projects/a08-scale/results/fit.json": "940f519b934d68c4b6e84464777ffad2b041033eaa7afa75035fbf186e96dd58"
+ },
+ "docs": "4afacc9f9e3a01f377990879962ec0fc62a1423a8a03cc18ad631dc7e8895fbd",
+ "cpu_ns": 56491467377
+}

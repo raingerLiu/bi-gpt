@@ -1,0 +1,116 @@
+{
+ "cpu": 23,
+ "models": {
+  "near.512": {
+   "sha": "6d873e06858d5861556fc24cca46a539be9c63eebc73913bf1c0e9ce7a0a4bb8",
+   "train_ns": [
+    3863724,
+    3134106244,
+    265009
+   ],
+   "peak": 537812,
+   "runs": [
+    {
+     "sha": "0640f9ecba7d8ca483621c93f299850a2f2cbac5ceb5b0e8135e139ca4768754",
+     "ns": 2970886458,
+     "forced": 58
+    },
+    {
+     "sha": "0640f9ecba7d8ca483621c93f299850a2f2cbac5ceb5b0e8135e139ca4768754",
+     "ns": 2971607911,
+     "forced": 58
+    },
+    {
+     "sha": "0640f9ecba7d8ca483621c93f299850a2f2cbac5ceb5b0e8135e139ca4768754",
+     "ns": 2964286063,
+     "forced": 58
+    }
+   ],
+   "unique8": [
+    31812,
+    31802
+   ],
+   "us": 0.2970886458,
+   "known_s": 6.1091214350000005,
+   "ratio": 60401483.900115006
+  },
+  "wide.512": {
+   "sha": "e7f15244b04fc5e21aa4b0e1b000fc6647b2c1176285041b94051d04e2af9242",
+   "train_ns": [
+    2973085,
+    4290720099,
+    274026
+   ],
+   "peak": 539572,
+   "runs": [
+    {
+     "sha": "b6e03bb7763f0385e31a44dc2ff0acc7c3ea16d3e0597138ea6354eac1bdb8df",
+     "ns": 2797801522,
+     "forced": 233
+    },
+    {
+     "sha": "b6e03bb7763f0385e31a44dc2ff0acc7c3ea16d3e0597138ea6354eac1bdb8df",
+     "ns": 2807407196,
+     "forced": 233
+    },
+    {
+     "sha": "b6e03bb7763f0385e31a44dc2ff0acc7c3ea16d3e0597138ea6354eac1bdb8df",
+     "ns": 2817308471,
+     "forced": 233
+    }
+   ],
+   "unique8": [
+    31011,
+    30937
+   ],
+   "us": 0.28074071959999997,
+   "known_s": 7.101374406,
+   "ratio": 51961772.313853696
+  },
+  "wide.2048": {
+   "sha": "782a0d9d82bcf824b9a89950d8ed05a3c560afb346d3265d9a5d9fc5fc92aaa4",
+   "train_ns": [
+    3017183,
+    5481292899,
+    696150
+   ],
+   "peak": 541268,
+   "runs": [
+    {
+     "sha": "ecc8ea9f4ed88ba4c72a288577c07cc1066f9cfff953b4571dc509dc962d7685",
+     "ns": 4128125888,
+     "forced": 194
+    },
+    {
+     "sha": "ecc8ea9f4ed88ba4c72a288577c07cc1066f9cfff953b4571dc509dc962d7685",
+     "ns": 4143110652,
+     "forced": 194
+    },
+    {
+     "sha": "ecc8ea9f4ed88ba4c72a288577c07cc1066f9cfff953b4571dc509dc962d7685",
+     "ns": 4120579745,
+     "forced": 194
+    }
+   ],
+   "unique8": [
+    30476,
+    30625
+   ],
+   "us": 0.4128125888,
+   "known_s": 9.61313212,
+   "ratio": 38384992.049812794
+  }
+ },
+ "n": 10000000,
+ "sources": {
+  "projects/a08-scale/bench.py": "c3207af1da2dafdda324ce88ffe8ff45d838a337195144a6d285bca93ff43ff9",
+  "projects/a08-scale/src/generate.cpp": "fe057b71d43488641e7cde0a56a0703f0d37e1458fae5d3e3052a33ac33a4fae",
+  "projects/a06-byte-gates/src/utf8.hpp": "c8229697ceb66f2f91d11e67a8c3f82a0b049b0f1b4e6fb24664db23e6e70df2",
+  "projects/a08-scale/results/fit.json": "940f519b934d68c4b6e84464777ffad2b041033eaa7afa75035fbf186e96dd58",
+  "shared/evaluation/grade.py": "c527849e0997b22c769a2922077d872660d6e6726edf500f2469193e0085e040",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471"
+ },
+ "qa": "abf7894c0f2cedf77e69d284c656cca4e852f4f85f6dcac777f92bdccaf6f26d",
+ "cpu_ns": 48369283761
+}

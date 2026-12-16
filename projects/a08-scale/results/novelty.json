@@ -1,0 +1,9 @@
+{
+ "sources": {
+  "projects/a08-scale/novelty.py": "a755b326bd4eb308a20ac5180b88a143ae12b9bde563aa0d59fa8b850f08eebe",
+  "projects/a08-scale/tests/novelty.cpp": "ce4969ee726f24bdf157aad022f27dcb9688719036b78f4a3a90802f96824d54",
+  "projects/a08-scale/results/score.json": "34746605e080bbc381d08948a878d8e3f70fff1ca4bd34fe38636e81780a82b2"
+ },
+ "sha": "cc7d61092f4f2feee4a827ed998c0220e0ec1614a23a848af00aae331bc3757b",
+ "cpu_ns": 20791446559
+}
