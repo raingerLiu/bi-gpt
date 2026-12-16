@@ -1,0 +1,32 @@
+{
+ "sources": {
+  "projects/a13-span-readout/PLAN.md": "1a0964f4203ceb12f8840f91d15ac7b29a539cdb5293523eaa146092fbb69fb8",
+  "projects/a13-span-readout/src/span.hpp": "c26a266f55f4fe6ed2efd9b49bc634522f4b340f2db5a0dd34477ac61fce09b4",
+  "projects/a13-span-readout/src/policy.hpp": "43c5e1564adbc5d35adfdd38622dd2ffe3ad345f7f57b5bde8c3144429ed0478",
+  "projects/a13-span-readout/src/score.cpp": "05f83808a78cf9e9a8c48faf61dc95fcd333ba2d9aaa96e84b90b497566df9ff",
+  "projects/a13-span-readout/score.py": "941dbb381878e4cdcf9255ca7ba75ad3ef909113a5cf43e62c89e1ebf741e397",
+  "projects/a13-span-readout/train.py": "9bcc7ecfc80e55f359b633946517de8435f7b45014233882924c556c903f013d",
+  "projects/a13-span-readout/results/data.json": "c996f3fcb00704181463e52119a848c0e72cff7c1406fad22918f2dc6ef5ba25",
+  "projects/a13-span-readout/results/pilot.json": "210349045d9645eabc177a762309c5c9a1b712181e97c06b0cf12bc4042815c7",
+  "projects/a13-span-readout/pilot.py": "6cda90999e9a6a4eb118d4bcf3e155b2f8399d19aa909351efa2bceafe76178b",
+  "projects/a13-span-readout/tests/probe.cpp": "363ce09f68ba86afb8ddae4786000fe1c8b55a729904339bf74008c5a0befc94",
+  "projects/a13-span-readout/tests/caliper.cpp": "43ea097f26b4750828e971d966a5a312e06accc908add3a807a95bcc23b0e70f",
+  "projects/a13-span-readout/tests/cases.py": "55bf9455f17a0348270287131b931bb2e39dceed5479b814770130bdbf939e84",
+  "projects/a08-scale/tests/overlap.cpp": "16585d76e2998c786d7ac8290afad4b298bf703ef664a37e3f2d0130de375487",
+  "projects/a11-document-memory/src/memory.hpp": "268ef171875ba237d52ee858bd675bcaf2c2b9403ac8b0b42038980fa362a861",
+  "projects/a12-binding/src/bridge.hpp": "9275c9c0caa17e22703a58353046136d44dc8fcc43d13b3d8b0bb18fc3fbdbde",
+  "projects/a12-binding/results/fit.json": "1d6deff9a3fe429a5ba5497430d035872c205aadfd6d300e84aff7f2f4c4187d",
+  "projects/a12-binding/results/data.json": "53f331327222a2bc69bd8e691ae67208d5d4a08a32c00dae162d73f520be18d6"
+ },
+ "arms": [
+  "base",
+  "bridge",
+  "span",
+  "structure",
+  "maxgain",
+  "step"
+ ],
+ "sha": "c83866d06546397ba18922928f88c750a31a1db8b9b07b4bdf9fd87343745e6c",
+ "cpu_ns": 60346686364,
+ "train_before_trimming_two_trailing_blank_lines": "54a34f7abc90c8b8a118c8d2392e03e1340a77629c38a70df1c536f7e9252ab3"
+}

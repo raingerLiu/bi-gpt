@@ -106,9 +106,9 @@ const nodes = {
     "title": "在 CPU 上训练和运行全二进制语言模型",
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
-    "focus": "a13",
-    "finding": "A12 新留出比 A11 少用 0.00397 bpb，未到门槛。改写后给出两个选项时有条件偏好，直接生成仍为零。保留 A11，联合目标未达成。",
-    "next": "检验模型能否自己提出、选择和连续输出候选，不依赖外部选项。",
+    "focus": "a14",
+    "finding": "A13 自行提取片段后，改写单值题 96/384 对全对。双属性同时正确 0/192 组，真实文本六次均未胜过 A11。四项目标尚未联合达成。",
+    "next": "以 A11 为主基线，测增加训练数据与树容量后，文档记忆还能提供多少额外收益。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -119,8 +119,8 @@ const nodes = {
     "title": "全程二进制学习",
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
-    "finding": "A12 能用句子中间的线索定位文档片段，但换训练池后不稳定。强制复制严重损害真实文本预测。",
-    "next": "以训练文档的整数预测误差为信号，检验何时应保留 A11 或选取候选片段。",
+    "finding": "A13 在同一编号有两个属性时，挑选单一线索就可能丢失另一个位置。放宽读取条件仍未解决。",
+    "next": "暂停继续调节片段门槛，优先定位 A11 在真实语料上的主要损失。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -255,12 +255,26 @@ const nodes = {
     "dir": "projects/a13-span-readout",
     "title": "从候选概率到连续输出",
     "brief": "不给出选项，模型能否自己找到并生成答案",
-    "status": "研究中",
-    "finding": "A12 在四字节候选全部给出时优于只看首字节，直接生成没有复现该优势。",
-    "next": "从文档中提出候选，比较不同读取方式下的整数码长，分开检验覆盖、选择和生成。",
+    "status": "有对照",
+    "finding": "不给选项时，单值改写 96/384 对全对。放宽条件后为 282/384，两个属性同时正确仍是 0/192。主方案在新留出比 A11 多耗 0.00025 bpb。",
+    "next": "保留覆盖、选中、连续输出的分步诊断。A14 回到 A11。",
     "links": {
-      "阶段报告 09": "projects/a12-binding/report.html",
-      "基线 A11": "projects/a11-document-memory/report.html"
+      "阶段报告 10": "projects/a13-span-readout/report.html",
+      "试验约定": "projects/a13-span-readout/PLAN.md",
+      "统计与复核": "projects/a13-span-readout/results/summary.json"
+    }
+  },
+  "a14": {
+    "parent": "learn",
+    "dir": "projects/a14-memory-scale",
+    "title": "文档记忆与训练规模",
+    "brief": "更强的局部模型还需要多少文档记忆",
+    "status": "研究中",
+    "finding": "A11 用 9 MiB 训练时完整 dev 为 2.008 bpb。增加局部树容量和训练量后的记忆增益尚未测量。",
+    "next": "分开改变训练量和局部容量，比较保留或关闭记忆，按重复程度与未见前文分解损失。",
+    "links": {
+      "A11 主基线": "projects/a11-document-memory/report.html",
+      "阶段报告 10": "projects/a13-span-readout/report.html"
     }
   },
   "a01": {
@@ -280,8 +294,8 @@ const nodes = {
     "title": "单线程生成",
     "brief": "≥ 1,000× · ≤ 4.71 µs/字节",
     "status": "未达标",
-    "finding": "A12 种子 900 单核生成一千万合法 UTF-8 字节为 0.5519 µs/字节，同轮 A11 为 0.3956。质量仍未达标。",
-    "next": "将候选提出与前瞻计算计入生成开销。",
+    "finding": "A13 种子 900 生成耗时 0.4760 µs/字节，同轮 A11 为 0.3973。仍未联合满足质量要求。",
+    "next": "对增加容量后的完整记忆模型测同一档采样。",
     "links": {
       "速度测法": "docs/BENCHMARK.md"
     }
@@ -315,8 +329,8 @@ const nodes = {
     "title": "完整交付核算",
     "brief": "训练与生成一千万字节合计",
     "status": "待验证",
-    "finding": "A12 种子 900 训练和生成千万字节共用 11.05 核秒，A11 同轮 8.54 核秒，完整预处理未核。",
-    "next": "量化每个额外候选的状态和计算成本。",
+    "finding": "A13 训练加千万字节生成约 10.46 核秒，A11 同轮 8.65 核秒，完整预处理未核。",
+    "next": "逐档核算局部树扩大带来的训练和生成开销。",
     "links": {
       "核算规则": "docs/BENCHMARK.md"
     }
@@ -326,8 +340,8 @@ const nodes = {
     "title": "语言能力与泛化",
     "brief": "对齐 GPT-2 small · 常识与新问法",
     "status": "未达标",
-    "finding": "A11 完整 dev 均值 2.008 bpb，历史 GPT-2 参照 1.07。能复述原句，换问法失败。常识题仅一处词内误中。",
-    "next": "隔离问法变化和答案位置变化，评估非连续读取。",
+    "finding": "A11 完整 dev 约 2.008 bpb，历史 GPT-2 参照 1.07。A13 未能同时读出同一键的两个属性，常识题仅有词内误中。",
+    "next": "保留未见文档和问答两条独立检查。",
     "links": {
       "问答误中复核": "projects/a10-byte-features/results/qa-audit.json",
       "测法与题库": "docs/BENCHMARK.md",

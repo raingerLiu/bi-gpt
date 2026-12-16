@@ -1,0 +1,30 @@
+{
+ "sources": {
+  "projects/a13-span-readout/trace.py": "0b952e4249ecbe00f898636e5a454356cec6fccb3cc7fb6613d9ee7d5d4a6e30",
+  "projects/a13-span-readout/tests/trace.cpp": "9183a0ce19949322feb0317c2c75948a7cac9dca4bb0ad32d8fe96af1d4361a1",
+  "projects/a13-span-readout/results/recall.json": "1652145e60c0ed14ec660371950e2a910beac4c99c07702de25fc26a0c009455"
+ },
+ "groups": {
+  "single": {
+   "n": 384,
+   "all_forks": 383,
+   "best_fork": 383,
+   "right_match": 383,
+   "prior_filter": 289,
+   "top_three": 289,
+   "struct_first": 275,
+   "output": 96
+  },
+  "double": {
+   "n": 192,
+   "all_forks": 59,
+   "best_fork": 0,
+   "right_match": 0,
+   "prior_filter": 0,
+   "top_three": 0,
+   "struct_first": 0,
+   "output": 0
+  }
+ },
+ "cpu_ns": 772900552
+}

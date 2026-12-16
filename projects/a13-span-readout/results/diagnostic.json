@@ -1,0 +1,8 @@
+{
+ "sources": {
+  "projects/a13-span-readout/diagnose.py": "4ad4ff5d917a28d360eb7d13224b63597fbf93da27b6ae4bde8bc1a32e60665a",
+  "projects/a13-span-readout/results/recall.json": "1652145e60c0ed14ec660371950e2a910beac4c99c07702de25fc26a0c009455"
+ },
+ "sha": "a0ae862ad36026150c5f364e7224ef0507a3c7cc8165883324d1c09dd764b9f0",
+ "cpu_ns": 74338639586
+}
