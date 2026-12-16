@@ -1,0 +1,128 @@
+{
+ "sources": {
+  "projects/a10-byte-features/bench.py": "1f75f18b46e669735ab063bb3b46570e91e14a2f2781245873d82091df7df52c",
+  "projects/a10-byte-features/src/generate.cpp": "01875137f890aa39fd69b0dca81c15dfd304218b00028f196d7fd48fbf8e1dd9",
+  "projects/a08-scale/src/generate.cpp": "fe057b71d43488641e7cde0a56a0703f0d37e1458fae5d3e3052a33ac33a4fae",
+  "projects/a06-byte-gates/src/utf8.hpp": "c8229697ceb66f2f91d11e67a8c3f82a0b049b0f1b4e6fb24664db23e6e70df2",
+  "projects/a10-byte-features/results/fit.json": "4c1a60ccff4d96db20420b8fef67eb5d983cb844dfe82d146b45997952ddfc32",
+  "projects/a09-reliability/results/bench.json": "c15e3a248acb1f0ae935ddbff681533c94caf006fbe60a75b7e5bee7d1875199",
+  "shared/evaluation/grade.py": "c527849e0997b22c769a2922077d872660d6e6726edf500f2469193e0085e040",
+  "shared/datasets/base-qa.jsonl": "f63c9c66ea3aa324d1cd1ad57a490c1c921ee0071016c198776fceb6a68794f4",
+  "shared/datasets/gen-qa.jsonl": "9f384d435928fd285f440ce2221bb04e8027ac74a3f4599223ded62efd228471"
+ },
+ "models": {
+  "raw": {
+   "sha": "cfddc04827f43542d8ada0edc05351e447a193fce77f265f59e326c12b9c477c",
+   "size": 659456,
+   "ns": [
+    3574613,
+    246,
+    5098038711,
+    369711
+   ],
+   "peak": 606500,
+   "runs": [
+    {
+     "sha": "f6c5e7a64de83d902c4db6548b1485f9195ff5a8ba1dd7f6eddf33f0435282cc",
+     "ns": 3074755128,
+     "forced": 330
+    },
+    {
+     "sha": "f6c5e7a64de83d902c4db6548b1485f9195ff5a8ba1dd7f6eddf33f0435282cc",
+     "ns": 3081503529,
+     "forced": 330
+    },
+    {
+     "sha": "f6c5e7a64de83d902c4db6548b1485f9195ff5a8ba1dd7f6eddf33f0435282cc",
+     "ns": 3070501593,
+     "forced": 330
+    }
+   ],
+   "unique8": [
+    30965,
+    30973
+   ],
+   "train_s": 5.101983281,
+   "us": 0.3074755128,
+   "known_s": 8.176738409,
+   "ratio": 45128018.23204321
+  },
+  "shuffle": {
+   "sha": "5806a874f77397db9b0bc148b145eda29048759dc4fd995b7c2d4fbe0de7a4c4",
+   "size": 659456,
+   "ns": [
+    4075187,
+    61853150,
+    5390099856,
+    378394
+   ],
+   "peak": 606876,
+   "runs": [
+    {
+     "sha": "8d682ca42eb466a15357aa8aabed04bb1fe5bfb899f82b9c24e05b94c823e639",
+     "ns": 4451650556,
+     "forced": 348
+    },
+    {
+     "sha": "8d682ca42eb466a15357aa8aabed04bb1fe5bfb899f82b9c24e05b94c823e639",
+     "ns": 4473221191,
+     "forced": 348
+    },
+    {
+     "sha": "8d682ca42eb466a15357aa8aabed04bb1fe5bfb899f82b9c24e05b94c823e639",
+     "ns": 4407833689,
+     "forced": 348
+    }
+   ],
+   "unique8": [
+    30889,
+    30969
+   ],
+   "train_s": 5.456406587,
+   "us": 0.4451650556,
+   "known_s": 9.908057143,
+   "ratio": 37242417.42597305
+  },
+  "shared": {
+   "sha": "b752b0025365dc5d78eefb512767960ef4c74c10878b795f7947ebd97ddbd938",
+   "size": 659456,
+   "ns": [
+    4701190,
+    63964486,
+    5262843671,
+    325440
+   ],
+   "peak": 606880,
+   "runs": [
+    {
+     "sha": "94c76a5ef9774d8aa7af1562c581410909b47c5831c56a0e4a4187edde2f831a",
+     "ns": 4346027643,
+     "forced": 190
+    },
+    {
+     "sha": "94c76a5ef9774d8aa7af1562c581410909b47c5831c56a0e4a4187edde2f831a",
+     "ns": 4376475279,
+     "forced": 190
+    },
+    {
+     "sha": "94c76a5ef9774d8aa7af1562c581410909b47c5831c56a0e4a4187edde2f831a",
+     "ns": 4351321975,
+     "forced": 190
+    }
+   ],
+   "unique8": [
+    30782,
+    30866
+   ],
+   "train_s": 5.331834787,
+   "us": 0.4351321975,
+   "known_s": 9.683156762,
+   "ratio": 38107407.436393216
+  }
+ },
+ "seed": 900,
+ "n": 10000000,
+ "cpu": 23,
+ "qa": "ac523cd7cb87180d54bf0636bcba737796c236b58ffe1c27631bb2c74c0d9e2c",
+ "cpu_ns": 57904016003
+}

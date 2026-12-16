@@ -1,0 +1,10 @@
+{
+ "sources": {
+  "projects/a10-byte-features/score.py": "65a5c9464e44699fac776af85a8aeac4946444e5e2d5b79182729cc1acf0ce53",
+  "projects/a10-byte-features/src/score.cpp": "cc39718b578a24f170fc2d9153cc0c8318c201a44a2a3ff7e29ee31282afd63d",
+  "projects/a08-scale/tests/overlap.cpp": "16585d76e2998c786d7ac8290afad4b298bf703ef664a37e3f2d0130de375487",
+  "projects/a10-byte-features/results/fit.json": "4c1a60ccff4d96db20420b8fef67eb5d983cb844dfe82d146b45997952ddfc32"
+ },
+ "docs": "6c8e5151a4c49a1915e91820b92d21782dda3d1f3f274fd11d84cc87f6ef0b02",
+ "cpu_ns": 135488694026
+}

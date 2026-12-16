@@ -1,0 +1,568 @@
+{
+ "sources": {
+  "projects/a10-byte-features/qa_audit.py": "bab45298feae3569a4e3d7f795602a51aa31abba290d3c6948b1c1f684f31619",
+  "projects/a10-byte-features/results/bench.json": "c917601f6d993f15b1c6d365684f55b83aed11cf78b6f49eb4b39e0368417708",
+  "shared/evaluation/answer_audit.py": "da53fe1c2227f14e3358797396e59ce809ea4e76c47e1aabea509180c2a783ba",
+  "shared/baseline/static_table.py": "f05609fd0203af86308dd0514d6f065911b4d62b4aa3d38e42b4f6319bc228cd",
+  "shared/baseline/base-qa.gpt2.resp.jsonl": "8f8e5bfe89864abdccd6a7754eb5ecdfc7cc4eb7b9da9c4f0e4076aefba15c1c",
+  "shared/baseline/gen-qa.gpt2.resp.jsonl": "924fc271cea26742dd5d567296b754399978f146d39e5e3992cd6b60a74fe90b"
+ },
+ "banks": {
+  "base": {
+   "control_raw": {
+    "b001": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b002": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "b003": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b004": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b005": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "b006": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b007": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b008": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b009": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b010": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b011": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b012": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b013": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b014": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b015": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b016": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b017": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b018": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b019": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b020": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b021": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b022": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b023": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b024": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b025": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b026": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b027": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b028": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b029": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b030": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b031": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b032": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b033": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b034": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b035": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b036": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b037": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b038": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b039": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b040": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b041": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b042": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b043": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b044": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b045": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b046": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b047": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b048": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b049": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b050": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b051": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b052": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b053": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b054": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "b055": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem "
+   },
+   "models": {
+    "raw": {
+     "n": 55,
+     "distinct": 1,
+     "substring": [],
+     "bounded": [],
+     "review": []
+    },
+    "shuffle": {
+     "n": 55,
+     "distinct": 1,
+     "substring": [],
+     "bounded": [],
+     "review": []
+    },
+    "shared": {
+     "n": 55,
+     "distinct": 1,
+     "substring": [
+      "b035"
+     ],
+     "bounded": [],
+     "review": [
+      {
+       "id": "b035",
+       "question": "What is the chemical symbol for gold?",
+       "response": "Vwauid. they're",
+       "aliases": [
+        "au"
+       ]
+      }
+     ]
+    },
+    "static": {
+     "n": 55,
+     "distinct": 50,
+     "substring": [
+      "b001",
+      "b002",
+      "b003",
+      "b004",
+      "b005",
+      "b006",
+      "b007",
+      "b008",
+      "b009",
+      "b010",
+      "b011",
+      "b012",
+      "b013",
+      "b014",
+      "b015",
+      "b016",
+      "b017",
+      "b018",
+      "b019",
+      "b020",
+      "b021",
+      "b022",
+      "b023",
+      "b024",
+      "b025",
+      "b026",
+      "b027",
+      "b028",
+      "b029",
+      "b030",
+      "b031",
+      "b032",
+      "b033",
+      "b035",
+      "b036",
+      "b037",
+      "b038",
+      "b039",
+      "b040",
+      "b041",
+      "b042",
+      "b043",
+      "b044",
+      "b045",
+      "b046",
+      "b047",
+      "b048",
+      "b049",
+      "b050",
+      "b051",
+      "b052",
+      "b053",
+      "b054",
+      "b055"
+     ],
+     "bounded": [
+      "b001",
+      "b002",
+      "b003",
+      "b004",
+      "b005",
+      "b006",
+      "b007",
+      "b008",
+      "b009",
+      "b010",
+      "b011",
+      "b012",
+      "b013",
+      "b014",
+      "b015",
+      "b016",
+      "b017",
+      "b018",
+      "b019",
+      "b020",
+      "b021",
+      "b022",
+      "b023",
+      "b024",
+      "b025",
+      "b026",
+      "b027",
+      "b028",
+      "b029",
+      "b030",
+      "b031",
+      "b032",
+      "b033",
+      "b035",
+      "b036",
+      "b037",
+      "b039",
+      "b040",
+      "b041",
+      "b042",
+      "b043",
+      "b044",
+      "b045",
+      "b046",
+      "b047",
+      "b048",
+      "b049",
+      "b050",
+      "b051",
+      "b052",
+      "b053",
+      "b054",
+      "b055"
+     ],
+     "review": [
+      {
+       "id": "b038",
+       "question": "What is the powerhouse of the cell?",
+       "response": "mitochondria",
+       "aliases": [
+        "mitochond"
+       ]
+      }
+     ]
+    },
+    "gpt2": {
+     "n": 55,
+     "distinct": 55,
+     "substring": [
+      "b001",
+      "b002",
+      "b003",
+      "b004",
+      "b005",
+      "b006",
+      "b010",
+      "b016",
+      "b022",
+      "b027",
+      "b028",
+      "b030"
+     ],
+     "bounded": [
+      "b001",
+      "b002",
+      "b003",
+      "b004",
+      "b005",
+      "b006",
+      "b010",
+      "b016",
+      "b022",
+      "b028",
+      "b030"
+     ],
+     "review": [
+      {
+       "id": "b027",
+       "question": "Which empire built the Colosseum?",
+       "response": "\u00a0The Colosseum was built by the Romans, and was built by the Romans. \u00a0The Romans built",
+       "aliases": [
+        "roman"
+       ]
+      }
+     ]
+    },
+    "constant": {
+     "n": 55,
+     "distinct": 1,
+     "substring": [
+      "b035"
+     ],
+     "bounded": [],
+     "review": [
+      {
+       "id": "b035",
+       "question": "What is the chemical symbol for gold?",
+       "response": "Vwauid. they're",
+       "aliases": [
+        "au"
+       ]
+      }
+     ]
+    },
+    "unrelated": {
+     "n": 55,
+     "distinct": 2,
+     "substring": [],
+     "bounded": [],
+     "review": []
+    }
+   }
+  },
+  "gen": {
+   "control_raw": {
+    "g001": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd",
+    "g002": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g003": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "g004": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd",
+    "g005": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "g006": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd",
+    "g007": "mjrrfvxcdz links jwftspzdtw links qnzzfbcpd links cfbxcqnw\nitem ",
+    "g008": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g009": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd",
+    "g010": "qjqfhdmzrgsrnw links pbtvmqpp links zqdrrjntk\nitem mfxhjztvbk li",
+    "g011": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g012": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g013": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g014": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g015": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g016": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g017": "mkpghbpp links xnkvfxzbk\nitem bpmspbzqcvsktbn\nitem mfxhjztvbk li",
+    "g018": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g019": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g020": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd",
+    "g021": "mkpghbpp links xnkvfxzbk\nitem bpmspbzqcvsktbn\nitem mfxhjztvbk li",
+    "g022": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g023": "pnbsgcdqtxvd\nitem wfpqbjzbx\nitem qqnhwvtpdhw links gfrwgsx\nitem ",
+    "g024": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g025": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g026": "pnbsgcdqtxvd\nitem wfpqbjzbx\nitem qqnhwvtpdhw links gfrwgsx\nitem ",
+    "g027": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g028": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g029": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g030": "pnbsgcdqtxvd\nitem wfpqbjzbx\nitem qqnhwvtpdhw links gfrwgsx\nitem ",
+    "g031": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g032": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g033": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g034": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd",
+    "g035": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g036": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g037": "mkpghbpp links xnkvfxzbk\nitem bpmspbzqcvsktbn\nitem mfxhjztvbk li",
+    "g038": "wfvxqphz links xnkvfxzbk\nitem bpmspbzqcvsktbn\nitem mfxhjztvbk li",
+    "g039": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g040": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g041": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g042": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g043": "mkpghbpp links xnkvfxzbk\nitem bpmspbzqcvsktbn\nitem mfxhjztvbk li",
+    "g044": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g045": "jpclngfnwb\nitem njwnvrjnqlrxsm\nitem zqcrcjtncp\nitem frnzccznk\nit",
+    "g046": "mkpghbpp links xnkvfxzbk\nitem bpmspbzqcvsktbn\nitem mfxhjztvbk li",
+    "g047": "pkpldlxhr links njvfrxtcmcgr links nzzcszvv links cfbxcqnw\nitem ",
+    "g048": "pnbsgcdqtxvd\nitem wfpqbjzbx\nitem qqnhwvtpdhw links gfrwgsx\nitem ",
+    "g049": "mkpghbpp links xnkvfxzbk\nitem bpmspbzqcvsktbn\nitem mfxhjztvbk li",
+    "g050": "qjqfhdmzrgsrnw links pbtvmqpp links zqdrrjntk\nitem mfxhjztvbk li",
+    "g051": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd",
+    "g052": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd",
+    "g053": "mjjqkdxgccxvxrwhzz\nitem zjnxwgvjpp links fvstlwxn\nitem qwfvflrcd"
+   },
+   "models": {
+    "raw": {
+     "n": 53,
+     "distinct": 1,
+     "substring": [],
+     "bounded": [],
+     "review": []
+    },
+    "shuffle": {
+     "n": 53,
+     "distinct": 1,
+     "substring": [],
+     "bounded": [],
+     "review": []
+    },
+    "shared": {
+     "n": 53,
+     "distinct": 1,
+     "substring": [
+      "g033"
+     ],
+     "bounded": [],
+     "review": [
+      {
+       "id": "g033",
+       "question": "Gold's chemical symbol is",
+       "response": "Vwauid. they're",
+       "aliases": [
+        "au"
+       ]
+      }
+     ]
+    },
+    "static": {
+     "n": 53,
+     "distinct": 49,
+     "substring": [
+      "g001",
+      "g002",
+      "g003",
+      "g004",
+      "g005",
+      "g006",
+      "g007",
+      "g008",
+      "g009",
+      "g010",
+      "g011",
+      "g012",
+      "g013",
+      "g014",
+      "g015",
+      "g016",
+      "g017",
+      "g018",
+      "g019",
+      "g020",
+      "g021",
+      "g022",
+      "g023",
+      "g024",
+      "g025",
+      "g026",
+      "g027",
+      "g029",
+      "g030",
+      "g031",
+      "g032",
+      "g033",
+      "g034",
+      "g035",
+      "g036",
+      "g037",
+      "g038",
+      "g039",
+      "g040",
+      "g041",
+      "g042",
+      "g043",
+      "g044",
+      "g045",
+      "g046",
+      "g047",
+      "g048",
+      "g049",
+      "g050",
+      "g051",
+      "g052"
+     ],
+     "bounded": [
+      "g001",
+      "g002",
+      "g003",
+      "g004",
+      "g005",
+      "g006",
+      "g007",
+      "g008",
+      "g009",
+      "g010",
+      "g011",
+      "g012",
+      "g013",
+      "g014",
+      "g015",
+      "g016",
+      "g017",
+      "g018",
+      "g019",
+      "g020",
+      "g021",
+      "g022",
+      "g023",
+      "g024",
+      "g025",
+      "g026",
+      "g027",
+      "g029",
+      "g030",
+      "g031",
+      "g032",
+      "g033",
+      "g034",
+      "g035",
+      "g037",
+      "g038",
+      "g039",
+      "g040",
+      "g041",
+      "g042",
+      "g043",
+      "g044",
+      "g045",
+      "g046",
+      "g047",
+      "g048",
+      "g049",
+      "g050",
+      "g051",
+      "g052"
+     ],
+     "review": [
+      {
+       "id": "g036",
+       "question": "Energy in a cell is made by the",
+       "response": "mitochondria",
+       "aliases": [
+        "mitochond"
+       ]
+      }
+     ]
+    },
+    "gpt2": {
+     "n": 53,
+     "distinct": 53,
+     "substring": [
+      "g002",
+      "g003",
+      "g011",
+      "g019",
+      "g024",
+      "g040",
+      "g041",
+      "g052"
+     ],
+     "bounded": [
+      "g002",
+      "g003",
+      "g011",
+      "g019",
+      "g024",
+      "g040",
+      "g041",
+      "g052"
+     ],
+     "review": []
+    },
+    "constant": {
+     "n": 53,
+     "distinct": 1,
+     "substring": [
+      "g033"
+     ],
+     "bounded": [],
+     "review": [
+      {
+       "id": "g033",
+       "question": "Gold's chemical symbol is",
+       "response": "Vwauid. they're",
+       "aliases": [
+        "au"
+       ]
+      }
+     ]
+    },
+    "unrelated": {
+     "n": 53,
+     "distinct": 8,
+     "substring": [],
+     "bounded": [],
+     "review": []
+    }
+   }
+  }
+ },
+ "control": {
+  "stream": "101535eb954c8ffbbba159bf481bc8c93069f8ab2e5fce1c176f6f761a2767b9",
+  "model": "d2462e029b8b9d9b39aa3c21c0a87979fae0057a2413f67fe5b579d6f35cd6ad",
+  "size": 573616,
+  "ns": [
+   3015407,
+   34161955,
+   3144310354,
+   282890
+  ]
+ },
+ "cpu_ns": 8186444981
+}

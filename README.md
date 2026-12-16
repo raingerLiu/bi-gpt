@@ -1,6 +1,6 @@
 # bi-gpt
 
-**[打开研究主树](index.html)** · [A09 阶段报告 06](projects/a09-reliability/report.html) · [A08 阶段报告 05](projects/a08-scale/report.html) · [A07 阶段报告 04](projects/a07-context/report.html) · [A06 阶段报告 03](projects/a06-byte-gates/report.html) · [A05 阶段报告 02](projects/a05-active-text/report.html) · [A03 阶段报告 01](projects/a03-boolean/report.html) · [主树数据](tree/tree.toml) · [验收目标](docs/GOAL.md) · [基准测法](docs/BENCHMARK.md) · [历史归档](docs/archive/README.md) · [研究协作](AGENTS.md)
+**[打开研究主树](index.html)** · [A10 阶段报告 07](projects/a10-byte-features/report.html) · [A09 阶段报告 06](projects/a09-reliability/report.html) · [A08 阶段报告 05](projects/a08-scale/report.html) · [A07 阶段报告 04](projects/a07-context/report.html) · [A06 阶段报告 03](projects/a06-byte-gates/report.html) · [A05 阶段报告 02](projects/a05-active-text/report.html) · [A03 阶段报告 01](projects/a03-boolean/report.html) · [主树数据](tree/tree.toml) · [验收目标](docs/GOAL.md) · [基准测法](docs/BENCHMARK.md) · [历史归档](docs/archive/README.md) · [研究协作](AGENTS.md)
 
 在本机 CPU 上训练和运行全二进制语言模型。同一个模型须接近 GPT-2 small 的语言能力，能回答常识与未见问法，单线程生成快至少 1,000 倍，总成本降至万分之一。尚未联合达标。
 

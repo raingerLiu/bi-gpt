@@ -19,3 +19,9 @@ python3 shared/evaluation/grade_diag.py --resp shared/baseline/diag-qa.gpt2.resp
 ```
 
 重新生成回答使用 `.venv/bin/python shared/baseline/qa_gpt2.py --out tmp/current.jsonl`。用独立文件保留历史基线。旧文档里的 shared/bench 位切片前向在 [A00](../projects/a00-bitspec/README.md)，低比特训练及诊断实验在 [A02](../projects/a02-zb5/README.md)，自动实验的冻结协议与伪词题库在 [A04](../projects/a04-autoresearch/README.md)。
+
+[A10 的问答复核](../projects/a10-byte-features/report.html)发现部分短答案可能在其他单词内部误命中。保留历史判分，使用补充工具列出规范化后缺少完整词边界的命中，供逐题复核。词干形式的有效匹配也可能被标出，完整词命中亦不意味着模型理解了问题。
+
+```bash
+python3 shared/evaluation/answer_audit.py --bank shared/datasets/base-qa.jsonl --resp shared/baseline/base-qa.gpt2.resp.jsonl
+```

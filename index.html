@@ -106,9 +106,9 @@ const nodes = {
     "title": "在 CPU 上训练和运行全二进制语言模型",
     "brief": "同一模型达到 GPT-2 small 的语言能力，同时满足速度和成本约束",
     "status": "未达标",
-    "focus": "a10",
-    "finding": "A09 新留出上，同数据同体积的单树 2.278 bpb，双树 2.295。合并预测改善了部分陌生前文，六组整体均未胜出。问答仍为 0/108。",
-    "next": "转到单树内共享字节特征，检查能否同时改善总体和未见前文。",
+    "focus": "a11",
+    "finding": "A10 共享字节特征让未见前文改善 0.0307 bpb。总体改善 0.0188，未达扩大门槛。问答的两次命中都由词内片段造成。",
+    "next": "检验文档内更早的证据能否在相同结尾下改变预测，并覆盖访问记忆的成本。",
     "links": {
       "目标与判据": "docs/GOAL.md",
       "基准测法": "docs/BENCHMARK.md"
@@ -119,8 +119,8 @@ const nodes = {
     "title": "全程二进制学习",
     "brief": "数据、训练、推理均无浮点",
     "status": "研究中",
-    "finding": "A09 的按位混合比校准后的最优固定比例少用 0.0083 bpb，但未胜过相同总预算的单树。",
-    "next": "同一组学习出的二进制划分在不同位置和节点间复用，与随机划分、原始位比较。",
+    "finding": "共享特征在未见七字节组合上有帮助。即使把特征随机化也能改善全体均值，必须保留随机对照。",
+    "next": "在局部基线上，检验只从已观察字节更新的文档状态。",
     "links": {
       "计算约束": "docs/GOAL.md"
     }
@@ -213,12 +213,26 @@ const nodes = {
     "dir": "projects/a10-byte-features",
     "title": "跨节点共享字节特征",
     "brief": "少量二进制划分能否让不同位置共享证据",
-    "status": "研究中",
-    "finding": "A06 在每个节点重新学习字节集合时过拟合，A09 另建一棵短树的开销也超过收益。",
-    "next": "从训练文档学习共享特征位，在相同总容量下与原始位、额外随机划分做对照。",
+    "status": "有对照",
+    "finding": "644 KiB 下，学习码表在新留出上比原位和同频档打乱分别少用 0.0188、0.0058 bpb。未见前文子集通过两项判据，总体未通过。",
+    "next": "暂停扩大码表，保留未见前文分层与问答误中检查。A11 评估文档级记忆。",
     "links": {
-      "阶段报告 06": "projects/a09-reliability/report.html",
-      "早期反例": "projects/a06-byte-gates/report.html"
+      "阶段报告 07": "projects/a10-byte-features/report.html",
+      "试验约定": "projects/a10-byte-features/PLAN.md",
+      "独立复核": "projects/a10-byte-features/results/summary.json"
+    }
+  },
+  "a11": {
+    "parent": "learn",
+    "dir": "projects/a11-document-memory",
+    "title": "文档内的可学习记忆",
+    "brief": "读出当前文档在更早位置给出的信息",
+    "status": "研究中",
+    "finding": "A07 的 32 字节复制收益有限。A10 在 108 道题上生成相同首行，七字节前文不能保留完整问题。",
+    "next": "先测 32 字节之外可用的证据，再与扩大局部模型、擦除远端和扰动远端比较。",
+    "links": {
+      "阶段报告 07": "projects/a10-byte-features/report.html",
+      "前置检验 A07": "projects/a07-context/report.html"
     }
   },
   "a01": {
@@ -238,8 +252,8 @@ const nodes = {
     "title": "单线程生成",
     "brief": "≥ 1,000× · ≤ 4.71 µs/字节",
     "status": "未达标",
-    "finding": "种子 900 上，A09 的 644 KiB 单树、双树自回归生成一千万合法 UTF-8 字节分别为 0.308 和 0.523 µs/字节。仍未满足质量约束。",
-    "next": "核算使用共享字节特征的完整生成开销。",
+    "finding": "A10 种子 900 同为 644 KiB，原位树 0.3075 µs/字节，共享特征树 0.4351 µs/字节。质量仍未达标。",
+    "next": "把记忆读取和写入都算入自回归采样。",
     "links": {
       "速度测法": "docs/BENCHMARK.md"
     }
@@ -273,8 +287,8 @@ const nodes = {
     "title": "完整交付核算",
     "brief": "训练与生成一千万字节合计",
     "status": "待验证",
-    "finding": "A09 种子 900 的 644 KiB 单树与双树完成训练和千万字节生成分别耗时 8.11、14.81 核秒，预处理未核。",
-    "next": "核算学习特征表与扩展候选搜索的成本。",
+    "finding": "A10 种子 900 训练和生成千万合法字节共用 8.18 核秒（原位）、9.68 核秒（共享特征）。预处理未核。",
+    "next": "记录运行时状态实际体积，区分增加固定权重与使用动态记忆的成本。",
     "links": {
       "核算规则": "docs/BENCHMARK.md"
     }
@@ -284,9 +298,10 @@ const nodes = {
     "title": "语言能力与泛化",
     "brief": "对齐 GPT-2 small · 常识与新问法",
     "status": "未达标",
-    "finding": "A08 七字节树在 2 MiB 上限下完整 dev 均值为 2.151 bpb，历史 GPT-2 参照 1.07。种子 810 常识及改写诊断仍为 0/108。",
-    "next": "拆分训练未见历史的收益，核对问答提示中有多少信息能进入预测。",
+    "finding": "A10 共享树在最大容量下完整 dev 平均 2.127 bpb，历史参照 1.07。644 KiB 版的问答两次片段命中均为误中。",
+    "next": "检查文档内事实改变是否影响答案。报告原评分、词边界和题目无关对照。",
     "links": {
+      "问答误中复核": "projects/a10-byte-features/results/qa-audit.json",
       "测法与题库": "docs/BENCHMARK.md",
       "历史参照": "docs/archive/EXPERIMENTS.md"
     }
